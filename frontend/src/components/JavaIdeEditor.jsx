@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { EditorView, keymap, lineNumbers, highlightActiveLine, highlightActiveLineGutter, drawSelection, rectangularSelection, crosshairCursor, highlightSpecialChars } from '@codemirror/view';
 import { EditorState, Compartment } from '@codemirror/state';
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
-import { syntaxHighlighting, bracketMatching, foldGutter, indentOnInput, foldKeymap } from '@codemirror/language';
+import { bracketMatching, foldGutter, indentOnInput, foldKeymap } from '@codemirror/language';
 import { autocompletion, closeBrackets, closeBracketsKeymap, completionKeymap } from '@codemirror/autocomplete';
 import { searchKeymap, highlightSelectionMatches } from '@codemirror/search';
 import { lintKeymap } from '@codemirror/lint';
@@ -62,7 +62,12 @@ export default function JavaIdeEditor({
           autocompletion(),
           indentOnInput(),
           java(), // real Java syntax highlighting
-          syntaxHighlighting(oneDark, { fallback: true }),
+          // `oneDark` is a theme extension that already contains its own
+          // highlight style. It used to be passed to syntaxHighlighting(),
+          // which expects a HighlightStyle — `oneDark.style` is undefined, so
+          // CodeMirror's tree highlighter threw "highlighter.style is not a
+          // function" on mount and the editor lost its theme as well.
+          oneDark,
           readOnlyComp.current.of(EditorState.readOnly.of(readOnly)),
           EditorView.editable.of(!readOnly),
           keymap.of([

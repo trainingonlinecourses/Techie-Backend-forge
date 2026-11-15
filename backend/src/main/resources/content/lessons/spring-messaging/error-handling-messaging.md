@@ -68,6 +68,11 @@ public class OrderConsumer {
 ```
 
 <!-- why -->
+**What this code shows:**
+- Defines `OrderConsumer` with methods `handle()`, `onError()`.
+- Uses conditionals.
+- When run, it prints: “order ”, “FINAL failure for order ”
+
 
 
 ```java
@@ -105,12 +110,6 @@ public class RetryConfig {
     }
 }
 ```
-
-<!-- why -->
-**What this code shows:**
-- Defines `OrderConsumer` with methods `handle()`, `onError()`.
-- Uses conditionals.
-- When run, it prints: “order ”, “FINAL failure for order ”
 
 <!-- why -->
 **What this code shows:**

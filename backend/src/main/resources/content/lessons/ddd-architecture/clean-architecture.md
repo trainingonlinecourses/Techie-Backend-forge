@@ -195,16 +195,15 @@ public class JpaCourseRepository implements CourseRepository {
 ```
 
 <!-- why -->
+**What this code shows:**
+- Defines `Course` and `CourseEntity` and 1 more type(s).
+- Uses interface implementation.
+
 
 
 ```java
 Pragmatic note: many teams annotate entities directly for simplicity (the "pragmatic clean architecture" school). The strict form keeps the domain pristine; the pragmatic form accepts framework coupling in exchange for less mapping code. Choose deliberately.
 ```
-
-<!-- why -->
-**What this code shows:**
-- Defines `Course` and `CourseEntity` and 1 more type(s).
-- Uses interface implementation.
 
 ## The Dependency Rule as Tests
 

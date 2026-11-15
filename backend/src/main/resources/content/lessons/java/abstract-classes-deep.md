@@ -83,6 +83,10 @@ public abstract class PaymentProcessor {
 ```
 
 <!-- why -->
+**What this code shows:**
+- Defines `PaymentProcessor` with methods `process()`, `validate()`, `charge()`.
+- Uses conditionals.
+
 
 
 ```java
@@ -101,11 +105,6 @@ public class CreditCardProcessor extends PaymentProcessor {
     }
 }
 ```
-
-<!-- why -->
-**What this code shows:**
-- Defines `PaymentProcessor` with methods `process()`, `validate()`, `charge()`.
-- Uses conditionals.
 
 <!-- why -->
 **What this code shows:**

@@ -2117,6 +2117,10 @@ typing i:nth-child(3) { animation-delay: 0.3s; }
 
 .java-ide-editor { font-size: 13.5px; }
 .java-ide-editor .cm-editor { background: transparent; }
+/* The AI Tutor chat message body also uses the class name `.cm-content`, and its
+   card rule (light background, 1px border, 12px radius) leaked into CodeMirror's
+   own `.cm-content`, drawing a stray light box around the code in the dark IDE. */
+.java-ide-editor .cm-content { background: transparent; border: 0; border-radius: 0; }
 .java-ide-editor .cm-editor.cm-focused { outline: none; }
 .java-ide-editor .cm-scroller { font-family: var(--mono, 'JetBrains Mono', Consolas, monospace); line-height: 1.55; }
 .java-ide-editor .cm-gutters { background: #21252b; border-right: 1px solid #181a1f; }

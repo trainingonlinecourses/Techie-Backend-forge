@@ -40,22 +40,14 @@ public class Main {
 ```
 
 <!-- why -->
-
-
-```java
-int[][] grid = new int[3][4];
-```
-
-<!-- why -->
 **What this code shows:**
 - Defines `Main` with methods `main()`.
 - When run, it prints: “Rows: ”, “Cols: ”
 
-<!-- why -->
 
 
 ```java
-grid[1][2] = 42;
+int[][] grid = new int[3][4];
 ```
 
 <!-- why -->
@@ -68,6 +60,12 @@ grid[1][2] = 42;
 - `grid[1]` → gets the second inner array (row 1)
 - `[2]` → gets the third element in that row
 - Java checks bounds: throws `ArrayIndexOutOfBoundsException` if out of range
+
+
+
+```java
+grid[1][2] = 42;
+```
 
 ---
 

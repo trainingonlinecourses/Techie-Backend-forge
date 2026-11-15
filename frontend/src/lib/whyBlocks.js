@@ -41,9 +41,15 @@ export function splitRuns(markdown) {
   return runs;
 }
 
-const WHY_TEXT = /\*{0,2}what this code (shows|does)[^\n]*\*{0,2}/i;
+// The heading that opens a walkthrough. Lessons use several phrasings
+// ("What this code shows", "Line-by-line breakdown", "Step-by-step",
+// "How this works", "Output"), so all of them count — the same vocabulary the
+// content audit accepts. Matching only the first left lessons whose walkthrough
+// is written as "Line-by-line" with no attached explanation at all.
+const WHY_TEXT = /\*{0,2}(what this code (shows|does)|line-by-line|step[- ]by[- ]step|how (this|it) works|output|breakdown)[^\n]*/i;
 const BULLET = /^\s*[-*]\s+/;
 const NUMBERED = /^\s*\d+\.\s+/;
+const WHY_MARKER = /^<!--\s*why\s*-->\s*$/i;
 
 /**
  * Which explanation lines belong to the code block just above?
@@ -52,7 +58,14 @@ const NUMBERED = /^\s*\d+\.\s+/;
  */
 export function explanationChunk(lines) {
   let i = 0;
-  while (i < lines.length && lines[i].trim() === '') i++;
+  // `<!-- why -->` is the authoring marker meaning "the walkthrough for the block
+  // above starts here". It carries no text of its own, so it (and the blank lines
+  // around it) has to be skipped before looking for the "What this code…" line.
+  // It was not skipped before, so the marker itself was the first non-blank line,
+  // matched nothing, and every annotated lesson attached an empty explanation —
+  // the toggle vanished and the walkthrough was rendered as loose prose.
+  while (i < lines.length
+    && (lines[i].trim() === '' || WHY_MARKER.test(lines[i].trim()))) i++;
   if (i >= lines.length || !WHY_TEXT.test(lines[i].trim())) return { lines: [], consumed: i };
   const chunk = [];
   for (; i < lines.length; i++) {
