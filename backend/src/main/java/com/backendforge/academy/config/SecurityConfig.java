@@ -68,10 +68,22 @@ public class SecurityConfig {
             }
             // The test runner sometimes reports spring.profiles.active as null; in that
             // case fall back to whether this JVM was forked by Maven Surefire.
-            if (active == null) {
-                return "true".equalsIgnoreCase(System.getProperty("surefire.test.class"))
+            if (active == null && ("true".equalsIgnoreCase(System.getProperty("surefire.test.class"))
                         || "true".equalsIgnoreCase(System.getProperty("surefire.is.forked"))
-                        || isRunningUnderSurefire();
+                        || isRunningUnderSurefire())) {
+                return true;
+            }
+            // No profile declared at all is the ordinary local case: the README's
+            // `mvn spring-boot:run`, an IDE run or `java -jar` with no arguments.
+            // Requiring an explicit --spring.profiles.active=local for those made
+            // the documented dev command crash on startup. Distinguish a developer
+            // machine from a hosted deployment by the platform's own marker
+            // variables (Render, Railway, Heroku, Fly, Kubernetes) and by a
+            // provider-assigned PORT, matching SeedData.isLocal()/AppConfig.
+            // A local run is only accepted when no such marker is present, so a
+            // hosted service still fails fast instead of silently using H2.
+            if (active == null && !looksHosted(environment)) {
+                return true;
             }
             return false;
         });
@@ -147,6 +159,29 @@ public class SecurityConfig {
     @Bean
     PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
+    }
+
+    /**
+     * True when the environment carries a hosted-platform marker.
+     *
+     * <p>Render injects {@code RENDER}, Railway {@code RAILWAY_ENVIRONMENT},
+     * Heroku {@code DYNO}, Fly.io {@code FLY_APP_NAME} and Kubernetes mounts
+     * {@code KUBERNETES_SERVICE_HOST}. All of them also assign {@code PORT}, which
+     * is what {@link com.backendforge.academy.config.AppConfig} already treats as
+     * a deployment hint. A non-numeric or zero {@code PORT} is ignored for the
+     * same reason as there: dev shells on Windows sometimes export it.
+     */
+    private boolean looksHosted(Environment env) {
+        for (String marker : new String[]{"RENDER", "RAILWAY_ENVIRONMENT", "DYNO", "FLY_APP_NAME", "KUBERNETES_SERVICE_HOST"}) {
+            if (env.getProperty(marker) != null) return true;
+        }
+        String port = env.getProperty("PORT");
+        if (port == null || port.isBlank()) return false;
+        try {
+            return Integer.parseInt(port.trim()) > 0;
+        } catch (NumberFormatException e) {
+            return false;
+        }
     }
 
     /**
