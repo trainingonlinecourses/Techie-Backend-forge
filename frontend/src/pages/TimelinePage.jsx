@@ -55,7 +55,7 @@ export default function TimelinePage() {
     <div className="timeline-page">
       <div className="tl-head">
         <div>
-          <h1>Java release timeline <span className="tl-range">1.0 → 26</span></h1>
+          <h1>Java release timeline <span className="tl-range">1.0 → 27</span></h1>
           <p className="lede">
             Thirty years of Java in one strip — every release from 1996 to 2026, the features that
             defined it, and the module that teaches it. LTS releases are marked

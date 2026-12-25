@@ -1,13 +1,19 @@
 ---
 title: Structured Concurrency — Clean Task Management
 summary: What structured concurrency is, how it replaces raw ExecutorService, shutdown scopes, how organizations manage concurrent tasks safely, and error propagation.
-order: 3
+order: 1
 minutes: 30
-topics: [structured-concurrency, shutdown-scope, task-group, jep502, java26]
+topics: [structured-concurrency, shutdown-scope, task-group, jep533, java26]
 docs:
-  - https://openjdk.org/jeps/502
+  - https://openjdk.org/jeps/533
 ---
 # Structured Concurrency — Clean Task Management
+
+Structured concurrency is still a preview API. Java 26 shipped the sixth preview (JEP 525) and Java 27 ships the seventh (JEP 533). The API changed across previews: `StructuredTaskScope.open(...)` and joiners such as `Joiner.allSuccessfulOrThrow()` replace older `ShutdownOnFailure` helpers. Check the Java 27 lesson for the current API.
+
+## Beginner mental model
+
+Think of structured concurrency like a project manager who hands work to a team. The manager waits until every task is finished or cancelled before the project closes. No worker is left running alone after the answer is ready.
 
 ## The Concept, From Zero
 

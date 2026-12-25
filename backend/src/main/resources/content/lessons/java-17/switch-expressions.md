@@ -9,6 +9,10 @@ docs:
 ---
 # Switch Expressions — Modern Switch That Returns Values
 
+## Beginner mental model
+
+Think of a switch expression like a vending machine. You enter one choice, and the machine gives you back one item. The old `switch` statement was more like a row of doors: you had to write `break` to stop yourself from walking into the next room. The new form always gives one value and never falls through.
+
 ## The Concept, From Zero
 
 The old `switch` statement had problems:
@@ -56,8 +60,9 @@ String dayType = switch (day) {
 
 ```java
 public class Main {
-
     public static void main(String[] args) {
+        String input = "A";
+
         // Arrow syntax (Java 14+) — no fall-through, concise
         String result = switch (input) {
             case "A" -> "Alpha";
@@ -67,7 +72,7 @@ public class Main {
         };
 
         // Arrow with block and yield
-        int result = switch (input) {
+        int code = switch (input) {
             case "A" -> {
                 System.out.println("Processing A");
                 yield 1;  // yield returns a value from the block
@@ -79,18 +84,7 @@ public class Main {
             default -> 0;
         };
 
-        // Colon syntax with break (traditional, but still works)
-        switch (input) {
-            case "A":
-                result = "Alpha";
-                break;
-            case "B":
-                result = "Beta";
-                break;
-            default:
-                result = "Unknown";
-                break;
-        }
+        System.out.println(result + " -> " + code);
     }
 }
 ```
@@ -134,6 +128,7 @@ public class SwitchExpressionsDemo {
         return switch (day) {
             case "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY" -> "Weekday";
             case "SATURDAY", "SUNDAY" -> "Weekend";
+            default -> throw new IllegalArgumentException("Unknown day: " + day);
         };
     }
 

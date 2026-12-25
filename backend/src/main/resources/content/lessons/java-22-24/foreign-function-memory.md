@@ -11,6 +11,10 @@ capstone: false
 ---
 # Java 22 — The Foreign Function & Memory API (JEP 454, finalized)
 
+## Beginner mental model
+
+Think of the JVM heap as a fenced garden. The Foreign Function & Memory API lets you rent land outside the fence with a clear rental contract. An `Arena` is that contract: you borrow memory, use it through a typed and bounded `MemorySegment`, and the memory returns to the system when the arena closes. No garbage collector and no silent corner of memory forgotten.
+
 ## The idea in one sentence
 
 The Foreign Function & Memory API lets Java code call C libraries and allocate memory outside the heap **through a first-class, safe API** — replacing 25 years of JNI hand-wiring and `sun.misc.Unsafe` hacks.
@@ -28,20 +32,33 @@ FFM replaces all of this with two linked halves, both built around **memory segm
 
 ## The code, explained
 
-**Off-heap memory, safely** — allocate outside the GC heap, with a lifetime contract:
+**Off-heap memory, safely** — allocate outside the GC heap, with a lifetime contract. This is a full program you can run on Java 22 or later:
 
 ```java
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
+import java.lang.foreign.ValueLayout;
 
-// Arena controls the LIFETIME of everything allocated inside it.
-try (Arena arena = Arena.ofConfined()) {
-    MemorySegment buffer = arena.allocate(1024);   // 1024 bytes off-heap
-    buffer.setAtIndex(java.lang.foreign.ValueLayout.JAVA_INT, 0, 42);
-    int v = buffer.getAtIndex(java.lang.foreign.ValueLayout.JAVA_INT, 0);
-    System.out.println(v);                          // 42
-}   // arena closed → memory released — deterministically, no GC involved
+public class OffHeapDemo {
+    public static void main(String[] args) {
+        try (Arena arena = Arena.ofConfined()) {
+            MemorySegment buffer = arena.allocate(1024);
+            buffer.setAtIndex(ValueLayout.JAVA_INT, 0, 42);
+            int value = buffer.getAtIndex(ValueLayout.JAVA_INT, 0);
+            System.out.println(value);
+        }
+        System.out.println("Arena closed, memory released");
+    }
+}
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- `Arena.ofConfined()` creates a memory arena with a fixed lifetime.
+- `arena.allocate(1024)` rents 1024 bytes outside the Java heap.
+- `setAtIndex` and `getAtIndex` write and read an `int` through the typed layout `ValueLayout.JAVA_INT`.
+- The `try` block closes the arena at the end. The memory is released at once, with no garbage collector involved.
 
 The `Arena` is the safety story in miniature: memory's lifetime is explicit and scoped. Confined arenas can only be touched by their creating thread; shared arenas widen access; an arena closed too early makes any later access throw — not corrupt.
 
@@ -60,17 +77,27 @@ MethodHandle strlen = linker.downcallHandle(
 );
 
 try (Arena arena = Arena.ofConfined()) {
-    MemorySegment str = arena.allocateUtf8String("hello");
+    MemorySegment str = arena.allocateFrom("hello");
     long len = (long) strlen.invoke(str);           // call C directly
     System.out.println(len);                        // 5
 }
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- `Linker.nativeLinker()` is the bridge to the C library of the platform.
+- `downcallHandle` gives a Java handle to `strlen`, described by `FunctionDescriptor.of(JAVA_LONG, ADDRESS)`.
+- `arena.allocateFrom("hello")` copies the Java string into native memory as UTF-8 bytes.
+- `strlen.invoke(str)` calls C directly and returns `5L`.
+
 Read that descriptor like a signature: `of(JAVA_LONG, ADDRESS)` means "returns a C `long`, takes one pointer." The `Linker` handles the calling convention, type conversion, and platform differences that JNI made you write by hand. In the other direction, an `upcall stub` lets C code call *back into* Java (callbacks) with the same machinery.
 
 ## Version history — read this like a release engineer
 
-FFM took the modern long road: **JEP 419** (incubator, 17) → **preview** in 19–21 → **final in Java 22** (JEP 454, GA September 2024). That means: on Java 22+ it's production-ready with no flags; on 19–21 it needed `--enable-preview`; before that, incubator modules. If you maintain a library, the JNI fallback still matters for older JDKs — but every roadmap that says "we'll never leave JNI" should be re-read.
+FFM took the modern long road: **JEP 419** (incubator, 17) → **preview** in 19–21 → **final in Java 22** (JEP 454, GA September 2024).
+
+On Java 22 and later it is production-ready with no flags. On Java 19–21 it needed `--enable-preview`. Before that, it lived in an incubator module. If you maintain a library, the JNI fallback still matters for older JDKs.
 
 Related, same era: **JEP 442 (Foreign Memory in 23/24)** refined the API further, and `Unsafe`-based frameworks (Netty, Kafka clients) are the ones driving the migration — because `sun.misc.Unsafe` memory-access methods now warn and are scheduled for removal.
 

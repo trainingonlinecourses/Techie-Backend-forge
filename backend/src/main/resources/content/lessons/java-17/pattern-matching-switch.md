@@ -10,6 +10,10 @@ docs:
 ---
 # Pattern Matching for switch — Eliminating Type-Check Boilerplate
 
+## Beginner mental model
+
+Think of a switch with patterns like a sorting clerk in a post office. The clerk reads what kind each parcel is, opens it and hands you the contents at one window. Before, you checked the type at one window, then walked to another window to open it. Pattern matching for switch does both steps at once.
+
 ## The Concept, From Zero
 
 ### What is Pattern Matching for switch?
@@ -41,7 +45,6 @@ static String describe(Object obj) {
 
 **Pattern matching for switch fixes this** (finalized in Java 21, JEP 441):
 ```java
-
 // NEW way — clean and safe
 static String describe(Object obj) {
     return switch (obj) {
@@ -67,8 +70,11 @@ Switch can now be used as an **expression** (not just a statement):
 
 ```java
 public class Main {
+    enum Day { MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY }
 
     public static void main(String[] args) {
+        Day day = Day.MONDAY;
+
         // As a statement (traditional)
         switch (day) {
             case MONDAY:
@@ -77,15 +83,18 @@ public class Main {
             case FRIDAY:
                 System.out.println("Almost weekend!");
                 break;
+            default:
+                break;
         }
 
         // As an expression (modern)
         String message = switch (day) {
             case MONDAY    -> "Start of work week";
+            case TUESDAY, WEDNESDAY, THURSDAY -> "Midweek";
             case FRIDAY    -> "Almost weekend!";
             case SATURDAY, SUNDAY -> "Weekend!";
-            default        -> "Midweek";
         };
+        System.out.println(message);
     }
 }
 ```
@@ -109,7 +118,6 @@ public class TypePatterns {
             default        -> obj.toString();
         };
     }
-    
     public static void main(String[] args) {
         System.out.println(format(42));        // Integer: 42
         System.out.println(format("hello"));   // String: "hello"
@@ -143,7 +151,6 @@ public class GuardedPatterns {
             default                      -> "Other number: " + num;
         };
     }
-    
     public static void main(String[] args) {
         System.out.println(classify(-5));      // Negative integer: -5
         System.out.println(classify(0));       // Zero
@@ -169,11 +176,9 @@ Pattern matching becomes incredibly powerful with sealed classes:
 public sealed interface Shape 
     permits Circle, Rectangle, Triangle {
 }
-
 public record Circle(double radius) implements Shape {}
 public record Rectangle(double width, double height) implements Shape {}
 public record Triangle(double a, double b, double c) implements Shape {}
-
 // Pattern matching handles the entire hierarchy
 public class ShapeCalculator {
     static double area(Shape shape) {
@@ -231,7 +236,6 @@ You can destructure records within patterns:
 ```java
 public record Point(int x, int y) {}
 public record Line(Point start, Point end) {}
-
 public class NestedPatterns {
     static String describeLine(Line line) {
         return switch (line) {
@@ -339,19 +343,12 @@ The same code, clean:
 
 ```java
 public class PatternMatchingDemo {
-
     static String describeShape(Object shape) {
-
         return switch (shape) {
-
             case Circle c when c.radius() > 10 -> "Big circle"
-
             case Circle c -> "Small circle"
-
             case Rectangle r -> "Rectangle: " + r.width() + "x" + r.height()
-
             case null -> "No shape provided"
-
             default -> "Unknown shape"
         };
     }

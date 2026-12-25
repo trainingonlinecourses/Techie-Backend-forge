@@ -10,6 +10,10 @@ docs:
 ---
 # Records in Depth — More Than Just Data Classes
 
+## Beginner mental model
+
+Think of a record as a labelled form with fixed boxes. At first you can only fill the boxes. In depth, you can add rules in a compact constructor, add helper methods, and take the form apart with a pattern. The boxes still stay fixed and the data stays immutable.
+
 ## The Concept, From Zero
 
 ### Records Are More Than You Think

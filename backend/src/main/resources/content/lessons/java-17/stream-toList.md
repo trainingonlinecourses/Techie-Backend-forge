@@ -9,6 +9,10 @@ docs:
 ---
 # Stream.toList() — The Simplest Terminal Operation
 
+## Beginner mental model
+
+Think of a stream like a conveyor belt of items. `toList()` is the box at the end that catches the items and hands you an unchangeable list. Before Java 16 you had to call a long collector method to pack the box. Now one call does it.
+
 ## The Concept, From Zero
 
 Before Java 16, collecting a stream to a list required a verbose collector:

@@ -10,6 +10,10 @@ docs:
 ---
 # Sealed Classes — Controlling Who Can Extend Your Code
 
+## Beginner mental model
+
+Think of a sealed class like a family guest list posted at the door. Only the names on the list may enter. Because the door keeper knows every name in advance, the compiler also knows every possible subtype. That is why a `switch` over a sealed type needs no `default` branch: the compiler can check that you handled every child.
+
 ## The Concept, From Zero
 
 ### What is a Sealed Class?
@@ -160,29 +164,29 @@ public sealed class Shape permits Circle, Rectangle { ... }
 
 // Circle and Rectangle must be in:
 // 1. Same package (com.example.shapes), OR
+// 2. Same module (if the module system is used)
 ```
 
 <!-- why -->
 **What this code shows:**
 
-- Defines `Shape`.
+- Defines `Shape` with two permitted subclasses.
+- The subclasses must live in the same package, or in the same named module.
 
-// 2. Same module (if module system is used)
-
-You can override this with `permits` in a different compilation unit (Java 17 relaxes this).
+In a named module, the `permits` clause can name subclasses in other packages of the same module. Without a named module, the subclasses must be in the same package.
 
 ### Organization Use Cases
 
 **1. API Response Types**
-public sealed interface ApiResponse<T> 
 ```java
+public sealed interface ApiResponse<T>
     permits SuccessResponse, ErrorResponse, LoadingResponse {
 }
-```
 
 public record SuccessResponse<T>(T data, int statusCode) implements ApiResponse<T> {}
 public record ErrorResponse<T>(String message, String errorCode) implements ApiResponse<T> {}
 public record LoadingResponse<T>() implements ApiResponse<T> {}
+```
 
 **2. Domain Events**
 ```java
@@ -289,7 +293,9 @@ static String describe(Payment payment) {
 
 ### Real-World Organization Scenario
 
-A banking platform models account types as a sealed hierarchy. When they add a new account type (e.g., `SavingsAccount`), the compiler forces them to handle it in every switch expression across the codebase. No forgotten cases, no runtime surprises. The sealed hierarchy also helps the JVM optimize dispatch — it knows there are exactly 4 account types, so it can use a faster lookup table instead of virtual dispatch.
+A banking platform models account types as a sealed hierarchy. When they add a new account type (e.g., `SavingsAccount`), the compiler forces them to handle it in every switch expression across the codebase. No forgotten cases, no runtime surprises.
+
+Sealed hierarchies also help the JVM optimize dispatch. The JVM knows there are exactly four account types, so it can use a faster lookup table instead of virtual dispatch.
 
 ## References
 

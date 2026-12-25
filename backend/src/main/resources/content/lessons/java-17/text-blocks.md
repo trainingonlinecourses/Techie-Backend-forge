@@ -10,344 +10,82 @@ docs:
 ---
 # Text Blocks — Multi-Line Strings Without the Escape Hell
 
+## Beginner mental model
+
+Think of a text block like writing a letter on proper paper instead of in shorthand. You start on a new line after `"""`, write each line as you see it, and close with `"""`. Java keeps the layout you typed. Use a normal string for one short line, and a text block for three or more lines.
+
 ## The Concept, From Zero
 
-### What is a Text Block?
+Before Java 17, writing a multi-line string was painful. You had to join lines with `+` and put `\n` at the end of each line. Every double quote inside the text needed `\"`.
 
-Before Java 17, writing multi-line strings was painful. You had to use `+` concatenation and escape characters everywhere:
-
-String old = "SELECT u.id, u.name, u.email\n" +
-             "FROM users u\n" +
-             "WHERE u.active = true\n" +
 ```java
-             "ORDER BY u.name";
+// OLD WAY — join lines with + and escape every newline
+String oldSql = "SELECT u.id, u.name, u.email\n" +
+                "FROM users u\n" +
+                "WHERE u.active = true\n" +
+                "ORDER BY u.name";
 ```
 
-**The problem:** Every `\n` is an escape code. Every `"` inside the string needs `\"`. Every `\` needs `\\`. It's ugly, error-prone, and hard to read.
+<!-- why -->
+**What this code shows:**
 
-**Text Blocks fix this.** Introduced in Java 13 as a preview and finalized in Java 17 (JEP 378), a text block is a multi-line string literal that starts with `"""` (three double quotes) and ends with `"""`:
+- Each line is a separate string joined by `+`.
+- `\n` adds the line break by hand.
+- One missed `\n` or quote breaks the query.
 
-String modern = """
+Java 13 introduced text blocks as a preview, and Java 17 finalized them (JEP 378). A text block starts with `"""` followed by a line break, and ends with `"""`. Everything between them is the string, line by line.
+
+```java
+// NEW WAY — a text block keeps the layout you type
+String modernSql = """
         SELECT u.id, u.name, u.email
         FROM users u
         WHERE u.active = true
         ORDER BY u.name
         """;
-
-**Same result, dramatically cleaner code.** No escape characters. No concatenation. Just write what you mean.
 ```
 
-### Why Text Blocks Exist
+<!-- why -->
+**What this code shows:**
 
-Text blocks solve three specific problems:
+- `"""` opens the text block. The newline right after it is not part of the string.
+- Every line is written as it will appear. No `\n`, no `+`, no `\"`.
+- The closing `"""` sets the left margin. Java removes the common indentation from every line.
 
-1. **HTML/JSON/XML templates** — These are inherently multi-line, and escaping them in regular strings is awful
-2. **SQL queries** — Complex queries span multiple lines and need to be readable
-3. **Code generation** — When your Java code generates other code (like build scripts), text blocks make it natural
+## The Rules of Text Blocks
 
-### How Triple Quotes Work
+### The opening `"""` must be followed by a newline
 
-A text block starts with `"""` followed by a mandatory newline:
-
-// CORRECT — newline after opening """
-String good = """
-    Hello World
-    """;
-
-// WRONG — no newline after opening """
-// This is actually NOT a text block, it's regular concatenation
-// String bad = """Hello World""";
-```
-
-The closing `"""` must be on its own line and determines the **indentation stripping**:
-
-String s = """
-        This line is indented by 8 spaces
-        This line is also indented by 8 spaces
 ```java
-    """;  // The closing """ at column 4 strips 4 spaces from every line
+// CORRECT — newline after the opening """
+String good = """
+        Hello World
+        """;
+
+// WRONG — no newline, so this compiles as an ordinary string with two empty strings
+String bad = """Hello World""";
 ```
 
-**The rule:** The closing `"""` position defines the left margin. All leading whitespace up to that column is stripped from every line.
+<!-- why -->
+**What this code shows:**
 
-### The Basics — How to Create a Text Block
+- The newline after the opening `"""` is required.
+- On one line, `"""` is just an empty string, an identifier and another empty string, which does not compile as you expect.
 
-public class TextBlockBasics {
+### The closing `"""` sets the indentation
+
+```java
+public class TextBlockIndent {
     public static void main(String[] args) {
-        // A simple text block
-        String greeting = """
-                Hello, World!
-                Welcome to Java Text Blocks.
-                """;
-        
-        System.out.println(greeting);
-        // Output:
-        // Hello, World!
-        // Welcome to Java Text Blocks.
-    }
-}
-
-**What happened here?**
-1. `"""` opens the text block
-2. Each line after `"""` is part of the string
-3. The closing `"""` at column 4 strips 4 spaces from each line
-4. The result is a clean string without extra indentation
-
-### Text Blocks vs Regular Strings
-
-public class Comparison {
-    public static void main(String[] args) {
-        // Regular string — ugly escaping
-        String html1 = "<html>\n" +
-                       "    <body>\n" +
-                       "        <p>Hello</p>\n" +
-                       "    </body>\n" +
-                       "</html>";
-        
-        // Text block — clean and readable
-        String html2 = """
-                <html>
-                    <body>
-                        <p>Hello</p>
-                    </body>
-                </html>
-                """;
-        
-        // Both produce IDENTICAL output
-        System.out.println(html1.equals(html2)); // true
-    }
-}
-
-### Incidental White Space Stripping
-
-This is the most confusing part of text blocks. The closing `"""` position determines indentation:
-
-public class IndentationDemo {
-    public static void main(String[] args) {
-        // Closing """ at column 0 — no stripping
         String a = """
 Hello
   World
-```java
 """;
-        System.out.println("---a---");
-        System.out.println(a);
-        System.out.println("---a---");
-        
-        // Closing """ at column 4 — strips 4 spaces
-```
         String b = """
-            Hello
-              World
-            """;
-        System.out.println("---b---");
-        System.out.println(b);
-        System.out.println("---b---");
-    }
-}
-
-**Output:**
-```
----a---
-Hello
-  World
----
----b---
-Hello
-  World
----
-```
-
-**The rule:** Count the spaces from the start of the line to the closing `"""`. That many spaces are stripped from EVERY line. Lines with fewer spaces than the strip amount throw a `TextBlockTooLongException` at runtime (actually, they just get all spaces stripped).
-
-### Line Terminators and Trailing Spaces
-
-Text blocks preserve line terminators (`\n`) exactly as written:
-
-public class LineEndings {
-    public static void main(String[] args) {
-        // Trailing spaces are preserved (but invisible)
-        String s = """
-                line1
-                line2
-```java
+                Hello
+                  World
                 """;
-        
-        // You can control trailing newline with \
-```
-        String t = """
-                line1\
-                line2""";
-        // Result: "line1line2" — no newline between them!
-    }
-}
-
-**The `\` at end of line** is a line terminator escape — it joins lines without a newline character.
-
-### JSON Example
-
-public class JsonExample {
-    public static void main(String[] args) {
-        String json = """
-                {
-                    "name": "Alice Johnson",
-                    "age": 30,
-                    "skills": ["Java", "Spring", "Docker"],
-                    "active": true
-                }
-                """;
-        
-        System.out.println(json);
-        // Valid JSON — ready to parse or send to an API
-    }
-}
-
-### SQL Example
-
-public class SqlExample {
-    public static void main(String[] args) {
-        String query = """
-                SELECT 
-                    u.id,
-                    u.first_name,
-                    u.last_name,
-                    COUNT(o.id) as order_count
-                FROM users u
-                LEFT JOIN orders o ON o.user_id = u.id
-                WHERE u.created_at >= '2024-01-01'
-                GROUP BY u.id, u.first_name, u.last_name
-                HAVING COUNT(o.id) > 5
-                ORDER BY order_count DESC
-                LIMIT 100
-                """;
-        
-        System.out.println(query);
-        // Clean, readable SQL — no string concatenation mess
-    }
-}
-
-### HTML Template Example
-
-public class HtmlTemplate {
-    public static void main(String[] args) {
-        String name = "Alice";
-        int age = 30;
-        
-        String html = """
-                <html>
-                    <body>
-                        <h1>User Profile</h1>
-                        <p>Name: %s</p>
-                        <p>Age: %d</p>
-                    </body>
-                </html>
-                """.formatted(name, age);
-        
-        System.out.println(html);
-    }
-}
-
-### Organization Use Cases
-
-**1. API Response Templates**
-public class ApiResponseTemplate {
-    public String errorResponse(String code, String message) {
-        return """
-                {
-                    "status": "error",
-                    "code": "%s",
-                    "message": "%s",
-                    "timestamp": "%s"
-                }
-                """.formatted(code, message, java.time.Instant.now());
-    }
-}
-
-**2. Flyway SQL Migrations**
-public class MigrationV2 {
-    public String up() {
-        return """
-                CREATE TABLE users (
-                    id BIGINT PRIMARY KEY AUTO_INCREMENT,
-                    username VARCHAR(50) NOT NULL UNIQUE,
-                    email VARCHAR(100) NOT NULL,
-                    password_hash VARCHAR(255) NOT NULL,
-                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-                );
-                
-                CREATE INDEX idx_users_email ON users(email);
-                """;
-    }
-}
-
-**3. Code Generation**
-public class DtoGenerator {
-    public String generateDto(String className, List<String> fields) {
-```java
-        StringBuilder sb = new StringBuilder();
-```
-        sb.append("""
-```java
-                public record %s("""
-                .formatted(className));
-```
-        
-        String fieldList = fields.stream()
-            .map(f -> "    String " + f)
-            .collect(java.util.stream.Collectors.joining(",\n"));
-        
-        sb.append(fieldList);
-        sb.append(""") {}""");
-        return sb.toString();
-    }
-}
-
-### Common Mistakes
-
-| Mistake | Problem | Fix |
-|---------|---------|-----|
-| Forgetting newline after opening `"""` | Not a text block — just string concatenation | Always put `"""` on its own line |
-| Wrong closing `"""` indentation | Extra/missing whitespace in result | Align closing `"""` with desired left margin |
-| Using `\n` inside text blocks | Double newlines — `\n` plus the actual newline | Remove `\n` — text blocks handle line breaks automatically |
-| Not using `formatted()` for templates | Static text only, no dynamic values | Use `formatted()` or `String.format()` |
-| Mixing text blocks with regular strings unnecessarily | Over-engineering single-line strings | Use text blocks only for 3+ line strings |
-
-### Line-by-Line Code Explanation
-
-
-**What this code does — step by step:**
-
-1. ↑ Public class — the text block demo
-2. ↑ Standard main method entry point
-3. ↑ Triple quotes OPEN the text block. ↑ Mandatory newline after opening """
-4. ↑ First line of content — will have indentation stripped
-5. ↑ Second line — same indentation stripping
-6. ↑ Third line — SQL is readable and clean
-7. ↑ Triple quotes CLOSE the text block. ↑ The closing position determines indentation stripping
-8. ↑ formatted() with no args — just validates the string. ↑ In Java 17, this is equivalent to just using sql directly
-9. ↑ Prints the clean SQL — no escape characters visible
-
-The same code, clean:
-
-```java
-public class TextBlockDemo {
-
-    public static void main(String[] args) {
-
-        String sql = """
-
-                SELECT id, name, email
-
-                FROM users
-
-                WHERE active = true
-
-                """;
-
-        String formatted = sql.formatted();
-
-        System.out.println(formatted);
+        System.out.println(a.equals(b));
     }
 }
 ```
@@ -355,28 +93,131 @@ public class TextBlockDemo {
 <!-- why -->
 **What this code shows:**
 
-- Defines `TextBlockDemo` with methods `main()`.
+- In `a`, the closing `"""` sits at column 0, so no space is removed and `World` keeps its two leading spaces.
+- In `b`, the closing `"""` sits at column 16, so 16 spaces are removed from each line. `World` keeps two extra spaces.
+- Both strings contain the same two lines, so the program prints `true`.
 
-### Key Takeaways
+### Line endings and the `\` escape
 
-1. **Text blocks use `"""` triple quotes** — they start with `"""` followed by a newline
-2. **Indentation is auto-stripped** based on the closing `"""` position
-3. **No escape characters needed** for `"` — only `\"` for the three quote characters themselves
-4. **`formatted()` replaces `String.format()`** — cleaner template syntax
-5. **Use them for SQL, JSON, HTML, XML** — any multi-line text
-6. **Don't use them for short strings** — regular strings are fine for 1-2 lines
+```java
+public class TextBlockLines {
+    public static void main(String[] args) {
+        String withNewline = """
+                line1
+                line2
+                """;
+        String joined = """
+                line1\
+                line2""";
+        System.out.println(withNewline.lines().count());
+        System.out.println(joined);
+    }
+}
+```
 
-### Real-World Organization Scenario
+<!-- why -->
+**What this code shows:**
 
-A backend team is building a microservices platform. They need:
-- SQL migrations (Flyway/Liquibase)
-- OpenAPI documentation strings
-- Email templates
-- Configuration files
+- A text block keeps each line break you type, so `withNewline` has two lines.
+- A backslash at the end of a line joins the next line with no break. `joined` prints `line1line2`.
+- If the closing `"""` is on the same line as the text, no line break is added at the end.
 
-Before text blocks, each of these required ugly string concatenation or external files. With text blocks, they embed multi-line templates directly in Java code — readable, maintainable, and type-safe.
+## The Code — One Program With SQL, JSON and HTML
+
+```java
+public class TextBlockDemo {
+    public static void main(String[] args) {
+        String name = "Alice";
+        int age = 30;
+
+        String json = """
+                {
+                  "name": "%s",
+                  "age": %d
+                }
+                """.formatted(name, age);
+
+        String sql = """
+                SELECT id, name, email
+                FROM users
+                WHERE active = true
+                ORDER BY name
+                LIMIT 10
+                """;
+
+        String html = """
+                <html>
+                  <body>
+                    <h1>%s</h1>
+                    <p>Age: %d</p>
+                  </body>
+                </html>
+                """.formatted(name, age);
+
+        System.out.println(json);
+        System.out.println(sql);
+        System.out.println(html);
+        System.out.println("JSON length: " + json.length());
+    }
+}
+```
+
+<!-- why -->
+**What this code shows:**
+
+- One program shows the three common uses: JSON, SQL and HTML.
+- `.formatted(name, age)` works on a text block like `String.format`. `%s` takes a string and `%d` takes an integer.
+- The indentation of the closing `"""` is removed, so the output starts at column 0.
+- Text blocks are normal `String` objects, so `json.length()` and every string method work on them.
+
+## Text Blocks vs Regular Strings
+
+```java
+public class TextBlockCompare {
+    public static void main(String[] args) {
+        String regular = "<p>\n" +
+                         "  Hello\n" +
+                         "</p>";
+        String block = """
+                <p>
+                  Hello
+                </p>
+                """;
+        System.out.println(regular.equals(block));
+        System.out.println(block);
+    }
+}
+```
+
+<!-- why -->
+**What this code shows:**
+
+- Both strings hold the same characters, so `equals` returns `true`.
+- The text block is easier to read and edit. A designer or a DBA can check the layout without decoding escapes.
+- Trailing spaces at the end of a line are removed by Java, so the block does not keep invisible spaces.
+
+## Common Mistakes
+
+| Mistake | Problem | Fix |
+|---|---|---|
+| No newline after opening `"""` | Not a text block | Put `"""` on its own line |
+| Wrong closing `"""` indentation | Extra or missing spaces in the result | Align the closing `"""` with the desired left margin |
+| Typing `\n` inside a text block | Adds a second line break | Use a real line break instead |
+| Forgetting `.formatted(...)` | `%s` stays in the text | Call `formatted` or `String.format` |
+| Using a text block for a short string | Extra lines for no gain | Use a normal string for one line |
+| Expecting trailing spaces to stay | Java strips them | Put needed spacing in the middle of the line |
+
+## Key Takeaways
+
+1. **Text blocks use `"""`.** The opening quotes need a line break after them.
+2. **Indentation is removed automatically.** The closing `"""` position sets the margin.
+3. **No escapes for quotes or newlines.** You write the text as it looks.
+4. **`formatted()` fills in placeholders.** `%s` is for strings and `%d` is for integers.
+5. **Use them for SQL, JSON, HTML and XML.** Any multi-line text becomes readable.
 
 ## References
 
-- [GeeksforGeeks — Java](https://www.geeksforgeeks.org/java/java/)
-- [Oracle — official JDK documentation](https://docs.oracle.com/en/java/javase/17/docs/api/)
+- [OpenJDK — JEP 378: Text Blocks](https://openjdk.org/jeps/378)
+- [Oracle — Text Blocks guide](https://docs.oracle.com/en/java/javase/17/text-blocks/index.html)
+- [Oracle — Java 17 API documentation](https://docs.oracle.com/en/java/javase/17/docs/api/)
+- [dev.java — the official OpenJDK site](https://dev.java/)

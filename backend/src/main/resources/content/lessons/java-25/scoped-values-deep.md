@@ -1,13 +1,19 @@
 ---
 title: Scoped Values — Thread-Local Without the Pain
 summary: What scoped values are, how they replace ThreadLocal, why they work with virtual threads, and how organizations manage request context safely.
-order: 2
+order: 3
 minutes: 22
-topics: [scoped-values, threadlocal, context-propagation, jep503, java26]
+topics: [scoped-values, threadlocal, context-propagation, jep506, java25]
 docs:
-  - https://openjdk.org/jeps/503
+  - https://openjdk.org/jeps/506
 ---
 # Scoped Values — Thread-Local Without the Pain
+
+Scoped values became final in Java 25 (JEP 506) after four preview rounds. No preview flag is needed on Java 25 or later.
+
+## Beginner mental model
+
+Think of a scoped value like a visitor badge you get at the door of a building. The badge is valid only while you are inside that building. Any helper you visit on the way sees the badge. When you leave the door, the badge is gone, so nobody can use it by mistake.
 
 ## The Concept, From Zero
 
@@ -277,4 +283,4 @@ TenantRouter.withTenant("acme-corp", () -> {
 ## References
 
 - [dev.java — the official OpenJDK site](https://dev.java/)
-- [Oracle — official JDK documentation](https://docs.oracle.com/en/java/javase/26/docs/api/)
+- [Oracle — official JDK documentation](https://docs.oracle.com/en/java/javase/25/docs/api/)

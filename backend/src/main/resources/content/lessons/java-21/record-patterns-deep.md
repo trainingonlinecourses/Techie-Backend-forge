@@ -9,15 +9,17 @@ docs:
 ---
 # Record Patterns — Destructuring Records in Pattern Matching
 
+## Beginner mental model
+
+Think of a record pattern like opening a nested set of lunch boxes. A big box holds a small box and a bottle. The pattern `Box(SmallBox(int x, int y), String drink)` opens both boxes at once and puts their contents on the table as named variables `x`, `y` and `drink`. You do not call `get` methods for each layer by hand.
+
 ## The Concept, From Zero
 
 Records hold data. Pattern matching lets you extract that data. **Record patterns** combine both — you can deconstruct a record and bind its components in a single expression:
 
 ```java
 public class Main {
-
     record Point(int x, int y) {}
-
     public static void main(String[] args) {
         Object obj = new Point(3, 4);
         // Without record patterns — verbose
@@ -26,7 +28,6 @@ public class Main {
             int y = p.y();
             System.out.println("x=" + x + ", y=" + y);
         }
-
         // With record patterns — clean
         if (obj instanceof Point(int x, int y)) {
             System.out.println("x=" + x + ", y=" + y);
@@ -49,14 +50,11 @@ public class Main {
 ```java
 record Point(int x, int y) {}
 record Person(String name, int age) {}
-
 Object obj = new Point(3, 4);
-
 // Destructure a single record
 if (obj instanceof Point(int x, int y)) {
     // x and y are now local variables
 }
-
 // Destructure with type check
 if (obj instanceof Person(String name, int age) && age > 18) {
     System.out.println("Adult: " + name);
@@ -78,9 +76,7 @@ if (obj instanceof Person(String name, int age) && age > 18) {
 ```java
 record Address(String city, String zip) {}
 record Person(String name, Address address) {}
-
 Object obj = new Person("Ada", new Address("London", "E1 6AN"));
-
 // Destructure nested records — extracts everything at once
 if (obj instanceof Person(String name, Address(String city, String zip))) {
     System.out.println(name + " lives in " + city + " " + zip);
@@ -116,6 +112,7 @@ if (obj instanceof Person(String name, Address(String city, String zip))) {
 13. `System.out.println(classifyRect(rect2));` — "Horizontal line"
 14. Line 10: Test for-each destructuring
 15. `System.out.println(getEmployeeNames(company));` — [Alice, Bob, Carol]
+    (Record patterns work in `instanceof` and `switch`. Loop over the employee list with a normal `for` loop, as in the clean version below.)
 16. Line 11: Test null safety
 17. `System.out.println(safeDesribe(null));` — "null"
 18. `System.out.println(safeDesribe(new Point(1, 2)));` — "Point(1,2)"
@@ -124,22 +121,18 @@ The same code, clean:
 
 ```java
 import java.util.*;
-
 public class RecordPatternsDemo {
     record Point(int x, int y) {}
     record Line(Point start, Point end) {}
     record Rect(Point topLeft, Point bottomRight) {}
-
     record Employee(String name, String department, double salary) {}
     record Company(String name, List<Employee> employees) {}
-
     static String describePoint(Object obj) {
         return switch (obj) {
             case Point(int x, int y) -> "Point at (" + x + ", " + y + ")";
             default -> "Not a point";
         };
     }
-
     static String describeLine(Object obj) {
         return switch (obj) {
             case Line(Point(int x1, int y1), Point(int x2, int y2)) ->
@@ -147,7 +140,6 @@ public class RecordPatternsDemo {
             default -> "Not a line";
         };
     }
-
     static String classifyRect(Rect rect) {
         return switch (rect) {
             case Rect(Point(int x1, int y1), Point(int x2, int y2))
@@ -163,17 +155,13 @@ public class RecordPatternsDemo {
             }
         };
     }
-
     static List<String> getEmployeeNames(Company company) {
         List<String> names = new ArrayList<>();
-        for (Company(String name, List<Employee> emps) : List.of(company)) {
-            for (Employee(String empName, String dept, double sal) : emps) {
-                names.add(empName);
-            }
+        for (Employee emp : company.employees()) {
+            names.add(emp.name());
         }
         return names;
     }
-
     static String safeDesribe(Object obj) {
         return switch (obj) {
             case null -> "null";
@@ -182,26 +170,21 @@ public class RecordPatternsDemo {
             default -> "Other";
         };
     }
-
     public static void main(String[] args) {
         var point = new Point(10, 20);
         System.out.println(describePoint(point));
-
         var line = new Line(new Point(0, 0), new Point(5, 5));
         System.out.println(describeLine(line));
-
         var rect1 = new Rect(new Point(0, 0), new Point(5, 3));
         var rect2 = new Rect(new Point(0, 0), new Point(5, 0));
         System.out.println(classifyRect(rect1));
         System.out.println(classifyRect(rect2));
-
         var company = new Company("TechCorp", List.of(
             new Employee("Alice", "Engineering", 95000),
             new Employee("Bob", "Marketing", 72000),
             new Employee("Carol", "Engineering", 110000)
         ));
         System.out.println(getEmployeeNames(company));
-
         System.out.println(safeDesribe(null));
         System.out.println(safeDesribe(new Point(1, 2)));
     }
@@ -230,9 +213,7 @@ record JsonNumber(double value) implements JsonValue {}
 record JsonBoolean(boolean value) implements JsonValue {}
 record JsonNull() implements JsonValue {}
 record JsonObject(Map<String, JsonValue> members) implements JsonValue {}
-```
 record JsonArray(List<JsonValue> elements) implements JsonValue {}
-
 String prettyPrint(JsonValue value, int indent) {
     String pad = " ".repeat(indent);
     return switch (value) {
@@ -248,6 +229,14 @@ String prettyPrint(JsonValue value, int indent) {
             .reduce((x, y) -> x + ",\n" + y).orElse("") + "\n" + pad + "}";
     };
 }
+```
+
+<!-- why -->
+**What this code shows:**
+
+- Each JSON kind is a record that implements the sealed `JsonValue` interface.
+- `switch` uses record patterns to open each kind in one step.
+- No `default` branch is needed, because the interface is sealed.
 
 ### Scenario 2: Compiler AST processing
 
@@ -256,9 +245,7 @@ sealed interface Stmt permits IfStmt, WhileStmt, AssignStmt, Block {}
 record IfStmt(Expr condition, Stmt thenBranch, Stmt elseBranch) implements Stmt {}
 record WhileStmt(Expr condition, Stmt body) implements Stmt {}
 record AssignStmt(String variable, Expr value) implements Stmt {}
-```
 record Block(List<Stmt> statements) implements Stmt {}
-
 void compile(Stmt stmt) {
     switch (stmt) {
         case IfStmt(Expr cond, Stmt then, Stmt else_) -> {
@@ -277,6 +264,14 @@ void compile(Stmt stmt) {
         case Block(List<Stmt> stmts) -> stmts.forEach(this::compile);
     };
 }
+```
+
+<!-- why -->
+**What this code shows:**
+
+- Statements form a sealed hierarchy: `IfStmt`, `WhileStmt`, `AssignStmt` and `Block`.
+- `Block` holds a `List<Stmt>`, so the pattern opens a nested list of statements in one step.
+- The compiler walks the tree with plain method calls instead of `instanceof` checks.
 
 ---
 

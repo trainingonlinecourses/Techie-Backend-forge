@@ -10,6 +10,10 @@ docs:
 ---
 # Virtual Threads — Millions of Threads Without the Pain
 
+## Beginner mental model
+
+Think of platform threads like large trucks on a road. Each truck needs a whole lane, so only a few fit. Virtual threads are like bicycles: many share the same lane, and a bicycle only needs it while it moves. A waiting virtual thread parks, so the carrier thread serves another one. You can have millions on one machine.
+
 ## The Concept, From Zero
 
 ### What are Virtual Threads?
@@ -75,6 +79,10 @@ public class ThreadComparison {
 The same code, clean:
 
 ```java
+import java.time.Duration;
+import java.util.concurrent.Executors;
+import java.util.stream.IntStream;
+
 public class CreatingVirtualThreads {
     public static void main(String[] args) throws Exception {
         Thread vt1 = Thread.ofVirtual().name("vt-1").start(() -> {
@@ -287,23 +295,29 @@ public CompletableFuture<UserDashboard> getDashboard(long userId) {
 The same code, clean:
 
 ```java
-import jdk.incubator.concurrent.StructuredTaskScope;
+import java.util.List;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 public class VirtualThreadDemo {
+    static String fetchUrl(String url) throws InterruptedException {
+        Thread.sleep(100);
+        return "Response from " + url;
+    }
 
     static void fetchMultipleUrls(List<String> urls) throws Exception {
-
         try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
-
             List<Future<String>> futures = urls.stream()
                 .map(url -> executor.submit(() -> fetchUrl(url)))
-
                 .toList();
-
             for (Future<String> future : futures) {
                 System.out.println(future.get());
             }
         }
+    }
+
+    public static void main(String[] args) throws Exception {
+        fetchMultipleUrls(List.of("https://example.com/a", "https://example.com/b"));
     }
 }
 ```

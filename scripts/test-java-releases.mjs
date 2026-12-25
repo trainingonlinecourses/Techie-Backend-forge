@@ -34,7 +34,7 @@ function check(name, ok, detail = '') {
 }
 
 console.log('release list integrity:');
-check('16 releases (1.0 → 26)', RELEASES.length === 16, `got ${RELEASES.length}`);
+check('17 releases (1.0 → 27)', RELEASES.length === 17, `got ${RELEASES.length}`);
 const years = RELEASES.map((r) => r.year);
 // Java ships two releases a year since 2018, so years are non-decreasing, not strictly increasing.
 check('years non-decreasing', years.every((y, i) => i === 0 || y >= years[i - 1]));
@@ -59,6 +59,8 @@ const j26 = resolved.find((r) => r.v === '26');
 // The bundled fallback carries stale lesson counts (0s) — the live API replaces them,
 // so only existence and linkage are asserted here.
 check('Java 26 → java-26 module', j26.exists && j26.moduleId === 'java-26');
+const j27 = resolved.find((r) => r.v === '27');
+check('Java 27 → java-27 module (non-LTS)', j27.exists && j27.moduleId === 'java-27' && j27.lts === false);
 check('progress counts flow through', resolved.find((r) => r.v === '26').completed === 0);
 check('empty curriculum → all rows still resolve (exists=false)', resolveTimeline([], {}).every((r) => !r.exists));
 check('null progress → no crash', resolveTimeline(FALLBACK, null).length === RELEASES.length);

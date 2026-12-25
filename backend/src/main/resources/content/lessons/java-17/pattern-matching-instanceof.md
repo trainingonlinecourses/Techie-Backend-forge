@@ -9,6 +9,10 @@ docs:
 ---
 # Pattern Matching for instanceof — Cast and Check in One Step
 
+## Beginner mental model
+
+Think of pattern matching like a security guard at a door. The guard checks your ID and gives you the visitor pass in one motion. You no longer show the ID, get a paper slip, and then exchange the slip for a pass. In Java, `if (obj instanceof String s)` checks the type and creates the variable `s` in the same step.
+
 ## The Concept, From Zero
 
 Before Java 16, type-checking and casting required two separate steps:

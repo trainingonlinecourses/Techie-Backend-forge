@@ -296,9 +296,9 @@ export default function Home() {
       <h2 className="sec">The curriculum</h2>
       <p className="lede">
         {curriculum?.length || '…'} modules, sorted the way Java itself grew — and the way you should learn it:
-        foundations first, then the modern language (Java 8 → 26), then the framework, then production practice —
+        foundations first, then the modern language (Java 8 → 27), then the framework, then production practice —
         finishing with a complete runnable project.{' '}
-        <Link to="/timeline" className="tl-inline-link">Prefer the release story? Walk the 1.0 → 26 timeline →</Link>
+        <Link to="/timeline" className="tl-inline-link">Prefer the release story? Walk the 1.0 → 27 timeline →</Link>
       </p>
       {curriculum && curriculum.length > 0 && recInfo.band && (
         <div className={`rec-ribbon ${recInfo.kind}`}>

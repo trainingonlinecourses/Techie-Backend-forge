@@ -19,15 +19,12 @@ Not every feature needs a full lesson. Java 23 and 24 shipped a batch of quality
 ```java
 // NOTE: run with JDK 23+ for import module, JDK 25 for the truly compact form.
 // The browser simulator runs the classic equivalent below.
-
 // 1. Module imports — one line replaces many:
 //    import module java.base;   // java.util.*, java.time.*, java.nio.* ... all in
-
 // 2. Compact source file (JDK 25+):
 //    void main() {
 //        IO.println("no class, no String[] args ceremony");
 //    }
-
 public class ModernBasicsDemo {
     public static void main(String[] args) {
         // 3. Primitive patterns with guards (pattern matching for switch, extended
@@ -40,7 +37,6 @@ public class ModernBasicsDemo {
             default -> "keep practicing";
         };
         System.out.println("Step 1: score " + score + " earns grade " + grade);
-
         // 4. What compact files + module imports mean together: a first program that
         //    used to be 7 lines of ceremony becomes 1 line of logic.
         System.out.println("Step 2: 'public class ... main(String[] args)' — ceremony you'll stop writing");
@@ -56,7 +52,9 @@ public class ModernBasicsDemo {
 
 ## The one-paragraph version history
 
-Java 1 (1995): applets and `Applet` classes. Java 5: generics, enums, for-each. Java 8: lambdas and streams — the biggest shift in the language's history. Java 9: modules. Java 11 & 17: LTS cleanups, `var`, records, sealed types. Java 21: virtual threads — the biggest runtime shift since Java 8. Java 22–26: the *learnability* releases — underscores, Markdown docs, gatherers, compact files — plus AOT performance.
+Java 1 (1995): applets and `Applet` classes. Java 5: generics, enums, for-each. Java 8: lambdas and streams — the biggest shift in the language's history. Java 9: modules.
+
+Java 11 and 17: LTS cleanups, `var`, records, sealed types. Java 21: virtual threads — the biggest runtime shift since Java 8. Java 22–27: the *learnability* releases — underscores, Markdown docs, gatherers, compact files — plus AOT performance and safer defaults.
 
 ## Common mistakes
 

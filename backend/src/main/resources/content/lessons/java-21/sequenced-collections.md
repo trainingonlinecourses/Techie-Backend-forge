@@ -9,6 +9,10 @@ docs:
 ---
 # Sequenced Collections — First, Last, and Reversed
 
+## Beginner mental model
+
+Think of a sequenced collection like a train with a clear front car and a clear last car. Before Java 21, each collection type used a different word for the ends: `get(0)`, `getLast()`, `first()`, or a reversed view built by hand. Now every ordered collection knows its first, its last, and how to give you the train in reverse order.
+
 ## The Concept, From Zero
 
 Before Java 21, getting the first or last element of a collection required awkward workarounds:

@@ -1,6 +1,6 @@
-// The Java release story, 1.0 → 26 — the data behind the /timeline page.
+// The Java release story, 1.0 → 27 — the data behind the /timeline page.
 //
-// Every version between 1.0 and 26 appears exactly once, in release order.
+// Every version between 1.0 and 27 appears exactly once, in release order.
 // `moduleId` points at the module that teaches the release: most have a
 // dedicated module, early/interim releases are covered inside an era module
 // (Java 1–7, Java 22–24) or a neighbouring module (Java 10's `var` is taught
@@ -83,8 +83,13 @@ export const RELEASES = [
   },
   {
     v: '26', year: 2026, lts: false, moduleId: 'java-26',
-    title: 'The cutting edge',
-    features: ['Flexible constructors', 'Structured concurrency', 'Scoped Values in practice'],
+    title: 'HTTP/3 and faster startup',
+    features: ['HTTP/3 in HttpClient', 'AOT caching with any GC', 'G1 throughput gains', 'Lazy constants preview'],
+  },
+  {
+    v: '27', year: 2026, lts: false, moduleId: 'java-27',
+    title: 'Safer defaults, post-quantum TLS',
+    features: ['G1 default everywhere', 'Compact object headers', 'Post-quantum TLS 1.3', 'JFR secret redaction'],
   },
 ];
 

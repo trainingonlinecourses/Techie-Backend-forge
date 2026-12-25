@@ -1,13 +1,17 @@
 ---
 title: Flexible Constructors — Fields Before super()
-summary: Java 26 allows statements before super() in constructors, enabling field initialization before the parent constructor runs and eliminating the need for static factory methods.
-order: 1
+summary: Java 25 finalized flexible constructor bodies (JEP 513), allowing statements before super() in constructors, so fields can be validated and initialized before the parent constructor runs and static factory methods are no longer needed.
+order: 2
 minutes: 18
-topics: [flexible-constructors, super-before, constructor-ordering, preview]
+topics: [flexible-constructors, super-before, constructor-ordering, jep513, java25]
 docs:
-  - https://openjdk.org/jeps/482
+  - https://openjdk.org/jeps/513
 ---
 # Flexible Constructors — Fields Before super()
+
+## Beginner mental model
+
+Think of a constructor like a builder who must lay the foundation before the walls go up. Flexible constructor bodies let the builder check the materials and prepare the ground before calling the parent builder. If the check fails, the parent builder never starts.
 
 ## The Concept, From Zero
 
@@ -27,16 +31,16 @@ class PositiveNumber {
 
 - Defines `PositiveNumber`.
 
-Java 26 relaxes this restriction. You can now do calculations, validations, and even field assignments before calling `super()`.
+Java 25 finalizes this change (JEP 513). You can now do calculations, validations, and even field assignments before calling `super()`. The rule is simple: you cannot read a field of the object under construction before `super()` runs.
 
 ## The Code
 
 
 **What this code does — step by step:**
 
-1. Before Java 26: couldn't validate before super()
+1. Before Java 22: couldn't validate before super()
 2. Workaround: use static method
-3. After Java 26: validate before super()
+3. Since Java 25: validate before super() (final in JEP 513)
 4. `int safeW = Math.max(0, w);` — ✅ Before super()
 5. `int safeH = Math.max(0, h);` — ✅ Before super()
 6. Even more useful: compute derived values
@@ -87,7 +91,7 @@ class UserProfile extends BaseUser {
 1. **Statements before super()** — validate, compute, or transform before passing to parent
 2. **No more static factory workarounds** — cleaner constructor logic
 3. **Same initialization order** — fields are still zeroed before any constructor runs
-4. **Preview in Java 26** — may change based on feedback
+4. **Final since Java 25** — no preview flag needed
 5. **Only simple expressions** — you can't call instance methods before super()
 
 ## References

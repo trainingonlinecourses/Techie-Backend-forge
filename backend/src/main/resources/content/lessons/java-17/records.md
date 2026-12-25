@@ -10,6 +10,10 @@ docs:
 ---
 # Records — Immutable Data Classes in One Line
 
+## Beginner mental model
+
+Think of a record like a sealed shipping label. It states the exact fields, they cannot change after printing, and anyone can read them with a method named after the field. You write one line, and Java writes the constructor, the readers, `equals`, `hashCode` and `toString` for you.
+
 ## The Concept, From Zero
 
 Before Java 16, creating a simple data class required dozens of lines of boilerplate:
@@ -107,10 +111,10 @@ public record Employee(
 
 1. Line 1: Simple record
 2. Line 2: Record with validation
-3. `this.address = address.toLowerCase();` — normalize in compact constructor
+3. `address = address.toLowerCase();` — normalize the parameter in a compact constructor
 4. Line 3: Record with computed components
 5. Compact constructor — validation + normalization
-6. `this.currency = currency.toUpperCase();` — always uppercase
+6. `currency = currency.toUpperCase();` — always uppercase
 7. Custom factory
 8. Arithmetic (returns new record — immutable)
 9. Line 4: Record implementing interfaces
@@ -142,14 +146,14 @@ public class RecordsDemo {
             if (!address.contains("@")) {
                 throw new IllegalArgumentException("Invalid email: " + address);
             }
-            this.address = address.toLowerCase();
+            address = address.toLowerCase();
         }
     }
 
     record Money(double amount, String currency) {
         public Money {
             if (amount < 0) throw new IllegalArgumentException("Amount cannot be negative");
-            this.currency = currency.toUpperCase();
+            currency = currency.toUpperCase();
         }
 
         public static Money of(double amount, String currency) {

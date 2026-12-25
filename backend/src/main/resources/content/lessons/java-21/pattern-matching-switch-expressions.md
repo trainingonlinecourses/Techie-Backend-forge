@@ -9,6 +9,10 @@ docs:
 ---
 # Pattern Matching for switch — Type-Safe, Exhaustive Switch
 
+## Beginner mental model
+
+Think of a switch with patterns like a sorting clerk in a post office. The clerk checks what kind each parcel is, opens it and hands you the contents at one window. The `when` clause adds a rule, such as "only boxes under 5 kg". With a sealed family, the compiler checks that you covered every kind.
+
 ## The Concept, From Zero
 
 Before Java 21, switch only worked with primitives and enums. You couldn't switch on object types. Pattern matching for switch lets you match by type AND extract variables:
@@ -23,7 +27,6 @@ if (obj instanceof String s) {
 } else if (obj instanceof List<?> list) {
     processList(list);
 }
-
 // JAVA 21: switch expression with pattern matching
 Object obj = getSomething();
 switch (obj) {
@@ -93,7 +96,6 @@ sealed interface Shape permits Circle, Rectangle, Triangle {}
 record Circle(double r) implements Shape {}
 record Rectangle(double w, double h) implements Shape {}
 record Triangle(double b, double h) implements Shape {}
-
 // No default needed — compiler knows all cases
 double area(Shape shape) {
     return switch (shape) {
@@ -144,7 +146,6 @@ The same code, clean:
 
 ```java
 import java.util.*;
-
 public class PatternMatchingSwitchDemo {
     static String describe(Object obj) {
         return switch (obj) {
@@ -157,20 +158,17 @@ public class PatternMatchingSwitchDemo {
             default                -> obj.getClass().getSimpleName();
         };
     }
-
-    static String classify(int value) {
+    static String classify(Integer value) {
         return switch (value) {
-            case int i when i < 0    -> "negative";
-            case int i when i == 0   -> "zero";
-            case int i               -> "positive (" + i + ")";
+            case Integer i when i < 0    -> "negative";
+            case Integer i when i == 0   -> "zero";
+            case Integer i               -> "positive (" + i + ")";
         };
     }
-
     sealed interface Result permits Success, Failure, Pending {}
     record Success(Object data) implements Result {}
     record Failure(String error, int code) implements Result {}
     record Pending(String message) implements Result {}
-
     static String processResult(Result result) {
         return switch (result) {
             case Success s -> "OK: " + s.data();
@@ -179,10 +177,8 @@ public class PatternMatchingSwitchDemo {
             case Pending p -> "Loading: " + p.message();
         };
     }
-
     record Point(int x, int y) {}
     record Line(Point start, Point end) {}
-
     static String describeLine(Line line) {
         return switch (line) {
             case Line(Point(int x1, int y1), Point(int x2, int y2))
@@ -192,24 +188,20 @@ public class PatternMatchingSwitchDemo {
             case Line(Point p1, Point p2) -> "Diagonal from " + p1 + " to " + p2;
         };
     }
-
     public static void main(String[] args) {
         System.out.println(describe(null));
         System.out.println(describe(42));
         System.out.println(describe("hello"));
         System.out.println(describe(List.of(1, 2)));
-
         System.out.println(classify(-5));
         System.out.println(classify(0));
         System.out.println(classify(10));
-
         Result r1 = new Success("data loaded");
         Result r2 = new Failure("timeout", 504);
         Result r3 = new Failure("not found", 404);
         System.out.println(processResult(r1));
         System.out.println(processResult(r2));
         System.out.println(processResult(r3));
-
         Line line1 = new Line(new Point(0, 0), new Point(0, 5));
         Line line2 = new Line(new Point(0, 0), new Point(5, 0));
         System.out.println(describeLine(line1));
