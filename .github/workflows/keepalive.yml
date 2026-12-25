@@ -17,15 +17,11 @@ name: Keep Render backend awake
 # VERCEL_TOKEN is optional and only used to redeploy the frontend.
 #
 # This repo is public, so scheduled GitHub Actions runs are free.
+# The schedule is disabled on purpose. The backend now runs on Railway, whose
+# free/trial plans sleep after idle and bill for running time. A 15-minute ping
+# would keep it awake all month and burn the usage credit. Run this guard by
+# hand (workflow_dispatch) only when the site looks down.
 on:
-  schedule:
-    # GitHub throttles scheduled workflows under load — a single */5 cron ran
-    # hours apart in practice (19:10 → 13:58 → 07:06), letting Render sleep and
-    # making the site look broken to first visitors. Several offset crons give
-    # more chances per hour; whichever slots survive still keep the instance warm.
-    - cron: '2,17,32,47 * * * *'
-    - cron: '7,22,37,52 * * * *'
-    - cron: '12,27,42,57 * * * *'
   workflow_dispatch: {}
 
 # A stalled keep-alive run must never block the next one.

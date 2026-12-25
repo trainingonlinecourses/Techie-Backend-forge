@@ -11,7 +11,7 @@
 # Render free-tier instances sleep after 15 minutes of inactivity.
 # This script pings the health endpoint to keep it alive.
 
-BACKEND_URL="https://backendforge-academy-api-bef2.onrender.com"
+BACKEND_URL="https://backendforge-api-production.up.railway.app"
 HEALTH_ENDPOINT="$BACKEND_URL/actuator/health"
 CONTENT_ENDPOINT="$BACKEND_URL/api/content/stats"
 

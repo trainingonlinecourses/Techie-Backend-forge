@@ -2,8 +2,8 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 // Default: proxy to the local backend. To point the dev server at a hosted
-// backend instead (e.g. the Render deployment), start with:
-//   VITE_PROXY_TARGET=https://backendforge-academy-api-bef2.onrender.com npm run dev
+// backend instead (e.g. the Railway deployment), start with:
+//   VITE_PROXY_TARGET=https://backendforge-api-production.up.railway.app npm run dev
 const proxyTarget = process.env.VITE_PROXY_TARGET || 'http://localhost:8080';
 
 const apiProxy = {

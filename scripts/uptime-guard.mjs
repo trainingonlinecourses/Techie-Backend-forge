@@ -39,9 +39,9 @@ import os from 'node:os';
 import { execFileSync } from 'node:child_process';
 
 const RENDER_HEALTH =
-  process.env.RENDER_HEALTH_URL || 'https://backendforge-academy-api-bef2.onrender.com/actuator/health';
+  process.env.RENDER_HEALTH_URL || 'https://backendforge-api-production.up.railway.app/actuator/health';
 const RENDER_CONTENT =
-  process.env.RENDER_CONTENT_URL || 'https://backendforge-academy-api-bef2.onrender.com/api/content/stats';
+  process.env.RENDER_CONTENT_URL || 'https://backendforge-api-production.up.railway.app/api/content/stats';
 const VERCEL_URL = process.env.VERCEL_URL || 'https://techie-backend-forge.vercel.app';
 const PROXY_URL = `${VERCEL_URL.replace(/\/$/, '')}/api/content/stats`;
 
