@@ -13,9 +13,9 @@ export const TOKEN_KEY = 'backendforge_token';
 // curriculum, error banners) silently never ran and the UI sat on
 // "Loading curriculum…" indefinitely. Axios has no default timeout, so without
 // this a hung backend is indistinguishable from a slow one.
-// Kept above Render's cold-start (30-60s) window? No — deliberately below it:
-// the cold-start retry below re-issues the request, which is itself the wake
-// trigger, so the total budget still covers a full wake.
+// Deliberately below the cold-start (30-60s) window: the cold-start retry below
+// re-issues the request, which is itself the wake trigger, so the total budget
+// still covers a full wake.
 const REQUEST_TIMEOUT_MS = 20_000;
 
 const configuredApiUrl = import.meta.env.VITE_API_URL || '';
@@ -26,12 +26,12 @@ export const api = axios.create({
   timeout: REQUEST_TIMEOUT_MS,
 });
 
-// ---- Render cold-start resilience -----------------------------------------
-// The free-tier backend sleeps after ~15 idle minutes and takes 30-60s to wake.
-// Without retry, a learner who opens the site during a cold start sees skeleton
-// pages and dead logins — the app looks broken even though it works. Idempotent
-// GETs therefore retry through the wake-up (the long first attempt IS the wake
-// trigger; Render queues the request and serves it once booted).
+// ---- Backend cold-start resilience ----------------------------------------
+// The Railway backend can sleep when idle and take 30-60s to wake. Without
+// retry, a learner who opens the site during a cold start sees skeleton pages
+// and dead logins — the app looks broken even though it works. Idempotent GETs
+// therefore retry through the wake-up (the long first attempt IS the wake
+// trigger; the request is served once the backend has booted).
 const isColdStartError = (error) =>
   !error.response && // network failure / timeout / abort — never an HTTP error status
   (error.code === 'ECONNABORTED' || error.code === 'ERR_NETWORK' || error.code === 'ETIMEDOUT' || !error.code);

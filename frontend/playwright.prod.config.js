@@ -7,7 +7,7 @@ import { defineConfig, devices } from '@playwright/test';
  *   npx playwright test --config=playwright.prod.config.js
  *
  * Targets the live Vercel frontend (baseURL). API calls go through Vercel's
- * /api proxy, so Render cold starts hit the same warmup logic users see.
+ * /api proxy, so backend cold starts hit the same warmup logic users see.
  *
  * CI (ci.yml → smoke-prod job) runs this after every push and fails the build
  * if signup, login, lesson load, or the prereq gate break in production.
@@ -16,7 +16,7 @@ const FRONTEND_URL = process.env.PROD_FRONTEND_URL || 'https://techie-backend-fo
 
 export default defineConfig({
   testDir: './e2e-prod',
-  timeout: 150_000, // Render free tier cold starts can eat 60s+ on their own
+  timeout: 150_000, // backend cold starts can eat 60s+ on their own
   expect: { timeout: 20_000 },
   fullyParallel: false,
   workers: 1,

@@ -1,13 +1,22 @@
-# Railway (railway.com) notes for this repo.
+# Railway (railway.com) setup notes for this repo.
 #
 # Railway does not read a root directory from this file. Set it on the service:
 #   Service -> Settings -> Source -> Root Directory = backend
 # The service builds backend/Dockerfile and Railway injects PORT automatically.
 #
-# Service variables used by the app:
+# Live project: backendforge-academy
+#   service    backendforge-api   (this repo, branch main, root directory backend)
+#   database   Postgres           (volume postgres-volume at /var/lib/postgresql/data)
+#   domain     https://backendforge-api-production.up.railway.app
+#
+# Service variables used by the app (service backendforge-api -> Variables):
 #   DATABASE_URL      = ${{Postgres.DATABASE_URL}}   (reference to the Postgres service)
 #   APP_CORS_ORIGINS  = https://techie-backend-forge.vercel.app
-#   APP_JWT_SECRET    = <random string >= 32 chars>
+#   APP_JWT_SECRET    = <random string, 32 chars or more; keep it stable>
 #
 # The app switches to Postgres whenever DATABASE_URL is present; without it, it
 # falls back to a local H2 file database.
+#
+# The Vercel frontend reaches this backend through rewrites in frontend/vercel.json:
+#   /api/:path*       -> https://backendforge-api-production.up.railway.app/api/:path*
+#   /actuator/:path*  -> https://backendforge-api-production.up.railway.app/actuator/:path*

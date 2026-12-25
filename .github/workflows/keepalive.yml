@@ -1,30 +1,28 @@
-name: Keep Render backend awake
+name: Uptime guard (production check)
 
 # This workflow is the production uptime guard. It does two jobs:
 #
-#  1. KEEPS WARM — Render free web services sleep after ~15 minutes of idle
-#     traffic and take ~30-60s to wake, so a periodic check keeps the instance
-#     hot and the first visitor's request fast.
+#  1. CHECKS — probes the Railway API, the Vercel frontend and the Vercel->API
+#     proxy. Run it by hand when the site looks down.
 #
 #  2. SELF-HEALS — if the API stops answering, scripts/uptime-guard.mjs
 #     diagnoses the failure and automatically redeploys ONLY the cases a
-#     redeploy genuinely fixes (a wedged Render container, a dead Vercel
-#     frontend). Cases it cannot fix — a paused Supabase project, an app that
-#     is up but erroring — are reported with exact manual steps instead of
-#     being retried forever.
+#     redeploy genuinely fixes (a wedged Railway container, a dead Vercel
+#     frontend). Cases it cannot fix — a database problem, an app that is up
+#     but erroring — are reported with exact manual steps instead of being
+#     retried forever.
 #
-# Auto-recovery needs one secret: RENDER_API_KEY (see docs/ops-production-monitoring.md).
+# Auto-recovery needs one secret: RAILWAY_TOKEN (see docs/ops-production-monitoring.md).
 # VERCEL_TOKEN is optional and only used to redeploy the frontend.
 #
-# This repo is public, so scheduled GitHub Actions runs are free.
-# The schedule is disabled on purpose. The backend now runs on Railway, whose
+# The schedule is disabled on purpose. The backend runs on Railway, whose
 # free/trial plans sleep after idle and bill for running time. A 15-minute ping
 # would keep it awake all month and burn the usage credit. Run this guard by
 # hand (workflow_dispatch) only when the site looks down.
 on:
   workflow_dispatch: {}
 
-# A stalled keep-alive run must never block the next one.
+# A stalled run must never block the next one.
 concurrency:
   group: keepalive
   cancel-in-progress: true
@@ -34,8 +32,6 @@ jobs:
     name: Uptime guard (check + auto-recover)
     runs-on: ubuntu-latest
     steps:
-      # Checkout is required now: the guard script lives in the repo. (This is
-      # also what the old `gh workflow run -R` step was missing a repo for.)
       - name: Check out repo
         uses: actions/checkout@v4
 
@@ -46,14 +42,13 @@ jobs:
 
       # Diagnose, and redeploy ONLY what a redeploy can fix (a wedged boot).
       # A wedged container or a dead frontend is recovered automatically; a
-      # paused database or an erroring app is reported with manual steps,
+      # database problem or an erroring app is reported with manual steps,
       # because retrying those just burns builds and hides the real cause.
       - name: Check production and recover if possible
         env:
-          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          # Cooldown lives in the Actions cache: without it, every throttled
-          # cron tick would queue another Render build during a real outage.
+          # Cooldown state lives in the runner temp dir for this run.
           GUARD_STATE_DIR: ${{ runner.temp }}/guard
         run: node scripts/uptime-guard.mjs
 
@@ -64,10 +59,8 @@ jobs:
           echo "Workflow: ${{ github.workflow }}"
           echo "Run: ${{ github.run_number }}"
 
-      # A failing guard re-checks shortly rather than waiting for the next cron
-      # slot (which GitHub throttles to ~every 2-4h in practice). That is what
-      # let the backend sit dark for weeks: failures were recorded but nobody
-      # re-checked. workflow_dispatch runs are never throttled.
+      # A failing guard re-checks shortly instead of waiting for another manual
+      # run. workflow_dispatch runs are not throttled.
       - name: Re-check shortly after a failure
         if: failure()
         env:

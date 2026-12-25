@@ -1,21 +1,19 @@
 #!/bin/bash
-# keep-alive.sh — Ping Render backend to prevent free-tier sleep
-# 
+# keep-alive.sh — Ping the Railway backend to wake it and check its health
+#
 # Usage:
 #   ./keep-alive.sh
 #
-# External cron services (cron-job.org, UptimeRobot, etc.):
-#   Set URL to: https://raw.githubusercontent.com/trainingonlinecourses/Techie-Backend-forge/main/scripts/keep-alive.sh
-#   Or run this script via GitHub Actions (see .github/workflows/keep-alive.yml)
-#
-# Render free-tier instances sleep after 15 minutes of inactivity.
-# This script pings the health endpoint to keep it alive.
+# The Railway backend can sleep when idle. The first request after sleep is slow.
+# This script pings the health endpoint and the content endpoint, and prints the
+# result. It does not run on a schedule: a regular ping keeps the service awake
+# and uses Railway credit. Run it by hand when you need the backend warm.
 
 BACKEND_URL="https://backendforge-api-production.up.railway.app"
 HEALTH_ENDPOINT="$BACKEND_URL/actuator/health"
 CONTENT_ENDPOINT="$BACKEND_URL/api/content/stats"
 
-echo "=== Render Keep-Alive Ping ==="
+echo "=== Backend Keep-Alive Ping ==="
 echo "Timestamp: $(date -u)"
 echo ""
 

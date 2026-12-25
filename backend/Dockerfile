@@ -1,5 +1,5 @@
 # ---- Build stage -------------------------------------------------------------
-# Build context is the backend/ directory (see render.yaml / Railway root dir).
+# Build context is the backend/ directory (set as the Railway Root Directory).
 FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /build
 # Copy POM first to cache dependency resolution across rebuilds.
@@ -19,7 +19,7 @@ WORKDIR /app
 ENV PORT=8080
 COPY --from=build /build/target/academy-api-*.jar app.jar
 EXPOSE 8080
-# Render free tier gives the container 512 MB. The JDK's container-aware default
+# Small containers can get only ~512 MB. The JDK's container-aware default
 # heap is 25% of that (128 MB) — too small for Hibernate + 900 content rows, which
 # shows up as GC thrash/OOM crash-loops that look like "service never starts".
 # 75% heap + SerialGC (right choice for small heaps) keeps startup fast and stable.

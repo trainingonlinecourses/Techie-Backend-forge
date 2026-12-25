@@ -100,7 +100,7 @@ export default function ModulePage() {
         <div className="empty-state">
           <div className="icon">📭</div>
           <h3>No lessons loaded yet</h3>
-          <p>Lessons load when the Spring Boot backend is connected. Deploy via Render or run locally.</p>
+          <p>Lessons load when the Spring Boot backend is connected. Deploy it on Railway or run it locally (see README).</p>
         </div>
       )}
     </div>

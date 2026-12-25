@@ -2,27 +2,29 @@
 /**
  * Production uptime guard — check, diagnose, and (where safe) auto-recover.
  *
- * Why this exists: the self-ping only keeps a *running* instance warm. It cannot
- * help when the deploy itself is wedged (Render's proxy accepts the TCP
- * connection, then the container never answers), which is exactly how the
- * backend stayed dark for three weeks while 25+ keepalive runs failed silently.
+ * Production stack: Vercel frontend -> its /api rewrite -> Railway backend
+ * (https://backendforge-api-production.up.railway.app) -> Railway PostgreSQL.
+ *
+ * Why this exists: a check alone cannot help when a deploy is wedged (the
+ * Railway edge accepts the TCP connection, then the container never answers),
+ * which is how the backend once stayed dark for weeks while keepalive runs
+ * failed silently.
  *
  * Design constraints that shaped this:
  *
- *  1. NEVER loop. A paused Supabase project cannot be fixed by redeploying — the
- *     app boots, fails to reach the database, and dies again. A blind
- *     "redeploy until green" loop would hammer Render and burn CI minutes while
- *     making things worse. So recovery is attempted at most ONCE per invocation,
- *     and a redeploy that does not produce a healthy service is reported as a
- *     MANUAL action with the exact dashboard steps, not retried.
+ *  1. NEVER loop. A paused or unreachable database cannot be fixed by
+ *     redeploying — the app boots, fails to reach the database, and dies again.
+ *     So recovery is attempted at most ONCE per invocation, and a redeploy that
+ *     does not produce a healthy service is reported as a MANUAL action with
+ *     the exact dashboard steps, not retried.
  *
- *  2. Distinguish "wedged boot" from "paused database" before acting. The
+ *  2. Distinguish "wedged boot" from "database down" before acting. The
  *     signature differs:
  *       - TCP connects, zero bytes, repeated  -> wedged container (redeploy helps)
  *       - connection refused / DNS failure     -> service gone (manual)
- *       - healthy after redeploy but DB errors  -> paused Supabase (manual)
+ *       - healthy after redeploy but DB errors -> database problem (manual)
  *
- *  3. Secrets stay in GitHub Actions. RENDER_API_KEY and VERCEL_TOKEN are read
+ *  3. Secrets stay in GitHub Actions. RAILWAY_TOKEN and VERCEL_TOKEN are read
  *     from the environment; this script never writes them anywhere.
  *
  * Usage:
@@ -38,23 +40,24 @@ import path from 'node:path';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
 
-const RENDER_HEALTH =
-  process.env.RENDER_HEALTH_URL || 'https://backendforge-api-production.up.railway.app/actuator/health';
-const RENDER_CONTENT =
-  process.env.RENDER_CONTENT_URL || 'https://backendforge-api-production.up.railway.app/api/content/stats';
+const API_BASE = process.env.API_BASE_URL || 'https://backendforge-api-production.up.railway.app';
+const API_HEALTH = `${API_BASE.replace(/\/$/, '')}/actuator/health`;
 const VERCEL_URL = process.env.VERCEL_URL || 'https://techie-backend-forge.vercel.app';
 const PROXY_URL = `${VERCEL_URL.replace(/\/$/, '')}/api/content/stats`;
 
-const RENDER_API = 'https://api.render.com/v1';
-const SERVICE_NAME = process.env.RENDER_SERVICE_NAME || 'backendforge-academy-api-bef2';
-const RENDER_API_KEY = process.env.RENDER_API_KEY || '';
+// Railway public GraphQL API. A project or account token can redeploy the service.
+const RAILWAY_GRAPHQL = 'https://backboard.railway.com/graphql/v2';
+const RAILWAY_TOKEN = process.env.RAILWAY_TOKEN || process.env.RAILWAY_API_TOKEN || '';
+// Fixed ids of this project's production service (override with env vars if it is recreated).
+const RAILWAY_SERVICE_ID = process.env.RAILWAY_SERVICE_ID || '0348ffab-0fb7-419b-bdd0-f2e043b9cdf3';
+const RAILWAY_ENVIRONMENT_ID = process.env.RAILWAY_ENVIRONMENT_ID || 'aad3abf3-1f12-43d5-85e4-ac280c4de2bd';
 const VERCEL_TOKEN = process.env.VERCEL_TOKEN || '';
 
-// A wedged Render boot can hang for minutes; probe patiently but bounded.
+// A wedged boot can hang for minutes; probe patiently but bounded.
 const PROBE_TIMEOUT_MS = Number(process.env.PROBE_TIMEOUT_MS || 25_000);
 const PROBE_ATTEMPTS = Number(process.env.PROBE_ATTEMPTS || 3);
 
-// Cooldown file: stops a scheduled workflow from redeploying on every tick.
+// Cooldown file: stops repeated manual runs from redeploying on every tick.
 const STATE_DIR = process.env.GUARD_STATE_DIR || path.join(os.tmpdir(), 'uptime-guard');
 const COOLDOWN_MS = Number(process.env.GUARD_COOLDOWN_MS || 30 * 60 * 1000);
 
@@ -142,50 +145,50 @@ function markRedeployed() {
 }
 
 /**
- * Trigger a Render deploy via the official REST API.
- * POST /v1/services/{id}/deploys -> 202 Queued.
- * The service id is resolved by NAME so the repo needs no hardcoded id.
+ * Trigger a Railway redeploy of the backend service.
+ * GraphQL: mutation serviceInstanceRedeploy(serviceId, environmentId) -> Boolean.
+ * The mutation returns HTTP 200 even on failure, so GraphQL errors are checked.
  */
-async function renderRedeploy({ clearCache = false } = {}) {
-  if (!RENDER_API_KEY) {
-    return { ok: false, reason: 'no RENDER_API_KEY — cannot redeploy' };
+async function railwayRedeploy() {
+  if (!RAILWAY_TOKEN) {
+    return { ok: false, reason: 'no RAILWAY_TOKEN — cannot redeploy' };
   }
-  const auth = { Authorization: `Bearer ${RENDER_API_KEY}`, accept: 'application/json' };
-
-  // Resolve the service id by name (GET /v1/services returns the list).
-  let serviceId = process.env.RENDER_SERVICE_ID || '';
-  if (!serviceId) {
-    const res = await fetch(`${RENDER_API}/services?limit=100`, { headers: auth });
-    if (!res.ok) return { ok: false, reason: `list services failed: HTTP ${res.status}` };
-    const body = await res.json();
-    const services = Array.isArray(body) ? body : body.services || [];
-    const svc = services.find((s) => s.service?.name === SERVICE_NAME || s.name === SERVICE_NAME);
-    if (!svc) return { ok: false, reason: `no Render service named "${SERVICE_NAME}" on this account` };
-    serviceId = svc.id || svc.service?.id;
+  if (!RAILWAY_SERVICE_ID || !RAILWAY_ENVIRONMENT_ID) {
+    return { ok: false, reason: 'RAILWAY_SERVICE_ID or RAILWAY_ENVIRONMENT_ID is missing' };
   }
-  if (!serviceId) return { ok: false, reason: 'could not resolve Render service id' };
-
-  if (clearCache) {
-    // A stale build cache is a real cause of wedged boots after many redeploys.
-    const cc = await fetch(`${RENDER_API}/services/${serviceId}/clear-cache`, {
-      method: 'POST',
-      headers: auth,
-    });
-    log(`clear-cache: HTTP ${cc.status}`);
-    // The deploy must reference the fresh cache, so give it a moment.
-    await new Promise((r) => setTimeout(r, 10_000));
-  }
-
-  const res = await fetch(`${RENDER_API}/services/${serviceId}/deploys`, {
+  const query =
+    'mutation serviceInstanceRedeploy($serviceId: String!, $environmentId: String!) {' +
+    ' serviceInstanceRedeploy(serviceId: $serviceId, environmentId: $environmentId) }';
+  const res = await fetch(RAILWAY_GRAPHQL, {
     method: 'POST',
-    headers: auth,
+    headers: {
+      Authorization: `Bearer ${RAILWAY_TOKEN}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      query,
+      variables: { serviceId: RAILWAY_SERVICE_ID, environmentId: RAILWAY_ENVIRONMENT_ID },
+    }),
   });
-  if (res.status === 202 || res.ok) {
-    markRedeployed();
-    return { ok: true, detail: `deploy queued (HTTP ${res.status})` };
-  }
   const text = await res.text().catch(() => '');
-  return { ok: false, reason: `deploy failed: HTTP ${res.status} ${text.slice(0, 200)}` };
+  if (!res.ok) {
+    return { ok: false, reason: `Railway redeploy failed: HTTP ${res.status} ${text.slice(0, 200)}` };
+  }
+  let body;
+  try {
+    body = JSON.parse(text);
+  } catch {
+    return { ok: false, reason: `Railway redeploy returned a non-JSON body: ${text.slice(0, 200)}` };
+  }
+  if (Array.isArray(body.errors) && body.errors.length > 0) {
+    const msg = body.errors.map((e) => e.message).join('; ');
+    return { ok: false, reason: `Railway GraphQL error: ${msg.slice(0, 200)}` };
+  }
+  if (body.data?.serviceInstanceRedeploy !== true) {
+    return { ok: false, reason: 'Railway did not accept the redeploy' };
+  }
+  markRedeployed();
+  return { ok: true, detail: 'Railway redeploy accepted' };
 }
 
 /** Redeploy the frontend with the authenticated Vercel CLI. */
@@ -206,10 +209,11 @@ function vercelRedeploy() {
 
 const MANUAL = [
   'MANUAL ACTION REQUIRED:',
-  '  1. Render dashboard -> service -> Manual Deploy -> "Clear build cache & deploy"',
-  '  2. If it still will not boot: Supabase -> your project -> Restore (free projects',
-  '     auto-pause after ~1 week idle, and Spring hangs forever on a pool that cannot',
-  '     connect — a redeploy cannot fix this)',
+  '  1. Railway dashboard -> project backendforge-academy -> service backendforge-api',
+  '     -> Deployments -> Redeploy (or check the latest deploy log for the error)',
+  '  2. Check the Postgres service in the same project: it must be Online and have a volume',
+  '  3. If the deploy is fine but the app cannot reach the database, the startup log shows',
+  '     "DATABASE_URL detected" only when the database connection is OK',
 ].join('\n');
 
 async function main() {
@@ -219,11 +223,11 @@ async function main() {
 
   log('=== production uptime guard ===');
   log(`frontend: ${VERCEL_URL}`);
-  log(`api:      ${short(RENDER_HEALTH)}`);
+  log(`api:      ${short(API_HEALTH)}`);
 
   // ---- 1. Diagnose -------------------------------------------------------
   const [api, frontend, proxy] = await Promise.all([
-    probeWithRetries(RENDER_HEALTH),
+    probeWithRetries(API_HEALTH),
     probe(VERCEL_URL),
     probe(PROXY_URL),
   ]);
@@ -252,7 +256,7 @@ async function main() {
 
   // ---- 3. Recover only what recovery can actually fix ---------------------
   if (!frontend.ok && frontend.mode === 'unreachable') {
-    // A dead frontend is a Vercel-side problem; the Render API cannot touch it.
+    // A dead frontend is a Vercel-side problem; the Railway API cannot touch it.
     log('frontend unreachable — attempting Vercel redeploy');
     const r = vercelRedeploy();
     log(r.ok ? `✓ ${r.detail}` : `✗ ${r.reason}`);
@@ -264,8 +268,7 @@ async function main() {
       // redeploying. Everything else is actively answering:
       //   - unreachable (DNS/conn refused) -> the service is gone; redeploy can't resurrect it
       //   - http-error (404/500/...)     -> the app IS responding; it just doesn't
-      //     satisfy /actuator/health (misconfigured service id, 500 from a failing
-      //     boot, an app error). A redeploy would paper over the real cause and
+      //     satisfy /actuator/health. A redeploy would paper over the real cause and
       //     burn a build, so report instead of acting.
       log(`API answered with ${api.mode} (${api.status || api.detail}) — not a wedged boot, so no redeploy.`);
       console.error(MANUAL);
@@ -276,22 +279,21 @@ async function main() {
       console.error(MANUAL);
       return 1;
     }
-    log('API wedged (hang signature) — attempting ONE Render redeploy with cache clear');
-    const r = await renderRedeploy({ clearCache: true });
+    log('API wedged (hang signature) — attempting ONE Railway redeploy');
+    const r = await railwayRedeploy();
     if (!r.ok) {
       log(`✗ ${r.reason}`);
       console.error(MANUAL);
       return 1;
     }
-    log(`✓ ${r.detail} — waiting for the new instance to boot`);
+    log(`✓ ${r.detail} — waiting for the new deployment to boot`);
     await new Promise((r2) => setTimeout(r2, 90_000));
-    const after = await probeWithRetries(RENDER_HEALTH, 4);
+    const after = await probeWithRetries(API_HEALTH, 4);
     if (after.ok) {
       log(`RECOVERED — API healthy after redeploy (${after.ms}ms)`);
       return 0;
     }
-    // A redeploy that does not help strongly suggests the DATABASE is paused.
-    // Say so explicitly instead of looping — this is the 2026-09-16 signature.
+    // A redeploy that does not help strongly suggests the DATABASE is the problem.
     log(`still down after redeploy (${after.mode}) — a redeploy did NOT fix it.`);
     console.error(MANUAL);
     return 1;

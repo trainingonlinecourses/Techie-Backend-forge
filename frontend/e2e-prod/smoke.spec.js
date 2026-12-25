@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 
 /**
  * PRODUCTION smoke — the same critical path as e2e/auth-progress.spec.js, but
- * against the deployed app: Vercel (frontend) → its /api proxy → Render (API).
+ * against the deployed app: Vercel (frontend) → its /api proxy → Railway (API).
  * Fails CI when signup, login, lesson load, or the prereq gate break in prod.
  *
  * Run locally:
@@ -22,7 +22,7 @@ function mkUsername(retry = 0) {
   return `psmoke_${Date.now().toString(36)}${retry}${Math.floor(Math.random() * 1e4).toString(36)}`;
 }
 
-// Render free tier sleeps after ~15 idle minutes; the first request then HANGS
+// The Railway service can sleep when idle; the first request then hangs
 // (not 503 — no response at all) while the instance boots. Warm the API through
 // Vercel's proxy before any assertion.
 //
@@ -50,7 +50,7 @@ test.beforeAll(async () => {
       }
       last = `HTTP ${res.status}`;
     } catch (e) {
-      // A hung Render instance rejects as a timeout/fetch error, not a status.
+      // A hung backend rejects as a timeout/fetch error, not a status.
       last = e.name === 'TimeoutError' ? 'timeout (no response)' : e.name;
     }
     await new Promise((r) => setTimeout(r, 5_000));
@@ -59,10 +59,10 @@ test.beforeAll(async () => {
   throw new Error(
     `PRODUCTION BACKEND IS DOWN — ${BASE}/api/content/stats never answered ` +
       `(${last}) after ${Math.round(DEADLINE / 1000)}s.\n` +
-      `This is an outage, not a test bug. Recovery: Render dashboard -> the service -> ` +
-      `Manual Deploy -> "Clear build cache & deploy". If it still fails to boot, check ` +
-      `that the Supabase project behind DATABASE_URL is not paused ` +
-      `(Supabase dashboard -> the project -> Restore). See docs/ops-production-monitoring.md.`
+      `This is an outage, not a test bug. Recovery: Railway dashboard -> project ` +
+      `backendforge-academy -> service backendforge-api -> Deployments -> Redeploy. ` +
+      `If it still fails to boot, check the Postgres service and the deploy log ` +
+      `(see docs/ops-production-monitoring.md).`
   );
 });
 
@@ -84,7 +84,7 @@ async function gotoLesson(page, slug) {
   });
 }
 
-test.describe('production smoke (Vercel + Render)', () => {
+test.describe('production smoke (Vercel + Railway)', () => {
   test('lesson loads for a guest with real content', async ({ page }) => {
     await gotoLesson(page, 'java-platform');
     const article = page.getByRole('article');
