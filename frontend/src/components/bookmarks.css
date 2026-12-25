@@ -1,0 +1,84 @@
+/* ============================================================
+   Bookmarks & private notes (LessonNotes + BookmarksPage)
+   ============================================================ */
+
+.notes-wrap { margin: 14px 0 6px; }
+.notes-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.bookmark-btn.on { color: var(--amber); border-color: var(--amber); }
+
+.notes-card {
+  margin-top: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.notes-label { display: block; font-size: 12px; color: var(--mut); margin-bottom: 8px; }
+.notes-input {
+  width: 100%;
+  min-height: 96px;
+  resize: vertical;
+  background: var(--bg2);
+  color: var(--txt);
+  border: 1px solid var(--line2);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-family: var(--body);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.notes-input:focus { outline: 2px solid var(--amber); outline-offset: 1px; }
+.notes-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.notes-status { font-size: 12px; color: var(--green); }
+.notes-count { margin-left: auto; font-size: 12px; color: var(--dim); font-variant-numeric: tabular-nums; }
+
+/* ---- Bookmarks page ---- */
+.bookmarks-page .ptitle { margin: 4px 0 6px; }
+.bm-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 14px 0; }
+.bm-search {
+  flex: 1 1 260px;
+  max-width: 460px;
+  background: var(--surface);
+  color: var(--txt);
+  border: 1px solid var(--line2);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 14px;
+}
+.bm-search:focus { outline: 2px solid var(--amber); outline-offset: 1px; }
+.bm-count { font-size: 12px; color: var(--mut); }
+.bm-empty { color: var(--mut); margin: 16px 0; }
+
+.bm-list { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+.bm-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.bm-head { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-start; }
+.bm-info { min-width: 0; flex: 1 1 260px; }
+.bm-mod {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mut);
+  margin-bottom: 4px;
+}
+.bm-title { font-family: var(--disp); font-size: 17px; font-weight: 600; color: var(--txt); text-decoration: none; }
+.bm-title:hover { color: var(--amber); }
+.bm-meta { font-size: 12px; color: var(--dim); margin-top: 4px; }
+.bm-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.bm-note {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  background: var(--bg2);
+  border-left: 3px solid var(--amber);
+  border-radius: 6px;
+  color: var(--txt);
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.bm-nonote { margin: 12px 0 0; font-size: 13px; color: var(--dim); font-style: italic; }

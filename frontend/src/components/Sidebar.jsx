@@ -129,6 +129,10 @@ export default function Sidebar({ progress }) {
         <span className="modnum">📊</span>
         <span className="modttl">My Progress</span>
       </Link>
+      <Link to="/bookmarks" className="modlink resourcelink">
+        <span className="modnum">🔖</span>
+        <span className="modttl">My bookmarks</span>
+      </Link>
       <Link to="/certificates" className="modlink resourcelink">
         <span className="modnum">🏆</span>
         <span className="modttl">Certificates</span>

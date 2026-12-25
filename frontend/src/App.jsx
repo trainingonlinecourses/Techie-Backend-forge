@@ -19,6 +19,7 @@ import NotFound from './pages/NotFound.jsx';
 import QuizPage from './pages/QuizPage.jsx';
 import CertificatePage from './pages/CertificatePage.jsx';
 import ProgressPage from './pages/ProgressPage.jsx';
+import BookmarksPage from './pages/BookmarksPage.jsx';
 import TimelinePage from './pages/TimelinePage.jsx';
 import AdminReorderPage from './pages/AdminReorderPage.jsx';
 import AdminAnalyticsPage from './pages/AdminAnalyticsPage.jsx';
@@ -110,6 +111,7 @@ export default function App() {
             <Route path="/certificates" element={<CertificatePage />} />
             <Route path="/certificates/verify/:code" element={<CertificatePage />} />
             <Route path="/progress" element={<ProgressPage />} />
+            <Route path="/bookmarks" element={<SecureRouter><BookmarksPage /></SecureRouter>} />
             <Route path="/lab" element={<SecureRouter><LabPage /></SecureRouter>} />
             <Route path="/admin/reorder" element={<SecureRouter><AdminReorderPage /></SecureRouter>} />
             <Route path="/admin/analytics" element={<SecureRouter><AdminAnalyticsPage /></SecureRouter>} />

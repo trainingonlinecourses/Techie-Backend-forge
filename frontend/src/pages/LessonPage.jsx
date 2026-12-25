@@ -14,6 +14,7 @@ import { trackManualNavigation, isRecommendedVisit } from '../lib/analytics.js';
 import { analyzePrereqs, prereqWarning, setGateOpenFor } from '../lib/prereqs.js';
 import { nextUpLesson } from '../lib/nextUp.js';
 import CodeWithWhy from '../components/CodeWithWhy.jsx';
+import LessonNotes from '../components/LessonNotes.jsx';
 
 export default function LessonPage() {
   const { lessonId } = useParams();
@@ -37,7 +38,7 @@ export default function LessonPage() {
       const staticMode = !e.response?.data?.message;
       setError(
         staticMode
-          ? 'Lesson content is only available when the Spring Boot backend is connected. Host it via the render.yaml blueprint or run it locally (see the README Deployment section), then refresh.'
+          ? 'Lesson content is only available when the Spring Boot backend is connected. Deploy it on Railway or run it locally (see the README Deployment section), then refresh.'
           : (e.response?.data?.message || 'Lesson not found')
       );
     });
@@ -222,6 +223,8 @@ export default function LessonPage() {
           )}
         </div>
       </div>
+
+      <LessonNotes lessonId={lessonId} onToast={flash} />
 
       {showBanner && (
         <div className={`prereq-banner ${gateLocked ? 'gate' : 'warn'}`} role="alert" data-testid="prereq-banner">

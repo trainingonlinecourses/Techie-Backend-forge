@@ -71,6 +71,7 @@ DDD, PostgreSQL, Distributed Systems, Spring Data JPA).
 - **Interactive quizzes** — timed quizzes at the end of lessons with pass/fail scoring and review
 - **Certificates** — downloadable PDF certificates after 80% completion with unique verification codes
 - **Progress dashboard** — per-user stats, quiz scores, recent activity, and completion tracking
+- **Bookmarks and private notes** — save a lesson to "My list" and keep your own notes per lesson (`/bookmarks`)
 - **Java code playground** — browser-based Java simulator for practicing code from lessons
 - **Keyboard shortcuts** — j/k for prev/next lesson, h for home, / for search, ? for help
 
@@ -233,155 +234,78 @@ The old single-file `index.html` is kept in the repo root as an archive of the o
 
 ## Deployment
 
-The SPA deploys to Vercel (static, auto-deploys on push to `main`). Vercel cannot run the Spring
-Boot API, so the backend is hosted separately. The repo ships with `render.yaml` (Render Blueprint)
-and `railway.toml` so the backend is one-click deployable on the free tier.
+- **Frontend:** Vercel — https://techie-backend-forge.vercel.app. Auto-deploys on push to `main`.
+- **Backend:** Railway — https://backendforge-api-production.up.railway.app. Auto-deploys on push to `main`.
+- **Database:** Railway PostgreSQL. The app reads `DATABASE_URL`.
 
-### 1. Deploy the backend — Render (free, recommended)
+Vercel cannot run the Spring Boot API. `frontend/vercel.json` rewrites `/api/*` and
+`/actuator/*` to the Railway backend, and the frontend calls same-origin `/api`. You do not
+need to set `VITE_API_URL` on Vercel.
 
-1. Push this repo to GitHub.
-2. In the Render dashboard: **New + → Blueprint** → connect the repo.
-3. Render reads `render.yaml` at the repo root and provisions **two** resources on the free plan:
-   - `backendforge-academy-api-bef2` — the web service (builds `backend/Dockerfile`, Java 21).
-     The name sets the public URL (`https://<name>.onrender.com`); if Render appends a suffix
-     because the name was taken, update `VITE_API_URL` below to the actual URL.
-   - `backendforge-academy-db` — a Postgres database whose connection string is injected as
-     `DATABASE_URL`.
-   It also generates a random `APP_JWT_SECRET` and sets `APP_CORS_ORIGINS` to
-   `https://techie-backend-forge.vercel.app`.
-4. When the deploy finishes, the API is at `https://backendforge-academy-api-bef2.onrender.com`.
-   Verify it:
+### 1. Backend on Railway
+
+Setup notes with the live project values are in `railway.toml`.
+
+1. Create a Railway project and connect this repo.
+2. Add a service from the repo. Open **Settings → Source → Root Directory** and set it to
+   `backend`. Railway builds `backend/Dockerfile` (Java 21) and injects `PORT` automatically.
+3. Add a **PostgreSQL** service to the same project.
+4. On the app service, open **Variables** and add:
+
+   | Variable | Value |
+   |---|---|
+   | `DATABASE_URL` | `${{Postgres.DATABASE_URL}}` (a reference to the Postgres service) |
+   | `APP_CORS_ORIGINS` | `https://techie-backend-forge.vercel.app` (add preview origins if you need them) |
+   | `APP_JWT_SECRET` | random string, 32 chars or more. Keep it stable or existing logins stop working. |
+
+5. Open **Settings → Networking → Generate Domain** to get the public URL.
+6. Verify the deploy:
 
    ```bash
-   curl https://backendforge-academy-api-bef2.onrender.com/actuator/health   # → {"status":"UP"}
+   curl https://backendforge-api-production.up.railway.app/actuator/health   # → {"status":"UP"}
    ```
 
-   The startup log must contain `DATABASE_URL detected → PostgreSQL pool: …` — that
-   line is proof the service is writing to Supabase and data survives deploys and
-   restarts. If it is missing, the app is silently running on the ephemeral default
-   H2 and every registration will be lost on the next restart.
+   The deploy log must contain `DATABASE_URL detected → PostgreSQL pool: …`. That line is
+   proof the service is using Postgres, so data survives restarts. If it is missing, the app
+   is on the H2 file database and every registration is lost on the next restart. The app
+   refuses to start on a hosted platform without `DATABASE_URL`.
 
-Free-tier notes: the web instance sleeps after ~15 min idle (the first request takes ~1 min to
-wake), and Render's free Postgres **expires after 30 days** — upgrade it to the Starter plan for a
-permanent database. Demo accounts (`admin`/`admin123`, `learner`/`learner123`) are seeded at
-startup only if they don't exist yet, so your own users are never touched.
+Railway sleeps an idle service on low-usage plans. The first request after sleep is slow. The
+repo keeps `.github/workflows/keepalive.yml` as a manual check (Actions → Uptime guard → Run
+workflow) with no schedule, because a regular ping keeps the service awake and uses credit.
+`scripts/keep-alive.sh` pings the health and content endpoints by hand. Demo accounts
+(`admin`/`admin123`, `learner`/`learner123`) are seeded at startup only if they do not exist
+yet, so your own users are never touched.
 
-The repo ships a GitHub Actions workflow (`.github/workflows/keepalive.yml`) that pings
-`/actuator/health` **and** `/api/content/stats` every **5 minutes**, so the free instance stays
-warm and the content cache never cold-starts. It runs on the public-repo free tier — no setup
-needed. If you move the repo private, GitHub's 2,000 monthly Actions minutes still cover this
-(≈0.6 min per run).
+### 2. Frontend on Vercel
 
-**Backup pinger (cron-job.org)** — for extra safety, set up a second independent pinger so the
-keep-alive cadence doesn't depend on GitHub's schedule queue:
-
-1. Sign up at https://cron-job.org (free).
-2. Create a new job: `URL = https://backendforge-academy-api-bef2.onrender.com/actuator/health`,
-   `Schedule = every 10 minutes`, `Request method = GET`.
-3. Enable it — that's it. Two independent pingers means Render stays warm even if one service
-   has a hiccup.
-
-### Alternative: Railway
-
-1. Create a project on railway.com and connect this repo. It reads `railway.toml`, which sets the
-   root directory to `backend/` (its Dockerfile) — `PORT` is injected automatically.
-2. Add a **PostgreSQL** plugin to the project — Railway injects `DATABASE_URL` automatically.
-3. In the project's **Variables** tab add:
-   - `APP_CORS_ORIGINS=https://techie-backend-forge.vercel.app`
-   - `APP_JWT_SECRET=<random string ≥ 32 chars>`
-
-### Database (H2 locally, Postgres in production)
-
-- **Local dev:** zero setup — the app uses an H2 file database (`backend/data/academy`).
-- **Production:** when `DATABASE_URL` is set (Supabase / Render / Railway Postgres), the app builds its JDBC
-  DataSource from it automatically (`DatabaseConfig`), so user data survives redeploys.
-- Migrating: existing local H2 data does **not** carry over to Postgres — the fresh production
-  database is created empty (demo accounts are re-seeded; any previously registered users must
-  register again).
-
-### Using Supabase Postgres (recommended over Render's expiring free DB)
-
-Render's free Postgres **expires after 30 days**; Supabase's free tier does not (it only pauses
-after ~1 week of complete inactivity — restore from the dashboard). The app needs **no code
-changes** — it just reads `DATABASE_URL`.
-
-**1. Get the connection string.** Supabase dashboard → your project → **Connect** →
-**Connection pooling** (Transaction pooler). It looks like:
-
-```
-postgresql://postgres.<project-ref>:<PASSWORD>@aws-0-<region>.pooler.supabase.com:6543/postgres
-```
-
-- Port **6543** = PgBouncer transaction pooler (use this from Render; the app caps its client
-  pool at 5 connections when it sees a `pooler.supabase.com` host).
-- Port **5432** = direct connection (`db.<project-ref>.supabase.co`) — fine for local testing.
-- **URL-encode the password** if it contains `@ : / # ? %` — e.g. `p@ss` → `p%40ss`. A raw
-  special character breaks URL parsing and login fails with *password authentication failed*.
-
-**2. Set the exact env vars on Render** (Service → *Environment*):
-
-| Variable | Value |
-|---|---|
-| `DATABASE_URL` | `postgresql://postgres.<ref>:<URL-ENCODED-PASSWORD>@aws-0-<region>.pooler.supabase.com:6543/postgres` |
-| `APP_CORS_ORIGINS` | `https://techie-backend-forge.vercel.app` |
-| `APP_JWT_SECRET` | random string ≥ 32 chars (keep stable — changing it logs users out) |
-
-(`PORT` is injected by Render. `DATABASE_URL` may also be given with a `jdbc:postgresql://...`
-prefix or `?sslmode=require` — both are handled.)
-
-If you use the Blueprint (`render.yaml`) instead, delete its `DATABASE_URL`/database block and
-set the three variables above manually in the dashboard.
-
-**3. Verify.** Tables are created automatically on first boot (`ddl-auto: update`); the health
-check turns green once the pool connects:
-
-```bash
-curl https://<your-service>.onrender.com/actuator/health   # → {"status":"UP"}
-```
-
-**Test the pooled connection locally** (before touching Render) with the exact production
-datasource code:
-
-```bash
-cd backend
-mvn -q test-compile dependency:build-classpath -Dmdep.outputFile=target/cp.txt
-DATABASE_URL='postgresql://postgres.<ref>:<URL-ENCODED-PASSWORD>@aws-0-<region>.pooler.supabase.com:6543/postgres' \
-  java -cp "target/classes;target/test-classes;$(cat target/cp.txt)" \
-  com.backendforge.academy.config.SupabaseConnectionChecker
-```
-
-It prints the server version, database/user, and public-table count — exit code 0 means Render
-will connect too. (`DatabaseConfigTest` covers the URL parsing itself in CI.)
-
-### 2. Point the Vercel frontend at the hosted API
-
-The SPA's axios client uses `import.meta.env.VITE_API_URL || '/api'`. Vite inlines the value at
-**build time**, so changing it requires a redeploy of the frontend.
-
-1. Vercel dashboard → **techie-backend-forge** → **Settings → Environment Variables**.
-2. Add:
-   - **Key:** `VITE_API_URL`
-   - **Value:** `https://backendforge-academy-api-bef2.onrender.com/api` — keep the `/api` suffix;
-     the client joins it onto every request (`/content/curriculum`, `/auth/login`, …). If Render
-     assigned a different URL, use the actual one from the service's dashboard.
-   - **Scope:** Production (or All).
-3. **Redeploy**: Deployments → latest → ⋯ → **Redeploy** (or just push to `main`).
-
-If `VITE_API_URL` is left unset, the SPA calls `/api/*` on its own origin — Vercel rewrites those
-paths to `index.html`, so the app shows the "Static preview — the Spring Boot API isn't connected"
-banner instead of crashing (the API client rejects non-JSON responses).
+Vercel deploys the SPA on push to `main`. `frontend/vercel.json` proxies `/api/*` and
+`/actuator/*` to the Railway backend, so the app works without any environment variable. If
+`VITE_API_URL` is set to an `onrender.com` host, `frontend/src/api/client.js` ignores it and
+uses `/api`; the old Render host is retired.
 
 **Bring-your-own-key:** the chat page has a "Bring your own AI key" panel where any signed-in user
 can add an OpenAI-compatible key (plus optional base URL/model). The key is sent to the backend as an
 `X-OpenAI-Key` header, used only for that chat call, and never stored or logged. Without it, the tutor
 uses the server-configured provider (free Hugging Face endpoint by default).
 
+### Database (H2 locally, Postgres in production)
+
+- **Local dev:** zero setup — the app uses an H2 file database (`backend/data/academy`).
+- **Production:** when `DATABASE_URL` is set (Railway Postgres, or any Postgres host), the app
+  builds its JDBC DataSource from it automatically (`DatabaseConfig`), so user data survives
+  redeploys. A `postgresql://…` URL, a `jdbc:postgresql://…` URL, or a URL with
+  `?sslmode=require` all work. URL-encode the password if it contains `@ : / # ? %`.
+- Migrating: existing local H2 data does **not** carry over to Postgres — the fresh production
+  database is created empty (demo accounts are re-seeded; any previously registered users must
+  register again).
+
 ### Backend environment variables
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `PORT` | `8080` | Injected by Render/Railway; don't set manually. |
-| `DATABASE_URL` | *(unset → H2 file DB)* | `postgresql://…` connection string (Supabase pooler, Render/Railway Postgres). When present, the app uses Postgres instead of H2. |
+| `PORT` | `8080` | Injected by Railway; do not set manually. |
+| `DATABASE_URL` | *(unset → H2 file DB)* | Postgres connection string (Railway Postgres). When present, the app uses Postgres instead of H2. |
 | `APP_CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Comma-separated origins allowed to call the API. Add your Vercel **preview** origin too if you test there. |
 | `APP_JWT_SECRET` | dev-only value | ≥ 32 chars. Keep it stable or existing JWTs stop validating. |
 | `OPENAI_API_KEY` | *(unset)* | Enables real OpenAI answers from the AI tutor. |
@@ -392,8 +316,8 @@ uses the server-configured provider (free Hugging Face endpoint by default).
 ### Deployed URLs
 
 - **Frontend (Vercel):** https://techie-backend-forge.vercel.app — the React SPA.
-- **Backend (Render, after step 1):** https://backendforge-academy-api-bef2.onrender.com —
-  health check at `/actuator/health`.
+- **Backend (Railway):** https://backendforge-api-production.up.railway.app — health check at
+  `/actuator/health`.
 - **Local:** backend on `:8080`, frontend dev server on `:5173` (proxies `/api`).
 
-
+Monitoring and recovery steps: `docs/ops-production-monitoring.md`.
