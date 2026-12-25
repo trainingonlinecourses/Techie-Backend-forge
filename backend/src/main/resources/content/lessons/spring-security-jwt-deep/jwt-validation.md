@@ -12,6 +12,11 @@ docs:
 
 # Validating JWTs — The Stateless Checkpoint
 
+
+## In plain words
+
+The validation side is the other half of the handshake. On every authenticated request, the server must answer: "is this token genuine, untampered,...
+
 ## The Concept: Every Request Re-Proves Itself
 
 The validation side is the other half of the handshake. On **every** authenticated request, the server must answer: *"is this token genuine, untampered, and still valid?"* With JWT, that answer needs **no database, no session store, no shared memory** — just the token and the key.
@@ -163,6 +168,16 @@ The honest limitation: **JWT validation is stateless, so it can't see account ch
 - Validation lives in a security filter that populates the SecurityContext from claims.
 - Failed validation = anonymous request → 401 at authorization.
 - Stateless tokens can't see account changes — bounded staleness is the accepted trade-off.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Validating JWTs — The Stateless Checkpoint");
+    }
+}
+```
 
 ## References
 

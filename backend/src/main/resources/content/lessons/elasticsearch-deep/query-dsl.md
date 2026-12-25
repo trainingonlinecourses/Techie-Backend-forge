@@ -133,7 +133,9 @@ SearchResponse<Product> aggResponse = es.search(s -> s
 
 ## Recap
 
-The Query DSL has two clause families: scored *query* clauses (`match`, `match_phrase`, `multi_match` — the search intent, ranked by BM25 relevance) and unscored *filter* clauses (`term`, `range` — exact constraints, cacheable). The `bool` query composes them: `must` (required + scored), `filter` (required, unscored, cached), `should` (optional boosts), `must_not` (excluded). Relevance comes from term frequency and inverse document frequency, tuned with field boosts. And the operational extras — sorting, pagination (shallow), and aggregations on `keyword` fields — complete the toolbox. Read a query as "search intent + constraints," and the DSL stops being a wall of JSON and becomes a sentence.
+The Query DSL has two clause families: scored *query* clauses (`match`, `match_phrase`, `multi_match` — the search intent, ranked by BM25 relevance) and unscored *filter* clauses (`term`, `range` — exact constraints, cacheable). The `bool` query composes them: `must` (required + scored), `filter` (required, unscored, cached), `should` (optional boosts), `must_not` (excluded). Relevance comes from term frequency and inverse document frequency, tuned with field boosts.
+
+And the operational extras — sorting, pagination (shallow), and aggregations on `keyword` fields — complete the toolbox. Read a query as "search intent + constraints," and the DSL stops being a wall of JSON and becomes a sentence.
 
 ## References
 

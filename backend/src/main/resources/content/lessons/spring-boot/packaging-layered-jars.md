@@ -11,6 +11,11 @@ docs:
 
 # Packaging — Fat Jars, Layered Jars and Buildpacks
 
+
+## In plain words
+
+How the Spring Boot repackaged jar works, layered jars for efficient Docker images, and Cloud Native Buildpacks for image builds without Dockerfiles.
+
 ## The concept: how a Spring Boot app is packaged
 
 A normal Maven jar is just your classes. A Spring Boot app needs its **dependencies** — Spring, Jackson, Hibernate, everything — plus a launcher. The `spring-boot-maven-plugin`'s `repackage` goal produces a **fat (executable) jar**:
@@ -111,6 +116,16 @@ Buildpacks detect the app (Java), pick a runtime (Temurin JRE), apply layers (de
 - Use `java -Djarmode=layertools -jar app.jar extract` + per-layer COPYs for efficient images.
 - Buildpacks (`spring-boot:build-image`) build images without a Dockerfile — hardened, layered defaults.
 - Pin base-image tags, prefer JAR packaging, and keep layers enabled for CI speed.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Packaging — Fat Jars, Layered Jars and Buildpacks");
+    }
+}
+```
 
 ## References
 

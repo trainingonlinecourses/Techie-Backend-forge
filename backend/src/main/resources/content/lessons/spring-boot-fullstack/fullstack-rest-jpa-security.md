@@ -10,6 +10,11 @@ docs:
 ---
 # Building a Full-Stack Spring Boot Application — REST + JPA + Security
 
+
+## In plain words
+
+Step-by-step guide to building a production-ready application with REST controllers, JPA persistence, Spring Security, validation, exception handling, and testing.
+
 ## The Concept, From Zero
 
 A "full-stack" Spring Boot application combines multiple layers into a working product:

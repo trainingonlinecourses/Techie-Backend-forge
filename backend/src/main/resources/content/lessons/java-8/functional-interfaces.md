@@ -9,6 +9,11 @@ docs:
 ---
 # Functional Interfaces — The Contracts Behind Lambdas
 
+
+## In plain words
+
+What functional interfaces are, @FunctionalInterface, the java.util.function package, creating custom ones, and how they power the entire Streams API.
+
 ## The Concept, From Zero
 
 A **functional interface** is an interface with exactly **one abstract method** (SAM — Single Abstract Method). This is what makes lambdas work in Java — a lambda expression is simply a concise implementation of a functional interface.

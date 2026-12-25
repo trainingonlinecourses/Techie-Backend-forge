@@ -11,6 +11,11 @@ docs:
 
 # OpenAPI & API Documentation with springdoc
 
+
+## In plain words
+
+Self-documenting REST APIs — OpenAPI 3 descriptors, springdoc-openapi annotations, Swagger UI, and generating typed clients from the contract.
+
 ## What OpenAPI is
 
 **OpenAPI 3** is the machine-readable contract for HTTP APIs: paths, parameters, request/response schemas, auth schemes. It's the "interface definition" of REST — and because Spring controllers already encode all of that in annotations, the descriptor can be **generated** instead of hand-written.

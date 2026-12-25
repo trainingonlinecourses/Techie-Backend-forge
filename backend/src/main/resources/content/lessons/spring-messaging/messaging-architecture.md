@@ -14,7 +14,9 @@ docs:
 
 ## The Concept: Talking Through a Mailbox, Not a Phone Line
 
-In direct calls (REST), the caller waits: request → response, both parties alive, tightly coupled in time and space. **Messaging** replaces the phone line with a **mailbox**: the sender drops a message and moves on; the receiver picks it up whenever it's ready. The two are decoupled in *time* (no waiting), *space* (no address — a broker routes it), and *technology* (different systems can speak different formats through a translator).
+In direct calls (REST), the caller waits: request → response, both parties alive, tightly coupled in time and space. **Messaging** replaces the phone line with a **mailbox**: the sender drops a message and moves on; the receiver picks it up whenever it's ready.
+
+The two are decoupled in *time* (no waiting), *space* (no address — a broker routes it), and *technology* (different systems can speak different formats through a translator).
 
 ```java
 Think of a restaurant kitchen: the waiter writes the order on a ticket and clips it to the pass. The chef cooks when ready. The waiter doesn't stand there while the food cooks (time decoupling); the chef doesn't know which waiter took the order (space decoupling); and if two waiters use different shorthand, the ticket is still understood because there's an agreed format (protocol).

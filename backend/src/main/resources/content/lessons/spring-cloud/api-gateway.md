@@ -11,6 +11,11 @@ docs:
 
 # Spring Cloud Gateway — Routing & Edge Filters
 
+
+## In plain words
+
+Routes, predicates, filters, path rewriting, auth at the edge, circuit breaking on routes and CORS.
+
 ## Why a gateway
 
 The gateway is the **single entry point** to your services: external clients talk to it, it routes to services by name (via discovery), and cross-cutting concerns — authn, rate limiting, CORS, request logging — live *here*, not in every service.
@@ -159,7 +164,9 @@ spring:
 
 Every Eureka service becomes reachable at `/service-id/**`. Great for dev; explicit routes are better for production control.
 
-> **Why it matters (organizational view)** — The gateway is where edge policy lives in one place: one auth check, one rate limit, one CORS config, one fallback story — instead of duplicated code in 30 services. Org rules: only the gateway is public; services reject non-gateway traffic (network policy); routes are versioned config in Git; and every route has a circuit breaker + timeout so a slow service can't take the whole API down.
+> **Why it matters (organizational view)** — The gateway is where edge policy lives in one place: one auth check, one rate limit, one CORS config, one fallback story — instead of duplicated code in 30 services.
+
+> Org rules: only the gateway is public; services reject non-gateway traffic (network policy); routes are versioned config in Git; and every route has a circuit breaker + timeout so a slow service can't take the whole API down.
 
 ## Key takeaways
 

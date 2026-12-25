@@ -14,6 +14,11 @@ docs:
 
 # Message Channels — The Wires of the Bus
 
+
+## In plain words
+
+If messaging is a plumbing system, channels are the pipes. Producers write into a channel; consumers read from it. The channel is the coupling poin...
+
 ## The Concept: The Channels Are the Architecture
 
 If messaging is a plumbing system, **channels** are the pipes. Producers write into a channel; consumers read from it. The channel *is* the coupling point — and its type determines the semantics:

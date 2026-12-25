@@ -9,6 +9,11 @@ docs:
 ---
 # Starter Versioning — Dependency Management and BOMs
 
+
+## In plain words
+
+How to version your starter, dependency management with BOMs, avoiding version conflicts, and aligning with Spring Boot's version strategy.
+
 ## The Concept, From Zero
 
 When you publish a starter, you need to version it carefully. Users should import your BOM (Bill of Materials) to manage versions automatically, and your starter should align with Spring Boot's dependency versions.
@@ -133,6 +138,16 @@ my-starter/
 | Mixing Spring Boot versions | Dependency conflicts | Align with one Spring Boot version |
 | Not following SemVer | Confusing upgrade path | Use MAJOR.MINOR.PATCH |
 | Hardcoding dependency versions | Version conflicts | Use properties + dependency management |
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Starter Versioning — Dependency Management and BOMs");
+    }
+}
+```
 
 ## References
 

@@ -1,6 +1,6 @@
 ---
-title: Volatile and the Happens-Before Relationship
-summary: What volatile actually guarantees at the hardware level, the JMM happens-before rules, double-checked locking with volatile, and why volatile is not a substitute for synchronization.
+title: Volatile and the thread visibility Relationship
+summary: What volatile actually guarantees at the hardware level, the JMM thread-visibility rules, double-checked locking with volatile, and why volatile is not a substitute for synchronization.
 order: 66
 minutes: 20
 topics: [volatile, happens-before, memory-barrier, visibility, double-checked-locking, ordering, store-buffer]
@@ -9,7 +9,12 @@ docs:
   - https://docs.oracle.com/javase/tutorial/essential/concurrency/atomicvars.html
 ---
 
-# Volatile and the Happens-Before Relationship
+# Volatile and the thread visibility Relationship
+
+
+## In plain words
+
+What volatile actually guarantees at the hardware level, the JMM thread visibility rules, double-checked locking with volatile, and why volatile is not a substitute for synchronization.
 
 ## The concept
 
@@ -19,18 +24,18 @@ The `volatile` keyword tells the JVM: **every read of this variable goes to main
 
 But volatile does **not** guarantee **atomicity**. `count++` on a volatile variable is not thread-safe because it is three operations: read, increment, write. Two threads can read the same value, both increment, and both write — losing one increment. For atomicity, use `AtomicLong` or `synchronized`.
 
-## The happens-before rules
+## The thread visibility rules
 
-The Java Memory Model (JMM) defines a set of **happens-before** relationships that determine when one thread's writes are visible to another thread. If action A happens-before action B, then A's writes are guaranteed visible to B.
+The Java Memory Model (JMM) defines a set of **thread visibility** relationships that determine when one thread's writes are visible to another thread. If action A thread visibility action B, then A's writes are guaranteed visible to B.
 
-Key happens-before rules:
+Key thread visibility rules:
 
-1. **Program order:** within a single thread, each action happens-before the next action in program order.
-2. **Monitor lock:** an unlock on a monitor happens-before every subsequent lock on that monitor.
-3. **Volatile:** a write to a volatile variable happens-before every subsequent read of that volatile variable.
-4. **Thread start:** `Thread.start()` happens-before any action in the started thread.
-5. **Thread join:** any action in a thread happens-before another thread successfully returns from `join()`.
-6. **Transitivity:** if A happens-before B, and B happens-before C, then A happens-before C.
+1. **Program order:** within a single thread, each action thread visibility the next action in program order.
+2. **Monitor lock:** an unlock on a monitor thread visibility every subsequent lock on that monitor.
+3. **Volatile:** a write to a volatile variable thread visibility every subsequent read of that volatile variable.
+4. **Thread start:** `Thread.start()` thread visibility any action in the started thread.
+5. **Thread join:** any action in a thread thread visibility another thread successfully returns from `join()`.
+6. **Transitivity:** if A thread visibility B, and B thread visibility C, then A thread visibility C.
 
 
 **What this code does — step by step:**

@@ -18,7 +18,9 @@ docs:
 
 JUnit 5's deepest architectural idea: test execution is a **pipeline of extension points**, and almost everything the framework does is itself an extension. `@BeforeEach`? An extension. Mockito's injection? An extension. Spring's test context? A huge extension. When you write `@ExtendWith(MockitoExtension.class)` or `@SpringBootTest` (which registers `SpringExtension`), you're plugging into the same mechanism.
 
-**The mental model:** the test runner walks a lifecycle: before all → before each → test → after each → after all — plus the *parameter resolution* that supplies test method arguments. Each step has a **callback interface** you can implement. Your extension is a hook: implement `BeforeEachCallback` and you get code that runs before every test; implement `ParameterResolver` and you get to *invent* test parameters. The framework calls your hooks; you never call it.
+**The mental model:** the test runner walks a lifecycle: before all → before each → test → after each → after all — plus the *parameter resolution* that supplies test method arguments. Each step has a **callback interface** you can implement.
+
+Your extension is a hook: implement `BeforeEachCallback` and you get code that runs before every test; implement `ParameterResolver` and you get to *invent* test parameters. The framework calls your hooks; you never call it.
 
 ## The Lifecycle Callbacks
 
@@ -52,7 +54,9 @@ class ServiceTest {
     @Test void slow() throws InterruptedException { Thread.sleep(600); }
 }
 
-**Walking through it:** the extension implements the `BeforeEachCallback`/`AfterEachCallback` interfaces — JUnit calls `beforeEach(ExtensionContext)` and `afterEach(ExtensionContext)` around every test. The **`ExtensionContext`** is the extension's window into the test: the display name, the test method (`getTestMethod()`), the test instance, tags, and configuration parameters. This single object is how extensions learn *what* they're running and *how to report back*. The `ThreadLocal` matters: JUnit can run tests in parallel, and the callback context is per-execution.
+**Walking through it:** the extension implements the `BeforeEachCallback`/`AfterEachCallback` interfaces — JUnit calls `beforeEach(ExtensionContext)` and `afterEach(ExtensionContext)` around every test. The **`ExtensionContext`** is the extension's window into the test: the display name, the test method (`getTestMethod()`), the test instance, tags, and configuration parameters.
+
+This single object is how extensions learn *what* they're running and *how to report back*. The `ThreadLocal` matters: JUnit can run tests in parallel, and the callback context is per-execution.
 
 **The full callback ladder** (mirrors the test lifecycle): `BeforeAllCallback`/`AfterAllCallback`, `BeforeEachCallback`/`AfterEachCallback`, `BeforeTestExecutionCallback`/`AfterTestExecutionCallback` (immediately around the test method itself — before/after `@BeforeEach` for the former, inside for the latter), `TestExecutionExceptionHandler` (decide what happens when a test throws), and `TestWatcher` (react to pass/fail/skip — the basis of reporting integrations).
 
@@ -112,7 +116,9 @@ class ResolverDemo {
 - Uses an interface.
 - Uses interface implementation.
 
-**The contract has exactly two methods:** `supportsParameter` (JUnit asks "can you provide this parameter?" — answer by checking the type/annotation) and `resolveParameter` (JUnit asks "give me the value"). JUnit calls `supportsParameter` for *every* unresolved parameter, in *extension registration order*, until one claims it. This is precisely how **`MockitoExtension`** works — it sees `@Mock UserRepository repo` in the test method's parameters, creates the mock, and injects it. And it's how **`SpringExtension`** (`@SpringBootTest`) injects beans: a resolver that pulls from the application context.
+**The contract has exactly two methods:** `supportsParameter` (JUnit asks "can you provide this parameter?" — answer by checking the type/annotation) and `resolveParameter` (JUnit asks "give me the value"). JUnit calls `supportsParameter` for *every* unresolved parameter, in *extension registration order*, until one claims it.
+
+This is precisely how **`MockitoExtension`** works — it sees `@Mock UserRepository repo` in the test method's parameters, creates the mock, and injects it. And it's how **`SpringExtension`** (`@SpringBootTest`) injects beans: a resolver that pulls from the application context.
 
 ## A Realistic Extension: Conditional Execution
 
@@ -176,11 +182,17 @@ The **composed annotation** pattern is the professional packaging: a team's `@We
 
 ## The Extensions You Already Use
 
-The realization that makes this lesson click: **you've been using extensions all along.** `@SpringBootTest` = the Spring Extension (context caching, bean injection, transaction rollback). `MockitoExtension` = the mocking extension (initializes `@Mock`/`@InjectMocks`, strict stubbing). `@TempDir` = the temp-directory extension (creates/deletes a temp dir per test). `@Timeout` = the timeout extension. JUnit 5's "opinionated defaults" are all just extensions the framework ships — and the model is open for yours.
+The realization that makes this lesson click: **you've been using extensions all along.** `@SpringBootTest` = the Spring Extension (context caching, bean injection, transaction rollback). `MockitoExtension` = the mocking extension (initializes `@Mock`/`@InjectMocks`, strict stubbing).
+
+`@TempDir` = the temp-directory extension (creates/deletes a temp dir per test). `@Timeout` = the timeout extension. JUnit 5's "opinionated defaults" are all just extensions the framework ships — and the model is open for yours.
 
 ## Recap
 
-JUnit 5 is an extension pipeline: lifecycle callbacks (`BeforeEachCallback`, `BeforeAllCallback`, `TestWatcher`), **`ParameterResolver`** (inventing test arguments — the mechanism behind Mockito's `@Mock` injection and Spring's `@Autowired` params), `ExecutionCondition` (conditional skipping), and `@RegisterExtension` — all plugged in via `@ExtendWith` or composed annotations. The `ExtensionContext` is the extension's window into the test. Everything you thought was "framework magic" — Spring Boot tests, Mockito injection, `@TempDir` — is an extension, and the model is open for your own: timing, retries, environment gating, custom parameter injection. Master the extension points and you can make JUnit do almost anything — because the framework is explicitly designed to let you.
+JUnit 5 is an extension pipeline: lifecycle callbacks (`BeforeEachCallback`, `BeforeAllCallback`, `TestWatcher`), **`ParameterResolver`** (inventing test arguments — the mechanism behind Mockito's `@Mock` injection and Spring's `@Autowired` params), `ExecutionCondition` (conditional skipping), and `@RegisterExtension` — all plugged in via `@ExtendWith` or composed annotations. The `ExtensionContext` is the extension's window into the test.
+
+Everything you thought was "framework magic" — Spring Boot tests, Mockito injection, `@TempDir` — is an extension, and the model is open for your own: timing, retries, environment gating, custom parameter injection.
+
+Master the extension points and you can make JUnit do almost anything — because the framework is explicitly designed to let you.
 
 ## References
 

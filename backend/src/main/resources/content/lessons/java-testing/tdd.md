@@ -11,6 +11,11 @@ docs:
 
 # TDD & Testing Legacy Code
 
+
+## In plain words
+
+Red-green-refactor in practice, characterization tests for code without tests, and the test-driven workflow that makes refactoring safe.
+
 ## The red-green-refactor loop
 
 Test-Driven Development is a **workflow** that makes design and refactoring safe, not a testing ceremony:
@@ -110,6 +115,16 @@ TDD: red → green → refactor, in seconds, on the domain. Legacy: characterize
 - TDD the domain logic; slice/integration tests cover the boundaries; both run in CI.
 
 Official docs: [Test-Driven Development (Fowler)](https://martinfowler.com/bliki/TestDrivenDevelopment.html) · [Obey the Testing Goat](https://www.obeythetestinggoat.com/)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("TDD & Testing Legacy Code");
+    }
+}
+```
 
 ## References
 

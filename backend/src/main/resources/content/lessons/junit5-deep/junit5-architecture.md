@@ -22,7 +22,9 @@ JUnit 5 isn't one library — it's an *architecture* of three cooperating projec
 - **JUnit Jupiter** — the *new* programming model: the `org.junit.jupiter` API you write (`@Test`, `@BeforeEach`, assertions) plus the engine that runs Jupiter tests.
 - **JUnit Vintage** — a compatibility engine that runs *old* JUnit 4 tests (JUnit 3/4 `@Test` classes) on the new Platform.
 
-**The mental model:** the Platform is the stadium, Jupiter is the rules of the new game, Vintage is a wing where the old game is still played. Your `@Test` methods are the players. If a test "doesn't run," the question is always: which engine saw it, and why didn't it? The Platform's answer is a test *tree* — the discovery/execution model that lets IDEs, CI, and tools all consume the same results.
+**The mental model:** the Platform is the stadium, Jupiter is the rules of the new game, Vintage is a wing where the old game is still played. Your `@Test` methods are the players. If a test "doesn't run," the question is always: which engine saw it, and why didn't it?
+
+The Platform's answer is a test *tree* — the discovery/execution model that lets IDEs, CI, and tools all consume the same results.
 
 ## The Test Lifecycle: What Runs and When
 
@@ -108,7 +110,9 @@ class AnnotationDemo {
 
 - Defines `AnnotationDemo`.
 
-**The everyday set:** `@Test` (the test itself), `@Disabled` (temporarily off, with a reason — the reason is *required* discipline so nobody forgets why), `@DisplayName` (report/IDE readability), `@Tag` (the grouping mechanism — run "fast" tests in CI, exclude "slow" ones), `@Timeout` (the hang-guard — a test that blocks forever fails instead of hanging the build), `@RepeatedTest` (flakiness detection). The philosophical point: JUnit 5 treats *test structure as API* — display names, tags, and timeouts are first-class, not comments.
+**The everyday set:** `@Test` (the test itself), `@Disabled` (temporarily off, with a reason — the reason is *required* discipline so nobody forgets why), `@DisplayName` (report/IDE readability), `@Tag` (the grouping mechanism — run "fast" tests in CI, exclude "slow" ones), `@Timeout` (the hang-guard — a test that blocks forever fails instead of hanging the build), `@RepeatedTest` (flakiness detection).
+
+The philosophical point: JUnit 5 treats *test structure as API* — display names, tags, and timeouts are first-class, not comments.
 
 ## Assertions: The Verification Language
 
@@ -205,7 +209,11 @@ class StackTest {
 
 ## Recap
 
-JUnit 5's architecture is Platform (the runner) + Jupiter (the new API) + Vintage (JUnit 4 compat) — which explains both how tests run and why the ecosystem (Surefire, Gradle, IDEs) all speak one language. The lifecycle — per-test instances, `@BeforeAll` once, `@BeforeEach`/`@AfterEach` per test — is the isolation contract; the annotations (`@Test`, `@Disabled`, `@DisplayName`, `@Tag`, `@Timeout`, `@Nested`) structure and describe tests; and assertions (`assertEquals`, `assertThrows`, lazy messages, delta-based doubles) are the verification vocabulary. Master these and you have the *foundation* — the next lessons build parameterized tests and extensions on top.
+JUnit 5's architecture is Platform (the runner) + Jupiter (the new API) + Vintage (JUnit 4 compat) — which explains both how tests run and why the ecosystem (Surefire, Gradle, IDEs) all speak one language.
+
+The lifecycle — per-test instances, `@BeforeAll` once, `@BeforeEach`/`@AfterEach` per test — is the isolation contract; the annotations (`@Test`, `@Disabled`, `@DisplayName`, `@Tag`, `@Timeout`, `@Nested`) structure and describe tests; and assertions (`assertEquals`, `assertThrows`, lazy messages, delta-based doubles) are the verification vocabulary.
+
+Master these and you have the *foundation* — the next lessons build parameterized tests and extensions on top.
 
 ## References
 

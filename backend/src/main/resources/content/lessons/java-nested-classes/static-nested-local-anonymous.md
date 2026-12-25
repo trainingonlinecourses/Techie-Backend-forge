@@ -9,6 +9,11 @@ docs:
 ---
 # Static Nested, Local, and Anonymous Classes — All Three Explained
 
+
+## In plain words
+
+Static nested classes for helpers without outer references, local classes for method-specific logic, and anonymous classes for one-time implementations — when to use each.
+
 ## The Concept, From Zero
 
 Java has 4 types of nested classes. We covered inner classes (non-static). Now let's look at the other three:

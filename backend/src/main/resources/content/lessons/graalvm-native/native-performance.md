@@ -11,6 +11,11 @@ docs:
 
 # GraalVM Native Image — Java Without the JVM
 
+
+## In plain words
+
+Ahead-of-time compilation, build-time reflection, native executables, and how organizations deploy Spring Boot apps as instant-startup containers. Beginner-friendly with line-by-line code.
+
 ## What is GraalVM Native Image? (From Zero)
 
 Traditional Java runs on the JVM — you compile `.java` to `.class` to `.jar`, then the JVM interprets/JIT-compiles it at runtime. This gives you portability and great performance, but the JVM needs time to start up and uses significant memory.

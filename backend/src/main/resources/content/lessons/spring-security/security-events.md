@@ -11,6 +11,11 @@ docs:
 
 # Security Events & Audit — Watching Authentication and Authorization
 
+
+## In plain words
+
+AuthenticationEventPublisher, the security event classes, and the audit-log patterns that answer "who did what and when did login fail".
+
 ## The concept: security happens in events
 
 Spring Security publishes **events** for every authentication and authorization outcome. You don't poll or wrap filters to observe them — you **listen** (the same `ApplicationEventPublisher` pattern as Spring events, with security-specific event classes):

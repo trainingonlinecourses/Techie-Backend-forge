@@ -12,6 +12,11 @@ docs:
 
 # Configuration Best Practices — Designing for Operability
 
+
+## In plain words
+
+Every config decision you make shapes how your app behaves in production — and whether your ops team (or future you) can operate it. Bad config des...
+
 ## The Concept: Configuration Is a Product, Not an Afterthought
 
 Every config decision you make shapes how your app behaves in production — and whether your ops team (or future you) can operate it. Bad config design looks like:

@@ -11,6 +11,11 @@ docs:
 
 # Runtime Polymorphism and Dynamic Dispatch
 
+
+## In plain words
+
+How Java resolves method calls at runtime, covariant return types, the method table, and why understanding dispatch is critical for designing extensible frameworks.
+
 ## The concept
 
 **Polymorphism** (from Greek: "many forms") means the same method call behaves differently depending on the actual type of the object at runtime. When you write `animal.makeSound()`, Java does not execute the `makeSound()` defined in `Animal` — it executes the one defined in the *actual class* of `animal` at that moment, whether it's a `Dog`, `Cat`, or `Duck`.

@@ -79,7 +79,9 @@ public interface ProductRepository extends MongoRepository<Product, String> {
     List<Product> findByInStockTrueOrderByPriceAsc();
 }
 
-**Walking through it:** `@Document` declares the collection; `@Id` declares the primary key (Spring fills a generated ObjectId if null). The repository interface inherits `save`, `findById`, `findAll`, `deleteById`, `count` — and every `findBy...` method name compiles into a query. The method-name grammar: property paths (`findByPriceLessThan` → `{price: {$lt: ...}}`), boolean suffixes (`True`/`False`), array operators (`Containing` → `$in`), and ordering suffixes (`OrderByPriceAsc`). Get the property name or type slightly wrong and the app fails at *startup* with a clear parse error — Spring validates these eagerly, which is a feature.
+**Walking through it:** `@Document` declares the collection; `@Id` declares the primary key (Spring fills a generated ObjectId if null). The repository interface inherits `save`, `findById`, `findAll`, `deleteById`, `count` — and every `findBy...` method name compiles into a query. The method-name grammar: property paths (`findByPriceLessThan` → `{price: {$lt: ...
+
+}}`), boolean suffixes (`True`/`False`), array operators (`Containing` → `$in`), and ordering suffixes (`OrderByPriceAsc`). Get the property name or type slightly wrong and the app fails at *startup* with a clear parse error — Spring validates these eagerly, which is a feature.
 
 ## Query Methods: The Vocabulary
 
@@ -177,7 +179,9 @@ Spring maps `@Transactional` onto MongoDB's session-based transactions. Still, t
 
 ## Recap
 
-Spring Data MongoDB gives JPA-style development on documents: `@Document` classes, `MongoRepository` interfaces with derived query methods (`findByPriceLessThan`, `findByTagsContaining`), `@Query`/`@Aggregation` for complex pipelines, and `MongoTemplate` for imperative atomic operations. The mapping annotations (`@Id`, `@Field`, `@Indexed`, `@Version`) bring the schema discipline the database doesn't enforce, and `@Transactional` bridges multi-document transactions. The skill transfer from JPA is nearly free — the differences (nested property paths, array operators, atomic `$inc` updates, optimistic locking) come from the document model itself. Choose repositories for standard CRUD, `MongoTemplate` for dynamic or atomic operations, and keep modeling around single-document atomicity.
+Spring Data MongoDB gives JPA-style development on documents: `@Document` classes, `MongoRepository` interfaces with derived query methods (`findByPriceLessThan`, `findByTagsContaining`), `@Query`/`@Aggregation` for complex pipelines, and `MongoTemplate` for imperative atomic operations. The mapping annotations (`@Id`, `@Field`, `@Indexed`, `@Version`) bring the schema discipline the database doesn't enforce, and `@Transactional` bridges multi-document transactions.
+
+The skill transfer from JPA is nearly free — the differences (nested property paths, array operators, atomic `$inc` updates, optimistic locking) come from the document model itself. Choose repositories for standard CRUD, `MongoTemplate` for dynamic or atomic operations, and keep modeling around single-document atomicity.
 
 ## References
 

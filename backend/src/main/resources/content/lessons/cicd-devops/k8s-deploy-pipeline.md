@@ -14,6 +14,11 @@ docs:
 
 # Deploying Spring Boot to Kubernetes
 
+
+## In plain words
+
+The Docker image is your unit; Kubernetes is the orchestrator that runs it, scales it, restarts it, and routes traffic to it. This lesson walks a c...
+
 ```java
 The Docker image is your unit; Kubernetes is the orchestrator that runs it, scales it, restarts it, and routes traffic to it. This lesson walks a complete Spring Boot deployment: Deployment, Service, Ingress, probes, limits, and a zero-downtime rollout.
 ```

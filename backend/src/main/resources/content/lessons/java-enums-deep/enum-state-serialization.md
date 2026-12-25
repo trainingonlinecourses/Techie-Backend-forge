@@ -9,6 +9,11 @@ docs:
 ---
 # Enum State Machines & Serialization — Real Patterns
 
+
+## In plain words
+
+Building finite state machines, serializing enums safely with custom readResolve, and using EnumMap for compact multi-state transition tables.
+
 ## The Concept, From Zero
 
 Finite state machines (FSMs) are everywhere in software: order processing (created → paid → shipped → delivered), TCP connections (SYN → ESTABLISHED → FIN), workflow engines, game AI. Enums are the **perfect tool** for building FSMs because:
@@ -24,48 +29,11 @@ Finite state machines (FSMs) are everywhere in software: order processing (creat
 
 ### Step 1: Define States with Transitions
 
-public enum PaymentState {
-    INITIATED {
-        public PaymentState onEvent(PaymentEvent event) {
-            switch (event) {
-                case PAYMENT_RECEIVED: return PROCESSING;
-                case TIMEOUT: return EXPIRED;
-                case CANCELLED: return CANCELLED;
-                default: throw new IllegalStateException("Invalid event " + event + " in " + this);
-            }
-        }
-    },
-    PROCESSING {
-        public PaymentState onEvent(PaymentEvent event) {
-            switch (event) {
-                case GATEWAY_CONFIRMED: return COMPLETED;
-                case GATEWAY_REJECTED: return FAILED;
-                case RETRY: return PROCESSING;
-                default: throw new IllegalStateException("Invalid event " + event + " in " + this);
-            }
-        }
-    },
-    COMPLETED {
-        public PaymentState onEvent(PaymentEvent event) {
-            switch (event) {
-                case REFUND_REQUESTED: return REFUNDED;
-                default: throw new IllegalStateException("Invalid event " + event + " in " + this);
-            }
-        }
-    },
-    FAILED {
-        public PaymentState onEvent(PaymentEvent event) {
-            switch (event) {
-                case RETRY: return INITIATED;
-                default: throw new IllegalStateException("Invalid event " + event + " in " + this);
-            }
-        }
-    },
-    EXPIRED, CANCELLED, REFUNDED {
-        public PaymentState onEvent(PaymentEvent event) {
-            throw new IllegalStateException("Terminal state " + this + " cannot transition");
-        }
-    };
+```java
+public enum PaymentState {     INITIATED {         public PaymentState onEvent(PaymentEvent event) {             switch (event) {                 case PAYMENT_RECEIVED: return PROCESSING;                 case TIMEOUT: return EXPIRED;                 case CANCELLED: return CANCELLED;                 default: throw new IllegalStateException("Invalid event " + event + " in " + this);             }         }     }, PROCESSING {         public PaymentState onEvent(PaymentEvent event) {             switch (event) {                 case GATEWAY_CONFIRMED: return COMPLETED;                 case GATEWAY_REJECTED: return FAILED;                 case RETRY: return PROCESSING;                 default: throw new IllegalStateException("Invalid event " + event + " in " + this);             }         }     }, COMPLETED {         public PaymentState onEvent(PaymentEvent event) {             switch (event) {                 case REFUND_REQUESTED: return REFUNDED;                 default: throw new IllegalStateException("Invalid event " + event + " in " + this);             }         }     },
+```
+
+FAILED {         public PaymentState onEvent(PaymentEvent event) {             switch (event) {                 case RETRY: return INITIATED;                 default: throw new IllegalStateException("Invalid event " + event + " in " + this);             }         }     }, EXPIRED, CANCELLED, REFUNDED {         public PaymentState onEvent(PaymentEvent event) {             throw new IllegalStateException("Terminal state " + this + " cannot transition");         }     };
     
     public abstract PaymentState onEvent(PaymentEvent event);
 }
@@ -266,6 +234,7 @@ public enum ConfigMode {
 
 ### Scenario 1: Workflow Engine
 
+```java
 public enum TicketState {
     OPEN {
         public TicketState transition(TicketAction action) {
@@ -284,7 +253,6 @@ public enum TicketState {
     RESOLVED {
         public TicketState transition(TicketAction action) {
             return action == TicketAction.REOPEN ? OPEN
-```
                  : action == TicketAction.CLOSE ? CLOSED
                  : this;
         }
@@ -293,6 +261,7 @@ public enum TicketState {
     
     public abstract TicketState transition(TicketAction action);
 }
+```
 
 ### Scenario 2: Game AI States
 
@@ -323,6 +292,7 @@ public enum AIState {
             return this;
         }
     };
+```
     
     public abstract AIState update(GameWorld world);
 }

@@ -12,6 +12,11 @@ docs:
 
 # HTTP Caching — Serving Old Responses When They're Still True
 
+
+## In plain words
+
+Most HTTP responses don't change every second. The curriculum, a course's metadata, a logo — fetching them from the server on every page view waste...
+
 ## The Concept: The Web Is a Cache, If You Let It Be
 
 Most HTTP responses don't change every second. The curriculum, a course's metadata, a logo — fetching them from the server on every page view wastes bandwidth, latency, and server capacity. **HTTP caching** lets clients (and intermediate proxies/CDNs) **reuse a response** when it's still valid — the server *declares* the caching rules via headers, and the infrastructure obeys.

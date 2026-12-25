@@ -12,6 +12,11 @@ docs:
 
 # Indexing for Performance
 
+
+## In plain words
+
+An index is a sorted copy of a column (or columns) that lets the database find rows without scanning the whole table. This lesson covers what index...
+
 An index is a sorted copy of a column (or columns) that lets the database find rows without scanning the whole table. This lesson covers what indexes actually do, the four index designs that matter, and how `EXPLAIN ANALYZE` tells you whether your index is working.
 
 ## Why Indexes Work

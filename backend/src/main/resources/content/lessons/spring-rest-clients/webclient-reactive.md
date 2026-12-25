@@ -14,7 +14,9 @@ docs:
 
 ## The Concept: Don't Block the Thread, Describe the Future
 
-A blocking HTTP call (RestClient) occupies a thread for the whole round trip: the thread sits idle waiting for the server. With thousands of concurrent calls, you need thousands of threads. **Reactive** clients flip the model: instead of *blocking and waiting*, you **describe what you want** and get a *future-like* object (`Mono` = 0 or 1 result, `Flux` = 0..n results). The actual work happens on shared, non-blocking event-loop threads, and your continuation runs **when the response arrives** — no thread is ever idle-waiting.
+A blocking HTTP call (RestClient) occupies a thread for the whole round trip: the thread sits idle waiting for the server. With thousands of concurrent calls, you need thousands of threads. **Reactive** clients flip the model: instead of *blocking and waiting*, you **describe what you want** and get a *future-like* object (`Mono` = 0 or 1 result, `Flux` = 0..
+
+n results). The actual work happens on shared, non-blocking event-loop threads, and your continuation runs **when the response arrives** — no thread is ever idle-waiting.
 
 ```java
 // Blocking (RestClient): thread waits
@@ -132,7 +134,9 @@ public class ReactiveCourseClient {
 | Debugging | Straightforward stack traces | Operator chains, harder to trace |
 | Right stack | Spring MVC (servlet) | Spring WebFlux (reactive) |
 
-**The honest guidance:** if your app is Spring MVC, use `RestClient` — it's simpler and perfectly fine; Tomcat's thread pool handles reasonable concurrency. Reach for `WebClient` when you're on WebFlux (you *must* — blocking an event-loop thread is forbidden), or when you need true backpressure / streaming / very high concurrency. Do **not** add a reactive client to a blocking app "for performance" — you inherit the complexity without the architecture.
+**The honest guidance:** if your app is Spring MVC, use `RestClient` — it's simpler and perfectly fine; Tomcat's thread pool handles reasonable concurrency. Reach for `WebClient` when you're on WebFlux (you *must* — blocking an event-loop thread is forbidden), or when you need true backpressure / streaming / very high concurrency.
+
+Do **not** add a reactive client to a blocking app "for performance" — you inherit the complexity without the architecture.
 
 ## The Blocking Escape Hatch
 

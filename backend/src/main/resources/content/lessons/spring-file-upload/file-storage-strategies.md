@@ -9,6 +9,11 @@ docs:
 ---
 # File Storage Strategies — Local, S3, and Cloud
 
+
+## In plain words
+
+Comparing local disk, S3-compatible, and database storage, implementing a storage abstraction, and choosing the right strategy for your app.
+
 ## The Concept, From Zero
 
 Where you store uploaded files depends on your deployment. Local disk is simplest, but cloud storage (S3, GCS, Azure Blob) is needed for production apps with multiple instances.

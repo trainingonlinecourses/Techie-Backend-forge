@@ -16,9 +16,13 @@ docs:
 
 ## The Concept: Joins Are Set Operations
 
-Beginners learn `INNER JOIN` and `LEFT JOIN` and stop. But joins are a family of set operations, and the advanced members solve problems the basic ones can't — or can't do efficiently. **`SELF JOIN`** compares a table to itself (employees and their managers). **`ANTI JOIN`** finds rows that have *no* match (customers with no orders). **`LATERAL`** joins run a subquery *per row* of the outer table — the closest SQL comes to a correlated computation with full power. This lesson is the vocabulary of that family.
+Beginners learn `INNER JOIN` and `LEFT JOIN` and stop. But joins are a family of set operations, and the advanced members solve problems the basic ones can't — or can't do efficiently. **`SELF JOIN`** compares a table to itself (employees and their managers).
 
-**The mental model:** every join is a question about *which pairs of rows relate*. INNER = "pairs that exist". LEFT/RIGHT = "all of one side, plus pairs where they exist". FULL OUTER = "all of both, paired where possible". CROSS = "every possible pair". ANTI = "rows with no pair". SELF = "pairs within one table". Once you name the set you want, the join keyword writes itself.
+**`ANTI JOIN`** finds rows that have *no* match (customers with no orders). **`LATERAL`** joins run a subquery *per row* of the outer table — the closest SQL comes to a correlated computation with full power. This lesson is the vocabulary of that family.
+
+**The mental model:** every join is a question about *which pairs of rows relate*. INNER = "pairs that exist". LEFT/RIGHT = "all of one side, plus pairs where they exist". FULL OUTER = "all of both, paired where possible".
+
+CROSS = "every possible pair". ANTI = "rows with no pair". SELF = "pairs within one table". Once you name the set you want, the join keyword writes itself.
 
 ## Self-Join: The Table Meets Itself
 
@@ -31,7 +35,9 @@ LEFT JOIN employees m ON e.manager_id = m.id   -- LEFT: managers with no boss
 ORDER BY manager, employee;
 ```
 
-**Walking through it:** the same table appears twice — `e` (the employee's view) and `m` (the manager's view). The join condition `e.manager_id = m.id` pairs each employee with the row that is their manager. `LEFT JOIN` (not INNER) keeps employees whose `manager_id` is NULL (the CEO) — with `m.name` NULL. The alias requirement is the self-join's only "trick": without `AS e` and `AS m`, the columns are ambiguous. The same pattern handles "friend pairs", "related products", "parent/child categories" — any data where rows reference each other.
+**Walking through it:** the same table appears twice — `e` (the employee's view) and `m` (the manager's view). The join condition `e.manager_id = m.id` pairs each employee with the row that is their manager. `LEFT JOIN` (not INNER) keeps employees whose `manager_id` is NULL (the CEO) — with `m.
+
+name` NULL. The alias requirement is the self-join's only "trick": without `AS e` and `AS m`, the columns are ambiguous. The same pattern handles "friend pairs", "related products", "parent/child categories" — any data where rows reference each other.
 
 ## Anti-Join: Finding the Orphans
 
@@ -52,7 +58,11 @@ LEFT JOIN orders o ON o.customer_id = c.id
 WHERE o.id IS NULL;
 ```
 
-**Which to use:** `NOT EXISTS` is the modern recommendation — it reads as intent ("no order exists for this customer"), short-circuits on the first match, and plays best with the optimizer. The `LEFT JOIN ... WHERE o.id IS NULL` spelling is the old classic and still appears in legacy code — understand it (a customer with no orders produces a row with all-NULL order columns, and the NULL test selects exactly those), but prefer `NOT EXISTS` in new code. The anti-join answers a whole family: "students with no grades", "accounts with no activity", "inventory items never sold".
+**Which to use:** `NOT EXISTS` is the modern recommendation — it reads as intent ("no order exists for this customer"), short-circuits on the first match, and plays best with the optimizer.
+
+The `LEFT JOIN ... WHERE o.id IS NULL` spelling is the old classic and still appears in legacy code — understand it (a customer with no orders produces a row with all-NULL order columns, and the NULL test selects exactly those), but prefer `NOT EXISTS` in new code.
+
+The anti-join answers a whole family: "students with no grades", "accounts with no activity", "inventory items never sold".
 
 ## CROSS JOIN and the Lateral Join
 
@@ -79,7 +89,11 @@ CROSS JOIN LATERAL (
 ORDER BY c.name;
 ```
 
-**Walking through it:** the `LATERAL` subquery sees `c.id` from the outer row (a correlated subquery) — and because it runs *per customer*, its `LIMIT 3` means "top 3 per customer", not "top 3 overall". This is the query pattern for "top N per group" that predates (and complements) window functions, and `LATERAL` generalizes: per-row computations, per-row function calls that return sets, and per-row aggregation with ordering. It's the escape hatch when a join alone can't express "for each row, do something different."
+**Walking through it:** the `LATERAL` subquery sees `c.id` from the outer row (a correlated subquery) — and because it runs *per customer*, its `LIMIT 3` means "top 3 per customer", not "top 3 overall".
+
+This is the query pattern for "top N per group" that predates (and complements) window functions, and `LATERAL` generalizes: per-row computations, per-row function calls that return sets, and per-row aggregation with ordering.
+
+It's the escape hatch when a join alone can't express "for each row, do something different.
 
 ## The Join Strategies: What the Optimizer Actually Does
 
@@ -100,7 +114,9 @@ Behind the scenes, the planner picks an execution strategy per join — and know
 
 ## Recap
 
-Joins are a family of set operations: `SELF JOIN` (aliases, for manager/employee and friends), `ANTI JOIN` (`NOT EXISTS` — the modern spelling for "no match"), `CROSS JOIN` (all pairs), and `LATERAL` (a per-row subquery — the "top N per group" and per-row computation tool). The optimizer picks nested-loop, hash, or merge strategies, chosen by indexes and size — visible in `EXPLAIN ANALYZE`. The discipline: join on keys, choose LEFT vs INNER by "must every row appear?", avoid fan-out, and never filter the preserved side in WHERE. Name the set you want, and the join writes itself.
+Joins are a family of set operations: `SELF JOIN` (aliases, for manager/employee and friends), `ANTI JOIN` (`NOT EXISTS` — the modern spelling for "no match"), `CROSS JOIN` (all pairs), and `LATERAL` (a per-row subquery — the "top N per group" and per-row computation tool). The optimizer picks nested-loop, hash, or merge strategies, chosen by indexes and size — visible in `EXPLAIN ANALYZE`.
+
+The discipline: join on keys, choose LEFT vs INNER by "must every row appear?", avoid fan-out, and never filter the preserved side in WHERE. Name the set you want, and the join writes itself.
 
 ## References
 

@@ -10,6 +10,11 @@ docs:
 ---
 # Full-Stack with Thymeleaf — Server-Side Rendering in Spring Boot
 
+
+## In plain words
+
+Building a complete web application with Thymeleaf templates, form handling, Spring Data JPA, and Spring Security — when you want HTML served from Java, not a separate frontend.
+
 ## The Concept, From Zero
 
 While React/Angular/Vue handle rendering in the browser, **Thymeleaf** renders HTML on the server. The browser receives fully-formed HTML pages. This is called **Server-Side Rendering (SSR)**.

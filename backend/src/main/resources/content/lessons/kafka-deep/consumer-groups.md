@@ -18,7 +18,9 @@ docs:
 
 A single consumer reading a topic processes events one at a time. A **consumer group** is Kafka's mechanism for parallelizing that work: the group's members *divide the topic's partitions among themselves*, each member processing its share independently. The group is also Kafka's mechanism for *fault tolerance*: when a member dies, its partitions are reassigned to survivors automatically.
 
-**The mental model:** a pizza delivery office with one phone line (one consumer) can take orders one at a time. Add more lines (more consumers in the group), and each line handles its share of the orders — but only one line per *neighborhood* (partition), because two lines taking orders from the same neighborhood would both try to deliver the same pizzas. The group coordinator (the office manager) decides who gets which neighborhood, and when a line worker quits, reassigns their neighborhoods to the rest.
+**The mental model:** a pizza delivery office with one phone line (one consumer) can take orders one at a time. Add more lines (more consumers in the group), and each line handles its share of the orders — but only one line per *neighborhood* (partition), because two lines taking orders from the same neighborhood would both try to deliver the same pizzas.
+
+The group coordinator (the office manager) decides who gets which neighborhood, and when a line worker quits, reassigns their neighborhoods to the rest.
 
 **The contract to internalize:** within a partition, events are ordered and processed **by exactly one consumer at a time**. The group guarantees no two members process the same partition simultaneously — that's what makes per-partition ordering meaningful at the group level.
 
@@ -88,7 +90,9 @@ A **rebalance** happens when: a member joins, a member leaves (graceful `close()
 2. A new assignment is computed (join + sync with the coordinator).
 3. The new assignment is handed out (`onPartitionsAssigned` fires).
 
-**The costs:** while rebalancing, *no processing happens* — the group is paused. And unless you handle it, in-flight work on a revoked partition may be *duplicated*: you were processing partition 3's events, the rebalance revokes partition 3, another consumer picks it up from the last committed offset — and your uncommitted work gets redone. The classic mitigation: **commit offsets before the revocation** (in `onPartitionsRevoked`, flush and commit), so the new owner starts from where you actually finished. **Cooperative rebalancing** (KIP-429, default in modern Kafka) shrinks the pause by reassigning only the partitions that must move, instead of everything.
+**The costs:** while rebalancing, *no processing happens* — the group is paused. And unless you handle it, in-flight work on a revoked partition may be *duplicated*: you were processing partition 3's events, the rebalance revokes partition 3, another consumer picks it up from the last committed offset — and your uncommitted work gets redone.
+
+The classic mitigation: **commit offsets before the revocation** (in `onPartitionsRevoked`, flush and commit), so the new owner starts from where you actually finished. **Cooperative rebalancing** (KIP-429, default in modern Kafka) shrinks the pause by reassigning only the partitions that must move, instead of everything.
 
 ## Monitoring Lag: The Number That Tells the Truth
 
@@ -118,7 +122,19 @@ kafka-consumer-groups.sh --bootstrap-server localhost:9092 \
 
 ## Recap
 
-Consumer groups are Kafka's parallel-processing and fault-tolerance mechanism: members split the topic's partitions (exactly one consumer per partition at a time), the coordinator manages membership and assignments, and the poll loop doubles as the heartbeat. Rebalancing — triggered by joins, leaves, crashes, or slow processing — pauses the group and reassigns partitions, so you must commit on revoke and tolerate reprocessing. The three timers (heartbeat, session timeout, max.poll.interval) define "alive" and "keeping up," and **lag** is the metric that reveals the truth about your pipeline's health. Design groups per logical consumer, size for partition count, and treat rebalances as normal events — because in a healthy Kafka deployment, they are.
+Consumer groups are Kafka's parallel-processing and fault-tolerance mechanism: members split the topic's partitions (exactly one consumer per partition at a time), the coordinator manages membership and assignments, and the poll loop doubles as the heartbeat. Rebalancing — triggered by joins, leaves, crashes, or slow processing — pauses the group and reassigns partitions, so you must commit on revoke and tolerate reprocessing.
+
+The three timers (heartbeat, session timeout, max.poll.interval) define "alive" and "keeping up," and **lag** is the metric that reveals the truth about your pipeline's health. Design groups per logical consumer, size for partition count, and treat rebalances as normal events — because in a healthy Kafka deployment, they are.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Consumer Groups — Partition Assignment and Rebalancing");
+    }
+}
+```
 
 ## References
 

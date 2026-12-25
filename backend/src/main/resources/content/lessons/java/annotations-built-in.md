@@ -11,6 +11,11 @@ docs:
 
 # Java Built-In Annotations — @Override, @Deprecated, @SuppressWarnings, @SafeVarargs, @FunctionalInterface
 
+
+## In plain words
+
+Every built-in annotation explained with line-by-line code, why @Override catches bugs at compile time, when @Deprecated matters, and how @FunctionalInterface prevents accidental lambda-breaking.
+
 ## The concept — what are annotations?
 
 Annotations are **metadata** — they add information to code that the compiler, JVM, or frameworks read. They don't execute code themselves. Think of them like sticky notes on your code: "Hey compiler, check this" or "Hey framework, do something special here."

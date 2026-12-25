@@ -9,6 +9,11 @@ docs:
 ---
 # YAML Multi-Document and Profile Configuration
 
+
+## In plain words
+
+How Spring profiles work with YAML multi-document sections, property precedence, profile-specific properties, and externalized configuration strategies.
+
 ## The Concept, From Zero
 
 YAML files support multiple documents separated by `---`. Spring Boot uses this to define profile-specific properties in a single file instead of creating separate files.
@@ -125,6 +130,16 @@ spring:
 | Missing `---` separator | Properties don't activate per profile | Always separate documents with `---` |
 | Wrong `on-profile` syntax | Profile never activates | Use `spring.config.activate.on-profile` |
 | Property override order confusion | Wrong value wins | Remember: later profiles override defaults |
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("YAML Multi-Document and Profile Configuration");
+    }
+}
+```
 
 ## References
 

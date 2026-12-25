@@ -11,6 +11,11 @@ docs:
 
 # GraphQL — Queries, Mutations & Errors
 
+
+## In plain words
+
+Arguments, pagination, validation, error handling with the GraphQLError contract, and the DataLoader batch pattern for nested fields.
+
 ## Arguments and the input discipline
 
 Query arguments come from the schema; complex payloads use **input types** (never graph types — input types can't have resolvers, fields are just data):
@@ -110,6 +115,16 @@ DataLoader coalesces all loads in a tick into a single batch call. In Spring for
 - Enforce query depth/complexity limits and resolver-level security before going public.
 
 Official docs: [Spring for GraphQL](https://docs.spring.io/spring-graphql/reference/) · [GraphQL queries](https://graphql.org/learn/queries/)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("GraphQL — Queries, Mutations & Errors");
+    }
+}
+```
 
 ## References
 

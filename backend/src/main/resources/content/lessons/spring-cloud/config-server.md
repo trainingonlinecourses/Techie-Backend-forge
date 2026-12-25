@@ -12,6 +12,11 @@ docs:
 
 # Centralized Configuration with Spring Cloud Config
 
+
+## In plain words
+
+A config server, config clients, profiles per environment, refresh at runtime, and encrypted secrets.
+
 ## The problem
 
 Without a config server, every service carries its own `application.yml` — and when a database URL or feature flag changes, you deploy 30 services. **Spring Cloud Config** centralizes config in one server; every service fetches its slice at startup (and on demand).
@@ -132,7 +137,9 @@ Config server can encrypt values (symmetric key via `encrypt.key`) but the moder
 | Cloud secret managers (AWS Secrets Manager, GCP) | Cloud-native teams |
 | Environment variables | Per-deployment secrets, no central store |
 
-> **Why it matters (organizational view)** — Centralized config is how a platform team answers "which DB is prod pointing at?" in one place. The rules: config lives in Git with PR review; secrets never in config files (vault/env); every environment = one profile file; and services boot with local defaults when the config server is unreachable (`optional:` import) so a config outage doesn't kill every service.
+> **Why it matters (organizational view)** — Centralized config is how a platform team answers "which DB is prod pointing at?
+
+> " in one place. The rules: config lives in Git with PR review; secrets never in config files (vault/env); every environment = one profile file; and services boot with local defaults when the config server is unreachable (`optional:` import) so a config outage doesn't kill every service.
 
 ## Key takeaways
 

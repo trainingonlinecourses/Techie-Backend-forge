@@ -16,7 +16,9 @@ docs:
 
 ## The Concept: Measuring Growth, Not Seconds
 
-"How fast is this program?" is the wrong question — the honest answer depends on the machine, the language, the data. The useful question is: **how does the work grow as the input grows?** Double the input — does the time double? Quadruple? Stay flat? That growth rate — not wall-clock seconds — is what **Big-O notation** describes, and it's the single most important tool for predicting whether code will survive production scale.
+"How fast is this program?" is the wrong question — the honest answer depends on the machine, the language, the data. The useful question is: **how does the work grow as the input grows?** Double the input — does the time double?
+
+Quadruple? Stay flat? That growth rate — not wall-clock seconds — is what **Big-O notation** describes, and it's the single most important tool for predicting whether code will survive production scale.
 
 **The mental model:** imagine sorting a deck of cards. With 52 cards, any reasonable method is instant. With 52,000 cards, one method might take a minute and another might take 26 hours. The difference between "a minute" and "26 hours" is not the machine — it's the *growth rate* of the algorithms. Big-O names those growth rates so you can compare algorithms *independent of hardware*.
 
@@ -112,7 +114,9 @@ Big-O deliberately throws away precision to capture the *shape*:
 
 ## Space Complexity: The Forgotten Half
 
-Big-O applies to memory too: how does *extra* memory grow with input? An in-place sort needs O(1) extra space; a merge sort's auxiliary arrays need O(n); recursion depth can be O(n) (a recursive binary search is O(log n) stack space). Production incidents often come from space, not time — a "fast" algorithm that allocates O(n²) memory dies on big inputs. Ask both questions about every algorithm: time? space?
+Big-O applies to memory too: how does *extra* memory grow with input? An in-place sort needs O(1) extra space; a merge sort's auxiliary arrays need O(n); recursion depth can be O(n) (a recursive binary search is O(log n) stack space).
+
+Production incidents often come from space, not time — a "fast" algorithm that allocates O(n²) memory dies on big inputs. Ask both questions about every algorithm: time? space?
 
 ## What Big-O Does NOT Tell You
 
@@ -122,11 +126,15 @@ Big-O applies to memory too: how does *extra* memory grow with input? An in-plac
 
 ## The Habit That Pays Off
 
-Before you write an algorithm, *predict* its complexity; after you write it, *verify* against a doubling test: run it on n and 2n inputs and check whether the time roughly doubles (O(n)), quadruples (O(n²)), or stays flat (O(1)/O(log n)). This simple experiment catches complexity mistakes that benchmarks alone hide. And when a reviewer asks "what's the complexity of this?", the answer should be immediate — because the complexity *is* the specification of how the code behaves at scale.
+Before you write an algorithm, *predict* its complexity; after you write it, *verify* against a doubling test: run it on n and 2n inputs and check whether the time roughly doubles (O(n)), quadruples (O(n²)), or stays flat (O(1)/O(log n)).
+
+This simple experiment catches complexity mistakes that benchmarks alone hide. And when a reviewer asks "what's the complexity of this?", the answer should be immediate — because the complexity *is* the specification of how the code behaves at scale.
 
 ## Recap
 
-Big-O describes how work grows with input, stripped of machine and constant factors: O(1) flat, O(log n) halving, O(n) linear, O(n log n) sorting, O(n²) nested loops, O(2ⁿ) and beyond explosive. To derive it: count operations, keep the dominant term, drop constants, multiply nested blocks. Apply it to space as well as time. And remember its limits — it's about growth and worst cases, not real seconds or small inputs. Mastered, it turns "will this scale?" from a guess into a calculation you can do on the back of an envelope.
+Big-O describes how work grows with input, stripped of machine and constant factors: O(1) flat, O(log n) halving, O(n) linear, O(n log n) sorting, O(n²) nested loops, O(2ⁿ) and beyond explosive. To derive it: count operations, keep the dominant term, drop constants, multiply nested blocks. Apply it to space as well as time.
+
+And remember its limits — it's about growth and worst cases, not real seconds or small inputs. Mastered, it turns "will this scale?" from a guess into a calculation you can do on the back of an envelope.
 
 ## References
 

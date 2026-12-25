@@ -9,6 +9,11 @@ docs:
 ---
 # Lombok Annotations — Eliminate Boilerplate
 
+
+## In plain words
+
+@Data, @Getter/@Setter, @Builder, @Value, @Slf4j, @ToString, @EqualsAndHashCode, and how Lombok generates code at compile time.
+
 ## The Concept, From Zero
 
 ```java

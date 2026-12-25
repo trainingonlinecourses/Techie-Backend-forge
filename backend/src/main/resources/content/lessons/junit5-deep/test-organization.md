@@ -16,9 +16,13 @@ docs:
 
 ## The Concept: Tests Are a Portfolio, Not a Pile
 
-A test suite isn't "a bunch of tests" — it's a *portfolio with a strategy*. The **testing pyramid** is the strategy the industry converged on: **many fast unit tests** at the base, **fewer integration tests** in the middle, **a handful of end-to-end tests** at the top. Each layer trades speed for confidence, and the shape — wide at the bottom, narrow at the top — reflects what each layer is *for*.
+A test suite isn't "a bunch of tests" — it's a *portfolio with a strategy*. The **testing pyramid** is the strategy the industry converged on: **many fast unit tests** at the base, **fewer integration tests** in the middle, **a handful of end-to-end tests** at the top.
 
-**The mental model:** unit tests are the factory's component checks — fast, isolated, each verifying one part. Integration tests are the assembly-line test — parts connected, one real boundary (database, HTTP) exercised. End-to-end tests are the test drive — the whole car on the road, slow and expensive, done rarely. The ratio exists because speed determines how often tests run: the fast layer runs on every keystroke (well, every commit), the slow layer runs only on release candidates. If the pyramid is inverted (mostly E2E), CI takes hours and nobody runs the tests — the suite dies.
+Each layer trades speed for confidence, and the shape — wide at the bottom, narrow at the top — reflects what each layer is *for*.
+
+**The mental model:** unit tests are the factory's component checks — fast, isolated, each verifying one part. Integration tests are the assembly-line test — parts connected, one real boundary (database, HTTP) exercised. End-to-end tests are the test drive — the whole car on the road, slow and expensive, done rarely.
+
+The ratio exists because speed determines how often tests run: the fast layer runs on every keystroke (well, every commit), the slow layer runs only on release candidates. If the pyramid is inverted (mostly E2E), CI takes hours and nobody runs the tests — the suite dies.
 
 ## The Layers
 
@@ -148,7 +152,11 @@ class PaymentApiIntegrationTest {
 
 ## Recap
 
-Test organization is strategy, not housekeeping: the **testing pyramid** — many fast unit tests, fewer integration tests, a handful of E2E tests — encodes the speed/confidence trade-off that keeps suites alive. Naming tests as behavior sentences and structuring them as given-when-then makes the suite executable documentation. Files follow the one-class-per-test convention; Spring Boot's **test slices** (`@WebMvcTest`, `@DataJpaTest`, `@SpringBootTest`) make each layer's tests as fast as the layer allows. The habits — mock only what the layer needs, use real infrastructure at boundaries, keep the base fast — are what separate a suite that protects a codebase from a pile of tests that nobody runs.
+Test organization is strategy, not housekeeping: the **testing pyramid** — many fast unit tests, fewer integration tests, a handful of E2E tests — encodes the speed/confidence trade-off that keeps suites alive. Naming tests as behavior sentences and structuring them as given-when-then makes the suite executable documentation.
+
+Files follow the one-class-per-test convention; Spring Boot's **test slices** (`@WebMvcTest`, `@DataJpaTest`, `@SpringBootTest`) make each layer's tests as fast as the layer allows.
+
+The habits — mock only what the layer needs, use real infrastructure at boundaries, keep the base fast — are what separate a suite that protects a codebase from a pile of tests that nobody runs.
 
 ## References
 

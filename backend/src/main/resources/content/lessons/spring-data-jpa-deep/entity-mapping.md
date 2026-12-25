@@ -12,6 +12,11 @@ docs:
 
 # Entity Mapping in Depth
 
+
+## In plain words
+
+JPA mapping is where the object model meets the relational model — and where subtle mistakes (lazy loading, cascade surprises, identity problems) b...
+
 JPA mapping is where the object model meets the relational model — and where subtle mistakes (lazy loading, cascade surprises, identity problems) become production bugs. This lesson covers the mapping decisions that actually matter: identifiers, associations, cascade/ownership, and embedding.
 
 ## Identifiers

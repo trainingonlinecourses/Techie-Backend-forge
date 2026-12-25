@@ -88,7 +88,9 @@ public class ImmutablePoint {
 
 - Defines `ImmutablePoint` with methods `getX()`, `getY()`.
 
-**The pattern:** immutable classes (final fields, no setters) need `@JsonCreator` on the constructor, with `@JsonProperty` naming each parameter (Jackson matches constructor params to JSON keys by name — without the annotation, the param *names* are used, which needs the `-parameters` compiler flag; the annotations make it explicit and robust). The same annotation works on a `static` factory method (`@JsonCreator public static Point of(@JsonProperty("x") int x, ...)`).
+**The pattern:** immutable classes (final fields, no setters) need `@JsonCreator` on the constructor, with `@JsonProperty` naming each parameter (Jackson matches constructor params to JSON keys by name — without the annotation, the param *names* are used, which needs the `-parameters` compiler flag; the annotations make it explicit and robust).
+
+The same annotation works on a `static` factory method (`@JsonCreator public static Point of(@JsonProperty("x") int x, ...)`).
 
 ## Deserialization-Only and Serialization-Only Control
 
@@ -156,7 +158,9 @@ public enum OrderStatus {
 
 ## Recap
 
-Jackson annotations are the per-type instruction manual: `@JsonProperty` (renaming — the snake_case and wire-contract tool), `@JsonIgnore`/`@JsonIgnoreProperties` (the security-critical "never serialize this" and the recursion fix), `@JsonAlias` (input-only aliases for forward compatibility), `@JsonFormat` (per-field date/enum formats), `@JsonInclude` (lean output by omitting nulls), `@JsonCreator` (building immutable classes), `Access.READ_ONLY`/`WRITE_ONLY` (direction control — passwords in, never out), and `@JsonValue`/`@JsonCreator` for enums. The discipline: prefer DTOs over raw entities, use `@JsonIgnore` for anything sensitive, and keep the annotations as the explicit contract between your Java types and the JSON your API promises.
+Jackson annotations are the per-type instruction manual: `@JsonProperty` (renaming — the snake_case and wire-contract tool), `@JsonIgnore`/`@JsonIgnoreProperties` (the security-critical "never serialize this" and the recursion fix), `@JsonAlias` (input-only aliases for forward compatibility), `@JsonFormat` (per-field date/enum formats), `@JsonInclude` (lean output by omitting nulls), `@JsonCreator` (building immutable classes), `Access.
+
+READ_ONLY`/`WRITE_ONLY` (direction control — passwords in, never out), and `@JsonValue`/`@JsonCreator` for enums. The discipline: prefer DTOs over raw entities, use `@JsonIgnore` for anything sensitive, and keep the annotations as the explicit contract between your Java types and the JSON your API promises.
 
 ## References
 

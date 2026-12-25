@@ -11,6 +11,11 @@ docs:
 
 # Dependency Injection in Depth
 
+
+## In plain words
+
+Constructor injection, @Autowired, @Qualifier, @Primary, circular dependencies and why the container picks what it picks.
+
 ## Why DI at all?
 
 DI makes a class's dependencies **explicit** (constructor signature), **swappable** (interface implementations), and **testable** (mock the dependency). Without it, classes hard-code their collaborators and unit tests are impossible.

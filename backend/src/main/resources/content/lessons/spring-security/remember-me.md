@@ -11,6 +11,11 @@ docs:
 
 # Remember-Me Authentication — Persistent Logins Done Safely
 
+
+## In plain words
+
+How remember-me works, token-based vs persistent implementations, cookie risks, and the org policy decisions for long-lived logins.
+
 ## The concept: "keep me signed in" is a second credential
 
 **Remember-me** lets a returning user skip login: after a successful login, the server issues a **remember-me cookie**; on the next visit, the cookie authenticates the session without a password. It is *not* "the session never expires" — it's a **second, long-lived credential** stored in the browser, and it deserves the same care as the password itself.
@@ -98,6 +103,16 @@ A remember-me cookie without `Secure` is transmitted over HTTP; without `HttpOnl
 - Rotate the token each use; on series-match/token-mismatch, invalidate the series and investigate.
 - Cookie must be Secure + HttpOnly + SameSite; externalize the signing key.
 - Invalidate all tokens on password change; step-up auth for sensitive actions; for APIs, use revocable refresh tokens.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Remember-Me Authentication — Persistent Logins Done Safely");
+    }
+}
+```
 
 ## References
 

@@ -12,6 +12,11 @@ docs:
 
 # Capstone — Tests, CI & Deployment
 
+
+## In plain words
+
+Unit tests for money math, integration tests for transfers, security tests, Docker and the CI pipeline.
+
 Open `projects/payments-api/src/test/java/` — every test below is in the project and passing.
 
 ## 1. Unit tests: the money math
@@ -187,6 +192,16 @@ Every PR runs: compile → unit tests → integration tests → dependency scan.
 - CI = `mvn verify` + dependency scan on every PR.
 
 **Official docs:** [Testing](https://docs.spring.io/spring-boot/reference/testing/index.html) · [Deployment](https://docs.spring.io/spring-boot/reference/deployment/index.html)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Capstone — Tests, CI & Deployment");
+    }
+}
+```
 
 ## References
 

@@ -11,6 +11,11 @@ docs:
 
 # Synchronized and Monitors — Java's Built-in Locking
 
+
+## In plain words
+
+The monitor lock, synchronized blocks vs methods, lock contention, reentrant locking, the wait/notify protocol, and why organizations prefer ReentrantLock for production systems.
+
 ## The concept
 
 `synchronized` is Java's built-in mechanism for mutual exclusion. It uses a **monitor** — an implicit lock that every object has. When a thread enters a `synchronized` block, it acquires the monitor on the specified object. No other thread can acquire the same monitor until the first thread exits the block.
@@ -91,6 +96,12 @@ public class Counter {
     }
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Defines `Counter` with methods `increment()`.
+- Uses synchronization with `synchronized`.
 
 **The fix:** reduce lock scope or use a lock-free alternative.
 ```java

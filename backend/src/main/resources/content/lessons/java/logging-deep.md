@@ -11,6 +11,11 @@ docs:
 
 # Java Logging Deep — SLF4J, Logback and Structured Logging
 
+
+## In plain words
+
+The logging facade pattern, SLF4J and Logback setup, log levels in production, MDC for request context, structured JSON logs, and the logging patterns that make debugging production issues possible.
+
 ## The concept
 
 Logging is the process of recording what your application does at runtime. It is the single most important debugging tool for production systems. A well-placed log line can save hours of investigation when something breaks at 3 AM.

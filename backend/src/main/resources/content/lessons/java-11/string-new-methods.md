@@ -9,6 +9,11 @@ docs:
 ---
 # String New Methods — Everyday String Operations Made Easy
 
+
+## In plain words
+
+strip(), isBlank(), lines(), repeat(), and how they replace verbose pre-Java 11 patterns.
+
 ## The Concept, From Zero
 
 Java 11 added several frequently-needed String methods. Before Java 11, developers wrote verbose one-liners for common operations that other languages handled natively.

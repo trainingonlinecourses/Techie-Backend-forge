@@ -12,6 +12,11 @@ docs:
 
 # Scaling WebSockets — Beyond One Instance
 
+
+## In plain words
+
+The chat handler from the first lesson keeps sessions in a ConcurrentHashMap — in one JVM's memory. That's fine for a single instance. But the mome...
+
 ## The Concept: The In-Memory Session Trap
 
 The chat handler from the first lesson keeps sessions in a `ConcurrentHashMap` — in *one JVM's memory*. That's fine for a single instance. But the moment you scale to **two instances** behind a load balancer:

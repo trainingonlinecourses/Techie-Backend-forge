@@ -11,6 +11,11 @@ docs:
 
 # Java Records — Immutable Data Carriers
 
+
+## In plain words
+
+Replace verbose POJOs with one-line records, compact constructors for validation, generic records, and using records for DTOs and domain events.
+
 ## What Are Records?
 
 Before Java 16, if you wanted a simple class that just holds data, you had to write a LOT of boilerplate:

@@ -11,6 +11,11 @@ capstone: false
 ---
 # Java 23 — Markdown Documentation Comments (JEP 467)
 
+
+## In plain words
+
+Java 23 lets you write javadoc comments in Markdown with /// instead of HTML tags. Your API documentation becomes as easy to write as a README — and renders beautifully.
+
 ## The idea in one sentence
 
 For 25+ years, documentation comments meant memorizing HTML: `<p>`, `@param`, `<code>`. **Java 23 (JEP 467)** adds a second syntax — `///` comments written in **Markdown** — so documenting code feels like writing a README.

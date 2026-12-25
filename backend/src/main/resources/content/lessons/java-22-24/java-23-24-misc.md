@@ -11,6 +11,11 @@ capstone: false
 ---
 # Java 23–24 — The Rest of the Train (Primitive Patterns, Module Imports, Compact Files)
 
+
+## In plain words
+
+A quick tour of the remaining Java 23 and 24 highlights: primitive type patterns (5th preview), import Java.base.*, and compact source files that let beginners write real programs without the ceremony.
+
 ## The idea in one sentence
 
 Not every feature needs a full lesson. Java 23 and 24 shipped a batch of quality-of-life changes that make Java easier to *start* with and nicer to *write* — here are the three you'll meet first.

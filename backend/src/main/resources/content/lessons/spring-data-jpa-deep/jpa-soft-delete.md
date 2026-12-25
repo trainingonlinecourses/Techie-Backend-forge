@@ -10,6 +10,11 @@ docs:
 
 # Soft Delete — @SQLDelete, Filters and Deleted-At Columns
 
+
+## In plain words
+
+Why teams soft-delete, the @SQLDelete/@SQLRestriction pattern, the deleted_at column conventions, and the query/complexity trade-offs.
+
 ## The concept: delete = mark, don't remove
 
 **Soft delete** means a `DELETE` doesn't remove the row — it sets `deleted_at` (and optionally `deleted_by`), and queries exclude deleted rows. Why teams choose it:

@@ -12,6 +12,11 @@ docs:
 
 # HTTP Headers — The Metadata of Every Request and Response
 
+
+## In plain words
+
+Every HTTP message has a body (the content) and headers — the metadata that tells both sides how to interpret it: what format the body is in, who's...
+
 ## The Concept: The Envelope, Not the Letter
 
 Every HTTP message has a body (the content) and **headers** — the *metadata* that tells both sides how to interpret it: what format the body is in, who's sending it, how long it can be cached, what's allowed next.

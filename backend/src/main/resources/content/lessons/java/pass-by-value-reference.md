@@ -11,6 +11,11 @@ docs:
 
 # Java Pass-by-Value vs Pass-by-Reference
 
+
+## In plain words
+
+Why Java is always pass-by-value, the difference between copying primitives vs object references, and the common trap of trying to reassign parameters.
+
 ## The Big Question
 
 One of the most confusing concepts in Java is: **"Does Java pass objects by reference?"**

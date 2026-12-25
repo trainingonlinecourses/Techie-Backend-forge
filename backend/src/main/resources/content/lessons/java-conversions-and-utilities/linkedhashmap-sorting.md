@@ -10,11 +10,18 @@ docs:
 ---
 # LinkedHashMap Sorting by Keys and Values — Predictable Order You Can Reorder
 
+
+## In plain words
+
+LinkedHashMap remembers insertion order, but real applications need to sort by key or by value. Learn how to produce a sorted view without losing the original map, how to use a custom Comparator, and why a LinkedHashMap is often better than a plain HashMap when order matters.
+
 ## The Concept, From Zero
 
 A `HashMap` gives you O(1) lookups, but it makes **no promise about iteration order**. The order you insert entries is not the order you get them back. In fact, the order can change over time as the map resizes. If you iterate a `HashMap` and rely on the order, your code is broken — it just happens to work sometimes.
 
-A `LinkedHashMap` is a `HashMap` with a linked list running through its entries. It gives you O(1) lookups **and** predictable iteration order. By default, it is **insertion-order** — you get entries back in the order you put them in. This is useful for caches (least-recently-used with `accessOrder = true`), for JSON serialization where key order matters, and for any UI that displays a map as a list.
+A `LinkedHashMap` is a `HashMap` with a linked list running through its entries. It gives you O(1) lookups **and** predictable iteration order. By default, it is **insertion-order** — you get entries back in the order you put them in.
+
+This is useful for caches (least-recently-used with `accessOrder = true`), for JSON serialization where key order matters, and for any UI that displays a map as a list.
 
 But often you need the map sorted, not just insertion-ordered. You want entries sorted by key ("Alice", "Bob", "Charlie") or by value (the highest scores first). A `LinkedHashMap` can hold a sorted copy — you build it from the original map's entries sorted with a `Comparator`.
 
@@ -140,7 +147,9 @@ Line by line:
 
 ### Real-World Scenarios
 
-**Scenario 1: JSON serialization with stable key order.** You serialize a `Map` to JSON and the keys appear in random order because you used a `HashMap`. The next time you serialize, the order is different — your diff shows "changed" even though the data is the same. Fix: use a `LinkedHashMap` to preserve a stable, predictable order. This matters for API responses where clients depend on field order, and for test assertions where you compare JSON strings.
+**Scenario 1: JSON serialization with stable key order.** You serialize a `Map` to JSON and the keys appear in random order because you used a `HashMap`. The next time you serialize, the order is different — your diff shows "changed" even though the data is the same.
+
+Fix: use a `LinkedHashMap` to preserve a stable, predictable order. This matters for API responses where clients depend on field order, and for test assertions where you compare JSON strings.
 
 **Scenario 2: Leaderboard sorted by score.** You have a map of user → score. You need to display the top 10 users by score. `HashMap` gives no order; `TreeMap` sorts by key (name), not score. You stream the entries, sort by value descending, and collect into a `LinkedHashMap` or just take the first 10 from the stream. This is the leaderboard pattern.
 
@@ -160,11 +169,19 @@ Line by line:
 
 ## For the Practice Lab
 
-In the lab, you will start with an insertion-ordered `LinkedHashMap` of city → population. You will print it in insertion order, then build and print three sorted copies: by city name (key), by population ascending, and by population descending with alphabetical tie-breaker. Then you will build a small LRU cache using `accessOrder = true` and `removeEldestEntry`, insert 5 entries, access them in a pattern, and watch the order change. Finally, you will convert a `HashMap` (random order) to a `LinkedHashMap` in sorted order and verify that the original `HashMap` still has random order — confirming that sorting produces a new view, not a mutation.
+In the lab, you will start with an insertion-ordered `LinkedHashMap` of city → population. You will print it in insertion order, then build and print three sorted copies: by city name (key), by population ascending, and by population descending with alphabetical tie-breaker.
+
+Then you will build a small LRU cache using `accessOrder = true` and `removeEldestEntry`, insert 5 entries, access them in a pattern, and watch the order change.
+
+Finally, you will convert a `HashMap` (random order) to a `LinkedHashMap` in sorted order and verify that the original `HashMap` still has random order — confirming that sorting produces a new view, not a mutation.
 
 ## Summary
 
-`LinkedHashMap` is a `HashMap` with predictable iteration order — insertion-order by default, access-order when you request it. It gives O(1) lookups and a stable order, which makes it the right choice for JSON serialization, configuration display, and LRU caches. When you need to sort by key or value, build a new `LinkedHashMap` from the original entries sorted with a `Comparator` — the original map keeps its order, and the sorted copy is a separate view. `TreeMap` sorts by key only and is O(log n); it cannot sort by value, so a sorted stream into a `LinkedHashMap` is the standard pattern for value-sorted maps. Always add a tie-breaker when values can be equal, and never assume any `Map` is thread-safe without synchronization.
+`LinkedHashMap` is a `HashMap` with predictable iteration order — insertion-order by default, access-order when you request it. It gives O(1) lookups and a stable order, which makes it the right choice for JSON serialization, configuration display, and LRU caches.
+
+When you need to sort by key or value, build a new `LinkedHashMap` from the original entries sorted with a `Comparator` — the original map keeps its order, and the sorted copy is a separate view.
+
+`TreeMap` sorts by key only and is O(log n); it cannot sort by value, so a sorted stream into a `LinkedHashMap` is the standard pattern for value-sorted maps. Always add a tie-breaker when values can be equal, and never assume any `Map` is thread-safe without synchronization.
 
 ## References
 

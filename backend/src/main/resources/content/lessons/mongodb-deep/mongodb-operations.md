@@ -11,6 +11,11 @@ docs:
 
 # MongoDB Operations — CRUD, Aggregation, and Indexing
 
+
+## In plain words
+
+Spring Data MongoDB operations — insert, find, update, aggregate pipelines, indexing strategies, and how organizations use MongoDB for document-oriented data. Beginner-friendly with line-by-line code.
+
 ## What is MongoDB? (From Zero)
 
 MongoDB is a **document database** — instead of rows and columns (like SQL), it stores JSON-like documents. Each document can have different fields, nested objects, and arrays. This makes it perfect for data that doesn't fit neatly into tables.

@@ -10,6 +10,11 @@ docs:
 
 # Reactive WebSocket — Real-Time Communication with WebFlux
 
+
+## In plain words
+
+WebSocket endpoints in Spring WebFlux — handler functions, broadcast patterns, room-based messaging, heartbeat, and the patterns for scalable real-time applications. Beginner-friendly with line-by-line code.
+
 ## What is WebSocket? (From Zero)
 
 HTTP is **request-response**: the client asks, the server answers, connection closes. **WebSocket** keeps the connection open — both the client and server can send messages at any time. This makes it perfect for real-time features: chat, live notifications, stock tickers, collaborative editing, live dashboards.

@@ -12,6 +12,11 @@ docs:
 
 # Transactions and Isolation in Postgres
 
+
+## In plain words
+
+Postgres implements transactions with MVCC (MultiVersion Concurrency Control): readers never block writers, writers never block readers. This lesso...
+
 Postgres implements transactions with **MVCC** (Multi-Version Concurrency Control): readers never block writers, writers never block readers. This lesson covers how MVCC works, what each isolation level actually guarantees, and the locking primitives — with the exact behaviors your Spring `@Transactional` code will hit.
 
 ## MVCC: How Postgres Does It

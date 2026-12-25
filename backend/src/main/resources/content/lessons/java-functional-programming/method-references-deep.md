@@ -12,6 +12,11 @@ docs:
 
 # Method References — Lambdas That Just Call Something
 
+
+## In plain words
+
+Many lambdas are nothing but a forwarding call:
+
 ## The Concept: When the Lambda Is Just "Call That Method"
 
 Many lambdas are nothing but a forwarding call:

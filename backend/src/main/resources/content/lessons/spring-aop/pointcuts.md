@@ -12,6 +12,11 @@ docs:
 
 # Pointcut Expressions: Matching Join Points
 
+
+## In plain words
+
+Pointcuts are the "where" of AOP — they define which join points an aspect should intercept. Spring AOP provides a rich set of pointcut designators...
+
 Pointcuts are the "where" of AOP — they define which join points an aspect should intercept. Spring AOP provides a rich set of **pointcut designators** (PCDs) that let you express precise matching rules. Understanding pointcuts is essential for writing effective aspects.
 
 ## The Anatomy of a Pointcut Expression

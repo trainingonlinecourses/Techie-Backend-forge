@@ -9,6 +9,11 @@ docs:
 ---
 # The Object Class — Every Class's Hidden Parent
 
+
+## In plain words
+
+toString, equals, hashCode, getClass, clone and finalize — what each method does, how every Java object inherits them, and why organizations override three of them in almost every entity.
+
 ## The Concept, From Zero
 
 Here is a fact that surprises most beginners: **every single class you ever write in Java automatically extends `java.lang.Object`** — even when you don't write `extends` at all.

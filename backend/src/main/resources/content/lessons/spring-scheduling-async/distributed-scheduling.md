@@ -12,6 +12,11 @@ docs:
 
 # Distributed Scheduling & Leader Election
 
+
+## In plain words
+
+Every scheduled task in this module so far assumes a single instance. The moment you run two replicas (or a blue/green deploy overlaps), every @Sch...
+
 Every scheduled task in this module so far assumes a **single instance**. The moment you run two replicas (or a blue/green deploy overlaps), every `@Scheduled` method fires on **every node**. A nightly report runs twice, a payment reconciliation runs twice, a cache purge runs twice. Distributed scheduling solves this by ensuring only one node runs each job at a time.
 
 ## The Problem

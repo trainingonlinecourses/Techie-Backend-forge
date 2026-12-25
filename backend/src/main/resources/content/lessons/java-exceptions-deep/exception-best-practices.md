@@ -14,6 +14,11 @@ docs:
 
 # Exception Handling Best Practices — Patterns That Scale
 
+
+## In plain words
+
+Beginners treat exceptions as something to "wrap around" code when it crashes. Senior engineers treat exception handling as a contract with the cal...
+
 ## The Concept: Exception Handling Is a Design Activity
 
 Beginners treat exceptions as something to "wrap around" code when it crashes. Senior engineers treat exception handling as a *contract with the caller* — part of the API's design, decided before the code is written. The difference shows up in production: one codebase has clear error responses, actionable logs, and recoverable failures; the other has swallowed exceptions, empty catches, and three-day debugging sessions.
@@ -229,7 +234,9 @@ The controller above catches `OrderCreationFailedException` and returns 503 (ser
 
 ## Recap
 
-Professional exception handling is design: fail fast at boundaries, catch at the layer that can respond, preserve root causes through every wrap, never swallow without logging, catch specific types, keep exceptions out of normal control flow, and log the exception object itself. Applied consistently, these rules turn exception handling from boilerplate into the system's diagnostic backbone — and they're the exact patterns Spring Boot's `@RestControllerAdvice` machinery is built to support. Write your `throws` clauses like API documentation, and your catch blocks like business rules.
+Professional exception handling is design: fail fast at boundaries, catch at the layer that can respond, preserve root causes through every wrap, never swallow without logging, catch specific types, keep exceptions out of normal control flow, and log the exception object itself.
+
+Applied consistently, these rules turn exception handling from boilerplate into the system's diagnostic backbone — and they're the exact patterns Spring Boot's `@RestControllerAdvice` machinery is built to support. Write your `throws` clauses like API documentation, and your catch blocks like business rules.
 
 ## References
 

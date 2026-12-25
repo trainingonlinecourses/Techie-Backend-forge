@@ -10,6 +10,11 @@ docs:
 
 # Advisors — Memory, Logging, RAG & Safety
 
+
+## In plain words
+
+Cross-cutting concerns for every prompt: chat memory, logging, retrieval augmentation and moderation.
+
 ## What advisors are
 
 **Advisors** wrap the prompt/response cycle with cross-cutting concerns — think *AOP for AI*. Instead of hand-coding "add history, log the call, moderate the output" into every prompt, you attach advisors to a `ChatClient`.

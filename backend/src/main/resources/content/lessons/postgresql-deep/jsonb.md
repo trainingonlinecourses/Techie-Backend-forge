@@ -12,6 +12,11 @@ docs:
 
 # JSONB: Documents in Postgres
 
+
+## In plain words
+
+Postgres's jsonb type gives you documentdatabase capabilities inside a relational database: store arbitrary JSON, query into it, index it. The resu...
+
 Postgres's `jsonb` type gives you document-database capabilities inside a relational database: store arbitrary JSON, query into it, index it. The result is a **hybrid model** — strict relational tables where you need integrity, JSONB documents where the schema is flexible. This is how modern Postgres replaced the "MongoDB or Postgres?" question with "both."
 
 ## json vs jsonb

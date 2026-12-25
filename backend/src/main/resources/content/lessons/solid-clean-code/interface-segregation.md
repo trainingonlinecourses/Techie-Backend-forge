@@ -12,13 +12,20 @@ docs:
 
 # ISP — Interface Segregation Principle
 
+
+## In plain words
+
+The Interface Segregation Principle (the I in SOLID):
+
 ## The Concept: Don't Force Clients to Depend on What They Don't Use
 
 The **Interface Segregation Principle** (the *I* in SOLID):
 
 > No client should be forced to depend on methods it does not use.
 
-Imagine a universal remote that also has a built-in vacuum cleaner and a coffee maker. You buy it for the TV, but the remote's interface drags along vacuum and coffee controls — buttons you never press, features that can break, a manual you must read. A better design: separate remotes — a TV remote, a vacuum remote, a coffee remote — each with exactly the controls its users need.
+Imagine a universal remote that also has a built-in vacuum cleaner and a coffee maker. You buy it for the TV, but the remote's interface drags along vacuum and coffee controls — buttons you never press, features that can break, a manual you must read.
+
+A better design: separate remotes — a TV remote, a vacuum remote, a coffee remote — each with exactly the controls its users need.
 
 In Java, this is about **fat interfaces**: an interface with many methods where each *implementer* ends up writing `throw new UnsupportedOperationException()` or empty bodies for the methods it doesn't care about, and each *client* depends on methods it never calls. The fix: **segregate** — split the fat interface into small, role-specific interfaces.
 

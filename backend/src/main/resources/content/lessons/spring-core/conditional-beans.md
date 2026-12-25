@@ -12,6 +12,11 @@ docs:
 
 # Conditional Beans — @Conditional, @Profile and Feature Flags
 
+
+## In plain words
+
+@Profile vs @Conditional, Spring Boot's @ConditionalOn* family, custom conditions, and the environment-driven bean selection patterns orgs use.
+
 ## The concept: beans that appear only when conditions hold
 
 By default every `@Bean`/`@Component` in a context is created. **Conditional beans** are registered *only if a condition evaluates true at startup*. Spring offers two layers:

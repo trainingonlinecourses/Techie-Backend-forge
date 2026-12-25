@@ -12,6 +12,11 @@ docs:
 
 # Consumer Concurrency & Best Practices
 
+
+## In plain words
+
+A listener that processes one message at a time wastes the broker and your database. A listener with the wrong concurrency settings floods memory o...
+
 A listener that processes one message at a time wastes the broker and your database. A listener with the wrong concurrency settings floods memory or reorders business events. This lesson is the tuning guide: prefetch, concurrency, ordering, and the failure modes in between.
 
 ## The Throughput Trio
@@ -185,6 +190,16 @@ Alert on:
 | Observability | Error handler counters + queue-depth alerts |
 
 Consumer tuning is a balance: threads for parallelism, prefetch for memory and backpressure, partitioning for ordering, and idempotency so the rest can fail safely. Measure, tune, and re-measure — the broker will tell you the truth.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Consumer Concurrency & Best Practices");
+    }
+}
+```
 
 ## References
 

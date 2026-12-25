@@ -129,7 +129,9 @@ locals {
 }
 ```
 
-**The ones you'll actually use daily:** `join`/`split` (strings), `file` (read scripts/config into resources — the standard way to pass a bootstrap script to an EC2 instance or a `kubeconfig` to a provider), `lookup` (safe map access with a default), `merge` (compose tag maps), `element`/`slice` (list access), and `length`/`keys`/`values`. The full function list is large but each is a small, documented utility — the skill is recognizing "this repetition is a `for_each`" and "this value is a `lookup`".
+**The ones you'll actually use daily:** `join`/`split` (strings), `file` (read scripts/config into resources — the standard way to pass a bootstrap script to an EC2 instance or a `kubeconfig` to a provider), `lookup` (safe map access with a default), `merge` (compose tag maps), `element`/`slice` (list access), and `length`/`keys`/`values`.
+
+The full function list is large but each is a small, documented utility — the skill is recognizing "this repetition is a `for_each`" and "this value is a `lookup`".
 
 ## for Expressions and Splat
 
@@ -161,7 +163,9 @@ HCL's power comes with a warning that every Terraform team learns: **abstraction
 
 ## Recap
 
-HCL is a real expression language: interpolation and operators compose values; `locals` compute once and reuse (the anti-repetition tool); `count` (positional) and `for_each` (keyed — preferred) generate many resources; functions (`join`, `file`, `lookup`, `merge`, `sha256`) form the standard library; and `for` expressions plus splat syntax (`[*]`) transform collections compactly. The craft is using the power to remove duplication while keeping plans readable — variables and locals for tunables, `for_each` for keyed repetition, and modules (next) as the boundary where complexity lives.
+HCL is a real expression language: interpolation and operators compose values; `locals` compute once and reuse (the anti-repetition tool); `count` (positional) and `for_each` (keyed — preferred) generate many resources; functions (`join`, `file`, `lookup`, `merge`, `sha256`) form the standard library; and `for` expressions plus splat syntax (`[*]`) transform collections compactly.
+
+The craft is using the power to remove duplication while keeping plans readable — variables and locals for tunables, `for_each` for keyed repetition, and modules (next) as the boundary where complexity lives.
 
 ## References
 

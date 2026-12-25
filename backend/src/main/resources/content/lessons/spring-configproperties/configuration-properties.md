@@ -9,6 +9,11 @@ docs:
 ---
 # @ConfigurationProperties — Type-Safe Configuration
 
+
+## In plain words
+
+What @ConfigurationProperties is, binding rules, nested properties, validation, defaults, and how organizations manage configuration safely.
+
 ## The Concept, From Zero
 
 Instead of scattering `@Value` annotations everywhere, `@ConfigurationProperties` binds an entire YAML/properties tree to a type-safe Java object:

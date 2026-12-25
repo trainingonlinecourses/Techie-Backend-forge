@@ -12,6 +12,11 @@ docs:
 
 # Externalized Configuration — One App, Many Environments
 
+
+## In plain words
+
+A deployed application is a generic machine: the same jar runs in dev, staging, and production. What differs is configuration — database URLs, API ...
+
 ## The Concept: The Same Jar, Configured Externally
 
 A deployed application is a *generic machine*: the same jar runs in dev, staging, and production. What differs is **configuration** — database URLs, API keys, feature flags, ports. Hardcoding these into the jar is a deployment anti-pattern:

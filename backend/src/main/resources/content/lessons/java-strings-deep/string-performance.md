@@ -12,6 +12,11 @@ docs:
 
 # String Performance — Pitfalls and Patterns
 
+
+## In plain words
+
+Strings look like a simple value type, but under the hood every one is a heap object with an array of characters. A program that builds and copies ...
+
 ## The Concept: Strings Are Cheap to Use, Expensive to Abuse
 
 Strings look like a simple value type, but under the hood every one is a heap object with an array of characters. A program that builds and copies strings carelessly can spend more time allocating, copying, and garbage-collecting than doing actual work. This lesson is about the **specific patterns** where string code goes from fast to slow — and what to do instead.
@@ -25,7 +30,9 @@ The four classic trouble spots:
 
 ## How Modern Java Stores Strings (Compact Strings)
 
-Since Java 9 (JEP 254), a `String` stores characters as **bytes** in either Latin-1 (1 byte per char) or UTF-16 (2 bytes per char), choosing whichever fits. If every character in the string fits in one byte (typical for English text), the string uses **half the memory** of the old design. This is automatic — you just benefit. It also means the internal array is `byte[]`, not `char[]` (a fact that matters only if you're doing reflection-based tricks, which you shouldn't).
+Since Java 9 (JEP 254), a `String` stores characters as **bytes** in either Latin-1 (1 byte per char) or UTF-16 (2 bytes per char), choosing whichever fits. If every character in the string fits in one byte (typical for English text), the string uses **half the memory** of the old design.
+
+This is automatic — you just benefit. It also means the internal array is `byte[]`, not `char[]` (a fact that matters only if you're doing reflection-based tricks, which you shouldn't).
 
 ## The Code Walkthrough
 
@@ -97,7 +104,9 @@ public class StringPerfDemo {
 
 ### Walking Through Each Part
 
-**Pattern 1 — precompile the regex.** `String.split`, `replaceAll`, `matches` all take a *regex string*. Each call compiles it into an internal pattern object — that compilation is expensive (it builds an automaton). The fix: `Pattern.compile(regex)` once, store it in a static field, and call `pattern.split(...)`. For a regex used in a hot loop this is often a **10–100× speedup**. For trivial delimiters like `","`, Java has a fast path (it's not really regex), but don't rely on that for anything more complex.
+**Pattern 1 — precompile the regex.** `String.split`, `replaceAll`, `matches` all take a *regex string*. Each call compiles it into an internal pattern object — that compilation is expensive (it builds an automaton). The fix: `Pattern.compile(regex)` once, store it in a static field, and call `pattern.
+
+split(...)`. For a regex used in a hot loop this is often a **10–100× speedup**. For trivial delimiters like `","`, Java has a fast path (it's not really regex), but don't rely on that for anything more complex.
 
 **Pattern 2 — `split` is always regex.** Even `","` goes through the regex machinery (with a fast-path optimization). When you're splitting on a plain literal, you can beat it with `indexOf` + `substring` — especially when you only need the **first** field rather than all of them. `indexOf` scans once; `split` allocates an array plus a substring per field.
 
@@ -109,7 +118,9 @@ public class StringPerfDemo {
 
 **Old Java (≤ 7u6):** `substring` shared the parent's character array, just with different offsets — so `"a very long text".substring(0, 5)` kept a reference to the *entire* original array. Holding one small substring could pin megabytes of the original string in memory.
 
-**Modern Java:** `substring` copies the needed characters into a new array. This is safer (no memory pinning) but means **each substring is an O(n) copy**. If you slice a large string into many small pieces, you pay a copy per slice. When that matters, the standard remedy is to work with offsets/lengths over the original (e.g., `CharSequence` views or parsing with indexes) rather than materializing dozens of substrings.
+**Modern Java:** `substring` copies the needed characters into a new array. This is safer (no memory pinning) but means **each substring is an O(n) copy**. If you slice a large string into many small pieces, you pay a copy per slice.
+
+When that matters, the standard remedy is to work with offsets/lengths over the original (e.g., `CharSequence` views or parsing with indexes) rather than materializing dozens of substrings.
 
 ## String Deduplication in the GC (Free Win)
 

@@ -10,6 +10,11 @@ docs:
 ---
 # Project Testing & Verification — Proving Every Project Works
 
+
+## In plain words
+
+How to test, verify, and run all 25 projects — Docker setup, integration tests, API testing, load testing, and CI/CD verification scripts.
+
 ## Why Testing Matters
 
 Every project in this module is **verified to work**. Here's how:
@@ -377,6 +382,16 @@ mvn test
 
 # Check health
 curl http://localhost:8080/actuator/health
+```
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Project Testing & Verification — Proving Every Project Works");
+    }
+}
 ```
 
 ## References

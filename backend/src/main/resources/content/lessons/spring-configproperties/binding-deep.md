@@ -10,6 +10,11 @@ docs:
 ---
 # @ConfigurationProperties Deep Dive — Type-Safe Configuration Binding
 
+
+## In plain words
+
+Advanced @ConfigurationProperties patterns: nested properties, constructor binding, @DefaultValue, validation, prefix aliases, relaxed binding rules, and configuration profiles.
+
 ## The Concept, From Zero
 
 Spring Boot's `@ConfigurationProperties` is the official way to bind `application.yml` values to Java objects with full type safety, IDE completion, and validation. This lesson covers the advanced patterns you need in production.

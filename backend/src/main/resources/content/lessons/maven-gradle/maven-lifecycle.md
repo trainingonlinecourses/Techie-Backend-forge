@@ -12,6 +12,11 @@ docs:
 
 # The Maven Lifecycle and Build Phases
 
+
+## In plain words
+
+Maven isn't a build script — it's a fixed lifecycle with pluggable goals. Understanding the three lifecycles, the phase ordering, and how plugins b...
+
 Maven isn't a build script — it's a **fixed lifecycle** with pluggable goals. Understanding the three lifecycles, the phase ordering, and how plugins bind to phases is what turns "Maven is magic" into "Maven is predictable."
 
 ## The Three Lifecycles

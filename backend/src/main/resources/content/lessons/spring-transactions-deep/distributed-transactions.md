@@ -12,6 +12,11 @@ docs:
 
 # Distributed Transactions and the Outbox
 
+
+## In plain words
+
+A transaction spanning two databases, or a database plus a message broker, cannot use a single ACID transaction. This lesson covers why 2PC/XA most...
+
 A transaction spanning two databases, or a database plus a message broker, cannot use a single ACID transaction. This lesson covers why 2PC/XA mostly failed in practice, the patterns that replaced it (outbox, saga), and how to build them with Spring.
 
 ## The Problem: Two Systems, One Operation

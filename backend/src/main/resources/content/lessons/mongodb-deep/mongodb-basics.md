@@ -16,9 +16,13 @@ docs:
 
 ## The Concept: Rows Become Documents
 
-For decades, the relational model was the only game in town: tables, rows, columns, and joins enforced by rigid schemas. **MongoDB** is the most popular *document database*: instead of a table of uniform rows, you store **documents** — self-contained JSON-like objects — in **collections**. Each document can have its own shape; there are no tables to `ALTER`, no columns to declare, and related data lives *inside* the document rather than in a joined table.
+For decades, the relational model was the only game in town: tables, rows, columns, and joins enforced by rigid schemas. **MongoDB** is the most popular *document database*: instead of a table of uniform rows, you store **documents** — self-contained JSON-like objects — in **collections**.
 
-**The mental model:** a relational database is a set of spreadsheets with fixed columns — every row in "customers" must have the same fields, and related data (orders) lives in another spreadsheet linked by foreign keys. MongoDB is a filing cabinet of *folders*: each folder is a document describing one thing completely — a customer *with their orders nested inside*. You don't join; you open the folder.
+Each document can have its own shape; there are no tables to `ALTER`, no columns to declare, and related data lives *inside* the document rather than in a joined table.
+
+**The mental model:** a relational database is a set of spreadsheets with fixed columns — every row in "customers" must have the same fields, and related data (orders) lives in another spreadsheet linked by foreign keys.
+
+MongoDB is a filing cabinet of *folders*: each folder is a document describing one thing completely — a customer *with their orders nested inside*. You don't join; you open the folder.
 
 **Why does this matter?** For data that is naturally hierarchical and read as a whole (a user profile with addresses and preferences, a product with variants and reviews, a blog post with comments), the document model matches the *application's* object shape directly: the JSON you store is the object you use. No ORM mapping, no join queries, no schema migrations for adding a field.
 
@@ -127,7 +131,11 @@ public interface ProductRepository extends MongoRepository<Product, String> {
 
 ## Recap
 
-MongoDB is a document database: self-contained BSON documents in collections, with `_id` keys, rich types, nested structures, and no enforced table schema. The document model shines for hierarchical, object-shaped data read as a whole — and demands schema discipline from the application layer since the DB won't enforce it. The CRUD vocabulary (`find`, `$set`, `$push`, `$lt`) maps directly onto Spring Data MongoDB's repositories and query methods. Choose it for the datasets that are naturally documents; keep relational databases for the join-heavy, integrity-critical core. And remember the design principle that shapes everything else in this module: **the document is the unit of atomicity** — model data so that what you update together lives together.
+MongoDB is a document database: self-contained BSON documents in collections, with `_id` keys, rich types, nested structures, and no enforced table schema. The document model shines for hierarchical, object-shaped data read as a whole — and demands schema discipline from the application layer since the DB won't enforce it.
+
+The CRUD vocabulary (`find`, `$set`, `$push`, `$lt`) maps directly onto Spring Data MongoDB's repositories and query methods.
+
+Choose it for the datasets that are naturally documents; keep relational databases for the join-heavy, integrity-critical core. And remember the design principle that shapes everything else in this module: **the document is the unit of atomicity** — model data so that what you update together lives together.
 
 ## References
 

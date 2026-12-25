@@ -12,6 +12,11 @@ docs:
 
 # Race Conditions, Deadlocks and LiveLocks
 
+
+## In plain words
+
+Concurrency bugs don't crash at compile time — they corrupt data under load, hang threads at 3 AM, and vanish when you add logging. This lesson is ...
+
 Concurrency bugs don't crash at compile time — they corrupt data under load, hang threads at 3 AM, and vanish when you add logging. This lesson is the pathology: the four failure modes, how to recognize each from its symptoms, and the tools that find them.
 
 ## 1. Race Conditions
@@ -29,6 +34,12 @@ public class BookingService {
     }
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Defines `BookingService` with methods `book()`.
+- Uses conditionals.
 
 **Recognition**: works in dev, corrupts under load; wrong counts; missing bookings; "it only happens in production."
 
@@ -107,6 +118,11 @@ while (!tryLock()) {
     Thread.yield();    // both yield to each other forever
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Uses loops.
 
 **Recognition**: CPU pegged, threads RUNNABLE but no progress, jstack shows them retrying in a loop.
 

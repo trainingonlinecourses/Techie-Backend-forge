@@ -11,6 +11,11 @@ docs:
 
 # HttpMessageConverters — JSON, XML and Custom Serialization
 
+
+## In plain words
+
+The converter chain for @RequestBody/@ResponseBody, Jackson configuration in Boot, and custom converters for niche formats.
+
 ## The concept: the converter chain turns bytes into objects
 
 `@RequestBody OrderDto body` and `@ResponseBody OrderDto` — how does the byte stream become an object and back? An **`HttpMessageConverter`** bridges the wire and Java types. Spring MVC holds an ordered list; for each request it picks the converter that **can read** the `Content-Type` (and for responses, one the client's `Accept` allows) and **supports** the Java type:

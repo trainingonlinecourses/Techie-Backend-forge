@@ -11,6 +11,11 @@ docs:
 
 # Chunk-Oriented Processing — Complete Beginner's Guide
 
+
+## In plain words
+
+How Spring Batch processes data in chunks, the Reader-Processor-Writer pattern, and why chunking beats one-by-one processing.
+
 ## What is chunk processing?
 
 Instead of processing records one by one (slow) or all at once (memory explosion), Spring Batch processes data in **chunks** — groups of records processed together.
@@ -199,6 +204,16 @@ The same code, clean:
 - Spring Batch handles transactions automatically per chunk
 
 **Official docs:** [Chunk-Oriented Processing](https://docs.spring.io/spring-batch/reference/core/chunk-container.html) · [Item Readers](https://docs.spring.io/spring-batch/reference/core/itemreaders.html)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Chunk-Oriented Processing — Complete Beginner's Guide");
+    }
+}
+```
 
 ## References
 

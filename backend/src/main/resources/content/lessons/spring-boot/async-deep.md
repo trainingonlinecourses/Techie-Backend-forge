@@ -11,6 +11,11 @@ docs:
 
 # Async Methods in Spring Boot — @Async, Thread Pools and Error Handling
 
+
+## In plain words
+
+How @Async works under the hood, configuring task executors, exception handling for async methods, and the patterns that prevent thread starvation.
+
 ## The concept: fire-and-forget or compose results asynchronously
 
 `@Async` runs a method on a separate thread, freeing the caller to continue. Use it for email sending, report generation, audit logging — any work that doesn't need to block the response. Spring wraps the call in a proxy, so the async behavior only works when the method is called from *outside* the class (the self-invocation trap).

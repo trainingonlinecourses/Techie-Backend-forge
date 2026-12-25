@@ -16,9 +16,17 @@ docs:
 
 ## The Concept: The Contract Beyond the Code
 
-Serialization handles *shape*; **validation** handles *correctness*. The JSON your API accepts isn't just well-formed — it must satisfy business rules: a total can't be negative, an email must look like an email, required fields must be present. This lesson is the contract layer: **JSON Schema** (the machine-readable specification of what valid JSON looks like — the API's documentation *and* its guard) and **Bean Validation** (the Spring-side validation that enforces those rules before your service code runs).
+Serialization handles *shape*; **validation** handles *correctness*.
 
-**The mental model:** the DTO defines the *types*; validation defines the *rules*. Jackson turns bytes into objects; validation then decides whether those objects are *acceptable*. JSON Schema is the language for expressing the rules independent of Java; Bean Validation (`@NotBlank`, `@Min`, `@Email`) is the Java-native way — and for a Spring API, the two can be complementary: Bean Validation for the 90% (declarative, integrated with `@RequestBody`), JSON Schema for the contract-first 10% (published specs, schema-driven generation, cross-language agreements).
+The JSON your API accepts isn't just well-formed — it must satisfy business rules: a total can't be negative, an email must look like an email, required fields must be present.
+
+This lesson is the contract layer: **JSON Schema** (the machine-readable specification of what valid JSON looks like — the API's documentation *and* its guard) and **Bean Validation** (the Spring-side validation that enforces those rules before your service code runs).
+
+**The mental model:** the DTO defines the *types*; validation defines the *rules*.
+
+Jackson turns bytes into objects; validation then decides whether those objects are *acceptable*.
+
+JSON Schema is the language for expressing the rules independent of Java; Bean Validation (`@NotBlank`, `@Min`, `@Email`) is the Java-native way — and for a Spring API, the two can be complementary: Bean Validation for the 90% (declarative, integrated with `@RequestBody`), JSON Schema for the contract-first 10% (published specs, schema-driven generation, cross-language agreements).
 
 ## Bean Validation: The Spring-Native Layer
 
@@ -57,7 +65,9 @@ public class LessonController {
     }
 }
 
-**Walking through it:** the annotations *declare* the rules (`@NotBlank`, `@Size`, `@Min`/`@Max`, `@Email`, `@Pattern` — the core of the Bean Validation 3.0/Jakarta set). `@Valid` on the parameter triggers validation automatically when the request is deserialized. A violation → `MethodArgumentNotValidException` → Spring's default handler returns **400 with the validation messages** — the request never reaches your service. The result: the boundary rejects bad input *before business logic runs*, which is exactly where validation belongs (the "validate at the boundary" rule from secure coding).
+**Walking through it:** the annotations *declare* the rules (`@NotBlank`, `@Size`, `@Min`/`@Max`, `@Email`, `@Pattern` — the core of the Bean Validation 3.0/Jakarta set). `@Valid` on the parameter triggers validation automatically when the request is deserialized. A violation → `MethodArgumentNotValidException` → Spring's default handler returns **400 with the validation messages** — the request never reaches your service.
+
+The result: the boundary rejects bad input *before business logic runs*, which is exactly where validation belongs (the "validate at the boundary" rule from secure coding).
 
 **Handling the errors cleanly:**
 
@@ -167,7 +177,21 @@ The full JSON contract stack in a Spring Boot API:
 
 ## Recap
 
-The contract layer sits between deserialization and business logic: **Bean Validation** (`@NotBlank`, `@Min`, `@Email`, `@Pattern` + `@Valid` at the boundary) rejects invalid requests with clean 400s before services run, and **JSON Schema** expresses the same rules as a machine-readable, publishable contract — enforced pre-deserialization via networknt's validator and generatable from DTOs. The integration stack — DTOs for shape, annotations for rules, `@RestControllerAdvice` for consistent errors, OpenAPI for docs, JSON Schema for cross-language contracts — is how a production API makes its JSON contract explicit at every layer. The discipline: validate at the boundary, keep shape-rules in DTOs and business-rules in services, and make the error response as deliberate as the success one.
+The contract layer sits between deserialization and business logic: **Bean Validation** (`@NotBlank`, `@Min`, `@Email`, `@Pattern` + `@Valid` at the boundary) rejects invalid requests with clean 400s before services run, and **JSON Schema** expresses the same rules as a machine-readable, publishable contract — enforced pre-deserialization via networknt's validator and generatable from DTOs.
+
+The integration stack — DTOs for shape, annotations for rules, `@RestControllerAdvice` for consistent errors, OpenAPI for docs, JSON Schema for cross-language contracts — is how a production API makes its JSON contract explicit at every layer.
+
+The discipline: validate at the boundary, keep shape-rules in DTOs and business-rules in services, and make the error response as deliberate as the success one.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("JSON Schema, Validation, and Integration Patterns");
+    }
+}
+```
 
 ## References
 

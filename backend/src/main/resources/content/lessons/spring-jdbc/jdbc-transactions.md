@@ -12,6 +12,11 @@ docs:
 
 # Transactions With JdbcTemplate
 
+
+## In plain words
+
+JdbcTemplate doesn't manage transactions itself — Spring's transaction infrastructure does, and the template joins whatever transaction is active. ...
+
 JdbcTemplate doesn't manage transactions itself — Spring's transaction infrastructure does, and the template joins whatever transaction is active. This lesson covers declarative (`@Transactional`) and programmatic (`TransactionTemplate`) transaction control with raw JDBC, including the connection-propagation details that trip people up.
 
 ## How It Works: The Same Connection

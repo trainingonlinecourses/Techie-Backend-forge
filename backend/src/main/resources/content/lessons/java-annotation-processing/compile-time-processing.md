@@ -9,6 +9,11 @@ docs:
 ---
 # Compile-Time Annotation Processing — Code Generation with APT
 
+
+## In plain words
+
+How annotation processors work at compile time, creating custom processors with AbstractProcessor, code generation with JavaPoet, and how Lombok, MapStruct, and Dagger use this technique.
+
 ## The Concept, From Zero
 
 Annotation processors run during compilation — they read your annotations and generate new `.java` source files or `.class` bytecode. This is how Lombok generates getters/setters, how MapStruct generates mapper implementations, and how Dagger generates dependency injection code.

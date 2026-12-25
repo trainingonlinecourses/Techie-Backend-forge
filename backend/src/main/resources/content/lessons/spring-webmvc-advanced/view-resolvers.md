@@ -14,6 +14,11 @@ docs:
 
 # View Resolvers and Rendering
 
+
+## In plain words
+
+A controller returns a logical view name; a ViewResolver turns it into rendered HTML. Understanding the resolver chain, the model, and the redirect...
+
 A controller returns a logical view name; a `ViewResolver` turns it into rendered HTML. Understanding the resolver chain, the model, and the redirect/forward distinction is what makes server-rendered MVC apps behave predictably.
 
 ## The Flow

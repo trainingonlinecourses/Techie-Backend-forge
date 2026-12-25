@@ -11,6 +11,11 @@ docs:
 
 # @Configuration Classes in Depth — proxyBeanMethods and @Bean Semantics
 
+
+## In plain words
+
+How @Configuration is proxied, why bean-to-bean calls return singletons, proxyBeanMethods=false, and the @Bean lifecycle wiring teams rely on.
+
 ## The concept: @Configuration classes are proxied
 
 ```java
@@ -100,6 +105,11 @@ public ObjectMapper objectMapper() {
         .build();
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Uses `BigDecimal` for exact decimal math.
 
 ## @Configuration vs @Component — the same, but not really
 

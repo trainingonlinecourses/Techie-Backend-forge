@@ -12,6 +12,11 @@ docs:
 
 # Distributed Tracing with Micrometer Tracing
 
+
+## In plain words
+
+Trace ids across services, W3C propagation, Zipkin/OTel exporters, and debugging a request end to end.
+
 ## The problem
 
 A request now crosses gateway → order-service → inventory-service. When it fails, which hop failed? With only per-service logs you get 3 log files, 3 timestamps, 3 request ids — and no way to connect them.
@@ -136,7 +141,9 @@ Then: make a request through the gateway → open Zipkin → search the trace id
 
 A trace id is the *join key*: alert on metrics → read logs with that trace id → open the trace waterfall.
 
-> **Why it matters (organizational view)** — "Which service is slow?" is answered in 30 seconds with tracing, or in 3 hours without it. The org standard: every service ships tracing (W3C propagation, 1.0 sampling in dev / ~0.1 in prod), every log line carries the trace id, and one trace backend (Tempo or Zipkin) is part of the platform. Trace ids in error responses make support tickets actionable: *"here's trace `abc…`"*.
+> **Why it matters (organizational view)** — "Which service is slow?" is answered in 30 seconds with tracing, or in 3 hours without it. The org standard: every service ships tracing (W3C propagation, 1.0 sampling in dev / ~0.
+
+> 1 in prod), every log line carries the trace id, and one trace backend (Tempo or Zipkin) is part of the platform. Trace ids in error responses make support tickets actionable: *"here's trace `abc…`"*.
 
 ## Key takeaways
 
@@ -146,6 +153,16 @@ A trace id is the *join key*: alert on metrics → read logs with that trace id 
 - Metrics alert, logs explain, traces locate — one trace id connects them.
 
 **Official docs:** [Boot tracing](https://docs.spring.io/spring-boot/reference/actuator/tracing.html) · [Micrometer Tracing](https://micrometer.io/docs/tracing) · [OpenTelemetry](https://opentelemetry.io/docs/)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Distributed Tracing with Micrometer Tracing");
+    }
+}
+```
 
 ## References
 

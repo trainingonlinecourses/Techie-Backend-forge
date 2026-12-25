@@ -12,6 +12,11 @@ docs:
 
 # N+1 Queries and Fetch Strategies
 
+
+## In plain words
+
+The N+1 problem is the most common JPA performance killer: one query for the parent, then N queries for each child. This lesson covers how N+1 happ...
+
 The N+1 problem is the most common JPA performance killer: one query for the parent, then *N* queries for each child. This lesson covers how N+1 happens, the four fixes (fetch join, EntityGraph, batch fetching, second-level cache), and the lazy-loading traps that accompany them.
 
 ## What N+1 Looks Like

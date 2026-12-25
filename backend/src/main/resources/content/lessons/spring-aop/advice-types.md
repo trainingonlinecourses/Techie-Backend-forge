@@ -12,6 +12,11 @@ docs:
 
 # Advice Types: Before, After, Around, and More
 
+
+## In plain words
+
+Advice is the action taken by an aspect at a particular join point. Spring AOP provides five advice types, each with specific semantics and use cas...
+
 Advice is the action taken by an aspect at a particular join point. Spring AOP provides five advice types, each with specific semantics and use cases. Understanding when to use each type is crucial for writing effective aspects.
 
 ## The Five Advice Types

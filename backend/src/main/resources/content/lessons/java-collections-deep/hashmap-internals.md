@@ -12,6 +12,11 @@ docs:
 
 # HashMap Internals
 
+
+## In plain words
+
+HashMap is the mostused data structure in Java — and the least understood. Interviewers love it, but more importantly: knowing how hashing, collisi...
+
 `HashMap` is the most-used data structure in Java — and the least understood. Interviewers love it, but more importantly: knowing how hashing, collisions, and resizing actually work tells you why a HashMap with 10 million entries slows down, and why a HashMap keyed by a mutable object silently breaks.
 
 ## The Big Picture
@@ -196,6 +201,16 @@ A healthy map uses 40–60% of buckets at load factor 0.75. Below ~30% after hea
 
 ```java
 HashMap is O(1) *when you respect its contract*: immutable keys, proper sizing, and no concurrent mutation. Respect the contract and it's the fastest general-purpose structure in the JDK; break it and you get silent nulls, corrupted data, or a CPU on fire.
+```
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("HashMap Internals");
+    }
+}
 ```
 
 ## References

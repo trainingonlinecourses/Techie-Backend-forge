@@ -13,6 +13,11 @@ docs:
 
 # Spring Boot Full-Stack — Building Complete Web Applications
 
+
+## In plain words
+
+Build a complete full-stack application with Spring Boot: server-side rendering with Thymeleaf, database persistence with JPA, and security with Spring Security.
+
 ## The Concept, From Zero
 
 Most Spring Boot tutorials teach you to build REST APIs. But what if you need a complete web application — with HTML pages, forms, database persistence, user login, and security? That's **full-stack** development with Spring Boot.

@@ -16,11 +16,17 @@ docs:
 
 ## The Concept: From "Do This" to "This Happened"
 
-Traditional (request-driven) architecture is built on *commands*: service A *calls* service B and waits — "please create the invoice, here's the order." **Event-driven architecture (EDA)** is built on *facts*: services *publish what happened* ("OrderPlaced") and other services react asynchronously. The producer doesn't know — or care — who reacts; the consumer doesn't know who published. The coupling is replaced by a shared vocabulary of events flowing through a **message broker** (Kafka, RabbitMQ, or an event bus).
+Traditional (request-driven) architecture is built on *commands*: service A *calls* service B and waits — "please create the invoice, here's the order." **Event-driven architecture (EDA)** is built on *facts*: services *publish what happened* ("OrderPlaced") and other services react asynchronously.
 
-**The mental model:** the request-driven world is a phone call — direct, synchronous, and *coupling*: if the person you're calling is busy, you wait; if they change their number, your call breaks. The event-driven world is a newspaper — the publisher writes the story (event) and anyone may subscribe. The publisher never calls anyone; subscribers read what interests them, whenever they can. The decoupling is total: new subscribers join without the publisher knowing, and a slow subscriber never blocks a publisher.
+The producer doesn't know — or care — who reacts; the consumer doesn't know who published. The coupling is replaced by a shared vocabulary of events flowing through a **message broker** (Kafka, RabbitMQ, or an event bus).
 
-**Why the industry shifted:** request-driven monoliths *couple* every feature — a new "send email on order" feature means editing the order service. Event-driven systems let features *attach*: a new service subscribes to `OrderPlaced` and the order service never changes. This is the scalability (each service scales independently), the resilience (a subscriber's outage doesn't break the publisher), and the extensibility (new consumers, zero producer changes) that microservices promised.
+**The mental model:** the request-driven world is a phone call — direct, synchronous, and *coupling*: if the person you're calling is busy, you wait; if they change their number, your call breaks. The event-driven world is a newspaper — the publisher writes the story (event) and anyone may subscribe.
+
+The publisher never calls anyone; subscribers read what interests them, whenever they can. The decoupling is total: new subscribers join without the publisher knowing, and a slow subscriber never blocks a publisher.
+
+**Why the industry shifted:** request-driven monoliths *couple* every feature — a new "send email on order" feature means editing the order service. Event-driven systems let features *attach*: a new service subscribes to `OrderPlaced` and the order service never changes.
+
+This is the scalability (each service scales independently), the resilience (a subscriber's outage doesn't break the publisher), and the extensibility (new consumers, zero producer changes) that microservices promised.
 
 ## The Core Vocabulary
 
@@ -68,7 +74,9 @@ public void recordSale(OrderPlaced event) {
     analytics.record(event);
 }
 
-**Walking through the decoupling:** the order service publishes `OrderPlaced` — one line, no knowledge of email, inventory, or analytics. Three consumers (and any future ones) react independently. If the email service is down, orders still flow (the event waits in Kafka); if analytics is slow, nothing blocks. **Adding a feature = adding a consumer**, not editing the producer. That's the entire value proposition in one example.
+**Walking through the decoupling:** the order service publishes `OrderPlaced` — one line, no knowledge of email, inventory, or analytics. Three consumers (and any future ones) react independently. If the email service is down, orders still flow (the event waits in Kafka); if analytics is slow, nothing blocks.
+
+**Adding a feature = adding a consumer**, not editing the producer. That's the entire value proposition in one example.
 
 ## Event Types: The Three Kinds
 
@@ -102,11 +110,27 @@ The rest of this module covers the big three:
 
 **Choose EDA when:** multiple services/features must react to the same fact; the reactions can be asynchronous; you need independent scaling or resilience (a consumer's failure must not break the producer); you want new features to attach without touching producers.
 
-**Don't choose EDA when:** the operation needs a synchronous answer (a user waits for the result — keep the API call); the flow is a simple linear sequence (request-driven is simpler); the team isn't ready for eventual consistency, idempotency, and monitoring complexity. **The pragmatic rule:** start request-driven; introduce events at the boundaries where the decoupling pays — and never let a broker become the team's first distributed-systems lesson under production load.
+**Don't choose EDA when:** the operation needs a synchronous answer (a user waits for the result — keep the API call); the flow is a simple linear sequence (request-driven is simpler); the team isn't ready for eventual consistency, idempotency, and monitoring complexity.
+
+**The pragmatic rule:** start request-driven; introduce events at the boundaries where the decoupling pays — and never let a broker become the team's first distributed-systems lesson under production load.
 
 ## Recap
 
-Event-driven architecture replaces "do this" calls with "this happened" facts: producers publish events (in the past tense, with no knowledge of consumers), consumers subscribe independently, and a broker (Kafka first among equals) transports them. The payoff is total decoupling — features attach by subscribing, services scale and fail independently. The costs are the distributed-systems homework: eventual consistency (design for it), at-least-once delivery (idempotent consumers), ordering (key by entity), schema evolution (registries), and observability (tracing and lag). The patterns — event sourcing, the outbox, CDC — build on the same foundation. Choose EDA at the boundaries where decoupling pays, and keep the simple flows simple.
+Event-driven architecture replaces "do this" calls with "this happened" facts: producers publish events (in the past tense, with no knowledge of consumers), consumers subscribe independently, and a broker (Kafka first among equals) transports them. The payoff is total decoupling — features attach by subscribing, services scale and fail independently.
+
+The costs are the distributed-systems homework: eventual consistency (design for it), at-least-once delivery (idempotent consumers), ordering (key by entity), schema evolution (registries), and observability (tracing and lag).
+
+The patterns — event sourcing, the outbox, CDC — build on the same foundation. Choose EDA at the boundaries where decoupling pays, and keep the simple flows simple.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Event-Driven Architecture — The Shift From Calls to Facts");
+    }
+}
+```
 
 ## References
 

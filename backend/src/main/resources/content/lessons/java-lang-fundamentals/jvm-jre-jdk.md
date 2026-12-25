@@ -9,9 +9,16 @@ docs:
 ---
 # Java Language Fundamentals — JVM, JRE, JDK Architecture
 
+
+## In plain words
+
+The difference between JVM, JRE and JDK, the classloader subsystem, bytecode verification, the method area, heap, stack, and PC register — why a Java program runs anywhere and what "write once, run anywhere" actually means under the hood.
+
 ## The Concept, From Zero
 
-When you run `java MyClass`, three things work together: the **JDK** (what you installed), the **JRE** (what runs the program), and the **JVM** (the actual virtual machine that executes bytecode). Beginners often hear these acronyms used interchangeably, but they are three distinct layers, and understanding the difference explains why Java behaves the way it does — why it starts slowly, why it needs a runtime, why it checks bytecode before running it.
+When you run `java MyClass`, three things work together: the **JDK** (what you installed), the **JRE** (what runs the program), and the **JVM** (the actual virtual machine that executes bytecode).
+
+Beginners often hear these acronyms used interchangeably, but they are three distinct layers, and understanding the difference explains why Java behaves the way it does — why it starts slowly, why it needs a runtime, why it checks bytecode before running it.
 
 ### The JDK — The Development Kit
 
@@ -42,7 +49,9 @@ The **JVM** (Java Virtual Machine) is the engine. It is a specification (defined
 - Manages memory: heap, stack, garbage collection.
 - Provides the runtime services: threading, reflection, security manager (deprecated), and the.invoke dynamic support used by lambdas and method handles.
 
-The JVM is the reason for "write once, run anywhere" (WORA). You compile Java source to **bytecode** (`.class` files), and that bytecode is the same on every platform. Each platform (Windows, Linux, macOS, ARM, etc.) has its own JVM implementation that knows how to execute that bytecode on that platform. You do not recompile for each target — the same `.class` file runs on any JVM.
+The JVM is the reason for "write once, run anywhere" (WORA). You compile Java source to **bytecode** (`.class` files), and that bytecode is the same on every platform. Each platform (Windows, Linux, macOS, ARM, etc.
+
+) has its own JVM implementation that knows how to execute that bytecode on that platform. You do not recompile for each target — the same `.class` file runs on any JVM.
 
 ```java
 // Compile once, run anywhere
@@ -77,7 +86,9 @@ The **heap** is the runtime data area from which memory for all class instances 
 Customer c = new Customer("Alice");   // the Customer object is on the heap
 ```
 
-The reference `c` itself (the 4- or 8-byte pointer) is on the stack, but the object it points to is on the heap. This split — reference on the stack, object on the heap — is why two variables can point to the same object, why passing an object to a method lets the method mutate it, and why `null` is a valid value for any reference.
+The reference `c` itself (the 4- or 8-byte pointer) is on the stack, but the object it points to is on the heap.
+
+This split — reference on the stack, object on the heap — is why two variables can point to the same object, why passing an object to a method lets the method mutate it, and why `null` is a valid value for any reference.
 
 #### The Young Generation and Old Generation
 
@@ -125,14 +136,18 @@ The **method area** is shared across all threads. It stores:
 - The **code for methods** (bytecode), including JIT-compiled code in some implementations.
 - Static variables.
 
-Before Java 8, the method area was called the **Permanent Generation (PermGen)** and was part of the heap; running out of PermGen caused `OutOfMemoryError: PermGen space`. Since Java 8, the method area lives in a native-memory region called **Metaspace**, which is not part of the heap and grows up to a limit (or until the native memory is exhausted). Running out of Metaspace causes `OutOfMemoryError: Metaspace`. The classic cause: loading too many dynamic classes (Proxy classes, reflection-generated classes, classloader leaks in application servers).
+Before Java 8, the method area was called the **Permanent Generation (PermGen)** and was part of the heap; running out of PermGen caused `OutOfMemoryError: PermGen space`. Since Java 8, the method area lives in a native-memory region called **Metaspace**, which is not part of the heap and grows up to a limit (or until the native memory is exhausted).
+
+Running out of Metaspace causes `OutOfMemoryError: Metaspace`. The classic cause: loading too many dynamic classes (Proxy classes, reflection-generated classes, classloader leaks in application servers).
 
 // Every loaded class has metadata in the method area / Metaspace
 // Class.forName("com.example.MyClass") loads the class (if not already loaded)
 
 #### The Constant Pool — the bytecode's symbol table
 
-Every `.class` file has a **constant pool** — a table of constants and symbolic references: string literals, class and interface names, field names and descriptors, method names and descriptors, numeric literals. When the bytecode says `invokevirtual #42`, the `#42` refers to an entry in the constant pool that tells the JVM which method to call. The constant pool is part of the class file, loaded into the method area at runtime. This indirection is how the JVM supports dynamic linking — the actual memory address of a method is not baked into the bytecode; it is resolved at runtime via the constant pool.
+Every `.class` file has a **constant pool** — a table of constants and symbolic references: string literals, class and interface names, field names and descriptors, method names and descriptors, numeric literals. When the bytecode says `invokevirtual #42`, the `#42` refers to an entry in the constant pool that tells the JVM which method to call.
+
+The constant pool is part of the class file, loaded into the method area at runtime. This indirection is how the JVM supports dynamic linking — the actual memory address of a method is not baked into the bytecode; it is resolved at runtime via the constant pool.
 
 
 **What this code does — step by step:**
@@ -160,7 +175,9 @@ The JVM does not load all classes upfront. It loads them on demand, through a hi
 - **Platform ClassLoader** (formerly "Extension ClassLoader") — loads classes from the JDK platform modules (the `java.sql`, `java.naming`, etc. modules in the JDK image).
 - **System ClassLoader** (formerly "Application ClassLoader") — loads classes from the application classpath (`-classpath` or `-cp`, the `CLASSPATH` environment variable, and the jars in the module path). This is the classloader that loads your application's classes.
 
-The classloaders form a **delegation hierarchy**: when a classloader is asked to load a class, it first delegates to its parent. The parent delegates to its parent, up to the bootstrap classloader. Only if the parent cannot find the class does the child try to load it itself. This is the **parent-delegation model**, and it is why you cannot easily replace `java.lang.String` with your own class — the bootstrap classloader already loaded the real `java.lang.String`, and the delegation ensures the core classes are always the JDK's.
+The classloaders form a **delegation hierarchy**: when a classloader is asked to load a class, it first delegates to its parent. The parent delegates to its parent, up to the bootstrap classloader. Only if the parent cannot find the class does the child try to load it itself.
+
+This is the **parent-delegation model**, and it is why you cannot easily replace `java.lang.String` with your own class — the bootstrap classloader already loaded the real `java.lang.String`, and the delegation ensures the core classes are always the JDK's.
 
 
 **What this code does — step by step:**
@@ -256,7 +273,9 @@ The JVM starts by interpreting bytecode (slowly). As it runs, the **JIT compiler
 - Can recompile with more aggressive optimizations as it learns more (e.g., **escape analysis** to allocate objects on the stack instead of the heap, **inlining** of small methods, **dead code elimination**).
 - Can deoptimize (stop using a compiled version) if the assumptions change (e.g., a new class is loaded that invalidates an inlining decision).
 
-This is why Java startup can be slow (the JVM is warming up, interpreting, and profiling) but long-running services are fast — the JIT has optimized the hot paths. It is also why microbenchmarks that run too briefly give misleading results: the JIT has not had time to optimize. (This is the motivation behind **JMH** — the Java Microbenchmark Harness — which ensures the JVM reaches a steady state before measuring.)
+This is why Java startup can be slow (the JVM is warming up, interpreting, and profiling) but long-running services are fast — the JIT has optimized the hot paths. It is also why microbenchmarks that run too briefly give misleading results: the JIT has not had time to optimize.
+
+(This is the motivation behind **JMH** — the Java Microbenchmark Harness — which ensures the JVM reaches a steady state before measuring.
 
 ```java
 // The JIT eventually inlines and optimizes hot loops
@@ -333,11 +352,19 @@ Path p = Path.of("data", "customers.txt");
 
 ## For the Practice Lab
 
-In the lab, you will inspect a compiled class file with `javap -c` to read the bytecode of a simple method. You will then write a small program that prints its own classloader hierarchy to confirm the parent-delegation model. Then you will deliberately trigger a `StackOverflowError` with deep recursion and a `OutOfMemoryError` with a heap-filling loop, and observe the difference in the error messages. Finally, you will write a minimal custom classloader that loads a class from a byte array and use it to load two copies of the same class to see the class-identity behavior firsthand.
+In the lab, you will inspect a compiled class file with `javap -c` to read the bytecode of a simple method. You will then write a small program that prints its own classloader hierarchy to confirm the parent-delegation model. Then you will deliberately trigger a `StackOverflowError` with deep recursion and a `OutOfMemoryError` with a heap-filling loop, and observe the difference in the error messages.
+
+Finally, you will write a minimal custom classloader that loads a class from a byte array and use it to load two copies of the same class to see the class-identity behavior firsthand.
 
 ## Summary
 
-The JDK is the development kit (compiler + tools + runtime), the JRE is the runtime environment (JVM + core libraries), and the JVM is the virtual machine that loads bytecode, verifies it, executes it (interpreting and JIT-compiling hot methods to native code), and manages memory (heap, stack, method area, PC registers). The heap holds objects and is managed by the garbage collector, usually split into young and old generations; each thread has its own stack of method frames and a PC register; the method area (Metaspace) holds class metadata and static variables. Classes are loaded on demand by a hierarchy of classloaders that delegate to parents, which is why you cannot shadow core JDK classes and why the same class loaded by two different classloaders is two different types. The bytecode verifier ensures loaded bytecode is safe before execution. "Write once, run anywhere" means the same bytecode runs on any platform with a JVM — but only if you avoid platform-specific APIs. Understanding this architecture is the foundation for everything that follows: GC tuning, classloader debugging, reflection, dynamic proxies, and native image compilation.
+The JDK is the development kit (compiler + tools + runtime), the JRE is the runtime environment (JVM + core libraries), and the JVM is the virtual machine that loads bytecode, verifies it, executes it (interpreting and JIT-compiling hot methods to native code), and manages memory (heap, stack, method area, PC registers).
+
+The heap holds objects and is managed by the garbage collector, usually split into young and old generations; each thread has its own stack of method frames and a PC register; the method area (Metaspace) holds class metadata and static variables.
+
+Classes are loaded on demand by a hierarchy of classloaders that delegate to parents, which is why you cannot shadow core JDK classes and why the same class loaded by two different classloaders is two different types. The bytecode verifier ensures loaded bytecode is safe before execution.
+
+"Write once, run anywhere" means the same bytecode runs on any platform with a JVM — but only if you avoid platform-specific APIs. Understanding this architecture is the foundation for everything that follows: GC tuning, classloader debugging, reflection, dynamic proxies, and native image compilation.
 
 ## References
 

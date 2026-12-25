@@ -9,6 +9,11 @@ docs:
 ---
 # Method References — Lambdas Made Even Shorter
 
+
+## In plain words
+
+The four kinds of method references, when to use each, how they relate to lambdas, and how organizations use them for cleaner code.
+
 ## The Concept, From Zero
 
 Method references are shorthand for lambdas that simply call an existing method. If a lambda body does nothing but invoke a method, you can replace it with a method reference:

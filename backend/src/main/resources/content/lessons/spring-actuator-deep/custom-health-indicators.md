@@ -9,6 +9,11 @@ docs:
 ---
 # Custom Health Indicators — Beyond /actuator/health
 
+
+## In plain words
+
+Building custom HealthIndicator beans for database connections, message queues, and external services, plus readiness vs liveness probe patterns for Kubernetes.
+
 ## The Concept, From Zero
 
 Spring Boot's /actuator/health endpoint by default checks disk space and database connections. But in production, you need to know if your service is truly ready to handle traffic — not just that it's running.
@@ -131,6 +136,16 @@ readinessProbe:
 3. **Readiness** = "can I handle traffic?" — remove from load balancer if false
 4. **Always include latency** in health details for monitoring dashboards
 5. **Kubernetes uses both probes** to decide restart vs traffic routing
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Custom Health Indicators — Beyond /actuator/health");
+    }
+}
+```
 
 ## References
 

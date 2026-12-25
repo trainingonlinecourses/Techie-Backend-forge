@@ -11,6 +11,11 @@ docs:
 
 # Primitives vs Wrappers — Autoboxing, Nulls and Performance
 
+
+## In plain words
+
+int vs Integer, when autoboxing happens, the wrapper pitfalls that cause NPEs, and the nullability conventions organizations enforce.
+
 ## The concept: two parallel type systems
 
 Java has **eight primitives** (`int`, `long`, `double`, `boolean`, `char`, `byte`, `short`, `float`) — raw machine values, fast, but not objects. Every primitive has a **wrapper class** (`Integer`, `Long`, `Double`, `Boolean`, …) that boxes the value in an object. You need wrappers when a value must be:

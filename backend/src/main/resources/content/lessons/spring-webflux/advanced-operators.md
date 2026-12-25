@@ -11,6 +11,11 @@ docs:
 
 # Advanced Reactive Operators — The Complete Toolkit
 
+
+## In plain words
+
+Advanced Reactor operators — transform, filter, combine, window, buffer, groupBy, retry, and the operator decision tree for choosing the right one. Beginner-friendly with line-by-line code.
+
 ## Why Advanced Operators Matter (From Zero)
 
 You already know `map`, `flatMap`, and `filter`. But real-world applications need more: combining multiple streams, batching data, retrying failed operations, grouping results, and transforming data in complex ways. This lesson covers the operators you'll actually use in production.

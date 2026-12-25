@@ -10,6 +10,11 @@ docs:
 ---
 # Thread Lifecycle & States — How Threads Actually Live and Die
 
+
+## In plain words
+
+New, Runnable, Blocked, Waiting, Timed-Waiting, Terminated — the six Thread.State values and the transitions between them, what blocks a thread, what wakes it, and how to read a thread dump like a clinician reads a pulse.
+
 ## The Concept, From Zero
 
 Every Java thread has a **lifecycle** — a sequence of states it passes through from the moment it is created until the moment it dies. If you do not understand the lifecycle, you cannot debug concurrency bugs, because the bug is almost always "a thread is in the wrong state at the wrong time."
@@ -25,7 +30,9 @@ The Java Virtual Machine defines exactly **six thread states**, exposed as the e
 | `TIMED_WAITING` | Same as `WAITING`, but with a timeout — `Thread.sleep(long)`, `Object.wait(long)`, `Thread.join(long)`, or `LockSupport.parkNanos`/`parkUntil`. The thread wakes when the timeout expires or when notified. |
 | `TERMINATED` | The thread's `run()` method finished (or threw an uncaught exception). The OS thread is gone. The `Thread` object still exists in Java, but it is dead. |
 
-The key insight: **a thread never goes directly from `NEW` to `RUNNABLE` in application code.** You call `start()`, the JVM creates the OS thread, and the thread moves to `RUNNABLE`. From `RUNNABLE`, the thread can transition to `BLOCKED`, `WAITING`, or `TIMED_WAITING` depending on what it does. From any of those blocked/waiting states, it can return to `RUNNABLE` when the blocking condition clears. The only way out of the lifecycle is to `TERMINATED`.
+The key insight: **a thread never goes directly from `NEW` to `RUNNABLE` in application code.** You call `start()`, the JVM creates the OS thread, and the thread moves to `RUNNABLE`. From `RUNNABLE`, the thread can transition to `BLOCKED`, `WAITING`, or `TIMED_WAITING` depending on what it does.
+
+From any of those blocked/waiting states, it can return to `RUNNABLE` when the blocking condition clears. The only way out of the lifecycle is to `TERMINATED`.
 
 A common beginner mistake is to think that calling `thread.run()` starts a new thread. It does not. `thread.run()` is just a plain method call on the current thread. Only `thread.start()` asks the JVM to create a new thread of execution. Let me make that concrete.
 
@@ -423,11 +430,17 @@ Understanding thread lifecycle is not academic — it is the daily work of a bac
 
 ## For the Practice Lab
 
-In the lab, you will start with a program that creates several threads and prints their states at various points. Your job is to predict the state at each point, run the program, and compare. Then you will add an intentional bug — a `sleep` inside a `synchronized` block — and read the thread dump to find which threads are `BLOCKED` and why. Then you will fix it. Finally, you will write a thread that responds to `interrupt()` cleanly, restoring the flag and exiting, and verify that `isInterrupted()` returns what you expect at each step.
+In the lab, you will start with a program that creates several threads and prints their states at various points. Your job is to predict the state at each point, run the program, and compare. Then you will add an intentional bug — a `sleep` inside a `synchronized` block — and read the thread dump to find which threads are `BLOCKED` and why.
+
+Then you will fix it. Finally, you will write a thread that responds to `interrupt()` cleanly, restoring the flag and exiting, and verify that `isInterrupted()` returns what you expect at each step.
 
 ## Summary
 
-A Java thread passes through six states — `NEW`, `RUNNABLE`, `BLOCKED`, `WAITING`, `TIMED_WAITING`, `TERMINATED` — and every concurrency bug is a thread in the wrong state. Only `start()` creates a new thread of execution; `run()` is just a method call on the current thread. `sleep()` does not release locks; `wait()` does — this is the most important distinction in the lifecycle. Threads block on monitor locks (`BLOCKED`), wait for notifications or joins (`WAITING`/`TIMED_WAITING`), and terminate when `run()` returns. Interrupts are cooperative: set the flag, let the thread check it and exit. Daemon threads do not keep the JVM alive; user threads do. Thread dumps are the diagnostic artifact — read the state, the lock, and the stack to find what each thread is doing and why.
+A Java thread passes through six states — `NEW`, `RUNNABLE`, `BLOCKED`, `WAITING`, `TIMED_WAITING`, `TERMINATED` — and every concurrency bug is a thread in the wrong state. Only `start()` creates a new thread of execution; `run()` is just a method call on the current thread.
+
+`sleep()` does not release locks; `wait()` does — this is the most important distinction in the lifecycle. Threads block on monitor locks (`BLOCKED`), wait for notifications or joins (`WAITING`/`TIMED_WAITING`), and terminate when `run()` returns.
+
+Interrupts are cooperative: set the flag, let the thread check it and exit. Daemon threads do not keep the JVM alive; user threads do. Thread dumps are the diagnostic artifact — read the state, the lock, and the stack to find what each thread is doing and why.
 
 ## References
 

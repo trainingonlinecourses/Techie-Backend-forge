@@ -16,9 +16,15 @@ docs:
 
 ## The Concept: The Tests Must Run Where the App Runs
 
-Here's the trap: your test suite runs on the **JVM** — but production runs a **native binary**. The two execution models differ precisely at the seams native image cares about (reflection, resources, dynamic loading) — so a suite that's green on the JVM can ship a binary that crashes at first reflective call. The answer is two-tier testing: **JVM tests** for the fast, comprehensive loop, and **native tests** — the same suite, compiled AOT and run against the native binary — for the reachability gap. This lesson is that two-tier discipline.
+Here's the trap: your test suite runs on the **JVM** — but production runs a **native binary**. The two execution models differ precisely at the seams native image cares about (reflection, resources, dynamic loading) — so a suite that's green on the JVM can ship a binary that crashes at first reflective call.
 
-**The mental model:** the JVM test suite is the factory's quality control on the prototype line; the native test suite is QC on the *actual production line*. Prototype-line QC (JVM) is fast and catches logic bugs; production-line QC (native) is slow (native builds take minutes) but catches what only the real process can reveal: a class the analyzer missed, a resource not in the binary, a reflection hint forgotten. Both lines matter — and the gap between them is exactly the native-image risk surface.
+The answer is two-tier testing: **JVM tests** for the fast, comprehensive loop, and **native tests** — the same suite, compiled AOT and run against the native binary — for the reachability gap. This lesson is that two-tier discipline.
+
+**The mental model:** the JVM test suite is the factory's quality control on the prototype line; the native test suite is QC on the *actual production line*.
+
+Prototype-line QC (JVM) is fast and catches logic bugs; production-line QC (native) is slow (native builds take minutes) but catches what only the real process can reveal: a class the analyzer missed, a resource not in the binary, a reflection hint forgotten.
+
+Both lines matter — and the gap between them is exactly the native-image risk surface.
 
 ## The Two-Tier Setup
 
@@ -115,7 +121,9 @@ Native testing has its own integration-test realities:
 
 ## Recap
 
-Native testing is two-tier discipline: the **JVM tier** (`mvn test` — fast iteration, optionally with `-Dspring.aot=true` for AOT verification) catches logic and many reachability issues in seconds; the **native tier** (`mvn -Pnative test` — the same suite compiled AOT and run against the native binary) verifies the *production runtime*: missing reflection hints, absent resources, dynamic-loading gaps — everything the closed-world analysis must have captured. The gap between the tiers *is* the native-image risk surface, and the native test run is the only honest measurement of it. Develop fast on the JVM, gate deliberately on native, and never ship a native binary that hasn't run its own test suite.
+Native testing is two-tier discipline: the **JVM tier** (`mvn test` — fast iteration, optionally with `-Dspring.aot=true` for AOT verification) catches logic and many reachability issues in seconds; the **native tier** (`mvn -Pnative test` — the same suite compiled AOT and run against the native binary) verifies the *production runtime*: missing reflection hints, absent resources, dynamic-loading gaps — everything the closed-world analysis must have captured.
+
+The gap between the tiers *is* the native-image risk surface, and the native test run is the only honest measurement of it. Develop fast on the JVM, gate deliberately on native, and never ship a native binary that hasn't run its own test suite.
 
 ## References
 

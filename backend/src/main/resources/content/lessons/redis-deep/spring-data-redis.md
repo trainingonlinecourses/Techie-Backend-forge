@@ -77,7 +77,9 @@ public class SessionService {
 - Defines `SessionService` with 4 methods.
 - Uses the java.time date-time API.
 
-**Walking through it:** `StringRedisTemplate` is the specialization where keys and values are `String`s — perfect for JSON payloads, tokens, and simple counters. `opsForValue()` returns the *value operations* view — the object-oriented face of the raw `SET`/`GET` commands. The `Duration` overload of `set` is the TTL in Spring idiom. And note the pattern: the service never touches sockets or protocol — it calls typed methods, and Spring handles the rest.
+**Walking through it:** `StringRedisTemplate` is the specialization where keys and values are `String`s — perfect for JSON payloads, tokens, and simple counters. `opsForValue()` returns the *value operations* view — the object-oriented face of the raw `SET`/`GET` commands.
+
+The `Duration` overload of `set` is the TTL in Spring idiom. And note the pattern: the service never touches sockets or protocol — it calls typed methods, and Spring handles the rest.
 
 ## The Other Structures via opsFor*
 
@@ -145,7 +147,9 @@ public class RedisConfig {
     }
 }
 
-**Why this matters so much:** serialization decides whether the data you store is *interoperable*. With `StringRedisTemplate` + JSON strings, any tool (redis-cli, other languages, your own debugging) can read the values. With the JDK serializer, only Java can read them, and the bytes are garbage to humans. The modern recommendation: **store JSON strings** (via `StringRedisTemplate` or a JSON serializer) — debuggable, interoperable, and versionable. Serializer mismatches (writing with one, reading with another) produce the classic "cannot deserialize" runtime surprises.
+**Why this matters so much:** serialization decides whether the data you store is *interoperable*. With `StringRedisTemplate` + JSON strings, any tool (redis-cli, other languages, your own debugging) can read the values. With the JDK serializer, only Java can read them, and the bytes are garbage to humans.
+
+The modern recommendation: **store JSON strings** (via `StringRedisTemplate` or a JSON serializer) — debuggable, interoperable, and versionable. Serializer mismatches (writing with one, reading with another) produce the classic "cannot deserialize" runtime surprises.
 
 ## Redis Repositories: Optional but Powerful
 
@@ -214,7 +218,11 @@ With `spring.cache.type=redis` and `spring.cache.redis.time-to-live=10m` in prop
 
 ## Recap
 
-Spring Data Redis connects your beans to Redis through configured templates: `StringRedisTemplate` for JSON-string workflows, `RedisTemplate` with explicit serializers for typed objects, `opsFor*` views mapping one-to-one onto Redis structures, and optional `@RedisHash` repositories for entity-style access. The two habits that separate clean integrations from disasters: **choose your serializers deliberately** (JSON over JDK serialization) and **use the cache abstraction** (`@Cacheable` with Redis) for the common cache-behind-database pattern. One starter, one config block, and Redis becomes a first-class citizen of your Spring application.
+Spring Data Redis connects your beans to Redis through configured templates: `StringRedisTemplate` for JSON-string workflows, `RedisTemplate` with explicit serializers for typed objects, `opsFor*` views mapping one-to-one onto Redis structures, and optional `@RedisHash` repositories for entity-style access.
+
+The two habits that separate clean integrations from disasters: **choose your serializers deliberately** (JSON over JDK serialization) and **use the cache abstraction** (`@Cacheable` with Redis) for the common cache-behind-database pattern.
+
+One starter, one config block, and Redis becomes a first-class citizen of your Spring application.
 
 ## References
 

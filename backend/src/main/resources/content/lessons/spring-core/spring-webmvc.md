@@ -11,6 +11,11 @@ docs:
 
 # Spring MVC & the Servlet Stack
 
+
+## In plain words
+
+DispatcherServlet, controllers, argument resolution, message converters and exception handling — the request lifecycle.
+
 ## The request lifecycle
 
 ```

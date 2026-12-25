@@ -16,11 +16,17 @@ docs:
 
 ## The Concept: Why We Mock
 
-A unit test isolates *one* class. But real classes depend on other classes — repositories, web clients, clocks — and those dependencies bring their own baggage: databases to set up, networks to reach, state to manage. **Mocking** replaces a real dependency with a **test double**: a stand-in object you fully control, which records how it was called and answers with values you dictate. The class under test behaves exactly as it would against the real dependency — but the test is fast, deterministic, and needs no infrastructure.
+A unit test isolates *one* class. But real classes depend on other classes — repositories, web clients, clocks — and those dependencies bring their own baggage: databases to set up, networks to reach, state to manage. **Mocking** replaces a real dependency with a **test double**: a stand-in object you fully control, which records how it was called and answers with values you dictate.
 
-**The mental model:** a mock is a stunt double for a collaborator. The hero (your service) performs the scene (the business logic) while the stunt double (the mock repository) plays the dangerous part (the database) — perfectly, every time, following your script. The mock doesn't *do* anything real; it *says* the lines you wrote and *reports back* who said what to it. Two powers follow: **stubbing** (program the mock's answers) and **verification** (assert what the code said to it).
+The class under test behaves exactly as it would against the real dependency — but the test is fast, deterministic, and needs no infrastructure.
 
-**The crucial distinction:** a *mock* (what Mockito makes) is not a *fake*. A fake (like an in-memory repository) is a working lightweight implementation. A mock has *no behavior at all* until you stub it — it's a programmable recording device. That's why mocks are right for *interaction* testing (did the service call the repository with the right arguments?) and wrong for testing real logic you actually own (that belongs in the real class's own tests).
+**The mental model:** a mock is a stunt double for a collaborator. The hero (your service) performs the scene (the business logic) while the stunt double (the mock repository) plays the dangerous part (the database) — perfectly, every time, following your script.
+
+The mock doesn't *do* anything real; it *says* the lines you wrote and *reports back* who said what to it. Two powers follow: **stubbing** (program the mock's answers) and **verification** (assert what the code said to it).
+
+**The crucial distinction:** a *mock* (what Mockito makes) is not a *fake*. A fake (like an in-memory repository) is a working lightweight implementation. A mock has *no behavior at all* until you stub it — it's a programmable recording device.
+
+That's why mocks are right for *interaction* testing (did the service call the repository with the right arguments?) and wrong for testing real logic you actually own (that belongs in the real class's own tests).
 
 ## Your First Mock
 
@@ -75,7 +81,9 @@ class PaymentServiceTest {
 
 - Defines `PaymentServiceTest`.
 
-**Walking through it:** `@ExtendWith(MockitoExtension.class)` activates Mockito's JUnit 5 support — it creates the `@Mock` field (a fully-controlled stand-in for `PaymentRepository`) and, with its *strict stubbing* default, fails tests that have unused stubs (catching stubs that no longer matter — the test-writer's lint). The real `PaymentService` receives the mock via its constructor. `when(repo.findById("p1")).thenReturn(p)` is the stubbing line: "when this method is called with exactly `"p1"`, return `p`." The service's real logic runs, calls the mock, gets the stubbed answer — and the test asserts the observable outcome. No database anywhere: fast, deterministic, isolated.
+**Walking through it:** `@ExtendWith(MockitoExtension.class)` activates Mockito's JUnit 5 support — it creates the `@Mock` field (a fully-controlled stand-in for `PaymentRepository`) and, with its *strict stubbing* default, fails tests that have unused stubs (catching stubs that no longer matter — the test-writer's lint). The real `PaymentService` receives the mock via its constructor.
+
+`when(repo.findById("p1")).thenReturn(p)` is the stubbing line: "when this method is called with exactly `"p1"`, return `p`." The service's real logic runs, calls the mock, gets the stubbed answer — and the test asserts the observable outcome. No database anywhere: fast, deterministic, isolated.
 
 ## Stubbing: The Answer Machine
 
@@ -163,7 +171,9 @@ The smell test: if a test needs a mock of a mock, or stubs three layers deep to 
 
 ## Recap
 
-Mockito creates test doubles — programmable stand-ins that answer stubs (`when(...).thenReturn(...)`) and record calls for verification (`verify(...).times(...)`). `@ExtendWith(MockitoExtension.class)` + `@Mock` wires them into JUnit 5 with strict-stubbing hygiene. The craft is knowing *what* to mock — external boundaries and collaborators, never your own logic or the real database — and stubbing deliberately (matchers, `do*` for voids, safe defaults) while verifying only the interactions that matter. A well-mocked unit test is fast, deterministic, and precisely documents the contract between the class and its collaborators — the base of the testing pyramid.
+Mockito creates test doubles — programmable stand-ins that answer stubs (`when(...).thenReturn(...)`) and record calls for verification (`verify(...).times(...)`). `@ExtendWith(MockitoExtension.class)` + `@Mock` wires them into JUnit 5 with strict-stubbing hygiene. The craft is knowing *what* to mock — external boundaries and collaborators, never your own logic or the real database — and stubbing deliberately (matchers, `do*` for voids, safe defaults) while verifying only the interactions that matter.
+
+A well-mocked unit test is fast, deterministic, and precisely documents the contract between the class and its collaborators — the base of the testing pyramid.
 
 ## References
 

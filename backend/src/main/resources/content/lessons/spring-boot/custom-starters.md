@@ -11,6 +11,11 @@ docs:
 
 # Building Custom Spring Boot Starters — Packaging Reusable Auto-Configuration
 
+
+## In plain words
+
+How to create a reusable starter with auto-configuration, conditional beans, configuration properties, and the naming conventions that make your starter discoverable.
+
 ## The concept: bundle configuration as a dependency
 
 A Spring Boot starter is a JAR that brings everything needed for a feature — auto-configured beans, properties, dependencies — just by adding it to the classpath. If your organization has a common pattern (rate limiting, audit logging, feature flags, observability), packaging it as a starter means every team gets it with a single Maven dependency and zero configuration.

@@ -10,6 +10,11 @@ docs:
 
 # Spring Cloud Function
 
+
+## In plain words
+
+Business logic as portable functions — the same Function/Supplier/Consumer deployed as a REST endpoint, a Kafka/Rabbit consumer, or a serverless function.
+
 ## The idea
 
 Spring Cloud Function separates **business logic** from its **transport**. You write a plain `Function<T, R>`; the framework exposes it as whatever the deployment needs — a REST endpoint, a Kafka/Rabbit/Stream consumer, a serverless function (AWS Lambda, Azure). Same jar, different bindings, zero business-code changes.
@@ -71,6 +76,13 @@ Function<OrderCreated, OrderCreated> validateOrder() {
 }
 // validateOrder|planShipping = the pipeline, declared in config, reorderable without code
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Uses lambda expressions.
+- Uses conditionals.
+- Uses generics.
 
 **Routing** picks a function at runtime by a header/payload key:
 

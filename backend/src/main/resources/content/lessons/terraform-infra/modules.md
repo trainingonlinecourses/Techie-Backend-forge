@@ -18,7 +18,9 @@ docs:
 
 A config that provisions one environment works — until you need the same stack in staging *and* prod, or a second team wants the same database pattern. Copy-pasting config duplicates bugs and guarantees drift (fix it in one copy, forget the other). **Modules** are Terraform's answer: a *package* of resources with an input/output contract, reusable across environments and projects — the function of infrastructure code.
 
-**The mental model:** a module is a function. It takes **inputs** (variables — "environment", "instance size", "db password"), does work (declares resources — a VPC + subnet + database + security groups), and returns **outputs** ("the db endpoint", "the security group id"). You call the function (a `module` block), pass arguments, and use the results. Same definition, different arguments per call — staging and prod are two calls to the same function.
+**The mental model:** a module is a function. It takes **inputs** (variables — "environment", "instance size", "db password"), does work (declares resources — a VPC + subnet + database + security groups), and returns **outputs** ("the db endpoint", "the security group id").
+
+You call the function (a `module` block), pass arguments, and use the results. Same definition, different arguments per call — staging and prod are two calls to the same function.
 
 ## Anatomy of a Module
 
@@ -159,7 +161,9 @@ Modules are shared code — they deserve the same treatment:
 
 ## Recap
 
-Modules are the function abstraction of Terraform: a directory of resources with an input contract (variables), an output contract (outputs), and a source (local path, registry, or versioned Git). The same module called with different arguments builds staging and prod identically — eliminating copy-paste drift, standardizing tagging and safety settings, and turning "a database stack" into a one-line call. The discipline: module when something repeats or needs standardization; keep modules small and composable; version them; and treat outputs as the only interface. Terraform at scale is, in large part, a library of well-made modules — the infrastructure equivalent of clean, reusable functions.
+Modules are the function abstraction of Terraform: a directory of resources with an input contract (variables), an output contract (outputs), and a source (local path, registry, or versioned Git). The same module called with different arguments builds staging and prod identically — eliminating copy-paste drift, standardizing tagging and safety settings, and turning "a database stack" into a one-line call.
+
+The discipline: module when something repeats or needs standardization; keep modules small and composable; version them; and treat outputs as the only interface. Terraform at scale is, in large part, a library of well-made modules — the infrastructure equivalent of clean, reusable functions.
 
 ## References
 

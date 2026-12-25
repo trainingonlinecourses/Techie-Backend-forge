@@ -11,6 +11,11 @@ docs:
 
 # Spring WebFlux — Controllers & Functional Endpoints
 
+
+## In plain words
+
+Annotation-based controllers returning Mono/Flux, RouterFunction endpoints, Netty, and streaming responses.
+
 ## The stack
 
 WebFlux runs on **Netty** (or servlet 3.1+ containers in servlet mode) with a **reactive web layer**: request → routing → handler → `Mono`/`Flux` response, all non-blocking. You write endpoints in one of two styles — both are first-class.
@@ -113,7 +118,9 @@ public class ApiExceptionHandler {
 
 `Mono.error(...)` / thrown exceptions in reactive chains are routed to `@RestControllerAdvice` the same way as servlet.
 
-> **Why it matters (organizational view)** — Pick ONE endpoint style per service and stay consistent — mixing annotation and functional routes across a codebase doubles the review/onboarding surface. Standardize the error contract (ProblemDetail) and the streaming approach (SSE via `text/event-stream`) so clients treat all services the same. Also: enable the Reactor **context propagation** with your tracer (Micrometer Tracing) — without it, trace ids don't flow across threads in reactive chains, and debugging reactive incidents becomes guesswork.
+> **Why it matters (organizational view)** — Pick ONE endpoint style per service and stay consistent — mixing annotation and functional routes across a codebase doubles the review/onboarding surface. Standardize the error contract (ProblemDetail) and the streaming approach (SSE via `text/event-stream`) so clients treat all services the same.
+
+> Also: enable the Reactor **context propagation** with your tracer (Micrometer Tracing) — without it, trace ids don't flow across threads in reactive chains, and debugging reactive incidents becomes guesswork.
 
 ## Key takeaways
 

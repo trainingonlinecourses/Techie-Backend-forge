@@ -16,9 +16,13 @@ docs:
 
 ## The Concept: Mocks Inside the Spring Context
 
-Mockito's plain unit tests mock *directly* — no Spring involved. But Spring Boot tests (`@SpringBootTest`, `@WebMvcTest`) create a real **application context**, and the beans inside it come from the context, not from your test code. How do you replace a context bean with a mock? The answer: **`@MockBean`** (and its modern sibling `@MockitoBean` in Boot 3.4+) — Spring's bridge that puts a Mockito mock *into the application context* in place of a real bean.
+Mockito's plain unit tests mock *directly* — no Spring involved. But Spring Boot tests (`@SpringBootTest`, `@WebMvcTest`) create a real **application context**, and the beans inside it come from the context, not from your test code. How do you replace a context bean with a mock?
 
-**The mental model:** the context is a hotel with staff (beans). `@SpringBootTest` checks in the whole staff; `@WebMvcTest` checks in only the front-desk staff (the web layer). `@MockBean` replaces one staff member with a *robot* (mock) — same job title, scripted responses. The rest of the staff (the real beans) interact with the robot exactly as they'd interact with the person — the whole point being that the test exercises the *real wiring* around a controlled collaborator.
+The answer: **`@MockBean`** (and its modern sibling `@MockitoBean` in Boot 3.4+) — Spring's bridge that puts a Mockito mock *into the application context* in place of a real bean.
+
+**The mental model:** the context is a hotel with staff (beans). `@SpringBootTest` checks in the whole staff; `@WebMvcTest` checks in only the front-desk staff (the web layer). `@MockBean` replaces one staff member with a *robot* (mock) — same job title, scripted responses.
+
+The rest of the staff (the real beans) interact with the robot exactly as they'd interact with the person — the whole point being that the test exercises the *real wiring* around a controlled collaborator.
 
 ## The Setup: Web Slice + Mocked Service
 
@@ -59,7 +63,9 @@ class LessonControllerTest {
 }
 ```
 
-**Walking through it:** `@WebMvcTest(LessonController.class)` builds a *minimal* real context — the controller, the MVC machinery (MockMvc), validation, error handlers — but **not** the service layer or the database. `@MockBean LessonService` drops a Mockito mock into that context *in place of* the real service (which would pull in the whole dependency tree). The test then drives real HTTP (`get("/api/lessons/1")`), asserts on the real JSON output (`jsonPath`), and verifies the mock's interaction. This is the integration-slice sweet spot: **the web layer is real, everything below it is mocked.**
+**Walking through it:** `@WebMvcTest(LessonController.class)` builds a *minimal* real context — the controller, the MVC machinery (MockMvc), validation, error handlers — but **not** the service layer or the database. `@MockBean LessonService` drops a Mockito mock into that context *in place of* the real service (which would pull in the whole dependency tree).
+
+The test then drives real HTTP (`get("/api/lessons/1")`), asserts on the real JSON output (`jsonPath`), and verifies the mock's interaction. This is the integration-slice sweet spot: **the web layer is real, everything below it is mocked.
 
 **Why this design wins:** the controller's mapping, validation, serialization, and error handling are exercised for real — the parts unit tests with plain Mockito can't reach — while the heavy layers (service, repositories, database) stay out of the test. Fast (no DB), real (actual MVC semantics), and focused (one layer at a time).
 
@@ -131,7 +137,11 @@ The full-context tests with heavy mocking can become *detached from reality*: th
 
 ## Recap
 
-Mockito meets Spring through **`@MockBean`/`@MockitoBean`**: a Mockito mock dropped into the application context in place of a real bean — the mechanism behind `@WebMvcTest` slice tests, where the web layer runs real and the service below is stubbed. MockMvc then drives real HTTP and asserts on status, `jsonPath` bodies, and headers. The discipline: use `@MockBean` for *boundaries the test targets* (controller tests, service tests against mocked repos); use real infrastructure (`@DataJpaTest` + Testcontainers) for *contracts* with the data layer; and watch the context-caching cost — group tests by mock set and prefer slices over full-context mocking. The result is tests that are fast, real where it matters, and controlled where it counts.
+Mockito meets Spring through **`@MockBean`/`@MockitoBean`**: a Mockito mock dropped into the application context in place of a real bean — the mechanism behind `@WebMvcTest` slice tests, where the web layer runs real and the service below is stubbed. MockMvc then drives real HTTP and asserts on status, `jsonPath` bodies, and headers.
+
+The discipline: use `@MockBean` for *boundaries the test targets* (controller tests, service tests against mocked repos); use real infrastructure (`@DataJpaTest` + Testcontainers) for *contracts* with the data layer; and watch the context-caching cost — group tests by mock set and prefer slices over full-context mocking.
+
+The result is tests that are fast, real where it matters, and controlled where it counts.
 
 ## References
 

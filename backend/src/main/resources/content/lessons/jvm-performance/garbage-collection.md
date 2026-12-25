@@ -11,6 +11,11 @@ docs:
 
 # Garbage Collection — How the JVM Cleans Up
 
+
+## In plain words
+
+Generational hypothesis, minor vs major GC, how each algorithm works, and the real-world impact of GC pauses. Beginner-friendly with line-by-line explanations.
+
 ## What is Garbage Collection? (From Zero)
 
 In C/C++, you manually allocate and free memory. Forget to free → memory leak. Free twice → crash. Java's **Garbage Collector (GC)** automates this: it finds objects that are no longer used and reclaims their memory. You never call `free()` — the GC does it for you.
@@ -243,6 +248,16 @@ ZGC: ░░░░░░░░░░░░░░░░░░░░░░░░░
 - **Most GC issues are code issues** — fix memory allocation patterns before tuning GC flags.
 
 Official docs: [GC Tuning Guide](https://www.oracle.com/java/technologies/gctuning.html) · [java tool](https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Garbage Collection — How the JVM Cleans Up");
+    }
+}
+```
 
 ## References
 

@@ -12,9 +12,16 @@ docs:
 
 # Lambda Expressions — Passing Behavior as Data
 
+
+## In plain words
+
+Imagine a cooking show. The host doesn't tell you exactly how to chop every vegetable each episode — she says "and now, chop the onions" and hands ...
+
 ## The Concept: What If a Method Could Take a "To-Do List"?
 
-Imagine a cooking show. The host doesn't tell you *exactly* how to chop every vegetable each episode — she says "and now, **chop** the onions" and hands the *task* to whoever's in the kitchen. In older Java, you couldn't hand a task to a method — you could only hand it *data*: numbers, strings, objects. To get flexible behavior you had to create a whole object whose only job was to wrap one method (an *anonymous class*), which was verbose and noisy.
+Imagine a cooking show. The host doesn't tell you *exactly* how to chop every vegetable each episode — she says "and now, **chop** the onions" and hands the *task* to whoever's in the kitchen. In older Java, you couldn't hand a task to a method — you could only hand it *data*: numbers, strings, objects.
+
+To get flexible behavior you had to create a whole object whose only job was to wrap one method (an *anonymous class*), which was verbose and noisy.
 
 **Lambda expressions** are Java's way of passing **behavior** (a small piece of code) as a value — like passing a function. Instead of writing a 6-line anonymous class to say "sort by name", you write one line:
 
@@ -54,7 +61,9 @@ Rules:
 
 ## What Is a Lambda Under the Hood?
 
-A lambda is *not* a new kind of object you can inspect — it's a **compact implementation of a functional interface** (an interface with exactly one abstract method; covered next lesson). The compiler figures out which interface the lambda implements from context and generates the implementation — often more efficiently than an anonymous class (no separate `.class` file per lambda). You can think of it as: **lambda = the single method's body, delivered without the class ceremony.**
+A lambda is *not* a new kind of object you can inspect — it's a **compact implementation of a functional interface** (an interface with exactly one abstract method; covered next lesson). The compiler figures out which interface the lambda implements from context and generates the implementation — often more efficiently than an anonymous class (no separate `.
+
+class` file per lambda). You can think of it as: **lambda = the single method's body, delivered without the class ceremony.
 
 ## The Code Walkthrough
 
@@ -113,7 +122,9 @@ public class LambdaDemo {
 
 **Part 4 — forEach.** `forEach` takes a `Consumer<String>` (one method: `accept`, returns void). The lambda runs once per element — the modern replacement for the manual `for` loop when you just want to *do something* per item.
 
-**Part 5 — capture.** A lambda can **read** variables from its enclosing scope — here `prefix`. The rule: the variable must be **effectively final** — not reassigned after the lambda sees it (you may assign once; just never *change* it afterwards). This rule exists because the lambda may run later, on another thread, and a changing captured variable would be a data race the language can't safely allow.
+**Part 5 — capture.** A lambda can **read** variables from its enclosing scope — here `prefix`. The rule: the variable must be **effectively final** — not reassigned after the lambda sees it (you may assign once; just never *change* it afterwards).
+
+This rule exists because the lambda may run later, on another thread, and a changing captured variable would be a data race the language can't safely allow.
 
 ## When to Use a Lambda vs a Loop
 

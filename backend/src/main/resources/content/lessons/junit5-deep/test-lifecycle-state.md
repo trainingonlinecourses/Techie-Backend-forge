@@ -16,7 +16,9 @@ docs:
 
 ## The Concept: The Three Enemies of Reliable Tests
 
-Reliable tests share one property: **isolation** — each test runs as if it were the only test. The three enemies are *shared mutable state* (a field that leaks between tests), *hidden ordering dependencies* (test B only passes because test A ran first), and *environment coupling* (tests that depend on wall-clock time, random values, or real services). This lesson is the JUnit 5 toolkit for defeating all three — instance lifecycles, ordering, and parallel execution.
+Reliable tests share one property: **isolation** — each test runs as if it were the only test. The three enemies are *shared mutable state* (a field that leaks between tests), *hidden ordering dependencies* (test B only passes because test A ran first), and *environment coupling* (tests that depend on wall-clock time, random values, or real services).
+
+This lesson is the JUnit 5 toolkit for defeating all three — instance lifecycles, ordering, and parallel execution.
 
 **The mental model:** each test is a scientist's experiment. The experiment must be reproducible: clean apparatus (fresh instance), controlled conditions (no leftovers from the previous experiment), and independence (running experiments in any order or in parallel must not change results). JUnit 5 gives you the switches; *your discipline* decides whether tests are truly isolated.
 
@@ -57,7 +59,9 @@ class IsolationDemo {
 - Uses the `List` collection.
 - Uses generics.
 
-**Why fresh-per-method is the right default:** instance fields are *per-test state*. Two tests sharing a field create hidden coupling — test B's outcome depends on what test A left behind, which depends on ordering, which breaks as soon as tests run in parallel or get reordered. The fresh instance makes every test start from the same blank slate. The discipline that follows: **store per-test state in instance fields (they reset automatically); reserve `static` fields for genuinely shared, immutable setup.**
+**Why fresh-per-method is the right default:** instance fields are *per-test state*. Two tests sharing a field create hidden coupling — test B's outcome depends on what test A left behind, which depends on ordering, which breaks as soon as tests run in parallel or get reordered.
+
+The fresh instance makes every test start from the same blank slate. The discipline that follows: **store per-test state in instance fields (they reset automatically); reserve `static` fields for genuinely shared, immutable setup.
 
 ## PER_CLASS: When You Deliberately Share
 
@@ -95,7 +99,9 @@ class PerClassDemo {
 
 - Defines `PerClassDemo`.
 
-**The trade-off, stated plainly:** PER_CLASS shares instance state across the class's tests — faster (one setup), but it *reintroduces* the coupling the default removes. The professional rule: use PER_CLASS only for **immutable** shared resources (an expensive client that holds no test-specific state) — never for mutable fields tests write to. If two tests both mutate a shared field, you've recreated the ordering bug in slow motion. (And PER_CLASS enables `@MethodSource` factories that aren't static — a common reason to reach for it.)
+**The trade-off, stated plainly:** PER_CLASS shares instance state across the class's tests — faster (one setup), but it *reintroduces* the coupling the default removes. The professional rule: use PER_CLASS only for **immutable** shared resources (an expensive client that holds no test-specific state) — never for mutable fields tests write to.
+
+If two tests both mutate a shared field, you've recreated the ordering bug in slow motion. (And PER_CLASS enables `@MethodSource` factories that aren't static — a common reason to reach for it.
 
 ## Test Ordering: Making Order Explicit or Irrelevant
 
@@ -148,7 +154,9 @@ class SerialOnlyTest { }
 
 - Defines `OUT` and `SerialOnlyTest`.
 
-**The contract parallel testing demands:** tests must be *truly independent* — no shared mutable state, no fixed ports, no ordering assumptions. The moment a test touches a shared resource (a static cache, a fixed port, a shared temp file), parallel execution exposes it as flaky failures. Which is the point: **parallel execution is a stress test of your isolation.** Spring Boot tests (which cache a shared context) run parallel safely because the context is read-only after startup; tests that *write* to the context or to shared services need `SAME_THREAD`.
+**The contract parallel testing demands:** tests must be *truly independent* — no shared mutable state, no fixed ports, no ordering assumptions. The moment a test touches a shared resource (a static cache, a fixed port, a shared temp file), parallel execution exposes it as flaky failures.
+
+Which is the point: **parallel execution is a stress test of your isolation.** Spring Boot tests (which cache a shared context) run parallel safely because the context is read-only after startup; tests that *write* to the context or to shared services need `SAME_THREAD`.
 
 ## The State Management Toolkit
 
@@ -197,7 +205,9 @@ class StateToolkit {
 
 ## Recap
 
-Reliable tests are isolated tests, and JUnit 5's defaults enforce it: **fresh instances per method** (instance fields are per-test state), with `@TempDir` for per-test files and `@BeforeEach` for resetting shared resources. **PER_CLASS** shares an instance for expensive *immutable* setup — a deliberate trade that reintroduces coupling if abused. **Ordering** (`@Order`, `MethodOrderer`) exists for intentional sequences, not as a fix for shared state. And **parallel execution** — the speed feature — is really the isolation audit: if tests can't run concurrently, they aren't independent. The rule that ties it together: make every test a self-contained experiment, and the suite becomes fast, deterministic, and trustworthy.
+Reliable tests are isolated tests, and JUnit 5's defaults enforce it: **fresh instances per method** (instance fields are per-test state), with `@TempDir` for per-test files and `@BeforeEach` for resetting shared resources. **PER_CLASS** shares an instance for expensive *immutable* setup — a deliberate trade that reintroduces coupling if abused. **Ordering** (`@Order`, `MethodOrderer`) exists for intentional sequences, not as a fix for shared state.
+
+And **parallel execution** — the speed feature — is really the isolation audit: if tests can't run concurrently, they aren't independent. The rule that ties it together: make every test a self-contained experiment, and the suite becomes fast, deterministic, and trustworthy.
 
 ## References
 

@@ -12,6 +12,11 @@ docs:
 
 # HTTP Interface Clients — REST Calls as Java Interfaces
 
+
+## In plain words
+
+All the clients so far (RestClient, WebClient) make you write the request mechanics at every call site: URI, method, retrieve, convert. HTTP interf...
+
 ## The Concept: The API Client That Looks Like a Contract
 
 All the clients so far (RestClient, WebClient) make you write the request mechanics at every call site: URI, method, retrieve, convert. **HTTP interfaces** (Spring 6.1) take the next step: you declare the remote API as a **plain Java interface**, annotate its methods, and Spring *generates the implementation* for you.
@@ -122,7 +127,9 @@ public class CatalogService {
 
 **Part 1 — the interface.** The annotations describe the HTTP call: `@GetExchange("/api/courses/{id}")` + `@PathVariable long id` means "GET that URI with the id substituted". `@RequestBody` on the create method means "serialize this to JSON in the body". The interface reads like the API documentation — because it *is* the contract.
 
-**Part 2 — the proxy factory.** `HttpServiceProxyFactory` builds a proxy that implements the interface by translating each annotated method into a RestClient call. Configure the backing client (base URL, timeouts, interceptors — everything from the previous lesson still applies) once; the proxy uses it. (In Spring Boot 3.4+, interfaces with `@HttpExchange` methods are auto-detected and can be injected directly — the manual factory is for older versions or custom setups.)
+**Part 2 — the proxy factory.** `HttpServiceProxyFactory` builds a proxy that implements the interface by translating each annotated method into a RestClient call. Configure the backing client (base URL, timeouts, interceptors — everything from the previous lesson still applies) once; the proxy uses it.
+
+(In Spring Boot 3.4+, interfaces with `@HttpExchange` methods are auto-detected and can be injected directly — the manual factory is for older versions or custom setups.
 
 **Part 3 — usage.** `api.getCourse(id)` — the caller sees a plain Java method. No URI strings, no `retrieve()`, no parsing. The mechanics live entirely in the generated proxy. Swapping the *implementation* (mock for tests, different base URL per env) means changing the bean — callers never notice.
 

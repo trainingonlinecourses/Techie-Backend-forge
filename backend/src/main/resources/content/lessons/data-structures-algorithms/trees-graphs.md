@@ -85,9 +85,13 @@ public class BstDemo {
 }
 ```
 
-**Walking through it:** `insert` recurses down, choosing left or right by comparison, until it finds a null slot — the new node's home. `contains` mirrors it: at each node, three outcomes (found, go left, go right), so the search space halves each step → **O(log n)** for a *balanced* tree. The beautiful payoff is `inOrder`: because of the left < node < right invariant, visiting left-then-self-then-right prints the values **in sorted order** — a sorted output from an unordered insert sequence.
+**Walking through it:** `insert` recurses down, choosing left or right by comparison, until it finds a null slot — the new node's home. `contains` mirrors it: at each node, three outcomes (found, go left, go right), so the search space halves each step → **O(log n)** for a *balanced* tree.
 
-**The balance caveat:** if you insert sorted data (1, 2, 3, ...), the "tree" degenerates into a straight line — a linked list — and every operation becomes O(n). **Self-balancing trees** (red-black trees in `TreeMap`/`TreeSet`, AVL trees, B-trees in databases) rotate nodes after inserts to keep the height ~log n. This is why `TreeMap` guarantees O(log n) no matter the insertion order, and why database indexes use B-trees (a generalization with many children per node, optimized for disk blocks).
+The beautiful payoff is `inOrder`: because of the left < node < right invariant, visiting left-then-self-then-right prints the values **in sorted order** — a sorted output from an unordered insert sequence.
+
+**The balance caveat:** if you insert sorted data (1, 2, 3, ...), the "tree" degenerates into a straight line — a linked list — and every operation becomes O(n). **Self-balancing trees** (red-black trees in `TreeMap`/`TreeSet`, AVL trees, B-trees in databases) rotate nodes after inserts to keep the height ~log n.
+
+This is why `TreeMap` guarantees O(log n) no matter the insertion order, and why database indexes use B-trees (a generalization with many children per node, optimized for disk blocks).
 
 ## Tree Traversals: The Four Flavors
 
@@ -190,7 +194,11 @@ Graphs are stored two ways, and the choice matters:
 
 ## Recap
 
-Trees are rooted hierarchies with one parent per node and no cycles; binary search trees impose ordering (left < node < right) to get O(log n) search and sorted in-order traversal — provided they stay balanced (that's what red-black trees and B-trees do). Graphs are unrestricted networks explored by BFS (queue, shortest paths, O(V+E)) or DFS (stack/recursion, path existence, cycles), represented as adjacency lists or matrices. Every "dependency", "route", and "hierarchy" problem in software is one of these two shapes — and choosing the right traversal and representation is most of the battle.
+Trees are rooted hierarchies with one parent per node and no cycles; binary search trees impose ordering (left < node < right) to get O(log n) search and sorted in-order traversal — provided they stay balanced (that's what red-black trees and B-trees do).
+
+Graphs are unrestricted networks explored by BFS (queue, shortest paths, O(V+E)) or DFS (stack/recursion, path existence, cycles), represented as adjacency lists or matrices.
+
+Every "dependency", "route", and "hierarchy" problem in software is one of these two shapes — and choosing the right traversal and representation is most of the battle.
 
 ## References
 

@@ -16,9 +16,13 @@ docs:
 
 ## The Concept: A Commit Log for Your Whole System
 
-Kafka is a **distributed event-streaming platform** — but the cleanest way to understand it is as a *distributed commit log*: an append-only, ordered, replayable record of events. Producers write events; consumers read them; and crucially, **consumers don't delete what they read** — events persist for a configured retention window, and any consumer can re-read from any point. This is the fundamental break from message queues: in a queue, a message is consumed and gone; in Kafka, events are *stored facts* that many consumers can each read independently.
+Kafka is a **distributed event-streaming platform** — but the cleanest way to understand it is as a *distributed commit log*: an append-only, ordered, replayable record of events. Producers write events; consumers read them; and crucially, **consumers don't delete what they read** — events persist for a configured retention window, and any consumer can re-read from any point.
 
-**The mental model:** think of a town's public record office. Every event (birth, marriage, property transfer) is written to the register in order, forever (well, for the retention window). Anyone — the tax office, the census, the police — can read the register independently, each starting from whatever point they care about. Nobody "consumes" a birth certificate and destroys it for everyone else. Kafka is that register, distributed across many machines.
+This is the fundamental break from message queues: in a queue, a message is consumed and gone; in Kafka, events are *stored facts* that many consumers can each read independently.
+
+**The mental model:** think of a town's public record office. Every event (birth, marriage, property transfer) is written to the register in order, forever (well, for the retention window). Anyone — the tax office, the census, the police — can read the register independently, each starting from whatever point they care about.
+
+Nobody "consumes" a birth certificate and destroys it for everyone else. Kafka is that register, distributed across many machines.
 
 **Why this changed the industry:** before Kafka, systems communicated by direct calls (HTTP) or queues (one-shot messages). Kafka's log model enables: **decoupling** (producers and consumers never know about each other), **replay** (reprocess historical events to rebuild state or fix bugs), **multiple consumers** (the same event feeds analytics, search, and billing independently), and **durability** (events survive, replicated across brokers).
 
@@ -126,15 +130,21 @@ public class Main {
 
 ## Replication and the Leader-Follower Model
 
-Each partition lives on multiple brokers: one **leader** (serves all reads/writes) and **followers** (replicate from the leader). If a leader broker dies, followers elect a new leader from the in-sync replicas and continue — the partition stays available. This is the fault-tolerance story: `replication.factor=3` means the partition exists on 3 brokers; losing one broker loses nothing. Combined with `acks=all` at the producer, acknowledged events survive a broker failure.
+Each partition lives on multiple brokers: one **leader** (serves all reads/writes) and **followers** (replicate from the leader). If a leader broker dies, followers elect a new leader from the in-sync replicas and continue — the partition stays available.
+
+This is the fault-tolerance story: `replication.factor=3` means the partition exists on 3 brokers; losing one broker loses nothing. Combined with `acks=all` at the producer, acknowledged events survive a broker failure.
 
 ## The Retention Model: Events Don't Disappear
 
-Topics have **retention**, not deletion-on-read: by size or time (`log.retention.hours=168` — the default 7 days, or `log.retention.bytes`). Consumers read at their own pace from their own offsets; a slow consumer can lag, and a new consumer can start from the beginning (`auto.offset.reset=earliest`) to read the entire history. This is the property that makes Kafka a *system of record* rather than a message bus: the events are the data, and the consumers are just different views over it.
+Topics have **retention**, not deletion-on-read: by size or time (`log.retention.hours=168` — the default 7 days, or `log.retention.bytes`). Consumers read at their own pace from their own offsets; a slow consumer can lag, and a new consumer can start from the beginning (`auto.
+
+offset.reset=earliest`) to read the entire history. This is the property that makes Kafka a *system of record* rather than a message bus: the events are the data, and the consumers are just different views over it.
 
 ## Recap
 
-Kafka is a distributed commit log: append-only, ordered-per-partition, replicated, and replayable. Topics hold events; partitions provide parallelism and per-key ordering; offsets track each consumer group's position; brokers replicate partitions for fault tolerance. Producers write with configurable durability (`acks=all`), and consumers in groups divide partitions among themselves, polling for events and committing offsets. The three shifts in thinking Kafka demands: events are stored facts, not one-shot messages; ordering is per-partition (so key by entity); and consumers replay history rather than draining queues. Internalize those and the whole ecosystem — consumer groups, stream processing, Spring Kafka — becomes predictable.
+Kafka is a distributed commit log: append-only, ordered-per-partition, replicated, and replayable. Topics hold events; partitions provide parallelism and per-key ordering; offsets track each consumer group's position; brokers replicate partitions for fault tolerance. Producers write with configurable durability (`acks=all`), and consumers in groups divide partitions among themselves, polling for events and committing offsets.
+
+The three shifts in thinking Kafka demands: events are stored facts, not one-shot messages; ordering is per-partition (so key by entity); and consumers replay history rather than draining queues. Internalize those and the whole ecosystem — consumer groups, stream processing, Spring Kafka — becomes predictable.
 
 ## References
 

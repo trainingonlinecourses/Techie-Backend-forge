@@ -11,6 +11,11 @@ docs:
 
 # @PatchMapping — Partial Updates in REST APIs
 
+
+## In plain words
+
+PUT vs PATCH semantics, partial updates with nullable DTOs, JSON Merge Patch (RFC 7396), and safe field-by-field updates.
+
 ## What Is PATCH?
 
 In REST APIs, there are different ways to update a resource:

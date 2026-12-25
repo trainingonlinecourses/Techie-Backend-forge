@@ -12,6 +12,11 @@ docs:
 
 # Idempotency Keys and Rate Limiting
 
+
+## In plain words
+
+Two protections every public API needs: idempotency so retries don't doubleexecute, and rate limiting so one misbehaving client can't take the API ...
+
 Two protections every public API needs: **idempotency** so retries don't double-execute, and **rate limiting** so one misbehaving client can't take the API down. Both are contracts you implement once and every client benefits from.
 
 ## The Retry Problem

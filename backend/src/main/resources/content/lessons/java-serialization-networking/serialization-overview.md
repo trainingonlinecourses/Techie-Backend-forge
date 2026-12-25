@@ -9,6 +9,11 @@ docs:
 ---
 # Java Serialization — Converting Objects to Bytes
 
+
+## In plain words
+
+What serialization is, Serializable vs Externalizable, serialVersionUID, custom read/writeObject, serialization proxies, and when to avoid Java serialization entirely.
+
 ## The Concept, From Zero
 
 **Serialization** converts an object to a byte stream (for storage, network transfer, or caching). **Deserialization** converts it back:

@@ -11,6 +11,11 @@ docs:
 
 # Spring Kafka — Producers & Listeners
 
+
+## In plain words
+
+KafkaTemplate, @KafkaListener, JSON serialization, config, and the consumer container that powers it all.
+
 ## The two building blocks
 
 Spring Kafka gives you a producer and a consumer abstraction over the native client:
@@ -110,7 +115,9 @@ future.whenComplete((res, ex) -> {
 
 `send` is async — check the future or listen for errors, and **never swallow producer exceptions silently** (the message is lost).
 
-> **Why it matters (organizational view)** — Standardize the *shape* of your events and the *mechanics* of publishing: one event class package (`events`), one serde convention (JSON + type headers, later Avro + Schema Registry), keys = aggregate ids, and every listener idempotent. Teams that skip these conventions get events with different shapes, mismatched types, and consumers that can't safely redeploy. Also standardize `groupId` naming (`<service>-<purpose>`) so consumer lag is attributable to a team.
+> **Why it matters (organizational view)** — Standardize the *shape* of your events and the *mechanics* of publishing: one event class package (`events`), one serde convention (JSON + type headers, later Avro + Schema Registry), keys = aggregate ids, and every listener idempotent.
+
+> Teams that skip these conventions get events with different shapes, mismatched types, and consumers that can't safely redeploy. Also standardize `groupId` naming (`<service>-<purpose>`) so consumer lag is attributable to a team.
 
 ## Key takeaways
 

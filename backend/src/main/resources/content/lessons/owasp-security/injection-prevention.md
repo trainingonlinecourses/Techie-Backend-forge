@@ -16,9 +16,13 @@ docs:
 
 ## The Concept: Untrusted Input That Becomes Code
 
-**Injection** happens when untrusted input (from a form, a URL, an API body) is combined with an *interpreter* — SQL, NoSQL query, OS command, LDAP — in a way that lets the input *change the meaning* of the instruction. The attacker isn't just providing data; they're providing *code* that the interpreter executes. It's the third most critical web risk, and it's almost always a *developer error* — a missing parameterization — rather than an exotic attack.
+**Injection** happens when untrusted input (from a form, a URL, an API body) is combined with an *interpreter* — SQL, NoSQL query, OS command, LDAP — in a way that lets the input *change the meaning* of the instruction.
 
-**The mental model:** SQL is a sentence with a grammar. Your code builds the sentence by *gluing strings*; the attacker's input contains *punctuation and keywords* that hijack the grammar. `' OR '1'='1` isn't a name — it's a *clause* that makes the WHERE always true. Parameterization is the fix because it changes the grammar: the `?` placeholder reserves a slot where the input can only ever be a *value* — punctuation in the value stays punctuation in the value, never becoming grammar. The sentence is fixed; only the words change.
+The attacker isn't just providing data; they're providing *code* that the interpreter executes. It's the third most critical web risk, and it's almost always a *developer error* — a missing parameterization — rather than an exotic attack.
+
+**The mental model:** SQL is a sentence with a grammar. Your code builds the sentence by *gluing strings*; the attacker's input contains *punctuation and keywords* that hijack the grammar. `' OR '1'='1` isn't a name — it's a *clause* that makes the WHERE always true.
+
+Parameterization is the fix because it changes the grammar: the `?` placeholder reserves a slot where the input can only ever be a *value* — punctuation in the value stays punctuation in the value, never becoming grammar. The sentence is fixed; only the words change.
 
 ## The Vulnerability, Made Concrete
 
@@ -60,7 +64,9 @@ namedJdbc.query(
     (rs, i) -> new User(rs.getString("id"), rs.getString("name")));
 ```
 
-**What happens under the hood:** the SQL string with `?` is *compiled* (parsed) once, and the parameters are sent separately. The database knows the structure is `WHERE name = <value>`; the input can only fill the value slot. `admin' --` becomes the literal *string* `admin' --` — it's stored/compared as data, never parsed as grammar. **This is the single most important rule in web security: never build SQL by string concatenation; always bind parameters.**
+**What happens under the hood:** the SQL string with `?` is *compiled* (parsed) once, and the parameters are sent separately. The database knows the structure is `WHERE name = <value>`; the input can only fill the value slot.
+
+`admin' --` becomes the literal *string* `admin' --` — it's stored/compared as data, never parsed as grammar. **This is the single most important rule in web security: never build SQL by string concatenation; always bind parameters.
 
 The same rule extends through the stack:
 
@@ -152,7 +158,19 @@ Parameterization is the primary defense; real systems layer more:
 
 ## Recap
 
-Injection is untrusted input that becomes interpreter grammar — SQL, NoSQL, or OS — and it's caused by string-building instructions instead of binding values. The fix is **parameterization**: prepared statements and named parameters put input in the value slot where it can never alter the sentence, `?`-style, in every layer (JdbcTemplate, JPA, Criteria). Identifiers (table/column names) can't be parameterized — whitelist them. NoSQL and command injection are the same idea in different syntaxes, with the same cure: build with operators/APIs, never strings/shells. Defense in depth — validation, least privilege, encoding, scanning — layers on top, but parameterization is the load-bearing wall: get it right once, and an entire category of catastrophe is closed.
+Injection is untrusted input that becomes interpreter grammar — SQL, NoSQL, or OS — and it's caused by string-building instructions instead of binding values. The fix is **parameterization**: prepared statements and named parameters put input in the value slot where it can never alter the sentence, `?`-style, in every layer (JdbcTemplate, JPA, Criteria). Identifiers (table/column names) can't be parameterized — whitelist them.
+
+NoSQL and command injection are the same idea in different syntaxes, with the same cure: build with operators/APIs, never strings/shells. Defense in depth — validation, least privilege, encoding, scanning — layers on top, but parameterization is the load-bearing wall: get it right once, and an entire category of catastrophe is closed.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Injection Prevention — SQL, NoSQL, and Command Injection");
+    }
+}
+```
 
 ## References
 

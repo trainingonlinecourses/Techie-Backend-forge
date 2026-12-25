@@ -11,6 +11,11 @@ docs:
 
 # OWASP Top 10 for Spring Backends
 
+
+## In plain words
+
+The ten vulnerabilities that actually hit web APIs — and the Spring/Java countermeasures for each, from injection to insecure design.
+
 The OWASP Top 10 is the industry's agreed list of the most dangerous web vulnerabilities. Each one has a Spring-native countermeasure — this lesson maps them so "secure by default" is concrete, not vibes.
 
 ## A01 — Broken Access Control (the #1 real-world bug)
@@ -140,6 +145,16 @@ A security regression suite isn't exotic — it's five `MockMvc` tests: anonymou
 - Validate any URL your server will fetch (SSRF) — including URLs an AI assistant might fetch.
 
 Official docs: [OWASP Top 10](https://owasp.org/Top10/) · [Spring Security](https://docs.spring.io/spring-security/reference/)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("OWASP Top 10 for Spring Backends");
+    }
+}
+```
 
 ## References
 

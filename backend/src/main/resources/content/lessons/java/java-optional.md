@@ -10,6 +10,11 @@ docs:
 
 # Optional — Eliminating NullPointerExceptions
 
+
+## In plain words
+
+What Optional is, when to use it, when NOT to use it, and the common patterns that prevent NPEs in production.
+
 ## The problem: NullPointerException
 
 The `NullPointerException` (NPE) is Java's most common runtime error. It happens when you call a method on a `null` reference:

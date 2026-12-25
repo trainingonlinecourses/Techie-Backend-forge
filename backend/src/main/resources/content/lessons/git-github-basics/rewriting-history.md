@@ -12,6 +12,11 @@ docs:
 
 # Rewriting History — Amend, Squash, and Rebase -i
 
+
+## In plain words
+
+Your published history (on the remote, shared with the team) is set in stone. But your local, unpublished history is still clay — you can reshape i...
+
 ## The Concept: Your Local History Is Clay
 
 Your *published* history (on the remote, shared with the team) is set in stone. But your **local, unpublished** history is still clay — you can reshape it before it reaches anyone else. Rewriting is about *presentation*: turning a messy sequence of "wip", "fix typo", "oops" commits into a clean, readable story.

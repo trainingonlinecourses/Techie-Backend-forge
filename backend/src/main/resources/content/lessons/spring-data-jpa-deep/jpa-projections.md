@@ -11,9 +11,16 @@ docs:
 
 # JPA Projections — Fetch Only What You Need
 
+
+## In plain words
+
+Interface projections, closed vs open projections, DTO projections with constructor expressions, and why they beat returning full entities for reads.
+
 ## The concept: entities are heavy; reads often need less
 
-An `@Entity` carries relationships, lazy proxies, version fields, and auditing columns. A dashboard endpoint that needs `id`, `status`, and `createdAt` for 10,000 orders doesn't need the full entity graph — and **fetching the full graph is the #1 read-performance problem** in Spring Data apps (it's also the root of the N+1 lesson). **Projections** let you select a *subset* of fields — the database returns only those columns, and Hibernate never materializes the full entity.
+An `@Entity` carries relationships, lazy proxies, version fields, and auditing columns. A dashboard endpoint that needs `id`, `status`, and `createdAt` for 10,000 orders doesn't need the full entity graph — and **fetching the full graph is the #1 read-performance problem** in Spring Data apps (it's also the root of the N+1 lesson).
+
+**Projections** let you select a *subset* of fields — the database returns only those columns, and Hibernate never materializes the full entity.
 
 ```text
 Full entity:   SELECT o.* FROM orders o           → full rows, lazy proxies alive

@@ -11,6 +11,11 @@ capstone: false
 ---
 # Java 6–7 (2006–2011) — Fork/Join, try-with-resources, Diamond and NIO.2
 
+
+## In plain words
+
+Java 7 closed a decade of paperwork: the fork/join framework that powers parallel streams, automatic resource management, the diamond operator, strings in switch, and a modern file API. The quiet release that made Java pleasant again before Java 8 rewrote everything.
+
 ## The idea in one sentence
 
 Java 6 tuned the JVM, and Java 7 (2011, the first post-Sun release under Oracle) paid down a decade of syntax debt — with the fork/join framework quietly laying the groundwork for everything parallel you'll use later.
@@ -54,6 +59,14 @@ public class JavaSeven {
     }
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Defines `JavaSeven` with methods `main()`.
+- Uses the `Map` collection.
+- Uses switch branching.
+- Uses generics.
 
 
 > 🔧 **Try it:** change `"status"` to `"start"` and run again — one variable, three behaviors. Then try removing `break` and observe fall-through (a real, historical source of bugs).

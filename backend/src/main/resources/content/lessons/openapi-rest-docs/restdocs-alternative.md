@@ -12,6 +12,11 @@ docs:
 
 # Spring REST Docs — Test-Driven Documentation
 
+
+## In plain words
+
+Springdoc generates documentation from code. Spring REST Docs goes further: it generates documentation from tests. Every endpoint's documentation i...
+
 ## The Concept: Docs That Can't Lie (Because Tests Write Them)
 
 Springdoc generates documentation *from code*. **Spring REST Docs** goes further: it generates documentation **from tests**. Every endpoint's documentation is written *by a passing test* — the docs literally cannot describe something that isn't there and working.
@@ -140,6 +145,16 @@ The build order: tests run (producing snippets) → Asciidoctor assembles docs �
 - Choose springdoc for machine-readable specs + UI; REST Docs for tested, narrative docs.
 - The build integrates: tests → snippets → docs → package.
 - Docs as tests means every documented endpoint is a tested endpoint.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Spring REST Docs — Test-Driven Documentation");
+    }
+}
+```
 
 ## References
 

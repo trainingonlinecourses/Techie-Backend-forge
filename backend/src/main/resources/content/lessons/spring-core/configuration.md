@@ -11,6 +11,11 @@ docs:
 
 # Spring Configuration — @Configuration, @Bean, and Properties
 
+
+## In plain words
+
+How Spring's configuration system works — @Configuration classes, @Bean methods, @Value injection, profile-specific config, and the patterns that keep enterprise applications maintainable. Beginner-friendly with line-by-line code.
+
 ## What is Spring Configuration? (From Zero)
 
 Configuration is how you tell Spring **what to create and how to wire it together**. There are two main approaches:

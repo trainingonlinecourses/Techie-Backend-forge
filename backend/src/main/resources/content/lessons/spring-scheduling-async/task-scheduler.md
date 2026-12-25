@@ -12,6 +12,11 @@ docs:
 
 # The TaskScheduler Abstraction
 
+
+## In plain words
+
+@Scheduled is declarative — the schedule is baked into the method at compile time. But real systems sometimes need dynamic scheduling: schedules re...
+
 `@Scheduled` is declarative — the schedule is baked into the method at compile time. But real systems sometimes need **dynamic** scheduling: schedules read from a database, tasks triggered at runtime, or rescheduling on the fly. That's what `TaskScheduler` and `Trigger` are for.
 
 ## TaskScheduler Interface

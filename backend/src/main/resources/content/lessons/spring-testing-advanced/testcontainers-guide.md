@@ -12,6 +12,11 @@ docs:
 
 # Testcontainers for Real Dependencies
 
+
+## In plain words
+
+Inmemory substitutes (H2 for Postgres, embedded Redis) drift from production. Testcontainers runs the real thing — actual Postgres, actual Redis, a...
+
 In-memory substitutes (H2 for Postgres, embedded Redis) drift from production. Testcontainers runs **the real thing** — actual Postgres, actual Redis, actual Kafka — in disposable Docker containers, for the duration of your test. No drift, no setup, no leftovers.
 
 ## Why Not H2?

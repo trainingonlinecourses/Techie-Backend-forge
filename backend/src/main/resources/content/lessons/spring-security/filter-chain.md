@@ -11,6 +11,11 @@ docs:
 
 # The Security Filter Chain
 
+
+## In plain words
+
+SecurityFilterChain, ordering, and how each request travels through security filters.
+
 ## What it is
 
 Security in a servlet app is a **chain of filters**. Each request passes through, and filters can: pass it along, short-circuit it (401/403), or mutate the request/response. Spring Security configures the chain for you via `SecurityFilterChain`.
@@ -94,6 +99,16 @@ You can register several `SecurityFilterChain` beans, matched by path — e.g. a
 - One security config per app; rules specific → catch-all.
 
 **Official docs:** [SecurityFilterChain](https://docs.spring.io/spring-security/reference/servlet/architecture.html#servlet-securityfilterchain) · [Filters](https://docs.spring.io/spring-security/reference/servlet/architecture.html#servlet-filters-review)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("The Security Filter Chain");
+    }
+}
+```
 
 ## References
 

@@ -12,6 +12,11 @@ docs:
 
 # ER Modeling — From Requirements to Tables
 
+
+## In plain words
+
+An entityrelationship (ER) model is a diagram of your domain before it becomes SQL: the entities (things that exist: Student, Course, Lesson), thei...
+
 ## The Concept: Drawing the Database Before Writing It
 
 An **entity-relationship (ER) model** is a diagram of your domain before it becomes SQL: the **entities** (things that exist: Student, Course, Lesson), their **attributes** (properties: name, email, duration), and the **relationships** between them (a Student *enrolls in* many Courses).

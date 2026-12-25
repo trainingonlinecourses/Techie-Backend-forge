@@ -12,6 +12,11 @@ docs:
 
 # Readers and Writers — Text I/O and Encodings
 
+
+## In plain words
+
+Here is the single most important idea in this lesson: a file on disk is a sequence of bytes. Text is a convention for interpreting those bytes. Th...
+
 ## The Concept: Bytes Are Not Text
 
 Here is the single most important idea in this lesson: **a file on disk is a sequence of bytes. Text is a convention for interpreting those bytes.** The same byte `0xC3 0xA9` means `é` in UTF-8, but means the two characters `Ã©` in Windows-1252. There is no such thing as "plain text" without an **encoding** (charset) agreement.

@@ -11,6 +11,11 @@ docs:
 
 # Security in Production — Hardening Your Application
 
+
+## In plain words
+
+Production security checklist — HTTPS everywhere, secure cookies, rate limiting, audit logging, secrets management, and the common vulnerabilities that trip up real deployments.
+
 ## What is Production Security? (From Zero)
 
 Development security is about getting the code right. **Production security** is about making sure the deployment is secure — HTTPS is enforced, cookies are protected, secrets aren't leaked, rate limits prevent abuse, and you can detect when something goes wrong.

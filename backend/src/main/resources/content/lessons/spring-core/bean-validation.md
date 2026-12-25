@@ -11,18 +11,21 @@ docs:
 
 # Bean Validation with Jakarta Validation
 
+
+## In plain words
+
+Declarative validation with @Valid, @NotNull and friends — jakarta.validation annotations, custom constraints, groups and error handling in REST APIs.
+
 ## Why declarative validation
 
 Hand-written validation (`if (x == null) throw ...`) scatters rules across the code and drifts from the API contract. Bean Validation (JSR-380 / Jakarta Validation, implemented by **Hibernate Validator**) keeps rules **on the field, next to the model**:
 
-```java
 public record CreateOrderRequest(
     @NotBlank String customer,
     @Email String contact,
     @NotNull @Positive BigDecimal amount,
     @Size(min = 1, max = 50) String note
 ) {}
-```
 
 <!-- why -->
 **What this code shows:**
@@ -64,7 +67,6 @@ List<Order> list(@RequestParam @Min(1) @NotNull Integer page) { ... }  // method
 
 When built-ins don't fit, write a constraint + validator pair:
 
-```java
 @Target({ElementType.FIELD, ElementType.PARAMETER, ElementType.RECORD_COMPONENT})
 @Retention(RetentionPolicy.RUNTIME)
 @Constraint(validatedBy = StrongPasswordValidator.class)
@@ -79,7 +81,6 @@ public class StrongPasswordValidator implements ConstraintValidator<StrongPasswo
         return value != null && value.matches("(?=.*\\d)(?=.*[!@#$%]).{8,}");
     }
 }
-```
 
 <!-- why -->
 **What this code shows:**
@@ -93,7 +94,6 @@ public class StrongPasswordValidator implements ConstraintValidator<StrongPasswo
 
 Groups let one class carry different rules for different flows (create vs. update):
 
-```java
 public interface OnCreate {}
 public interface OnUpdate {}
 
@@ -103,7 +103,6 @@ Long id;
 
 // later:
 @Validated(OnCreate.class) ... // select which group Spring applies
-```
 
 <!-- why -->
 **What this code shows:**
@@ -136,7 +135,18 @@ For `ConstraintViolationException` use `ex.getConstraintViolations()` — the AP
 
 Official docs: [Spring Validation](https://docs.spring.io/spring-framework/reference/core/validation.html) · [Spring Boot Validation](https://docs.spring.io/spring-boot/reference/io/validation.html)
 
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Bean Validation with Jakarta Validation");
+    }
+}
+```
+
 ## References
 
 - [GeeksforGeeks — Java](https://www.geeksforgeeks.org/java/java/)
 - [docs.spring.io/spring-framework/reference](https://docs.spring.io/spring-framework/reference/)
+

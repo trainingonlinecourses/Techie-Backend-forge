@@ -12,6 +12,11 @@ docs:
 
 # Blue-Green, Canary and Feature Flags
 
+
+## In plain words
+
+Rolling updates are the baseline. But for critical systems you want more control: bluegreen (instant switch + instant rollback), canary (gradual tr...
+
 Rolling updates are the baseline. But for critical systems you want more control: **blue-green** (instant switch + instant rollback), **canary** (gradual traffic shifting), and **feature flags** (deploy code dark, enable by config). Each trades complexity for control.
 
 ## Blue-Green

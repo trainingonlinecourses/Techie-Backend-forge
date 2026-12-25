@@ -10,6 +10,11 @@ docs:
 ---
 # Lombok & MapStruct — Eliminate Boilerplate Code
 
+
+## In plain words
+
+What Lombok and MapStruct are, @Data, @Builder, @Value, @Slf4j, MapStruct mappers, and how organizations use them to write clean, maintainable code.
+
 ## The Concept, From Zero
 
 ### What is Lombok?

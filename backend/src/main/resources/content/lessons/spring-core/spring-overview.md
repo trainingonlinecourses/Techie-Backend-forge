@@ -11,6 +11,11 @@ docs:
 
 # The Spring Ecosystem — A Complete Beginner's Guide
 
+
+## In plain words
+
+Why Spring exists, the problems it solves, every project in the platform explained in depth, and how organizations standardize on it.
+
 ## Why Spring exists — the problem it solves
 
 Before Spring, Java enterprise development used **J2EE** (now Jakarta EE). Building a web application in J2EE meant deploying your code inside a heavy application server (like IBM WebSphere or JBoss), writing XML configuration files that were hundreds of lines long, and dealing with complex interfaces like `EJBHome`, `SessionBean`, and `EntityBean`. A simple "save a user to a database" required writing 5+ files with boilerplate code.

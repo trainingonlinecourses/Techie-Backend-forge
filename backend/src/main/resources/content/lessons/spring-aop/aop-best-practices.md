@@ -11,6 +11,11 @@ docs:
 
 # AOP Best Practices — When to Use Aspects and When Not To
 
+
+## In plain words
+
+The production patterns that justify aspects (audit, metrics, retry), the anti-patterns that hide logic, and how teams keep pointcuts reviewable.
+
 ## The concept: aspects are for cross-cutting concerns
 
 AOP exists for one reason: **concerns that cut across many classes** and that you *want* applied uniformly without repeating code — auditing, metrics, retries, security, transactions, caching, logging. The litmus test for a good aspect: **it applies to many join points, and every one of them wants exactly the same behavior.** If you're writing an aspect that targets a single method, you're probably misusing AOP.

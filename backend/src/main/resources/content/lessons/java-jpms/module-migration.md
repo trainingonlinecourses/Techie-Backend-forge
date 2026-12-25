@@ -9,6 +9,11 @@ docs:
 ---
 # Migrating to JPMS — Step by Step
 
+
+## In plain words
+
+How to migrate an existing Java project to the module system, handling split packages, automatic modules, and the --add-opens workaround.
+
 ## The Concept, From Zero
 
 Migrating to JPMS is done incrementally — you don't have to modularize everything at once. The module system supports automatic modules (JARs without module-info.java) and the `--add-opens` flag for legacy code.
@@ -99,6 +104,16 @@ module com.example.util {
 | Missing opens for reflection | InaccessibleObjectException | Add opens directive |
 | Forgetting --add-opens for frameworks | Frameworks can't work | Use --add-opens as bridge |
 | Modularizing too aggressively | Breaks everything | Do it incrementally |
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Migrating to JPMS — Step by Step");
+    }
+}
+```
 
 ## References
 

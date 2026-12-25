@@ -18,9 +18,13 @@ docs:
 
 A database finds rows by *matching values* — `WHERE title = 'spring'`. But real search is *fuzzy, ranked, and language-aware*: "spring boot tutorial" should find "Mastering Spring Boot for Beginners" even though no field equals the query, and rank the best match first. That's the problem **Elasticsearch** solves, and the engine under it is **Lucene** — the same library powering Solr and countless search features.
 
-**The mental model:** imagine a librarian building the back-of-the-book index. Rather than scanning every page for every query, they build an **inverted index**: a dictionary mapping each *word* to the list of *documents containing it*. Query "spring" → look up "spring" in the dictionary → instantly get every document with that word. That lookup is O(1)-ish (well, O(log n) on the dictionary) — independent of how many documents exist. This inverted structure is the entire secret of search speed.
+**The mental model:** imagine a librarian building the back-of-the-book index. Rather than scanning every page for every query, they build an **inverted index**: a dictionary mapping each *word* to the list of *documents containing it*. Query "spring" → look up "spring" in the dictionary → instantly get every document with that word.
 
-**Why it's different from a database:** SQL `LIKE '%spring%'` must scan every row — O(n) — and has no notion of relevance. Elasticsearch pre-builds the inverted index so queries are dictionary lookups, then *scores* each match (TF-IDF / BM25) to rank results, then supports analysis (stemming: "running" matches "run"), fuzzy matching, and faceting. Databases answer "which rows have this value?"; Elasticsearch answers "which documents are *most relevant* to this phrase, and why?"
+That lookup is O(1)-ish (well, O(log n) on the dictionary) — independent of how many documents exist. This inverted structure is the entire secret of search speed.
+
+**Why it's different from a database:** SQL `LIKE '%spring%'` must scan every row — O(n) — and has no notion of relevance. Elasticsearch pre-builds the inverted index so queries are dictionary lookups, then *scores* each match (TF-IDF / BM25) to rank results, then supports analysis (stemming: "running" matches "run"), fuzzy matching, and faceting.
+
+Databases answer "which rows have this value?"; Elasticsearch answers "which documents are *most relevant* to this phrase, and why?
 
 ## Documents, Indices, and Shards
 
@@ -73,7 +77,9 @@ Before text enters the inverted index, it passes through **analysis** — a pipe
 [compact, mechanical, keyboard]   ← lowercase, split on words, etc.
 ```
 
-The default **standard analyzer** lowercases and splits on word boundaries. More advanced analyzers add: **stemming** (running/ran/runs → run), **stop-word removal** (the, a, an), **synonyms** (car ↔ automobile), **n-grams** (partial-word matching for autocomplete). The critical operational insight: **the analyzer you index with must match the analyzer you search with** — text indexed with stemming won't match a non-stemmed query the way you expect. This mismatch is the #1 "search doesn't work" bug in Elasticsearch projects.
+The default **standard analyzer** lowercases and splits on word boundaries. More advanced analyzers add: **stemming** (running/ran/runs → run), **stop-word removal** (the, a, an), **synonyms** (car ↔ automobile), **n-grams** (partial-word matching for autocomplete). The critical operational insight: **the analyzer you index with must match the analyzer you search with** — text indexed with stemming won't match a non-stemmed query the way you expect.
+
+This mismatch is the #1 "search doesn't work" bug in Elasticsearch projects.
 
 ## The Java Client
 
@@ -132,11 +138,15 @@ public class Main {
 - Uses generics.
 - When run, it prints: “Indexed: ”, “Hit: ”
 
-**Walking through it:** the client is built on the REST transport with a JSON mapper (Jackson). Indexing is `index(...)` with the document; searching is `search(...)` with a query built from the fluent builder (`match` → the `match` query). The typed client maps results back into your POJO/record. Note the syntax shape: every Elasticsearch feature — queries, aggregations, mappings — follows the same fluent-builder pattern, so once you can read one you can read them all.
+**Walking through it:** the client is built on the REST transport with a JSON mapper (Jackson). Indexing is `index(...)` with the document; searching is `search(...)` with a query built from the fluent builder (`match` → the `match` query).
+
+The typed client maps results back into your POJO/record. Note the syntax shape: every Elasticsearch feature — queries, aggregations, mappings — follows the same fluent-builder pattern, so once you can read one you can read them all.
 
 ## The Deployment Reality
 
-Elasticsearch is a Java service (a cluster of nodes), typically run via Docker, Kubernetes, or a managed offering (Elastic Cloud). One node is fine for dev; production runs a cluster of 3+ nodes with replicas. The operational essentials: **heap size** (set `-Xms`/`-Xmx` equal, half the machine's RAM), **disk** (indices grow; monitor), and **snapshots** (backups to object storage — `snapshot` API). Like Kafka, the client side is the easy part; the cluster is the craft.
+Elasticsearch is a Java service (a cluster of nodes), typically run via Docker, Kubernetes, or a managed offering (Elastic Cloud). One node is fine for dev; production runs a cluster of 3+ nodes with replicas. The operational essentials: **heap size** (set `-Xms`/`-Xmx` equal, half the machine's RAM), **disk** (indices grow; monitor), and **snapshots** (backups to object storage — `snapshot` API).
+
+Like Kafka, the client side is the easy part; the cluster is the craft.
 
 ## Recap
 

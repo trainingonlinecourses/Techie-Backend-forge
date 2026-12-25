@@ -11,6 +11,11 @@ docs:
 
 # Data Access & Transactions
 
+
+## In plain words
+
+The transaction abstraction, @Transactional semantics, propagation and isolation — and the pitfalls that break them.
+
 ## The transaction abstraction
 
 Spring's `PlatformTransactionManager` decouples your code from the underlying transaction system (JDBC, JPA/Hibernate, JTA). You annotate; the manager begins, commits or rolls back.

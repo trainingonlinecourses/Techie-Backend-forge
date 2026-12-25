@@ -9,6 +9,11 @@ docs:
 ---
 # Nested Classes — Inner, Static, Local, and Anonymous
 
+
+## In plain words
+
+What nested classes are, when to use each type, memory implications, and how organizations use them for encapsulation and callbacks.
+
 ## The Concept, From Zero
 
 Java lets you define a class inside another class. There are 4 types:

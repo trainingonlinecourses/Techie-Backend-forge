@@ -11,6 +11,11 @@ docs:
 
 # Embeddings & Vector Stores
 
+
+## In plain words
+
+Turning text into vectors, similarity search, and storing embeddings in SimpleVectorStore or a real vector database.
+
 ## What an embedding is
 
 An **embedding** is a list of numbers (a vector, e.g. 1536 dimensions) that captures the *meaning* of a text. Semantically similar texts have numerically close vectors:

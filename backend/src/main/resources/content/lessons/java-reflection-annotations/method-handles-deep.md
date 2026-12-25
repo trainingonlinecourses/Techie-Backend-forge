@@ -18,7 +18,11 @@ docs:
 
 Classic reflection (`Method.invoke`) has two real problems: it's slow (every call does access checks, argument boxing, and dynamic dispatch through layers of machinery), and it's *unsafe* in the modern module system — Java 9+ modules restrict reflective access, which is why you see `--add-opens` flags everywhere.
 
-Java 7 introduced **method handles** (`java.lang.invoke`) to fix both: a typed, JIT-friendly pointer to a method that the runtime can optimize like a direct call, with access checks done *at lookup time* instead of *at every invocation*. Java 7 also introduced `invokedynamic` — the bytecode instruction that method handles power — and today, lambdas, string concatenation, and record accessors are all compiled down to `invokedynamic` with method handles underneath. When you write a lambda, the JVM is already using this machinery.
+Java 7 introduced **method handles** (`java.lang.invoke`) to fix both: a typed, JIT-friendly pointer to a method that the runtime can optimize like a direct call, with access checks done *at lookup time* instead of *at every invocation*.
+
+Java 7 also introduced `invokedynamic` — the bytecode instruction that method handles power — and today, lambdas, string concatenation, and record accessors are all compiled down to `invokedynamic` with method handles underneath.
+
+When you write a lambda, the JVM is already using this machinery.
 
 **The mental model:** `Method.invoke` is like calling a company's switchboard for every call — the operator re-verifies you each time. A `MethodHandle` is like getting the employee's *direct line* after a single verification: the connection is set up once, then used fast. Same destination, drastically less overhead per call.
 
@@ -69,7 +73,9 @@ public class MethodHandleDemo {
 
 - Defines `MethodHandleDemo` with methods `main()`.
 
-**Walking through it:** `MethodHandles.lookup()` returns a lookup *in your module's context* — it can see your classes and the public API of others, but respects module boundaries automatically (no `setAccessible` free-for-all). `MethodType` is a precise, immutable signature description — this is what makes handles *typed*, which is what lets the JIT optimize them. `findVirtual` is for instance methods; there are also `findStatic` (static methods), `findConstructor`, and `findGetter`/`findSetter` (fields).
+**Walking through it:** `MethodHandles.lookup()` returns a lookup *in your module's context* — it can see your classes and the public API of others, but respects module boundaries automatically (no `setAccessible` free-for-all). `MethodType` is a precise, immutable signature description — this is what makes handles *typed*, which is what lets the JIT optimize them.
+
+`findVirtual` is for instance methods; there are also `findStatic` (static methods), `findConstructor`, and `findGetter`/`findSetter` (fields).
 
 ## Invoking: invoke vs invokeExact
 
@@ -99,7 +105,9 @@ String r2 = (String) upper.invokeExact("hi");
 
 ## The Performance Story: Why Method Handles Win
 
-The crucial difference from `Method.invoke`: **method handles are transparent to the JIT.** When the JVM sees a `MethodHandle` invoked repeatedly, it can *inline* the target method — turning the reflective call into a direct call. Classic `Method.invoke` blocks inlining because the target can change every call (you pass arbitrary `Method` objects). A handle is immutable: it points to one specific target, so the optimizer can treat it like a direct call.
+The crucial difference from `Method.invoke`: **method handles are transparent to the JIT.** When the JVM sees a `MethodHandle` invoked repeatedly, it can *inline* the target method — turning the reflective call into a direct call.
+
+Classic `Method.invoke` blocks inlining because the target can change every call (you pass arbitrary `Method` objects). A handle is immutable: it points to one specific target, so the optimizer can treat it like a direct call.
 
 Spring's `ReflectiveMethodInvocation`, Jackson's deserializers, and Mockito's mocks all switched to handles for exactly this reason. The practical rules:
 
@@ -167,7 +175,9 @@ This is the skeleton of how frameworks dispatch to handler methods (controllers,
 
 ## Recap
 
-Method handles are typed, immutable, JIT-friendly pointers to methods, obtained from a `MethodHandles.Lookup` and described by precise `MethodType` signatures. They're faster than classic reflection (the JIT can inline them like direct calls), safer in the module system (access checked once at lookup), and they power modern Java's own machinery — lambdas and `invokedynamic` compile down to them. Use reflection for introspection, handles for invocation; look up once and cache; and prefer `invokeExact` on hot paths. That's the toolkit modern frameworks use to stay fast and modular — and now it's in yours.
+Method handles are typed, immutable, JIT-friendly pointers to methods, obtained from a `MethodHandles.Lookup` and described by precise `MethodType` signatures. They're faster than classic reflection (the JIT can inline them like direct calls), safer in the module system (access checked once at lookup), and they power modern Java's own machinery — lambdas and `invokedynamic` compile down to them.
+
+Use reflection for introspection, handles for invocation; look up once and cache; and prefer `invokeExact` on hot paths. That's the toolkit modern frameworks use to stay fast and modular — and now it's in yours.
 
 ## References
 

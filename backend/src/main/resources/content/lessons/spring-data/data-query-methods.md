@@ -11,6 +11,11 @@ docs:
 
 # Query Methods — Derived, @Query, Projections & Paging
 
+
+## In plain words
+
+The full query toolkit — derived queries, JPQL with @Query, native SQL, projections, pagination and sorting, and the performance traps.
+
 ## 1. Derived queries: naming IS the query
 
 The method name is parsed into a query at startup:

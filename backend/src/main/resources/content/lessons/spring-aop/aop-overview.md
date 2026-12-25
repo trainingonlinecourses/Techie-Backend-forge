@@ -12,13 +12,17 @@ docs:
 
 # Aspect-Oriented Programming: The Big Picture
 
+
+## In plain words
+
+AspectOriented Programming (AOP) complements ObjectOriented Programming (OOP) by providing another way to think about program structure. Where OOP'...
+
 Aspect-Oriented Programming (AOP) complements Object-Oriented Programming (OOP) by providing another way to think about program structure. Where OOP's key unit is the class, AOP's key unit is the **aspect**. AOP enables modularization of **cross-cutting concerns** — functionality that spans multiple modules and doesn't fit cleanly into a single class.
 
 ## The Problem AOP Solves
 
 Consider logging in a typical application. Without AOP, you'd scatter logging calls throughout every service method:
 
-```java
 @Service
 public class OrderService {
     public Order createOrder(OrderRequest request) {
@@ -47,7 +51,6 @@ public class OrderService {
         }
     }
 }
-```
 
 <!-- why -->
 **What this code shows:**
@@ -63,7 +66,6 @@ This violates the **DRY principle** — the logging, timing, and error handling 
 
 A **join point** is a point during the execution of a program, such as the execution of a method or the handling of an exception. In Spring AOP, join points always represent **method execution**. This is a key limitation — Spring AOP only supports method-level join points, unlike AspectJ which can intercept field access, constructors, and static initializers.
 
-```java
 // Every public method in this class is a potential join point
 @Service
 public class UserService {
@@ -71,7 +73,6 @@ public class UserService {
     public User create(CreateUserDto dto) { ... }  // join point
     private User mapToEntity(CreateUserDto dto) { ... } // NOT a join point (private)
 }
-```
 
 <!-- why -->
 **What this code shows:**
@@ -82,7 +83,6 @@ public class UserService {
 
 A **pointcut** is a predicate that matches join points. It's the "where" — which join points do you want to intercept? Pointcuts are defined using **pointcut designators** and **expressions**.
 
-```java
 // This pointcut matches all public methods in the service layer
 @Pointcut("execution(public * com.acme.service.*.*(..))")
 public void serviceMethods() {}
@@ -94,7 +94,6 @@ public void methodsWithLongParam() {}
 // This pointcut matches methods annotated with @Transactional
 @Pointcut("@annotation(org.springframework.transaction.annotation.Transactional)")
 public void transactionalMethods() {}
-```
 
 ### Advice
 
@@ -106,7 +105,6 @@ public void transactionalMethods() {}
 4. **@AfterThrowing** — Runs only if the join point throws an exception
 5. **@Around** — Wraps the join point, giving you complete control
 
-```java
 @Aspect
 @Component
 public class LoggingAspect {
@@ -146,7 +144,6 @@ public class LoggingAspect {
         }
     }
 }
-```
 
 <!-- why -->
 **What this code shows:**
@@ -159,13 +156,11 @@ public class LoggingAspect {
 
 An **aspect** is a modularization of a concern that cuts across multiple classes. It's a class that combines pointcuts and advice. In Spring AOP, aspects are typically implemented as regular Spring beans.
 
-```java
 @Aspect
 @Component
 public class PerformanceMonitoringAspect {
     // Pointcut + Advice = Aspect
 }
-```
 
 <!-- why -->
 **What this code shows:**
@@ -176,7 +171,6 @@ public class PerformanceMonitoringAspect {
 
 **Introduction** (also called inter-type declaration) allows you to add new methods or fields to existing classes. For example, you might introduce a `Monitorable` interface to classes that should be monitored:
 
-```java
 @Aspect
 @Component
 public class MonitorableIntroduction {
@@ -195,7 +189,6 @@ public class DefaultMonitorable implements Monitorable {
     public boolean isMonitorEnabled() { return enabled; }
     public void setMonitorEnabled(boolean enabled) { this.enabled = enabled; }
 }
-```
 
 <!-- why -->
 **What this code shows:**
@@ -248,11 +241,9 @@ spring:
 
 Or via `@EnableAspectJAutoProxy`:
 
-```java
 @Configuration
 @EnableAspectJAutoProxy(proxyTargetClass = true)
 public class AopConfig {}
-```
 
 <!-- why -->
 **What this code shows:**
@@ -268,7 +259,7 @@ Spring AOP supports these pointcut designators:
 Matches method execution:
 
 
-**What this code does — step by step:**
+**What this code shows — step by step:**
 
 1. All public methods in any class
 2. All methods in UserService
@@ -278,7 +269,6 @@ Matches method execution:
 
 The same code, clean:
 
-```java
 @Pointcut("execution(public * *(..))")
 
 @Pointcut("execution(* com.acme.service.UserService.*(..))")
@@ -288,7 +278,6 @@ The same code, clean:
 @Pointcut("execution(String *(..))")
 
 @Pointcut("execution(* *(Long, String))")
-```
 
 ### within
 
@@ -423,7 +412,6 @@ For more advanced needs, consider **AspectJ** which supports compile-time and lo
 
 ## Testing Aspects
 
-```java
 @SpringBootTest
 class LoggingAspectTest {
     
@@ -441,7 +429,6 @@ class LoggingAspectTest {
         assertTrue(logAppender.contains("Exiting: UserService.findById"));
     }
 }
-```
 
 <!-- why -->
 **What this code shows:**
@@ -462,7 +449,18 @@ class LoggingAspectTest {
 
 AOP is a powerful tool for keeping cross-cutting concerns separate from business logic. When used judiciously, it leads to cleaner, more maintainable code. The key is balance — use AOP for truly cross-cutting concerns, not as a replacement for good object-oriented design.
 
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Aspect-Oriented Programming: The Big Picture");
+    }
+}
+```
+
 ## References
 
 - [W3Schools — Java Tutorial](https://www.w3schools.com/java/)
 - [docs.spring.io/spring-framework/reference/core/aop.html](https://docs.spring.io/spring-framework/reference/core/aop.html)
+

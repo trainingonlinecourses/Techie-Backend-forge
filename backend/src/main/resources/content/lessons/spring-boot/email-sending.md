@@ -11,6 +11,11 @@ docs:
 
 # Sending Email — SMTP, Templates, Templates, and Attachments
 
+
+## In plain words
+
+JavaMailSender configuration, HTML email with Thymeleaf templates, attachments, async email sending, and how organizations build reliable email pipelines with retries and bounce handling.
+
 ## The concept
 
 Email is one of the oldest and most reliable communication channels. Spring Boot integrates with JavaMailSender to send email via SMTP. You can send plain text, HTML with templates, and attachments.

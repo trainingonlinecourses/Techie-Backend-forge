@@ -12,6 +12,11 @@ docs:
 
 # Building a gRPC Server
 
+
+## In plain words
+
+gRPC is RPC over HTTP/2 with protobuf payloads: typed method calls, streaming in both directions, deadlines, and firstclass error codes. This lesso...
+
 gRPC is RPC over HTTP/2 with protobuf payloads: typed method calls, streaming in both directions, deadlines, and first-class error codes. This lesson builds a server from `.proto` to a working Spring Boot endpoint.
 
 ## The Service Definition
@@ -97,6 +102,14 @@ public class CourseGrpcService extends CourseServiceGrpc.CourseServiceImplBase {
 }
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Defines `CourseGrpcService` with methods `getCourse()`, `toReply()`.
+- Uses lambda expressions.
+- Uses inheritance.
+- Uses generics.
+
 The `StreamObserver` protocol: `onNext(value)` (0 or more), `onError(Throwable)`, `onCompleted()`. Unary = exactly one `onNext` then `onCompleted`.
 
 ## Error Codes: gRPC's Status
@@ -127,6 +140,11 @@ trailers.put(Key.of("trace-id", Metadata.ASCII_STRING_MARSHALLER), traceId);
 throw Status.INTERNAL.asRuntimeException(trailers);
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
+
 ## Server Streaming
 
 ```java
@@ -139,6 +157,12 @@ public void listCourses(ListCoursesRequest request,
     responseObserver.onCompleted();
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Uses lambda expressions.
+- Uses generics.
 
 The client receives courses as they're produced — no full payload buffered.
 
@@ -156,6 +180,12 @@ public void getCourse(CourseRequest request, StreamObserver<CourseReply> observe
     // ... heavy work, periodically check Context.current().isCancelled()
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Uses conditionals.
+- Uses generics.
 
 ## Interceptors: Server-Side
 
@@ -175,6 +205,13 @@ public class GrpcServerInterceptor implements ServerInterceptor {
     }
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Defines `GrpcServerInterceptor`.
+- Uses interface implementation.
+- Uses generics.
 
 Configured via `GrpcServerConfigurer`:
 
@@ -230,6 +267,11 @@ class GrpcServerTest {
     }
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Defines `GrpcServerTest`.
 
 ## Summary
 

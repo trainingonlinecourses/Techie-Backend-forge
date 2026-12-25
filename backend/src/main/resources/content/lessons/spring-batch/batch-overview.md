@@ -100,6 +100,16 @@ JobExecution ex = jobLauncher.run(statementJob,
 
 Official docs: [Spring Batch Reference](https://docs.spring.io/spring-batch/reference/) · [Spring Boot Batch](https://docs.spring.io/spring-boot/reference/features/batch.html)
 
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Spring Batch — Overview & Job Model");
+    }
+}
+```
+
 ## References
 
 - [W3Schools — Java Tutorial](https://www.w3schools.com/java/)

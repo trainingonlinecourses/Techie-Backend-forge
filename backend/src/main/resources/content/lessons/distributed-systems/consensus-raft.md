@@ -12,6 +12,11 @@ docs:
 
 # Consensus: Raft and Quorum
 
+
+## In plain words
+
+When multiple nodes must agree on one value — who is the leader, what is the committed log — you need consensus. Raft is the algorithm behind etcd ...
+
 When multiple nodes must agree on one value — who is the leader, what is the committed log — you need **consensus**. Raft is the algorithm behind etcd and ZooKeeper (ZAB): it elects a leader, replicates a log, and commits only when a **majority** acknowledges. This lesson is the mechanism, the quorum math, and where consensus lives in your stack.
 
 ## The Problem
@@ -170,6 +175,16 @@ void writeFailsWithoutQuorum() {
 | Rule | Never implement consensus yourself |
 
 Consensus is how distributed systems get a single source of truth: a leader, a replicated log, and a majority rule that survives partitions and failures. Use etcd or ZooKeeper for leadership, locks, and config — and remember every consensus write costs a quorum round-trip, which is the price of the guarantee.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Consensus: Raft and Quorum");
+    }
+}
+```
 
 ## References
 

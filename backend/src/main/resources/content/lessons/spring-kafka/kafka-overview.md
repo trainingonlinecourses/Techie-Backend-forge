@@ -13,7 +13,9 @@ docs:
 
 ## What Kafka is — explained from zero
 
-Imagine a **newspaper office**. Reporters (producers) write articles and put them on a bulletin board (topic). Different departments read the board: the printing department (consumer group A) prints articles, the online team (consumer group B) posts them online, and the archive team (consumer group C) stores them. Each team reads from the same board but at their own pace. Nobody deletes articles — they stay on the board for a week (retention period).
+Imagine a **newspaper office**. Reporters (producers) write articles and put them on a bulletin board (topic). Different departments read the board: the printing department (consumer group A) prints articles, the online team (consumer group B) posts them online, and the archive team (consumer group C) stores them.
+
+Each team reads from the same board but at their own pace. Nobody deletes articles — they stay on the board for a week (retention period).
 
 **Apache Kafka** is that bulletin board, but for data events:
 

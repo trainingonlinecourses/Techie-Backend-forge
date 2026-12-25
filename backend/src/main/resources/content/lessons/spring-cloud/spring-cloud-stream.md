@@ -11,6 +11,11 @@ docs:
 
 # Spring Cloud Stream
 
+
+## In plain words
+
+Event-driven microservices with a bindable messaging abstraction — functional binders, Kafka/Rabbit backends, consumer groups, partitioning and error handling.
+
 ## What it is
 
 Spring Cloud Stream is the **messaging abstraction** for event-driven microservices: you write producers/consumers against a neutral API, and a *binder* connects it to the real broker (Kafka, RabbitMQ, or others). The same code runs on either — swapping `spring-cloud-starter-stream-kafka` for `-rabbit` changes only the config.

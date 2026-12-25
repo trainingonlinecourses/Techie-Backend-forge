@@ -10,6 +10,11 @@ docs:
 ---
 # Atomics and Locks — Thread-Safe Operations Without Synchronized
 
+
+## In plain words
+
+What AtomicInteger/Long/Reference are, CAS operations, ReentrantLock vs synchronized, ReadWriteLock, StampedLock, and how organizations build high-performance concurrent systems.
+
 ## The Concept, From Zero
 
 `synchronized` is simple but has limitations:

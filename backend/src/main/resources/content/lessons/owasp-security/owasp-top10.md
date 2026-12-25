@@ -11,6 +11,11 @@ docs:
 
 # OWASP Top 10 — Complete Beginner's Guide
 
+
+## In plain words
+
+The 10 most critical web security risks, explained with real examples, how Spring Boot prevents them, and the code that fixes each one.
+
 ## What is OWASP?
 
 OWASP (Open Worldwide Application Security Project) is a nonprofit that identifies the most critical web application security risks. The **OWASP Top 10** is a regularly updated list of the 10 most dangerous vulnerabilities. Every web developer should know these.

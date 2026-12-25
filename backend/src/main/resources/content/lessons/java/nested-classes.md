@@ -11,6 +11,11 @@ docs:
 
 # Nested & Inner Classes — Static, Inner, Local and Anonymous
 
+
+## In plain words
+
+The four kinds of nested classes, when each is used in production, the implicit-outer-reference gotcha, and lambda-vs-anonymous-class trade-offs.
+
 ## The concept: classes inside classes
 
 Java allows classes declared inside other classes — four kinds, each with different semantics:
@@ -74,6 +79,11 @@ public class Customer {
     }
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Defines `Customer` and `Address`.
 
 **Pattern 2 — inner classes for stateful adapters.** When the nested behavior needs the outer's fields — e.g., an iterator over a collection:
 ```java

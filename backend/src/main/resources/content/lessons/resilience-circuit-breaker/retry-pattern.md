@@ -14,6 +14,11 @@ docs:
 
 # Retry — Recovering From Transient Failures
 
+
+## In plain words
+
+Not all failures are outages. A database briefly restarts; a network packet drops; a service is momentarily overloaded (503). These transient failu...
+
 ## The Concept: Some Failures Are Just a Blip
 
 Not all failures are outages. A database briefly restarts; a network packet drops; a service is *momentarily* overloaded (503). These **transient failures** often succeed on a second attempt. **Retry** is the pattern that tries again — with discipline.
@@ -80,6 +85,15 @@ public class NotificationService {
     private boolean isTransient(Throwable t) {
         return t instanceof org.springframework.web.client.HttpServerErrorException
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Defines `NotificationService` with methods `sendEmail()`, `isTransient()`.
+- Uses lambda expressions.
+- Uses method references.
+- Uses the java.time date-time API.
+
                 || t instanceof java.net.SocketTimeoutException
                 || t instanceof java.net.ConnectException;
 ```java

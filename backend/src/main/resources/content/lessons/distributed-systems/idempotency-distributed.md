@@ -12,6 +12,11 @@ docs:
 
 # Idempotency in Distributed Systems
 
+
+## In plain words
+
+Retries are a fact of distributed life: timeouts, dead letter reprocessing, and consumer restarts all deliver the same request twice. Idempotency i...
+
 Retries are a fact of distributed life: timeouts, dead letter reprocessing, and consumer restarts all deliver the same request twice. **Idempotency** is the property that makes "twice" identical to "once." This lesson covers the four idempotency mechanisms and where each belongs.
 
 ## The Failure That Makes Retries Necessary

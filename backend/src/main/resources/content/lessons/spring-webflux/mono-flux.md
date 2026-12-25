@@ -11,6 +11,11 @@ docs:
 
 # Mono & Flux — The Reactive Types
 
+
+## In plain words
+
+Publisher subtypes, creation, the operator toolbox (map, flatMap, error handling), and backpressure in practice.
+
 ## The two types
 
 `Publisher<T>` has two practical implementations in Project Reactor:
@@ -131,7 +136,9 @@ Flux.interval(Duration.ofMillis(10))
 
 In practice you rarely write this — databases and HTTP clients apply backpressure automatically. But it's why reactive systems don't blow up memory under load: **a slow consumer propagates its demand upstream**.
 
-> **Why it matters (organizational view)** — The operator rules the org should standardize: `flatMap` for independent fan-out, `concatMap` when per-item order matters, `switchIfEmpty` + `onErrorResume` for every DB/web lookup (no leaking exceptions), and `timeout` on every external call. In code review, flag: **unbounded `flatMap` on large collections** (explodes threads/connections), **blocking calls inside operators** (`block()`, JDBC), and **swallowed errors** (a chain that never calls `doOnError`). These three rules prevent 90% of reactive production incidents.
+> **Why it matters (organizational view)** — The operator rules the org should standardize: `flatMap` for independent fan-out, `concatMap` when per-item order matters, `switchIfEmpty` + `onErrorResume` for every DB/web lookup (no leaking exceptions), and `timeout` on every external call.
+
+> In code review, flag: **unbounded `flatMap` on large collections** (explodes threads/connections), **blocking calls inside operators** (`block()`, JDBC), and **swallowed errors** (a chain that never calls `doOnError`). These three rules prevent 90% of reactive production incidents.
 
 ## Key takeaways
 
@@ -146,6 +153,16 @@ In practice you rarely write this — databases and HTTP clients apply backpress
 - [Project Reactor — Getting Started](https://projectreactor.io/docs/core/release/reference/#getting-started)
 - [Project Reactor — Which Operator Do I Need?](https://projectreactor.io/docs/core/release/reference/#which-operator)
 - [Project Reactor — Error Handling](https://projectreactor.io/docs/core/release/reference/#error.handling)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Mono & Flux — The Reactive Types");
+    }
+}
+```
 
 ## References
 

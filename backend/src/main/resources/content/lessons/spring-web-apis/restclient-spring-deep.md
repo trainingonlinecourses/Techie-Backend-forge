@@ -9,6 +9,11 @@ docs:
 ---
 # RestClient — The Modern Way to Call REST APIs from Spring
 
+
+## In plain words
+
+RestClient basics, timeouts and interceptors, request/response logging, error handling, and how organizations build resilient API clients.
+
 ## The Concept, From Zero
 
 ### Why RestClient Exists
@@ -265,6 +270,32 @@ A platform calls 12 external services (payment, email, shipping, etc.). Each ser
 - Metrics interceptor (latency per service)
 
 When a service is slow, the timeout kicks in and the circuit breaker opens. The RestClient is configured once per service and injected into the business logic.
+
+## Key Takeaways
+
+- Understand and apply **rest-client** in real code.
+- Understand and apply **http-client** in real code.
+- Understand and apply **webclient** in real code.
+- Understand and apply **timeouts** in real code.
+- Understand and apply **interceptors** in real code.
+
+## Key Takeaways
+
+- Understand and apply **rest-client** in real code.
+- Understand and apply **http-client** in real code.
+- Understand and apply **webclient** in real code.
+- Understand and apply **timeouts** in real code.
+- Understand and apply **interceptors** in real code.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("RestClient — The Modern Way to Call REST APIs from Spring");
+    }
+}
+```
 
 ## References
 

@@ -16,9 +16,13 @@ docs:
 
 ## The Concept: The Best of Both Worlds
 
-Here's the integration dilemma: the *internal* machinery of Spring Integration is message-based and asynchronous — but your *application code* wants plain method calls: `orderService.placeOrder(req)` returns a result, period. **Messaging gateways** are the bridge: a plain Java interface whose methods are *implemented by the integration flow*. Your code calls a method; the gateway converts the call into a message, sends it into a channel, waits for the reply message, and returns the result. The caller sees a synchronous method; underneath, the full messaging machinery runs.
+Here's the integration dilemma: the *internal* machinery of Spring Integration is message-based and asynchronous — but your *application code* wants plain method calls: `orderService.placeOrder(req)` returns a result, period. **Messaging gateways** are the bridge: a plain Java interface whose methods are *implemented by the integration flow*.
 
-**The mental model:** the gateway is the *front desk* of the messaging system. Your code walks up and asks "place this order, please" (a method call). The desk (the gateway proxy) writes a request form (message), routes it through the office (the flow), waits for the completed form (reply message), and hands you the result (the return value). You never see the internal mail system — you just got a normal method call. The framework's `GatewayProxyFactoryBean` creates the desk from a plain interface you define.
+Your code calls a method; the gateway converts the call into a message, sends it into a channel, waits for the reply message, and returns the result. The caller sees a synchronous method; underneath, the full messaging machinery runs.
+
+**The mental model:** the gateway is the *front desk* of the messaging system. Your code walks up and asks "place this order, please" (a method call). The desk (the gateway proxy) writes a request form (message), routes it through the office (the flow), waits for the completed form (reply message), and hands you the result (the return value).
+
+You never see the internal mail system — you just got a normal method call. The framework's `GatewayProxyFactoryBean` creates the desk from a plain interface you define.
 
 ## The Gateway Interface
 
@@ -78,7 +82,9 @@ public class GatewayConfig {
 - Defines `GatewayConfig` and `OrderGatewayMarker` with methods `orderFlow()`.
 - Uses an interface.
 
-**The wiring:** the `@MessagingGateway` interface's method `placeOrder` maps to the *request channel* (`orders.request` — the flow's `from(...)`); the flow does the work; the reply channel carries the result back; the proxy blocks the calling thread until the reply arrives, then returns it. **The caller sees a synchronous method with a return value; the flow is fully message-based.** If the flow throws, the exception propagates through the gateway to the caller — the sync facade includes the error semantics.
+**The wiring:** the `@MessagingGateway` interface's method `placeOrder` maps to the *request channel* (`orders.request` — the flow's `from(...)`); the flow does the work; the reply channel carries the result back; the proxy blocks the calling thread until the reply arrives, then returns it.
+
+**The caller sees a synchronous method with a return value; the flow is fully message-based.** If the flow throws, the exception propagates through the gateway to the caller — the sync facade includes the error semantics.
 
 ## Request-Reply vs Fire-and-Forget
 
@@ -108,7 +114,9 @@ CompletableFuture<OrderReceipt> future = orderGateway.placeOrderAsync(req);
 - Uses asynchronous composition with `CompletableFuture`.
 - Uses generics.
 
-**The three styles map to the integration's needs:** synchronous request-reply for "call me back with the answer" (an API facade over a messaging flow), fire-and-forget for "this side effect must happen, don't wait" (notifications, audit), and `CompletableFuture` when the caller wants *both* the async execution *and* the eventual result. The gateway interface's return type *is* the contract — `void` (fire-forget), `T` (sync reply), or `CompletableFuture<T>` (async reply).
+**The three styles map to the integration's needs:** synchronous request-reply for "call me back with the answer" (an API facade over a messaging flow), fire-and-forget for "this side effect must happen, don't wait" (notifications, audit), and `CompletableFuture` when the caller wants *both* the async execution *and* the eventual result.
+
+The gateway interface's return type *is* the contract — `void` (fire-forget), `T` (sync reply), or `CompletableFuture<T>` (async reply).
 
 ## The Service Activator: Where the Work Happens
 
@@ -129,7 +137,9 @@ public class OrderService {
 }
 ```
 
-**The method contract:** the incoming message's payload is passed as the parameter; the return value becomes the outgoing message's payload (routed to `outputChannel` → the gateway's reply channel). The service activator is the bridge from *messaging* back to *normal Spring code* — the same bean-method pattern as `@KafkaListener`, just for channels. Method parameters can be `Message<T>` (full access to headers), the payload type, or annotated (`@Header`, `@Payload`).
+**The method contract:** the incoming message's payload is passed as the parameter; the return value becomes the outgoing message's payload (routed to `outputChannel` → the gateway's reply channel). The service activator is the bridge from *messaging* back to *normal Spring code* — the same bean-method pattern as `@KafkaListener`, just for channels.
+
+Method parameters can be `Message<T>` (full access to headers), the payload type, or annotated (`@Header`, `@Payload`).
 
 ## The Request-Reply in a Real Flow
 
@@ -160,7 +170,9 @@ public IntegrationFlow errorHandling() {
             .get();
 }
 
-The gateway's contract: errors in the flow surface to the caller (the method throws — same as any service call) *unless* the flow routes to an error channel. For request-reply, the exception is the reply. The discipline: gateway methods are the *API surface* — their exceptions should be domain-meaningful (wrap the messaging internals into your business exceptions at the service activator, or in an error-handling flow).
+The gateway's contract: errors in the flow surface to the caller (the method throws — same as any service call) *unless* the flow routes to an error channel. For request-reply, the exception is the reply.
+
+The discipline: gateway methods are the *API surface* — their exceptions should be domain-meaningful (wrap the messaging internals into your business exceptions at the service activator, or in an error-handling flow).
 
 ## When to Use Gateways
 
@@ -170,7 +182,9 @@ The gateway's contract: errors in the flow surface to the caller (the method thr
 
 ## Recap
 
-Messaging gateways give application code a plain synchronous (or `CompletableFuture`) interface over message-based flows: a `@MessagingGateway` interface is proxied so each method sends into a request channel, waits for the reply channel, and returns the result — or fire-and-forgets, or returns a future. The **service activator** (`@ServiceActivator`) is the receiving side: a plain bean method that takes the payload and returns the reply. The result is the best of both worlds — normal Spring code with clean interfaces and exception semantics, backed by declarative, testable EIP flows. Gateways are the front desk; the flow is the office; your code never sees the mail system.
+Messaging gateways give application code a plain synchronous (or `CompletableFuture`) interface over message-based flows: a `@MessagingGateway` interface is proxied so each method sends into a request channel, waits for the reply channel, and returns the result — or fire-and-forgets, or returns a future. The **service activator** (`@ServiceActivator`) is the receiving side: a plain bean method that takes the payload and returns the reply.
+
+The result is the best of both worlds — normal Spring code with clean interfaces and exception semantics, backed by declarative, testable EIP flows. Gateways are the front desk; the flow is the office; your code never sees the mail system.
 
 ## References
 

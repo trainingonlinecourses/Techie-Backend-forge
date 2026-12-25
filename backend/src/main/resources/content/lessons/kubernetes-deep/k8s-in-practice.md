@@ -16,6 +16,11 @@ docs:
 
 # Kubernetes in Practice — Helm, Autoscaling, and Day-2 Operations
 
+
+## In plain words
+
+Deploying a helloworld pod teaches the concepts; running a production system teaches the tooling. This lesson is the professional layer: Helm (pack...
+
 ## The Concept: The Tooling Around the Cluster
 
 ```java
@@ -100,7 +105,9 @@ spec:
 
 **Walking through it:** the HPA polls the pods' CPU (via the metrics pipeline — **metrics-server** must be installed). Average utilization above 60% → scale up (up to 10); sustained below → scale down (to 2, never below min). The control loop is deliberately slow (default ~15s checks, with cool-down periods) to avoid thrashing.
 
-**The production caveats:** CPU-based autoscaling lags behind *request* spikes (requests arrive → CPU rises → scale-up → new pods take ~30–60s to become ready). The modern upgrade is **KEDA** — autoscaling on custom metrics: queue depth (Kafka lag, RabbitMQ messages), HTTP request rate, or any Prometheus metric. For event-driven Spring Boot services, queue-depth autoscaling is the *right* signal: scale with the backlog, not the CPU afterthought.
+**The production caveats:** CPU-based autoscaling lags behind *request* spikes (requests arrive → CPU rises → scale-up → new pods take ~30–60s to become ready). The modern upgrade is **KEDA** — autoscaling on custom metrics: queue depth (Kafka lag, RabbitMQ messages), HTTP request rate, or any Prometheus metric.
+
+For event-driven Spring Boot services, queue-depth autoscaling is the *right* signal: scale with the backlog, not the CPU afterthought.
 
 ## The kubectl Workflow: Daily Diagnostics
 
@@ -133,7 +140,9 @@ The three signals every service dashboard must have: **RED** (Rate of requests, 
 
 ## GitOps and Upgrades: The Modern Operating Model
 
-**GitOps** is the operational philosophy that made Kubernetes manageable at scale: **Git is the single source of truth for the cluster's desired state.** You never `kubectl apply` by hand in production — you commit manifests/charts to Git, and a controller (**Argo CD** or **Flux**) syncs the cluster to match. The benefits: every change is a reviewable, revertible commit; drift (someone hand-editing the cluster) is detected and corrected; rollbacks are `git revert`. Combined with the "config is data" lesson, GitOps gives you *auditable, reproducible infrastructure* — the same discipline as your application code.
+**GitOps** is the operational philosophy that made Kubernetes manageable at scale: **Git is the single source of truth for the cluster's desired state.** You never `kubectl apply` by hand in production — you commit manifests/charts to Git, and a controller (**Argo CD** or **Flux**) syncs the cluster to match.
+
+The benefits: every change is a reviewable, revertible commit; drift (someone hand-editing the cluster) is detected and corrected; rollbacks are `git revert`. Combined with the "config is data" lesson, GitOps gives you *auditable, reproducible infrastructure* — the same discipline as your application code.
 
 **Upgrades** deserve their own caution: never `helm upgrade` or `kubectl apply` everything blindly on a Friday. The practice: upgrade in waves (dev → staging → prod), use the rollback (Helm revisions, `rollout undo`), and let GitOps/CI gate what reaches production. Kubernetes makes rollback *easy* — the discipline is using it deliberately.
 
@@ -149,7 +158,9 @@ The three signals every service dashboard must have: **RED** (Rate of requests, 
 
 ## Recap
 
-The professional layer around Kubernetes is tooling and discipline: **Helm** packages and versions your manifests (one chart, per-environment values, instant rollbacks); the **HPA** autoscales on CPU (with **KEDA** for queue-depth signals on event-driven services); the **kubectl** ladder (get → describe → logs → exec) is the daily diagnostic path; and **Prometheus/Grafana/Loki** provide the observability without which a cluster is a black box. The operating model that ties it together is **GitOps** — Git as the single source of truth, synced by Argo CD or Flux — turning every cluster change into a reviewable, revertible commit. Master the concepts and the tooling, and "running Kubernetes" stops being heroics and becomes a boring, repeatable process.
+The professional layer around Kubernetes is tooling and discipline: **Helm** packages and versions your manifests (one chart, per-environment values, instant rollbacks); the **HPA** autoscales on CPU (with **KEDA** for queue-depth signals on event-driven services); the **kubectl** ladder (get → describe → logs → exec) is the daily diagnostic path; and **Prometheus/Grafana/Loki** provide the observability without which a cluster is a black box.
+
+The operating model that ties it together is **GitOps** — Git as the single source of truth, synced by Argo CD or Flux — turning every cluster change into a reviewable, revertible commit. Master the concepts and the tooling, and "running Kubernetes" stops being heroics and becomes a boring, repeatable process.
 
 ## References
 

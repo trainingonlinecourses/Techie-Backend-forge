@@ -12,6 +12,11 @@ docs:
 
 # TransactionTemplate & Programmatic Transactions
 
+
+## In plain words
+
+@Transactional is declarative and covers whole methods. But real code sometimes needs multiple transaction boundaries inside one method — peritem t...
+
 `@Transactional` is declarative and covers whole methods. But real code sometimes needs **multiple transaction boundaries inside one method** — per-item transactions in a batch, a transaction around one section of a larger flow, or transaction control where the declarative model can't express it. That's `TransactionTemplate`.
 
 ## The Setup

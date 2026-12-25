@@ -11,6 +11,11 @@ docs:
 
 # R2DBC — Reactive Database Access
 
+
+## In plain words
+
+Replace JDBC with reactive database calls, ReactiveCrudRepository, backpressure-aware queries, connection pooling with R2DBC, and why R2DBC matters for WebFlux.
+
 ## What Is R2DBC?
 
 **R2DBC** (Reactive Relational Database Connectivity) is the reactive equivalent of JDBC. Just as JDBC lets you talk to databases synchronously, R2DBC lets you talk to them **without blocking threads**.

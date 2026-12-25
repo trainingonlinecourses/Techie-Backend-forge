@@ -12,6 +12,11 @@ docs:
 
 # Domain Events and Event-Driven DDD
 
+
+## In plain words
+
+Domain events turn aggregates from objects that change into objects that announce changes. They're the bridge between DDD's consistency boundaries ...
+
 Domain events turn aggregates from objects that change into objects that *announce* changes. They're the bridge between DDD's consistency boundaries and the event-driven patterns (event sourcing, CQRS) that scale beyond a single database. This lesson covers the event model, delivery, and where the patterns take over.
 
 ## What a Domain Event Is
@@ -26,6 +31,11 @@ public record OrderPlaced(
 ```java
 ) {}
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
 
 Events are immutable facts: they describe *what happened*, not what to do. Whoever receives them decides.
 
@@ -48,6 +58,12 @@ public class Order {
 ```java
     private void registerEvent(Object event) { events.add(event); }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Defines `registerEvent()`.
+
     public List<Object> drainEvents() {
         var drained = List.copyOf(events);
         events.clear();
@@ -85,6 +101,11 @@ public void onOrderPlaced(OrderPlaced event) {
     loyaltyService.awardPoints(event.customerId(), event.total());
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Defines `onOrderPlaced()`.
 
 ## The Event Handlers
 
@@ -135,6 +156,12 @@ public class Order {
 ```java
         Order order = new Order();
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
+
         events.forEach(order::apply);
         return order;
     }

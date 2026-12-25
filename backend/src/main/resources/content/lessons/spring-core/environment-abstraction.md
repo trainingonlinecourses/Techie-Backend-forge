@@ -11,6 +11,11 @@ docs:
 
 # The Environment Abstraction — Properties, Profiles and Resolution Order
 
+
+## In plain words
+
+Environment, PropertySources, resolution order, and how property precedence protects prod from dev defaults in real deployments.
+
 ## The concept: one interface over every property source
 
 `Environment` is Spring's unified view of all configuration: OS environment variables, JVM system properties, `application.properties`, `application.yml`, command-line args, and config-server values. Each source is a **`PropertySource`**; the `Environment` resolves a property by walking them **in precedence order** and returning the first hit.

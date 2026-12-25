@@ -10,6 +10,11 @@ docs:
 ---
 # Byte Array ↔ Char Array Conversion — Text and Binary Are Not the Same
 
+
+## In plain words
+
+How byte arrays (binary data) and char arrays (text) differ in Java, the encodings that connect them, and how to convert safely in both directions without losing data or silently corrupting strings.
+
 ## The Concept, From Zero
 
 A `byte` is an 8-bit number. A `char` is a 16-bit Unicode code unit. They are not interchangeable, and confusing them is one of the most common sources of corrupted text in Java applications.
@@ -149,9 +154,13 @@ Line by line:
 
 **Scenario 2: Storing text in a database or cache that only accepts bytes.** You convert a String to `byte[]` with `UTF-8` and store it. When you read it back, you convert with `new String(bytes, UTF_8)`. The round-trip is lossless as long as the same charset is used both times. This is how text is stored in many binary protocols and key-value stores.
 
-**Scenario 3: Receiving HTTP request bodies.** The HTTP headers may declare `Content-Type: text/html; charset=ISO-8859-1`. Your code must read the body as bytes and decode with the declared charset, not assume UTF-8. If you ignore the declared charset and use UTF-8, pages with Latin-1 characters break. Spring's `HttpInputMessage` and `@RequestBody` handle this for you when configured correctly — but if you read the raw bytes yourself, you must honor the charset.
+**Scenario 3: Receiving HTTP request bodies.** The HTTP headers may declare `Content-Type: text/html; charset=ISO-8859-1`. Your code must read the body as bytes and decode with the declared charset, not assume UTF-8. If you ignore the declared charset and use UTF-8, pages with Latin-1 characters break.
 
-**Scenario 4: Encryption and hashing.** You hash a password or encrypt a message. The input must be bytes. You convert the String to bytes with UTF-8 (consistent, predictable) before feeding it to the cryptographic function. Never use the platform default — a password hashed on Windows with default charset Windows-1252 will not match the same password hashed on Linux with UTF-8 if you used the no-arg `getBytes()`.
+Spring's `HttpInputMessage` and `@RequestBody` handle this for you when configured correctly — but if you read the raw bytes yourself, you must honor the charset.
+
+**Scenario 4: Encryption and hashing.** You hash a password or encrypt a message. The input must be bytes. You convert the String to bytes with UTF-8 (consistent, predictable) before feeding it to the cryptographic function.
+
+Never use the platform default — a password hashed on Windows with default charset Windows-1252 will not match the same password hashed on Linux with UTF-8 if you used the no-arg `getBytes()`.
 
 ### Common Mistakes
 
@@ -166,11 +175,17 @@ Line by line:
 
 ## For the Practice Lab
 
-In the lab, you will start with a byte array that encodes "cafétière" in UTF-8. You will convert it to a String with the correct charset, print the result, then deliberately convert it with the wrong charset and see the corruption. Then you will fix it. Next, you will write a program that reads a list of strings, converts each to a UTF-8 byte array, writes them to a file, reads the file back as bytes, and decodes them — a complete round-trip. You will verify the bytes on disk match what you expect using a hex dump. Finally, you will write a utility that detects whether a byte array is valid UTF-8 by attempting to decode it and catching `MalformedInputException` (when using `CharsetDecoder`), learning that some byte sequences are simply not valid UTF-8.
+In the lab, you will start with a byte array that encodes "cafétière" in UTF-8. You will convert it to a String with the correct charset, print the result, then deliberately convert it with the wrong charset and see the corruption. Then you will fix it.
+
+Next, you will write a program that reads a list of strings, converts each to a UTF-8 byte array, writes them to a file, reads the file back as bytes, and decodes them — a complete round-trip.
+
+You will verify the bytes on disk match what you expect using a hex dump. Finally, you will write a utility that detects whether a byte array is valid UTF-8 by attempting to decode it and catching `MalformedInputException` (when using `CharsetDecoder`), learning that some byte sequences are simply not valid UTF-8.
 
 ## Summary
 
-Bytes and chars are different types with different purposes — bytes are binary data (files, network, crypto), chars are UTF-16 text code units for in-memory manipulation. Converting between them requires an explicit charset; `UTF-8` is the modern default. Always pass the charset to `getBytes(charset)` and `new String(bytes, charset)` — never use the platform-default versions, because the default differs between machines. A `char` is not one visible character; supplementary characters (emoji, rare CJK) take two `char`s (a surrogate pair). Use `codePoints()` to iterate real Unicode characters. The wrong charset turns "café" into "cafÃ©" — and that bug is entirely preventable by always naming the charset.
+Bytes and chars are different types with different purposes — bytes are binary data (files, network, crypto), chars are UTF-16 text code units for in-memory manipulation. Converting between them requires an explicit charset; `UTF-8` is the modern default. Always pass the charset to `getBytes(charset)` and `new String(bytes, charset)` — never use the platform-default versions, because the default differs between machines.
+
+A `char` is not one visible character; supplementary characters (emoji, rare CJK) take two `char`s (a surrogate pair). Use `codePoints()` to iterate real Unicode characters. The wrong charset turns "café" into "cafÃ©" — and that bug is entirely preventable by always naming the charset.
 
 ## References
 

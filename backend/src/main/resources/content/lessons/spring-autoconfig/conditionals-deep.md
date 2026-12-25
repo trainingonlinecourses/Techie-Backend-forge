@@ -10,6 +10,11 @@ docs:
 ---
 # Conditional Beans — Creating Beans Only When Needed
 
+
+## In plain words
+
+What @Conditional annotations are, the different types (@ConditionalOnClass, @ConditionalOnProperty, etc.), and how organizations use them to build flexible, environment-aware configurations.
+
 ## The Concept, From Zero
 
 Imagine you're building an app that can use either Redis OR Caffeine for caching. You don't want to hardcode which one to use — you want Spring to figure it out based on what's available.

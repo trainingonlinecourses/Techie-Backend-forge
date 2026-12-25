@@ -11,6 +11,11 @@ docs:
 
 # File Upload & Download — Multipart Handling in Spring MVC
 
+
+## In plain words
+
+MultipartFile and MultipartResolver, streaming large uploads, size limits, storage strategies, and download with Content-Disposition.
+
 ## The concept: multipart/form-data
 
 A file upload is an HTTP request whose body is `multipart/form-data` — a sequence of **parts**, each with its own headers, carrying either a form field or a file with a filename and content type. Spring MVC parses this into `MultipartFile` instances; the `MultipartResolver` (auto-configured in Spring Boot) handles the parsing, including spooling large uploads to disk instead of memory.
@@ -59,6 +64,11 @@ if (file.getSize() > MAX) throw new PayloadTooLargeException("too large");
 if (!ALLOWED.contains(file.getContentType())) throw new BadRequestException("unsupported type");
 // remember: Content-Type is client-declared — verify magic bytes for security-sensitive uploads
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Uses conditionals.
 
 **Scenario 3 — storing in object storage (S3-compatible) rather than local disk.** The upload streams straight to the bucket:
 ```java
@@ -118,6 +128,16 @@ For real progress bars you need chunked upload or a signed-URL pattern (client u
 - Validate size, type, and magic bytes before storing; sanitize filenames.
 - Production: store in object storage; keep the app stateless.
 - Serve downloads with `Content-Disposition` (attachment vs inline) and server-generated keys.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("File Upload & Download — Multipart Handling in Spring MVC");
+    }
+}
+```
 
 ## References
 

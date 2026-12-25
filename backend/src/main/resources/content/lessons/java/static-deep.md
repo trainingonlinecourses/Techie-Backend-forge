@@ -11,6 +11,11 @@ docs:
 
 # Static in Depth — Blocks, Nested Classes, and Imports
 
+
+## In plain words
+
+Static fields, static blocks (initialization order), static nested classes, static imports, and why static + mutable state is the most common source of test pollution in enterprise Java.
+
 ## The concept
 
 The `static` keyword in Java means "belongs to the class, not to any instance." A `static` field is shared by all instances. A `static` method can be called without creating an object. A `static` nested class does not hold a reference to the enclosing instance.

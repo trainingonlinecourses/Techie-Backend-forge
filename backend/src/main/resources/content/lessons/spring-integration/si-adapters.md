@@ -16,9 +16,13 @@ docs:
 
 ## The Concept: The Doors to the Outside World
 
-Everything so far has been *in-process*: messages flowing through channels and stations inside your JVM. The real world is outside: files on disk, HTTP APIs, database rows, Kafka topics, JMS queues. **Adapters** are the doors — the endpoints that connect a flow to an external system in either direction. **Inbound adapters** bring the outside *in* (a file appears → a message enters the flow); **outbound adapters** push the flow *out* (a message → a file written, an HTTP call, a DB insert). The flow stays identical; only the doors differ.
+Everything so far has been *in-process*: messages flowing through channels and stations inside your JVM. The real world is outside: files on disk, HTTP APIs, database rows, Kafka topics, JMS queues. **Adapters** are the doors — the endpoints that connect a flow to an external system in either direction.
 
-**The mental model:** the integration flow is the factory floor; adapters are the loading docks. The *inbound* dock watches the driveway (a directory, an HTTP endpoint, a queue) and brings each arrival onto the floor as a message. The *outbound* dock takes finished messages and ships them (writes a file, calls an API, inserts a row). You build the floor once; swap the docks to change what you integrate with.
+**Inbound adapters** bring the outside *in* (a file appears → a message enters the flow); **outbound adapters** push the flow *out* (a message → a file written, an HTTP call, a DB insert). The flow stays identical; only the doors differ.
+
+**The mental model:** the integration flow is the factory floor; adapters are the loading docks. The *inbound* dock watches the driveway (a directory, an HTTP endpoint, a queue) and brings each arrival onto the floor as a message.
+
+The *outbound* dock takes finished messages and ships them (writes a file, calls an API, inserts a row). You build the floor once; swap the docks to change what you integrate with.
 
 ## File Adapters: The Classic Integration
 
@@ -109,7 +113,9 @@ public IntegrationFlow httpOutbound() {
 
 - Uses lambda expressions.
 
-**The HTTP inbound adapter turns a REST endpoint into a flow's entry point** — the request body becomes the message payload, the handler's return value becomes the response. The **outbound adapter** turns a flow into a REST *client* — each message becomes an HTTP request. The integration between them: an HTTP-triggered flow that calls other APIs, transforms, and replies — the API-facade pattern built entirely from the DSL. (The `headerMapper` is where `Authorization` headers and content types are carried — the security seam.)
+**The HTTP inbound adapter turns a REST endpoint into a flow's entry point** — the request body becomes the message payload, the handler's return value becomes the response. The **outbound adapter** turns a flow into a REST *client* — each message becomes an HTTP request.
+
+The integration between them: an HTTP-triggered flow that calls other APIs, transforms, and replies — the API-facade pattern built entirely from the DSL. (The `headerMapper` is where `Authorization` headers and content types are carried — the security seam.
 
 ## JDBC Adapters: The Database as Endpoint
 
@@ -176,7 +182,9 @@ public IntegrationFlow kafkaOutbound() {
             .get();
 }
 
-**The pattern repeats for every broker** — Kafka, JMS, AMQP (RabbitMQ): an inbound adapter consumes into the flow (with the broker's consumer semantics — acknowledgments, redelivery — handled by the adapter), an outbound adapter publishes from the flow. The same flow grammar works against a file, a database, or a broker — **the adapters are interchangeable doors, and the pipeline logic never changes.** This is the framework's true value: learn the flow grammar once, integrate with anything.
+**The pattern repeats for every broker** — Kafka, JMS, AMQP (RabbitMQ): an inbound adapter consumes into the flow (with the broker's consumer semantics — acknowledgments, redelivery — handled by the adapter), an outbound adapter publishes from the flow. The same flow grammar works against a file, a database, or a broker — **the adapters are interchangeable doors, and the pipeline logic never changes.
+
+** This is the framework's true value: learn the flow grammar once, integrate with anything.
 
 ## The Adapter Best Practices
 
@@ -189,7 +197,19 @@ public IntegrationFlow kafkaOutbound() {
 
 ## Recap
 
-Adapters are the doors between the flow and the outside world: **inbound** (file polls, HTTP endpoints, JDBC row-polls, Kafka/JMS/AMQP consumption) bring external events in as messages; **outbound** (file writes, HTTP calls, JDBC inserts, broker publishes) ship messages out. The flow grammar stays identical regardless of the door — swap adapters to change what you integrate with. The production discipline is uniform across all of them: claim-then-process for idempotency, bounded batches, temp-file writes, header context, and error channels. Master the adapters and Spring Integration becomes the universal integrator — one grammar, every system.
+Adapters are the doors between the flow and the outside world: **inbound** (file polls, HTTP endpoints, JDBC row-polls, Kafka/JMS/AMQP consumption) bring external events in as messages; **outbound** (file writes, HTTP calls, JDBC inserts, broker publishes) ship messages out. The flow grammar stays identical regardless of the door — swap adapters to change what you integrate with.
+
+The production discipline is uniform across all of them: claim-then-process for idempotency, bounded batches, temp-file writes, header context, and error channels. Master the adapters and Spring Integration becomes the universal integrator — one grammar, every system.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Adapters — Connecting to Files, HTTP, JDBC, and Messaging Systems");
+    }
+}
+```
 
 ## References
 

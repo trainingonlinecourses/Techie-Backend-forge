@@ -12,6 +12,11 @@ docs:
 
 # Testing HTTP Clients (RestClient/WebClient)
 
+
+## In plain words
+
+Your service calls other services. Those calls must be tested — but never against the real network. This lesson covers the three ways to stub HTTP:...
+
 Your service calls other services. Those calls must be tested — but never against the real network. This lesson covers the three ways to stub HTTP: `MockRestServiceServer`, `@RestClientTest`, and `MockWebServer`, with verification that your client sends the right requests.
 
 ## @RestClientTest: The Slice for Clients

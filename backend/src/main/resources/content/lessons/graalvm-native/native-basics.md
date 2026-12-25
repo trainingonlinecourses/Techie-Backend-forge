@@ -16,9 +16,13 @@ docs:
 
 ## The Concept: Java Without the JVM Startup Tax
 
-Java's classic model: your `.class` files run on the JVM, which **JIT-compiles** (Just-In-Time) the hot methods to machine code *while the program runs*. This gives great peak performance — but it costs startup: the JVM must load, interpret, profile, and compile before the application reaches full speed. A Spring Boot app typically takes 2–10 seconds to start and *seconds more* to warm up. **GraalVM Native Image** takes the opposite path: **AOT compilation (Ahead-Of-Time)** — it compiles your *entire application* (Java code, libraries, framework) into a **standalone native executable** *before* it ever runs. No JVM at startup: the binary starts in milliseconds.
+Java's classic model: your `.class` files run on the JVM, which **JIT-compiles** (Just-In-Time) the hot methods to machine code *while the program runs*. This gives great peak performance — but it costs startup: the JVM must load, interpret, profile, and compile before the application reaches full speed. A Spring Boot app typically takes 2–10 seconds to start and *seconds more* to warm up.
 
-**The mental model:** JIT is a chef who cooks each dish to order, watching how you eat and optimizing as they go — great food, slow to start. AOT is a chef who *pre-cooks everything* by your menu — instant service, but the menu must be fully known in advance. The trade is exactly that: native image trades **runtime flexibility for compile-time knowledge** — it must know, at build time, everything the program will ever do.
+**GraalVM Native Image** takes the opposite path: **AOT compilation (Ahead-Of-Time)** — it compiles your *entire application* (Java code, libraries, framework) into a **standalone native executable** *before* it ever runs. No JVM at startup: the binary starts in milliseconds.
+
+**The mental model:** JIT is a chef who cooks each dish to order, watching how you eat and optimizing as they go — great food, slow to start. AOT is a chef who *pre-cooks everything* by your menu — instant service, but the menu must be fully known in advance.
+
+The trade is exactly that: native image trades **runtime flexibility for compile-time knowledge** — it must know, at build time, everything the program will ever do.
 
 **The numbers that sell it:** a Spring Boot app starts in ~3 seconds on the JVM; the same app as a native image starts in ~50–100ms. Memory footprint drops significantly (no JIT, no class metadata, compact heap). For serverless (cold starts matter), containers (small images), and CLI tools, that difference is the difference between "usable" and "not."
 
@@ -37,7 +41,9 @@ A standalone executable: your code + a minimal runtime
 (no JVM, no classloader, no JIT, no reflection metadata unless declared)
 ```
 
-**The consequences are the whole story of native image:** anything *reachable* at build time is compiled in; anything the analyzer *can't see* — classes loaded dynamically by name, reflectively invoked methods, resources discovered at runtime, JDBC drivers looked up by string — **doesn't exist in the binary**. That's why the two keywords of native development are **"reachability"** and **"configuration"**: you must tell the build about everything the closed-world analysis can't discover on its own.
+**The consequences are the whole story of native image:** anything *reachable* at build time is compiled in; anything the analyzer *can't see* — classes loaded dynamically by name, reflectively invoked methods, resources discovered at runtime, JDBC drivers looked up by string — **doesn't exist in the binary**.
+
+That's why the two keywords of native development are **"reachability"** and **"configuration"**: you must tell the build about everything the closed-world analysis can't discover on its own.
 
 ## The Cost of Instant Startup: What You Give Up
 
@@ -152,7 +158,11 @@ public class NativeHints implements RuntimeHintsRegistrar {
 
 ## Recap
 
-GraalVM Native Image compiles the whole application ahead of time into a standalone executable: instant startup (milliseconds), low memory, no JVM — bought with the **closed-world trade**: everything dynamic (reflection, resources, proxies, serialization) must be declared at build time via metadata, which Spring Boot and the ecosystem increasingly generate automatically through hints. The modern Spring Boot path is largely declarative (`-Pnative native:compile`, `RuntimeHintsRegistrar` for your custom edges), with the real costs being build time (minutes) and the loss of runtime dynamism. Choose native for serverless and cold-start-sensitive workloads; keep the JVM where peak throughput and dynamic freedom rule. Understand the closed-world model, and native image stops being magic — it becomes a compile-time contract you participate in.
+GraalVM Native Image compiles the whole application ahead of time into a standalone executable: instant startup (milliseconds), low memory, no JVM — bought with the **closed-world trade**: everything dynamic (reflection, resources, proxies, serialization) must be declared at build time via metadata, which Spring Boot and the ecosystem increasingly generate automatically through hints.
+
+The modern Spring Boot path is largely declarative (`-Pnative native:compile`, `RuntimeHintsRegistrar` for your custom edges), with the real costs being build time (minutes) and the loss of runtime dynamism.
+
+Choose native for serverless and cold-start-sensitive workloads; keep the JVM where peak throughput and dynamic freedom rule. Understand the closed-world model, and native image stops being magic — it becomes a compile-time contract you participate in.
 
 ## References
 

@@ -12,6 +12,11 @@ docs:
 
 # When NOT to Use Streams
 
+
+## In plain words
+
+Streams are elegant — and occasionally the wrong tool. This lesson is the honest counterpart: the five situations where a plain loop beats a stream...
+
 Streams are elegant — and occasionally the wrong tool. This lesson is the honest counterpart: the five situations where a plain loop beats a stream, and the readability rules that keep stream code from becoming a puzzle.
 
 ## 1. Checked Exceptions: The Stream Kryptonite
@@ -226,6 +231,16 @@ This is the most common real-world pattern: streams for shape, loops for flow.
 | Readable chains | Hot numeric loops |
 
 Streams and loops are complementary tools, not rivals. Use streams when the pipeline is a pure, readable transformation; use loops when control flow, exceptions, or debugging dominate. The best codebases mix both — each where it's honest.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("When NOT to Use Streams");
+    }
+}
+```
 
 ## References
 

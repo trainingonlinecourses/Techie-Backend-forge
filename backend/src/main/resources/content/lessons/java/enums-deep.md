@@ -10,6 +10,11 @@ docs:
 ---
 # Enums in Depth — Constants with Behavior
 
+
+## In plain words
+
+Why plain int/String constants fail in production, constant-specific methods, EnumMap/EnumSet, and the strategy-enum pattern that eliminates switch blocks in organizations.
+
 ## The Concept, From Zero
 
 Before Java 5 added enums, teams stored fixed values as raw ints or Strings:

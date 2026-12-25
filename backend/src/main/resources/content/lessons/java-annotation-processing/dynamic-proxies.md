@@ -9,6 +9,11 @@ docs:
 ---
 # Dynamic Proxies — Runtime Code Generation
 
+
+## In plain words
+
+How Java creates proxy classes at runtime, the Proxy and InvocationHandler API, when to use JDK proxies vs CGLIB, and how Spring AOP is built on top of them.
+
 ## The Concept, From Zero
 
 A dynamic proxy creates a new class at runtime that implements one or more interfaces. You give it an `InvocationHandler` that intercepts every method call. The proxy class never exists on disk — it's generated in memory by the JVM.

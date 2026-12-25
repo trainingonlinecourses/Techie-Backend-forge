@@ -1,6 +1,6 @@
 ---
 title: Arrays in Depth — The Contiguous, Zero-Indexed Workhorse
-summary: Array internals, the array/List bridge, sorting and searching, multidimensional arrays, and the array pitfalls (covariance, boxing, generics).
+summary: Array internals, the array/List bridge, sorting and searching, multidimensional arrays, and the array pitfalls (covariant pitfalls, boxing, generics).
 order: 33
 minutes: 20
 topics: [arrays, arraylist, covariance, arrays-util, sorting, binary-search, multidimensional, array-vs-list]
@@ -10,6 +10,11 @@ docs:
 ---
 
 # Arrays in Depth — The Contiguous, Zero-Indexed Workhorse
+
+
+## In plain words
+
+Array internals, the array/List bridge, sorting and searching, multidimensional arrays, and the array pitfalls (covariant pitfalls, boxing, generics).
 
 ## The concept: the rawest data structure
 
@@ -123,6 +128,16 @@ This is why **generic types can't be arrays**: `new T[10]` is illegal. Collectio
 - `binarySearch` returns a negative insertion point on miss — check `< 0`.
 - Array covariance + generics don't mix (`new T[]` illegal); `ArrayStoreException` guards the hole.
 - Prefer arrays for raw numeric hot paths; collections for typed, growable APIs.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Arrays in Depth — The Contiguous, Zero-Indexed Workhorse");
+    }
+}
+```
 
 ## References
 

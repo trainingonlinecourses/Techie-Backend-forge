@@ -213,6 +213,14 @@ public class ShoppingCartController {
 }
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Defines `ShoppingCartController` with methods `addToCart()`, `getCart()`, `removeFromCart()`.
+- Uses lambda expressions.
+- Uses the `List` collection.
+- Uses conditionals.
+
 ---
 
 ## Session Events — Reacting to Session Lifecycle
@@ -258,6 +266,11 @@ public class SessionEventListener {
 }
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Defines `SessionEventListener` with methods `onSessionCreated()`, `onSessionDestroyed()`.
+
 ---
 
 ## Session Repository — Direct Access
@@ -298,6 +311,14 @@ public class SessionAdminService {
     }
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Defines `SessionAdminService` with methods `forceLogout()`, `getActiveSessions()`.
+- Uses the Streams API to process data declaratively.
+- Uses lambda expressions.
+- Uses inheritance.
 
 ---
 

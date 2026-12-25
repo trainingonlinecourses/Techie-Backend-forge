@@ -14,7 +14,9 @@ docs:
 
 ## The Concept: Why Serialize at All?
 
-Programs hold objects in memory: a `User`, a `List<Order>`, a `Map<String, Config>`. But memory is **volatile** — it dies with the process. To persist an object to a file, send it over a network, or put it in a cache, you must convert it to a **flat sequence of bytes** that can later be rebuilt into a live object. That conversion is **serialization**; the reverse is **deserialization**.
+Programs hold objects in memory: a `User`, a `List<Order>`, a `Map<String, Config>`. But memory is **volatile** — it dies with the process. To persist an object to a file, send it over a network, or put it in a cache, you must convert it to a **flat sequence of bytes** that can later be rebuilt into a live object.
+
+That conversion is **serialization**; the reverse is **deserialization**.
 
 Think of it like packing a house into shipping containers: you carefully note every room's contents (the object graph), pack them in order (bytes), ship them (file/network), and unpack into an identical house (object). If a room references furniture in another container, you note the reference so it points correctly after unpacking (object identity is preserved).
 
@@ -94,7 +96,11 @@ public class SerializationDemo {
 
 **`implements Serializable`** — the marker that opts the class into the mechanism.
 
-**`serialVersionUID`** — a version stamp. On deserialization, the JVM compares the `serialVersionUID` of the bytes with the class on the classpath. If they differ, it throws `InvalidClassException`. This is your protection against reading old data after the class changed shape. If you don't declare it, the JVM *computes* one from the class structure — which means **any change to the class changes the computed UID**, and old data becomes unreadable even for trivial edits. Always declare it explicitly and bump it deliberately when you make incompatible changes.
+**`serialVersionUID`** — a version stamp. On deserialization, the JVM compares the `serialVersionUID` of the bytes with the class on the classpath. If they differ, it throws `InvalidClassException`. This is your protection against reading old data after the class changed shape.
+
+If you don't declare it, the JVM *computes* one from the class structure — which means **any change to the class changes the computed UID**, and old data becomes unreadable even for trivial edits.
+
+Always declare it explicitly and bump it deliberately when you make incompatible changes.
 
 **`transient`** — the field is skipped entirely. `sessionToken` comes back as `null`. Use `transient` for: secrets (never persist passwords/tokens), non-serializable fields (`Thread`, `Socket`, `Stream`), and derived/cache fields that should be recomputed.
 

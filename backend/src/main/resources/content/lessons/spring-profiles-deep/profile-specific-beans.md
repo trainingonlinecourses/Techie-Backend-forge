@@ -9,6 +9,11 @@ docs:
 ---
 # Profile-Specific Beans — Conditional Registration
 
+
+## In plain words
+
+How @Profile works, bean registration strategies, profile groups, default profiles, and how to wire different implementations per environment.
+
 ## The Concept, From Zero
 
 `@Profile` registers a bean only when a specific Spring profile is active. This lets you swap entire implementations between environments without changing any code.

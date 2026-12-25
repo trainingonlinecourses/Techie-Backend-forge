@@ -11,6 +11,11 @@ docs:
 
 # Jackson Customization — Serializers, Mixins and API Design
 
+
+## In plain words
+
+Custom serializers for Money and enums, Jackson mixins for third-party classes, global naming strategies, and the annotations that shape your JSON contract.
+
 ## The concept: shape your JSON to match your API contract
 
 Jackson's `ObjectMapper` is the engine behind Spring Boot's JSON serialization. By default it follows Java bean conventions — but your API contract may need different field names, custom formatting for domain types (Money, dates, enums), or control over which fields appear. Spring Boot gives you several customization points without writing boilerplate.

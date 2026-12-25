@@ -11,6 +11,11 @@ docs:
 
 # The Spring Cache Abstraction
 
+
+## In plain words
+
+@Cacheable, @CacheEvict and friends — cache managers, TTLs, cache-aside with Redis, keys and the invalidation traps that cause stale data.
+
 ## What it is
 
 A **cache** is a faster store in front of a slower one, holding copies of recently-read data. Spring's cache abstraction is annotation-driven: declare caching on a method, and the framework intercepts calls — check cache, miss → run method, store result. The store is swappable (ConcurrentHashMap, Redis, Caffeine, Hazelcast) via one `CacheManager` bean.

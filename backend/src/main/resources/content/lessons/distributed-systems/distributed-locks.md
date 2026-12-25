@@ -12,6 +12,11 @@ docs:
 
 # Distributed Locks
 
+
+## In plain words
+
+A distributed lock coordinates work across nodes — exactly one instance runs the job, exactly one consumer drains the queue. But distributed locks ...
+
 A distributed lock coordinates work across nodes — exactly one instance runs the job, exactly one consumer drains the queue. But distributed locks are *harder than they look*: the naive "SET key" pattern fails under partitions and crashes. This lesson covers the correct pattern, the expiry trap, and the fencing-token defense.
 
 ## The Naive Pattern (and Why It Fails)
@@ -160,6 +165,16 @@ public void runNightly() { ... }
 | Production | ShedLock (JDBC/Redis) or etcd/ZooKeeper |
 
 Distributed locks are a lease, not a guarantee: TTLs make them crash-safe, renewals keep long jobs covered, and fencing tokens make stale holders harmless. For job scheduling, use ShedLock; for critical coordination, use a consensus system — and when you can, prefer idempotency, which makes the lock's failure mode irrelevant.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Distributed Locks");
+    }
+}
+```
 
 ## References
 

@@ -16,11 +16,17 @@ docs:
 
 ## The Concept: Infrastructure You Can Review, Version, and Reproduce
 
-Clicking through a cloud console to create servers, databases, and load balancers is fast — and unmanageable: nobody can review your clicks, reproduce your environment, or undo them. **Terraform** is the industry-standard **Infrastructure as Code (IaC)** tool: you *declare* your infrastructure (VPCs, instances, databases, DNS) in readable config files, and Terraform *makes the real world match your declaration* — creating, updating, or deleting cloud resources to converge on the declared state.
+Clicking through a cloud console to create servers, databases, and load balancers is fast — and unmanageable: nobody can review your clicks, reproduce your environment, or undo them.
 
-**The mental model:** the cloud console is a control panel with hundreds of switches; Terraform is the *blueprint* plus an automated electrician. You write the blueprint (HCL config): "I want one Postgres instance, this VPC, these two app servers." The electrician (Terraform) compares the blueprint to the current wiring (the real cloud), reports the difference (`plan`), and — on your approval — makes the wiring match (`apply`). Blueprints are versionable, reviewable, and reproducible; clicks are not.
+**Terraform** is the industry-standard **Infrastructure as Code (IaC)** tool: you *declare* your infrastructure (VPCs, instances, databases, DNS) in readable config files, and Terraform *makes the real world match your declaration* — creating, updating, or deleting cloud resources to converge on the declared state.
 
-**Why it matters for a Spring Boot developer:** deploying your app to production means provisioning infrastructure — a database, a host (or K8s cluster), DNS, secrets. Terraform is how teams do that *deliberately*: the same config that built staging builds prod, a pull request reviews what will change, and `terraform destroy` tears it all down cleanly. It's the deployment half of "build, test, deploy" done right.
+**The mental model:** the cloud console is a control panel with hundreds of switches; Terraform is the *blueprint* plus an automated electrician. You write the blueprint (HCL config): "I want one Postgres instance, this VPC, these two app servers.
+
+" The electrician (Terraform) compares the blueprint to the current wiring (the real cloud), reports the difference (`plan`), and — on your approval — makes the wiring match (`apply`). Blueprints are versionable, reviewable, and reproducible; clicks are not.
+
+**Why it matters for a Spring Boot developer:** deploying your app to production means provisioning infrastructure — a database, a host (or K8s cluster), DNS, secrets. Terraform is how teams do that *deliberately*: the same config that built staging builds prod, a pull request reviews what will change, and `terraform destroy` tears it all down cleanly.
+
+It's the deployment half of "build, test, deploy" done right.
 
 ## The Core Concepts
 
@@ -157,7 +163,9 @@ State is what lets Terraform know the difference between "create" and "update": 
 
 ## Recap
 
-Terraform turns infrastructure into reviewable, versionable code: HCL declarations of cloud resources (providers translate them to each platform's API), a dependency graph wires ordering, and the plan/apply workflow shows the exact diff before any change. The core objects: `provider` (the platform), `resource` (the infrastructure), `variable` (the tunables), `output` (the results), and `state` (the record of reality — remote and locked for teams). The golden rules: **never commit secrets, review every plan like code, and make all changes through Terraform** so state never drifts. This is the "deploy" half of your pipeline made deliberate — and the patterns (plan/apply, variables, state) carry straight into the next lessons on HCL depth and modules.
+Terraform turns infrastructure into reviewable, versionable code: HCL declarations of cloud resources (providers translate them to each platform's API), a dependency graph wires ordering, and the plan/apply workflow shows the exact diff before any change. The core objects: `provider` (the platform), `resource` (the infrastructure), `variable` (the tunables), `output` (the results), and `state` (the record of reality — remote and locked for teams).
+
+The golden rules: **never commit secrets, review every plan like code, and make all changes through Terraform** so state never drifts. This is the "deploy" half of your pipeline made deliberate — and the patterns (plan/apply, variables, state) carry straight into the next lessons on HCL depth and modules.
 
 ## References
 

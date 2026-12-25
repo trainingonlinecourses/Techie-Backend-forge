@@ -11,6 +11,11 @@ docs:
 
 # ChatClient — Prompts, Messages & Streaming
 
+
+## In plain words
+
+The fluent ChatClient API, system/user messages, parameters, streaming and how to build a chat service.
+
 ## Getting a ChatClient
 
 @Configuration
@@ -115,6 +120,16 @@ public ChatAnswer ask(@RequestBody ChatRequest req) {
 - Default system prompt + options in the builder keep calls consistent.
 
 **Official docs:** [ChatClient](https://docs.spring.io/spring-ai/reference/api/chatclient.html) · [ChatModel](https://docs.spring.io/spring-ai/reference/api/chatmodel.html)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("ChatClient — Prompts, Messages & Streaming");
+    }
+}
+```
 
 ## References
 

@@ -10,6 +10,11 @@ docs:
 ---
 # Exception Handling — Clean Error Responses That Clients Actually Understand
 
+
+## In plain words
+
+@ControllerAdvice, custom exceptions, RFC 7807 Problem Details, global exception handlers, and how organizations return consistent error responses.
+
 ## The Concept, From Zero
 
 ### Why Exception Handling Matters
@@ -256,6 +261,22 @@ A fintech API has 50+ endpoints. Instead of scattering try-catch blocks everywhe
 - Server errors → 500 with correlation ID (for log tracing)
 
 Every error response follows RFC 7807 Problem Details format. The frontend team can parse errors uniformly and display them inline next to form fields.
+
+## Key Takeaways
+
+- Understand and apply **exception-handling** in real code.
+- Understand and apply **controller-advice** in real code.
+- Understand and apply **custom-exceptions** in real code.
+- Understand and apply **error-response** in real code.
+- Understand and apply **rfc-7807** in real code.
+
+## Key Takeaways
+
+- Understand and apply **exception-handling** in real code.
+- Understand and apply **controller-advice** in real code.
+- Understand and apply **custom-exceptions** in real code.
+- Understand and apply **error-response** in real code.
+- Understand and apply **rfc-7807** in real code.
 
 ## References
 

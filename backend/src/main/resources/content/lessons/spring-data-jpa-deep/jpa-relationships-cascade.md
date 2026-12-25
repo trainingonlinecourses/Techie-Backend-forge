@@ -11,6 +11,11 @@ docs:
 
 # JPA Relationships & Cascade — OneToMany, ManyToMany and Ownership
 
+
+## In plain words
+
+Owning vs inverse side, cascade types and orphanRemoval, the fetch defaults, and the relationship-design rules that prevent N+1 and delete surprises.
+
 ## The concept: associations have two sides
 
 A relationship between two entities has an **owning side** (the side that *owns the foreign key*) and an **inverse side** (`mappedBy` — the side that just references back). The owning side decides persistence:
@@ -105,6 +110,16 @@ public class User {
 - Set LAZY explicitly everywhere; use `@EntityGraph`/`JOIN FETCH` for deliberate eager loads.
 - ManyToMany → `Set` + join table; add an entity when the link carries attributes.
 - Relationship design (ownership, cascade, fetch) is the N+1 and data-loss prevention system.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("JPA Relationships & Cascade — OneToMany, ManyToMany and Ownership");
+    }
+}
+```
 
 ## References
 

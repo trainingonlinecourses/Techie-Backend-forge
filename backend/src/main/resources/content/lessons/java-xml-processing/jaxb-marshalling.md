@@ -13,6 +13,11 @@ docs:
 
 # JAXB Marshalling & Unmarshalling — Turning Objects Into XML and Back
 
+
+## In plain words
+
+JAXB converts Java objects to XML (marshalling) and XML back to Java objects (unmarshalling) with annotations, making it the standard way to handle XML in Java.
+
 ## The Concept, From Zero
 
 Imagine you have a Java `User` object with a name, email, and address. A third-party system — a legacy payment gateway, a government API, a hospital system — demands XML. Not JSON. XML.

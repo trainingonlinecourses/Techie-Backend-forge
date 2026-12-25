@@ -10,6 +10,11 @@ docs:
 
 # Spring Boot Content Negotiation — JSON, XML and Multiple Formats
 
+
+## In plain words
+
+Content negotiation strategy, media type configuration, Jackson and JAXB, produce/consume annotations, custom MessageConverters, and API versioning through content type.
+
 ## The concept
 
 **Content negotiation** is the mechanism by which the server and client agree on the format of the response. When a client sends `Accept: application/json`, the server responds with JSON. When it sends `Accept: application/xml`, the server responds with XML.

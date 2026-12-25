@@ -316,6 +316,16 @@ public class ResponseTransformationFilter implements GlobalFilter, Ordered {
 | No request timeout | Requests hang forever | Configure per-route timeouts |
 | Logging everything | Performance impact | Log selectively, use structured logging |
 
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("API Gateway Filters — Request Transformation");
+    }
+}
+```
+
 ## References
 
 - [Codecademy — Learn Java course](https://www.codecademy.com/learn/learn-java)

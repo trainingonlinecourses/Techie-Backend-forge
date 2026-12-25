@@ -9,6 +9,11 @@ docs:
 ---
 # Spring Boot + React Full Stack — API-First Development
 
+
+## In plain words
+
+Building a full-stack application with Spring Boot backend and React frontend, covering CORS configuration, API-first design, proxy setup for development, and production deployment.
+
 ## The Concept, From Zero
 
 Modern full-stack apps separate the backend (Spring Boot REST API) from the frontend (React SPA). They communicate over HTTP — the backend exposes JSON endpoints, the frontend fetches them and renders UI.
@@ -88,6 +93,16 @@ export default defineConfig({
 3. **API-first design** — define the contract before building either side
 4. **axios/fetch** — use baseURL to keep API calls portable
 5. **Spring CORS annotation** — @CrossOrigin for development flexibility
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Spring Boot + React Full Stack — API-First Development");
+    }
+}
+```
 
 ## References
 

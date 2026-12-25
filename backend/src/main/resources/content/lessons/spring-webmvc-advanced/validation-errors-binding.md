@@ -11,6 +11,11 @@ docs:
 
 # Validation Errors & Data Binding — From Request to Validated Object
 
+
+## In plain words
+
+@Valid + BindingResult, the field-error model, message codes, and the error-response shapes that frontends actually parse.
+
 ## The concept: binding then validating
 
 When a controller takes `@Valid @RequestBody OrderRequest request` (or `@Valid @ModelAttribute`), Spring does two phases:

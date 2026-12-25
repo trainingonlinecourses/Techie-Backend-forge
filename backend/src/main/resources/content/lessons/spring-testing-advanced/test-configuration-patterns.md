@@ -12,6 +12,11 @@ docs:
 
 # Test Configuration & Isolation Patterns
 
+
+## In plain words
+
+The hardest part of testing Spring isn't writing assertions — it's configuring the context so tests are fast, isolated, and deterministic. This les...
+
 The hardest part of testing Spring isn't writing assertions — it's **configuring the context** so tests are fast, isolated, and deterministic. This lesson covers `@TestConfiguration`, bean mocking, profile isolation, context caching, and the patterns that keep suites from going flaky.
 
 ## @TestConfiguration: Test-Only Beans

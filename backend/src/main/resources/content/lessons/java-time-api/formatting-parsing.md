@@ -14,6 +14,11 @@ docs:
 
 # Formatting and Parsing Dates
 
+
+## In plain words
+
+Data crosses system boundaries as text: a JSON field, a CSV column, a log line, a query parameter. Converting a LocalDate to text is formatting; co...
+
 ## The Concept: Text ⇄ Time, Safely
 
 Data crosses system boundaries as **text**: a JSON field, a CSV column, a log line, a query parameter. Converting a `LocalDate` to text is **formatting**; converting text back to a `LocalDate` is **parsing**. Both are deceptively simple and both are where date bugs cluster — because text dates have *ambiguity* problems that binary data never has.

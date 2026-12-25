@@ -9,6 +9,11 @@ docs:
 ---
 # Nested Configuration Properties — Complex Config Structures
 
+
+## In plain words
+
+How to bind nested YAML/properties into Java objects, @Validated nested objects, map-based config, and list binding.
+
 ## The Concept, From Zero
 
 Configuration properties can be nested — YAML maps to Java objects. Spring Boot handles this automatically with `@ConfigurationProperties`.

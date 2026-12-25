@@ -12,6 +12,11 @@ docs:
 
 # Refresh Tokens — Staying Logged In Safely
 
+
+## In plain words
+
+A single longlived JWT is a liability: a stolen token works until expiry, and you can't revoke it (stateless). A single shortlived token is a UX ni...
+
 ## The Concept: Short Access, Long Refresh
 
 A single long-lived JWT is a liability: a stolen token works until expiry, and you can't revoke it (stateless). A single short-lived token is a UX nightmare: users re-login every 15 minutes.

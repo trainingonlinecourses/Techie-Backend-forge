@@ -11,6 +11,11 @@ docs:
 
 # JFR Profiling — Flight Recorder for Production
 
+
+## In plain words
+
+Java Flight Recorder captures low-overhead diagnostic data in production — CPU hotspots, lock contention, I/O latency, GC pauses — without stopping the app.
+
 ## What is Java Flight Recorder? (From Zero)
 
 Java Flight Recorder (JFR) is a **built-in profiling tool** that comes with every JDK (since Java 11, it's open source and free). It records low-overhead diagnostic events while your application runs — CPU usage, memory allocation, lock contention, I/O operations, GC pauses — all without stopping the app.

@@ -12,6 +12,11 @@ docs:
 
 # Pagination, Filtering and Sorting
 
+
+## In plain words
+
+Unbounded list endpoints are a performance and UX bug: a GET /api/courses that returns 100,000 rows chokes the DB, the network, and the client. Pag...
+
 Unbounded list endpoints are a performance and UX bug: a `GET /api/courses` that returns 100,000 rows chokes the DB, the network, and the client. Pagination, filtering, and sorting turn that into a bounded, predictable contract.
 
 ## Pageable: Spring Data's Pagination Primitive

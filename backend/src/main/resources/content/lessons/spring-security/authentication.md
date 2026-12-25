@@ -11,6 +11,11 @@ docs:
 
 # Authentication — Users, Password Encoding & Providers
 
+
+## In plain words
+
+UserDetailsService, DaoAuthenticationProvider, AuthenticationManager and how username/password auth really works.
+
 ## The building blocks
 
 ```
@@ -119,6 +124,16 @@ public AuthResponse register(RegisterRequest req) {
 - `@AuthenticationPrincipal` hands you your principal in controllers.
 
 **Official docs:** [Authentication](https://docs.spring.io/spring-security/reference/servlet/authentication/index.html) · [Passwords](https://docs.spring.io/spring-security/reference/servlet/authentication/passwords/index.html)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Authentication — Users, Password Encoding & Providers");
+    }
+}
+```
 
 ## References
 

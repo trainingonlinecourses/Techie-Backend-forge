@@ -16,9 +16,15 @@ docs:
 
 ## The Concept: The Framework Does the Native Heavy Lifting
 
-Raw GraalVM native image on a Spring Boot app used to be a heroic configuration exercise — hand-written metadata for every framework feature. Spring Boot 3 changed the game: the framework ships an **AOT (Ahead-Of-Time) engine** and **GraalVM hints** for its entire stack, so the modern workflow is mostly *running a command*. This lesson is that automated path — how it works, what it automates, and where you still step in.
+Raw GraalVM native image on a Spring Boot app used to be a heroic configuration exercise — hand-written metadata for every framework feature. Spring Boot 3 changed the game: the framework ships an **AOT (Ahead-Of-Time) engine** and **GraalVM hints** for its entire stack, so the modern workflow is mostly *running a command*.
 
-**The mental model:** Spring Boot's native support is a *build-time intelligence layer*. When you build native, Boot: (1) **runs your application once** in a special AOT mode to discover what it actually uses, (2) **applies its hint catalog** — the knowledge "Jackson reflects into these types, Spring Data needs these resources, Actuator uses this reflection" — to generate the GraalVM metadata, and (3) hands everything to native-image for compilation. Your job shrinks to the *edges* Boot can't know: your custom dynamic behavior.
+This lesson is that automated path — how it works, what it automates, and where you still step in.
+
+**The mental model:** Spring Boot's native support is a *build-time intelligence layer*.
+
+When you build native, Boot: (1) **runs your application once** in a special AOT mode to discover what it actually uses, (2) **applies its hint catalog** — the knowledge "Jackson reflects into these types, Spring Data needs these resources, Actuator uses this reflection" — to generate the GraalVM metadata, and (3) hands everything to native-image for compilation.
+
+Your job shrinks to the *edges* Boot can't know: your custom dynamic behavior.
 
 ## The Two Build Paths
 
@@ -166,7 +172,11 @@ This is the ConfigMap/Secrets lesson's spirit taken to its logical end: the imag
 
 ## Recap
 
-Spring Boot 3's native support automates the GraalVM path: the **AOT engine** analyzes your application during the build, generates bean definitions and GraalVM metadata for the whole framework stack, and hands everything to native-image — so `-Pnative native:compile` (or the buildpacks `spring-boot:build-image`) produces a milliseconds-starting executable. Your responsibility shrinks to the dynamic edges: **hints** (`@RegisterReflectionForBinding`, `RuntimeHintsRegistrar`) for custom reflection/resources/serialization, profile-config inclusion at build time, and third-party native compatibility. The mental shift is the whole game: Spring Boot native isn't a faster JVM — it's a *build-time-wired application* whose runtime configuration is the environment. Master the AOT model and the hint surface, and native deployment becomes a routine — albeit slow-building — workflow.
+Spring Boot 3's native support automates the GraalVM path: the **AOT engine** analyzes your application during the build, generates bean definitions and GraalVM metadata for the whole framework stack, and hands everything to native-image — so `-Pnative native:compile` (or the buildpacks `spring-boot:build-image`) produces a milliseconds-starting executable.
+
+Your responsibility shrinks to the dynamic edges: **hints** (`@RegisterReflectionForBinding`, `RuntimeHintsRegistrar`) for custom reflection/resources/serialization, profile-config inclusion at build time, and third-party native compatibility.
+
+The mental shift is the whole game: Spring Boot native isn't a faster JVM — it's a *build-time-wired application* whose runtime configuration is the environment. Master the AOT model and the hint surface, and native deployment becomes a routine — albeit slow-building — workflow.
 
 ## References
 

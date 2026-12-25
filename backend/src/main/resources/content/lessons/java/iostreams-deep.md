@@ -11,6 +11,11 @@ docs:
 
 # Java IO Streams — Byte Streams, Character Streams, and NIO Channels
 
+
+## In plain words
+
+The InputStream/OutputStream vs Reader/Writer split, buffered I/O, try-with-resources, NIO channels and buffers, and when to pick NIO over classic IO for high-throughput file and network operations.
+
 ## The concept
 
 Java I/O has two parallel hierarchies:
@@ -239,6 +244,16 @@ public class AuditLogWriter {
 | Small buffer size (1024 bytes) | Excessive system calls — slow |
 | Memory-mapping a file larger than 2GB (32-bit JVM) | `OutOfMemoryError` — use FileChannel instead |
 | Forgetting `buffer.flip()` after write | Reads garbage or nothing from buffer |
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Java IO Streams — Byte Streams, Character Streams, and NIO Channels");
+    }
+}
+```
 
 ## References
 

@@ -12,6 +12,11 @@ docs:
 
 # Client Resilience — Timeouts, Retries, and Fallbacks
 
+## In plain words
+
+A short mental model for the topic above.
+
+
 ## The Concept: Assume the Other Service Will Fail
 
 The single most important mindset for backend-to-backend calls: **the remote service *will* fail** — it will be slow, return 500s, time out, or be unreachable. The question isn't "if" but "how does my app behave when it does?" Resilience is the collection of mechanisms that keep *your* service healthy when *its dependencies* aren't:
@@ -92,6 +97,15 @@ public class ResilientCatalogClient {
     private boolean isTransient(Throwable t) {
         return t instanceof org.springframework.web.client.HttpServerErrorException
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Defines `ResilientCatalogClient` with methods `getCourse()`, `isTransient()`.
+- Uses lambda expressions.
+- Uses the java.time date-time API.
+- Uses generics.
+
                 || t instanceof java.net.SocketTimeoutException
                 || t instanceof java.net.ConnectException;
 ```java

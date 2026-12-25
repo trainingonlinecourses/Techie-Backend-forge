@@ -16,9 +16,13 @@ docs:
 
 ## The Concept: The Schema You Didn't Know You Had
 
-When you index a document, Elasticsearch must decide *how to treat each field* — is `price` a number (range queries, sorting) or text (tokenized search)? Is `title` analyzed for full-text or kept verbatim? This decision is the **mapping**: the per-field type and analysis configuration. If you don't declare it, Elasticsearch **infers it dynamically** from the first document it sees — convenient, and a silent trap when the inference is wrong.
+When you index a document, Elasticsearch must decide *how to treat each field* — is `price` a number (range queries, sorting) or text (tokenized search)? Is `title` analyzed for full-text or kept verbatim? This decision is the **mapping**: the per-field type and analysis configuration.
 
-**The mental model:** the mapping is the recipe for the inverted index. A *text* field gets analyzed: words are extracted, transformed, and each becomes an index entry. A *keyword* field is stored verbatim — the whole string is one token — so it can be filtered, sorted, and aggregated exactly. A *number* field is indexed numerically so range queries work. Get the recipe wrong and your searches return nothing, your aggregations fail, or your sort orders wrongly — and because the mapping is fixed once the index has data, fixing it later means reindexing.
+If you don't declare it, Elasticsearch **infers it dynamically** from the first document it sees — convenient, and a silent trap when the inference is wrong.
+
+**The mental model:** the mapping is the recipe for the inverted index. A *text* field gets analyzed: words are extracted, transformed, and each becomes an index entry. A *keyword* field is stored verbatim — the whole string is one token — so it can be filtered, sorted, and aggregated exactly.
+
+A *number* field is indexed numerically so range queries work. Get the recipe wrong and your searches return nothing, your aggregations fail, or your sort orders wrongly — and because the mapping is fixed once the index has data, fixing it later means reindexing.
 
 ## Field Types: The Core Vocabulary
 
@@ -57,7 +61,8 @@ PUT /products
 }
 ```
 
-**Walking through the decisions:** `name` is `text` (people search words in it). `brand` and `tags` are `keyword` (filter by exact brand, aggregate by tag). `description` is `text` *with a custom analyzer* — `english` gives stemming so "running" matches "run". `price` is `double` for range queries ("under $100"). `createdAt` is `date` for time filters and sort-by-newest. Notice the *multi-type* pattern in real mappings: a field is often both `text` and `keyword` (via a sub-field), so it's searchable *and* sortable:
+**Walking through the decisions:** `name` is `text` (people search words in it). `brand` and `tags` are `keyword` (filter by exact brand, aggregate by tag). `description` is `text` *with a custom analyzer* — `english` gives stemming so "running" matches "run".
+`price` is `double` for range queries ("under $100"). `createdAt` is `date` for time filters and sort-by-newest.
 
 ```json
 "title": { "type": "text",
@@ -156,7 +161,9 @@ Every one of these is a mapping/analysis misunderstanding — which is why "chec
 
 ## Recap
 
-The mapping is Elasticsearch's per-field schema: `text` fields get analyzed for word matching, `keyword` fields stay verbatim for filters/sorting/aggregations, and numeric/date/geo types enable their specialized queries. Analyzers — char filters, tokenizer, token filters — transform raw text into the terms that actually enter the inverted index, and index-time and query-time analysis must agree for matching to work. Dynamic mapping is convenient and treacherous: the first document fixes the types, so production indices get explicit mappings (with `text` + `keyword` sub-fields for the sortable-and-searchable pattern) and evolution goes through aliases + reindex. The mapping isn't an afterthought — it *is* the search behavior, decided before the first document lands.
+The mapping is Elasticsearch's per-field schema: `text` fields get analyzed for word matching, `keyword` fields stay verbatim for filters/sorting/aggregations, and numeric/date/geo types enable their specialized queries. Analyzers — char filters, tokenizer, token filters — transform raw text into the terms that actually enter the inverted index, and index-time and query-time analysis must agree for matching to work.
+
+Dynamic mapping is convenient and treacherous: the first document fixes the types, so production indices get explicit mappings (with `text` + `keyword` sub-fields for the sortable-and-searchable pattern) and evolution goes through aliases + reindex. The mapping isn't an afterthought — it *is* the search behavior, decided before the first document lands.
 
 ## References
 

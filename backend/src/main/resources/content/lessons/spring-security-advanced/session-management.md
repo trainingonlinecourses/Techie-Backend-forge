@@ -11,6 +11,11 @@ docs:
 
 # Session Management & Hardening
 
+
+## In plain words
+
+Sessions beyond the default — session fixation, concurrency control, session registry, Redis-backed storage and the session-vs-JWT decision.
+
 ## Where sessions come from
 
 Spring Security creates an `HttpSession` on login (the `JSESSIONID` cookie). It's the server-side state that answers "who is this browser?" — and like all server-side state, it needs explicit management: lifetime, concurrency, storage and theft protection.

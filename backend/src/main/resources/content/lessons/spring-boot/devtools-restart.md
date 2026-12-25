@@ -10,6 +10,11 @@ docs:
 
 # DevTools & Automatic Restart — Complete Beginner's Guide
 
+
+## In plain words
+
+How Spring Boot DevTools works, automatic restart vs LiveReload, what restarts and what doesn't, and the performance trade-offs.
+
 ## What DevTools does
 
 Spring Boot DevTools provides **automatic restart** — when you change code, the app restarts automatically without manually stopping and starting. It also enables **LiveReload** in the browser.
@@ -143,6 +148,16 @@ DevTools automatically detects production and disables itself:
 - Add `<optional>true</optional>` to exclude from production JAR
 
 **Official docs:** [Spring Boot DevTools](https://docs.spring.io/spring-boot/reference/using/devtools.html)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("DevTools & Automatic Restart — Complete Beginner's Guide");
+    }
+}
+```
 
 ## References
 

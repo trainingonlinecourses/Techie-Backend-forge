@@ -10,6 +10,11 @@ docs:
 ---
 # Java Operators — Beyond the Basics That Trip Up Production Code
 
+
+## In plain words
+
+Bitwise operators, instanceof pattern matching, the ternary operator pitfalls, string concatenation in loops, and operator precedence mistakes organizations catch in code review.
+
 ## The Concept, From Zero
 
 You've used `+`, `-`, `*`, `/`, `==`, and `!=` in every Java program. But Java has 15+ operator types, and the ones most beginners never learn are the ones that show up in real codebases and cause the sneakiest bugs.

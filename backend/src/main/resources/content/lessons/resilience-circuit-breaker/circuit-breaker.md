@@ -12,6 +12,11 @@ docs:
 
 # Circuit Breaker — Fail Fast When the Dependency Is Down
 
+
+## In plain words
+
+Your app calls a downstream service (a payment gateway, an AI provider, a catalog API). The service starts failing — slowly at first, then every ca...
+
 ## The Concept: Stop Calling a Service That's Down
 
 Your app calls a downstream service (a payment gateway, an AI provider, a catalog API). The service starts failing — slowly at first, then every call hangs for 10 seconds before erroring. What happens to *your* app?

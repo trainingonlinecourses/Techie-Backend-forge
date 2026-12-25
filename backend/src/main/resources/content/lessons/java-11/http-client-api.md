@@ -9,6 +9,11 @@ docs:
 ---
 # HTTP Client API — Modern HTTP in the JDK
 
+
+## In plain words
+
+What the new HttpClient replaces, building requests, synchronous vs asynchronous calls, WebSocket support, and how organizations use it for microservice communication.
+
 ## The Concept, From Zero
 
 Before Java 11, making HTTP requests in Java was painful. `HttpURLConnection` was low-level, verbose, and hard to use. Most teams used third-party libraries like Apache HttpClient or OkHttp.
@@ -287,6 +292,16 @@ public CompletableFuture<Void> processWebhook(String payload) {
 | Blocking async calls | `.get()` blocks; use `.join()` | Use `.join()` or `.whenComplete()` |
 | Not reusing clients | Creates new connections each time | Create one `HttpClient` and reuse it |
 | Ignoring HTTP status codes | Silent failures | Always check `response.statusCode()` |
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("HTTP Client API — Modern HTTP in the JDK");
+    }
+}
+```
 
 ## References
 

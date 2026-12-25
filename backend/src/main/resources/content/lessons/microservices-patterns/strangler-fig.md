@@ -11,6 +11,11 @@ docs:
 
 # Strangler Fig Pattern — Migrating Legacy Systems Safely
 
+
+## In plain words
+
+How to replace a monolith piece by piece without a risky big-bang rewrite — the pattern that lets you migrate production systems with zero downtime.
+
 ## What is the Strangler Fig Pattern? (From Zero)
 
 In nature, a strangler fig grows around a tree, slowly replacing it until the original tree dies and the fig stands on its own. In software, the pattern works the same way: you **gradually replace parts of a legacy system** with new services, one piece at a time, until the old system has nothing left to do and can be decommissioned.

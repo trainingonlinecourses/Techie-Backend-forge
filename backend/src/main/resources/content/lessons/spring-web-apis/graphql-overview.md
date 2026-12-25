@@ -11,6 +11,11 @@ docs:
 
 # GraphQL with Spring for GraphQL
 
+
+## In plain words
+
+What GraphQL changes versus REST — schema-first design, the query model, and when a graph-shaped API beats REST endpoints.
+
 ## What GraphQL actually changes
 
 GraphQL is a **query language for APIs**, defined by a schema. The client asks for exactly the shape it needs in one request:

@@ -16,9 +16,15 @@ docs:
 
 ## The Concept: Infrastructure Changes Are Code Changes
 
-The previous lessons made infrastructure *declarable*. This lesson makes it *governable*: the workflow that turns "someone ran terraform apply" into "a reviewed, tested, approved change, exactly like a code PR." The professional Terraform team runs every infrastructure change through the same pipeline as application code — **plan in CI, review the plan, apply with approval** — and enforces policies so "it works" isn't the only standard.
+The previous lessons made infrastructure *declarable*.
 
-**The mental model:** treat `terraform apply` the way you treat `git push to main` — never done by hand, always behind a review gate. The pipeline: a PR changes config → CI runs `terraform plan` → the *plan output* is attached to the PR (the reviewer's real job: reading the diff of what will change in the cloud) → merge → CI runs `terraform apply` with the approved plan → state updates. Every change is auditable, revertible, and reviewed — infrastructure as code, *including the process*.
+This lesson makes it *governable*: the workflow that turns "someone ran terraform apply" into "a reviewed, tested, approved change, exactly like a code PR." The professional Terraform team runs every infrastructure change through the same pipeline as application code — **plan in CI, review the plan, apply with approval** — and enforces policies so "it works" isn't the only standard.
+
+**The mental model:** treat `terraform apply` the way you treat `git push to main` — never done by hand, always behind a review gate.
+
+The pipeline: a PR changes config → CI runs `terraform plan` → the *plan output* is attached to the PR (the reviewer's real job: reading the diff of what will change in the cloud) → merge → CI runs `terraform apply` with the approved plan → state updates.
+
+Every change is auditable, revertible, and reviewed — infrastructure as code, *including the process*.
 
 ## The CI Pipeline: Plan and Apply as Steps
 
@@ -74,7 +80,9 @@ jobs:
           TF_VAR_db_password: ${{ secrets.TF_VAR_DB_PASSWORD }}
 ```
 
-**The two-phase design is the point:** the **plan job** runs on every PR and *posts the plan output to the PR* — the reviewer reads "aws_db_instance.academy_db will be updated: instance_class t4g.micro → t4g.large" exactly like reading a code diff. The **apply job** runs only on merge to main, reuses the reviewed plan (`-out=tfplan` captures it), and applies with `-auto-approve` (the approval *is* the PR merge). Secrets flow through the CI secret store, never through the repo. This is the standard professional shape — and it's precisely what **Terraform Cloud / OpenTofu** provide as a managed service (plan/apply runs, plan comments on PRs, state hosting, and **Sentinel policy enforcement** built in).
+**The two-phase design is the point:** the **plan job** runs on every PR and *posts the plan output to the PR* — the reviewer reads "aws_db_instance.academy_db will be updated: instance_class t4g.micro → t4g.large" exactly like reading a code diff. The **apply job** runs only on merge to main, reuses the reviewed plan (`-out=tfplan` captures it), and applies with `-auto-approve` (the approval *is* the PR merge).
+
+Secrets flow through the CI secret store, never through the repo. This is the standard professional shape — and it's precisely what **Terraform Cloud / OpenTofu** provide as a managed service (plan/apply runs, plan comments on PRs, state hosting, and **Sentinel policy enforcement** built in).
 
 ## Policy as Code: The Guardrails
 
@@ -135,7 +143,11 @@ The complete secret-handling stack for Terraform:
 
 ## Recap
 
-The Terraform workflow treats infrastructure changes as code changes: CI runs `terraform plan` on every PR and posts the plan for review; merge runs `terraform apply` with the reviewed plan; secrets come from the pipeline's secret store; and policy-as-code (Sentinel/Conftest) enforces the guardrails mechanically. Environments are separate state scopes moving through the same pipeline, destroys are deliberate and gated (with `prevent_destroy` as the last defense), and everything stands on locked, remote, versioned state. The takeaway is cultural as much as technical: the tool already made infrastructure declarable — the workflow makes it *governable*, which is what turns "it worked on my machine" into "it was reviewed, tested, and approved for production."
+The Terraform workflow treats infrastructure changes as code changes: CI runs `terraform plan` on every PR and posts the plan for review; merge runs `terraform apply` with the reviewed plan; secrets come from the pipeline's secret store; and policy-as-code (Sentinel/Conftest) enforces the guardrails mechanically.
+
+Environments are separate state scopes moving through the same pipeline, destroys are deliberate and gated (with `prevent_destroy` as the last defense), and everything stands on locked, remote, versioned state.
+
+The takeaway is cultural as much as technical: the tool already made infrastructure declarable — the workflow makes it *governable*, which is what turns "it worked on my machine" into "it was reviewed, tested, and approved for production.
 
 ## References
 

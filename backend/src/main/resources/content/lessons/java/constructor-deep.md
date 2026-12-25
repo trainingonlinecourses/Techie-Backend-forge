@@ -9,6 +9,11 @@ docs:
 ---
 # Constructors in Depth — How Objects Are Actually Born
 
+
+## In plain words
+
+Default vs no-arg vs parameterized constructors, constructor chaining with this() and super(), copy constructors, and the initialization order rules that trip up even experienced developers.
+
 ## The Concept, From Zero
 
 A **constructor** is a special method whose only job is to put a brand-new object into a valid state. When you write `new Customer("amy@corp.com")`, the JVM:

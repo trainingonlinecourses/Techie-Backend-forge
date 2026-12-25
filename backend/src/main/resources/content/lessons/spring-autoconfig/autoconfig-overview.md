@@ -9,6 +9,11 @@ docs:
 ---
 # Spring Boot Auto-Configuration — How the Magic Works
 
+
+## In plain words
+
+What auto-configuration is, @EnableAutoConfiguration, conditional beans, custom auto-configuration, and how Spring Boot configures your app automatically.
+
 ## The Concept, From Zero
 
 When you add `spring-boot-starter-data-jpa` to your project, Spring Boot automatically:

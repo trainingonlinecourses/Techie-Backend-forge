@@ -32,7 +32,9 @@ DO UPDATE SET value = EXCLUDED.value;        -- update the existing row
 -- EXCLUDED refers to the row we TRIED to insert.
 ```
 
-**Walking through it:** `ON CONFLICT (day, metric)` names the unique key; if a row with that key exists, the `DO UPDATE` runs instead of erroring. `EXCLUDED.value` is the value from the insert attempt — so "set the value to what we tried to write" = upsert. Add a `WHERE` for conditional updates (`DO UPDATE SET value = EXCLUDED.value WHERE daily_metrics.value < EXCLUDED.value` — only update if the new value is bigger). This is the pattern behind every "increment-or-insert" counter and idempotent ingest pipeline.
+**Walking through it:** `ON CONFLICT (day, metric)` names the unique key; if a row with that key exists, the `DO UPDATE` runs instead of erroring. `EXCLUDED.value` is the value from the insert attempt — so "set the value to what we tried to write" = upsert.
+
+Add a `WHERE` for conditional updates (`DO UPDATE SET value = EXCLUDED.value WHERE daily_metrics.value < EXCLUDED.value` — only update if the new value is bigger). This is the pattern behind every "increment-or-insert" counter and idempotent ingest pipeline.
 
 ## Pattern 2: Pivot — Rows Into Columns
 
@@ -85,7 +87,9 @@ LEFT JOIN events e ON date_trunc('hour', e.created_at) = h.hour
 GROUP BY h.hour ORDER BY h.hour;
 ```
 
-**Walking through it:** `date_trunc('hour', ts)` snaps a timestamp to its hour — grouping by it buckets events. `generate_series(start, end, step)` *generates* a complete series of timestamps — every hour, including empty ones. The `LEFT JOIN` then attaches real event counts, with `COALESCE(..., 0)` turning missing hours into zeros. Result: a gapless time series — every hour present, zeros where nothing happened. This is the foundation of every dashboard's "requests over time" chart.
+**Walking through it:** `date_trunc('hour', ts)` snaps a timestamp to its hour — grouping by it buckets events. `generate_series(start, end, step)` *generates* a complete series of timestamps — every hour, including empty ones. The `LEFT JOIN` then attaches real event counts, with `COALESCE(...
+
+, 0)` turning missing hours into zeros. Result: a gapless time series — every hour present, zeros where nothing happened. This is the foundation of every dashboard's "requests over time" chart.
 
 ## Pattern 4: FILTER Everywhere
 
@@ -126,7 +130,9 @@ WHERE search_vector @@ plainto_tsquery('english', 'spring boot')
 ORDER BY rank DESC LIMIT 10;
 ```
 
-**Walking through it:** `to_tsvector` tokenizes and stems the text into a search vector (like an inverted index per row); `@@` is the match operator; `plainto_tsquery` parses the query text; `ts_rank` scores for ordering; the **GIN index** makes it fast. The whole pipeline — stemming, matching, ranking — lives in the database. The rule of thumb: for a few thousand to a few hundred thousand documents, PostgreSQL full-text search is often the pragmatic choice; past that (or with fuzzy/language-heavy needs), Elasticsearch takes over.
+**Walking through it:** `to_tsvector` tokenizes and stems the text into a search vector (like an inverted index per row); `@@` is the match operator; `plainto_tsquery` parses the query text; `ts_rank` scores for ordering; the **GIN index** makes it fast. The whole pipeline — stemming, matching, ranking — lives in the database.
+
+The rule of thumb: for a few thousand to a few hundred thousand documents, PostgreSQL full-text search is often the pragmatic choice; past that (or with fuzzy/language-heavy needs), Elasticsearch takes over.
 
 ## The Patterns at a Glance
 
@@ -141,7 +147,9 @@ ORDER BY rank DESC LIMIT 10;
 
 ## Recap
 
-The advanced SQL patterns are the standard library of production queries: `ON CONFLICT DO UPDATE` for atomic, race-free upserts; conditional aggregation with `FILTER` (and `crosstab` for true pivots) to turn rows into columns; `date_trunc` plus `generate_series` for gapless time bucketing; and PostgreSQL's `tsvector` full-text search for ranked text queries without a separate engine. Each pattern replaces a fragile multi-step application workaround with one atomic, indexed, database-native statement. Master these five and the gap between "I can write SQL" and "I can build the data layer of a real product" closes dramatically.
+The advanced SQL patterns are the standard library of production queries: `ON CONFLICT DO UPDATE` for atomic, race-free upserts; conditional aggregation with `FILTER` (and `crosstab` for true pivots) to turn rows into columns; `date_trunc` plus `generate_series` for gapless time bucketing; and PostgreSQL's `tsvector` full-text search for ranked text queries without a separate engine.
+
+Each pattern replaces a fragile multi-step application workaround with one atomic, indexed, database-native statement. Master these five and the gap between "I can write SQL" and "I can build the data layer of a real product" closes dramatically.
 
 ## References
 

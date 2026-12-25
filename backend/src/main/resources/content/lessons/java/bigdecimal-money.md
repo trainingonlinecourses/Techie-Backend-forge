@@ -12,6 +12,11 @@ docs:
 
 # BigDecimal & Money — Never Use double for Currency
 
+
+## In plain words
+
+Why floating point corrupts money, scale and rounding modes, BigDecimal arithmetic, and the money-handling standards organizations enforce.
+
 ## The concept: why double is wrong for money
 
 Floating-point types (`float`, `double`) store values as binary fractions — `1/10` is *not* exactly representable in binary, the way `1/3` is not exactly representable in decimal. So:
@@ -101,6 +106,16 @@ BigDecimal ratio = gross.divide(total, 6, RoundingMode.HALF_UP); // keep 6 digit
 - Always construct from `String`; always pass scale + `RoundingMode` to `divide` and `setScale`.
 - Compare with `compareTo`, never `equals`; persist as `NUMERIC`; serialize as strings.
 - Round at one consistent point and scale across every code path touching the same money.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("BigDecimal & Money — Never Use double for Currency");
+    }
+}
+```
 
 ## References
 

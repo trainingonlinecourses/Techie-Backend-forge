@@ -11,6 +11,11 @@ docs:
 
 # Spring RestClient — Modern HTTP Client
 
+
+## In plain words
+
+Fluent API for synchronous HTTP calls, replacing RestTemplate, request interceptors, error handling, and calling external microservices.
+
 ## What Is RestClient?
 
 **RestClient** (introduced in Spring 6.1) is a synchronous HTTP client that provides a modern, fluent API for making REST calls. It replaces the older `RestTemplate` with a cleaner, more readable interface.
@@ -54,6 +59,11 @@ User user = client.post()
     .body(User.class);
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Uses generics.
+
 ---
 
 ## Basic Usage
@@ -71,6 +81,11 @@ RestClient client = RestClient.builder()
     .defaultHeader("Accept", MediaType.APPLICATION_JSON_VALUE)
     .build();
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
 
 ### GET Requests
 
@@ -100,6 +115,13 @@ List<Post> posts = client.get()
     .body(new ParameterizedTypeReference<List<Post>>() {});
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Uses lambda expressions.
+- Uses the `List` collection.
+- Uses generics.
+
 ### POST Requests
 
 ```java
@@ -126,6 +148,11 @@ int statusCode = response.getStatusCode().value();  // 201
 Post created = response.getBody();
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Uses generics.
+
 ### PUT and DELETE
 
 ```java
@@ -151,6 +178,11 @@ client.delete()
     .retrieve()
     .toBodilessEntity();
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
 
 ---
 
@@ -183,6 +215,14 @@ public class Main {
 }
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Defines `Main` with methods `main()`.
+- Uses exception handling with try/catch.
+- Uses the `HttpClient` API.
+- When run, it prints: “User not found: ”, “Client error: ” …
+
 ### Handling Errors with ResponseEntity
 
 ```java
@@ -204,6 +244,14 @@ public class Main {
     }
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Defines `Main` with methods `main()`.
+- Uses conditionals.
+- Uses generics.
+- When run, it prints: “Client error: ”, “Server error: ”
 
 ---
 
@@ -227,6 +275,13 @@ public class Main {
     }
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Defines `Main` with methods `main()`.
+- Uses lambda expressions.
+- When run, it prints: “Request: ”
 
 ### Request/Response Logging
 
@@ -267,6 +322,11 @@ User user = client.get()
     .body(User.class);
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
+
 ---
 
 ## In an Organization
@@ -305,6 +365,12 @@ public class PaymentService {
 }
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Defines `PaymentService` with methods `createPayment()`, `retrievePayment()`.
+- Uses `BigDecimal` for exact decimal math.
+
 ### Scenario 2: Calling a Microservice
 
 ```java
@@ -335,6 +401,13 @@ public class OrderService {
 }
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Defines `OrderService` with methods `createOrder()`.
+- Uses the `List` collection.
+- Uses generics.
+
 ### Scenario 3: Webhook Configuration
 
 ```java
@@ -359,6 +432,11 @@ public class WebhookService {
     }
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Defines `WebhookService` with methods `sendSlackNotification()`.
 
 ---
 

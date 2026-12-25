@@ -12,6 +12,11 @@ docs:
 
 # Stream Idioms for Real Code
 
+
+## In plain words
+
+The previous lessons covered the mechanics; this one is the vocabulary. These are the stream idioms that appear in every real codebase — flatMap fo...
+
 The previous lessons covered the mechanics; this one is the vocabulary. These are the stream idioms that appear in every real codebase — `flatMap` for nested collections, `Optional` bridges, null-safe pipelines, and the loop-to-stream refactoring that makes code shorter and safer.
 
 ## flatMap: Flattening Nested Structures
@@ -224,6 +229,16 @@ void skipsEmptyOptionals() {
 ## Summary
 
 Streams aren't just loops with nicer syntax — they're a *declarative vocabulary*: `flatMap` for structure, `Optional::stream` for presence, `groupingBy` for aggregation, `reduce` for folds. Once these idioms are second nature, stream code gets shorter, safer (no mutable state), and more honest about intent. The next lesson covers the cases where streams *aren't* the answer — and what to use instead.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Stream Idioms for Real Code");
+    }
+}
+```
 
 ## References
 

@@ -10,6 +10,11 @@ docs:
 
 # Spring Data Redis
 
+
+## In plain words
+
+Redis beyond the cache — StringRedisTemplate, hash mapping with @RedisHash, pub/sub, TTLs, and the operations that belong in Redis versus the database.
+
 ## What Redis is (and isn't)
 
 Redis is an **in-memory data structure store**: strings, hashes, lists, sets, sorted sets, streams — each with atomic operations and optional TTL. It's the right tool for **hot, ephemeral, high-QPS state** (sessions, rate-limit counters, leaderboards, caches, job queues) and the wrong tool for your system of record (no relational integrity, memory-bound, data loss risk without persistence config).
@@ -104,6 +109,16 @@ Product find(Long id) { ... }   // first call hits DB, rest hit Redis
 - Redis transactions ≠ ACID — prefer single commands or Lua.
 
 Official docs: [Spring Data Redis](https://docs.spring.io/spring-data/redis/reference/)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Spring Data Redis");
+    }
+}
+```
 
 ## References
 

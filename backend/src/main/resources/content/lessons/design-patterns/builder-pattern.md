@@ -12,6 +12,11 @@ docs:
 
 # Builder Pattern — Constructing Complex Objects Step by Step
 
+
+## In plain words
+
+Here's a real object that needs a lot of configuration: an EmailMessage with a recipient, subject, body, attachments, priority, and whether to trac...
+
 ## The Concept: The Telescoping-Constructor Problem
 
 Here's a real object that needs a lot of configuration: an `EmailMessage` with a recipient, subject, body, attachments, priority, and whether to track read receipts. How do you construct it?

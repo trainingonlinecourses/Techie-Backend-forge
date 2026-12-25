@@ -12,6 +12,11 @@ docs:
 
 # The String Pool and intern()
 
+
+## In plain words
+
+Imagine a library where every patron writes their name on the membership card — and every time they visit, a new card is printed even though the na...
+
 ## The Concept: Why Reuse Identical Strings?
 
 Imagine a library where every patron writes their name on the membership card — and every time they visit, a new card is printed even though the name is identical to last time. Over a year, the library would drown in hundreds of identical cards. A sensible librarian would keep **one card per name** and hand out a copy of the reference to that card.

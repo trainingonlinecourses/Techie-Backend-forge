@@ -10,6 +10,11 @@ docs:
 ---
 # Comparable & Comparator — Sorting Objects in Java
 
+
+## In plain words
+
+The difference between natural ordering (Comparable) and custom ordering (Comparator), building comparators with chained methods, and how organizations handle multi-field sorts that survive nulls.
+
 ## The Concept, From Zero
 
 Sorting is one of the most common operations in any application. But to sort objects, Java needs to know **how to compare them**. There are two interfaces for this:
@@ -138,6 +143,16 @@ TreeSet<Incident> bySeverity = new TreeSet<>(
 | Forgetting to handle nulls in Comparator | NullPointerException on sort | `Comparator.nullsFirst/last` |
 | Modifying objects while in a TreeSet | Element becomes "lost" — can't find it anymore | Don't mutate fields used in the sort |
 | Expecting `compareTo() == 0` to mean `.equals()` | Different objects with same sort key coexist in a TreeSet | They're different concepts; a TreeSet uses compareTo to avoid duplicates, which can hide equals-different objects |
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Comparable & Comparator — Sorting Objects in Java");
+    }
+}
+```
 
 ## References
 

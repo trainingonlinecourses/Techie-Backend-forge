@@ -9,6 +9,11 @@ docs:
 ---
 # Remote Debugging with DevTools
 
+
+## In plain words
+
+How to debug a Spring Boot app running on a remote machine, setting up remote JVM debugging, SSH tunneling, and security considerations.
+
 ## The Concept, From Zero
 
 Spring Boot DevTools lets you debug a remote application by setting up a JVM debug agent. You connect your IDE to the remote JVM over a network connection.
@@ -108,6 +113,16 @@ spring:
 | Using default devtools secret | Unauthorized remote restart | Set a strong secret |
 | Forgetting suspend=n | App hangs waiting for debugger | Use suspend=n unless you need early breakpoints |
 | Not disabling in production | Performance + security risk | DevTools auto-disables in production (JAR packaging) |
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Remote Debugging with DevTools");
+    }
+}
+```
 
 ## References
 

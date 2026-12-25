@@ -12,6 +12,11 @@ docs:
 
 # Filters, Interceptors and Argument Resolvers
 
+
+## In plain words
+
+Three layers sit between the HTTP request and your controller method. Knowing which to use for what — Filter (servlet level), HandlerInterceptor (M...
+
 Three layers sit between the HTTP request and your controller method. Knowing which to use for what — `Filter` (servlet level), `HandlerInterceptor` (MVC level), `ArgumentResolver` (parameter level) — is the difference between clean cross-cutting code and a tangled mess.
 
 ## The Three Layers
@@ -58,6 +63,14 @@ public class RequestLoggingFilter extends OncePerRequestFilter {
 }
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Defines `RequestLoggingFilter` with methods `doFilterInternal()`.
+- Uses exception handling with try/catch.
+- Uses lambda expressions.
+- Uses inheritance.
+
 `OncePerRequestFilter` guarantees a single execution even with internal forwards — a plain `Filter` would run twice on a forward.
 
 ### Registering with Order
@@ -76,6 +89,12 @@ public class FilterConfig {
     }
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Defines `FilterConfig` with methods `loggingFilter()`.
+- Uses generics.
 
 Filters run in `Order` — request logging (1) before auth (2) before rate limiting (3).
 
@@ -111,6 +130,13 @@ public class AuditInterceptor implements HandlerInterceptor {
 }
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Defines `AuditInterceptor` with methods `preHandle()`, `postHandle()`, `afterCompletion()`.
+- Uses interface implementation.
+- Uses conditionals.
+
 ### Registration and Paths
 
 ```java
@@ -128,6 +154,9 @@ public class WebConfig implements WebMvcConfigurer {
 }
 ```
 
+<!-- why -->
+
+
 ```java
 @Override
 public boolean preHandle(HttpServletRequest request, HttpServletResponse response,
@@ -140,6 +169,11 @@ public boolean preHandle(HttpServletRequest request, HttpServletResponse respons
     return authenticate(request, response);
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+- Defines `WebConfig` with methods `addInterceptors()`.
+- Uses interface implementation.
 
 <!-- why -->
 **What this code shows:**
@@ -175,12 +209,20 @@ public class CurrentUserArgumentResolver implements HandlerMethodArgumentResolve
 }
 ```
 
+<!-- why -->
+
+
 ```java
 @GetMapping("/me")
 public UserDto me(@CurrentUser User user) {
     return UserDto.from(user);
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+- Defines `CurrentUserArgumentResolver` with methods `supportsParameter()`, `resolveArgument()`.
+- Uses interface implementation.
 
 Register it:
 
@@ -190,6 +232,12 @@ public void addArgumentResolvers(List<HandlerMethodArgumentResolver> resolvers) 
     resolvers.add(currentUserResolver);
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Uses the `List` collection.
+- Uses generics.
 
 Controllers become declarative: no boilerplate token parsing, no repeated lookups.
 
@@ -235,6 +283,14 @@ public class RequestIdFilter extends OncePerRequestFilter {
 }
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Defines `RequestIdFilter` with methods `doFilterInternal()`.
+- Uses exception handling with try/catch.
+- Uses inheritance.
+- Uses conditionals.
+
 Every log line in the request now carries the same request id — filter, interceptor, controller, and service alike.
 
 ## Testing
@@ -262,6 +318,11 @@ class InterceptorTest {
     }
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Defines `InterceptorTest`.
 
 ## Summary
 

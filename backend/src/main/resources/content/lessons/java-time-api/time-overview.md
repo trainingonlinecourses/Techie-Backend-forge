@@ -12,6 +12,11 @@ docs:
 
 # java.time — The Modern Date & Time API
 
+
+## In plain words
+
+Dates look simple — "August 18, 2026, 3:30 PM." But that innocent sentence hides three separate questions:
+
 ## The Concept: Why Date and Time Is a Hard Problem
 
 Dates look simple — "August 18, 2026, 3:30 PM." But that innocent sentence hides three separate questions:
@@ -108,7 +113,9 @@ public class TimeApiOverview {
 
 ### Walking Through Each Part
 
-**Part 1 — three "now"s.** `LocalDate.now()` and `LocalTime.now()` use the **JVM's default time zone** — they tell you what the *calendar* looks like where the machine is. `Instant.now()` is different: it's the physical moment, expressed in UTC, independent of where the machine sits. If a server in Virginia and a phone in Delhi call `Instant.now()` at the same moment, they get the **same value** — which is why `Instant` is the right thing to store and transmit timestamps.
+**Part 1 — three "now"s.** `LocalDate.now()` and `LocalTime.now()` use the **JVM's default time zone** — they tell you what the *calendar* looks like where the machine is. `Instant.now()` is different: it's the physical moment, expressed in UTC, independent of where the machine sits.
+
+If a server in Virginia and a phone in Delhi call `Instant.now()` at the same moment, they get the **same value** — which is why `Instant` is the right thing to store and transmit timestamps.
 
 **Part 2 — the `of` factories.** `LocalDate.of(y, m, d)` — note month is 1-based here (12 = December), unlike the old `Calendar`'s 0-based months (the single most common old-API bug). Invalid values throw `DateTimeException` (`LocalDate.of(2026, 13, 1)` is rejected) — the API refuses nonsense rather than silently rolling over.
 

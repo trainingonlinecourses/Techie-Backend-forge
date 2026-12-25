@@ -12,13 +12,20 @@ docs:
 ---
 # Sequenced Collections and Scoped Values — Java 21's Ordered Collections and Context Propagation
 
+
+## In plain words
+
+Java 21 added SequencedCollection, SequencedSet, and SequencedMap — interfaces that give every collection a well-defined encounter order and first/last accessors. Separately, ScopedValues (incubating in Java 21, standardising later) give you a way to share data within a thread and its subtasks without the pitfalls of ThreadLocal. This lesson explains both, when to use them, and the common mistakes.
+
 ## The Concept, From Zero
 
 Java 21 introduced two unrelated but useful features: **sequenced collections** and **scoped values**. They solve different problems, but both are worth knowing because they appear in modern code and they replace older, less-uniform approaches.
 
 ### Part 1 — Sequenced Collections
 
-Before Java 21, the collections framework had a messy story around "which end is which." A `List` has `get(0)` and `get(size()-1)` for first and last, but a `Set` had no guaranteed order at all (except for `LinkedHashSet` and `TreeSet`, which have encounter order but no standard first/last methods). A `Deque` has `getFirst()` and `getLast()`, but a `List` does not have those methods. Iterating in reverse required calling `Collections.reverse` or iterating with an index or a `ListIterator` going backwards.
+Before Java 21, the collections framework had a messy story around "which end is which." A `List` has `get(0)` and `get(size()-1)` for first and last, but a `Set` had no guaranteed order at all (except for `LinkedHashSet` and `TreeSet`, which have encounter order but no standard first/last methods).
+
+A `Deque` has `getFirst()` and `getLast()`, but a `List` does not have those methods. Iterating in reverse required calling `Collections.reverse` or iterating with an index or a `ListIterator` going backwards.
 
 This inconsistency made code less uniform. If you had a `List`, you accessed first and last one way. If you had a `Deque`, you accessed them another way. If you had a `SortedSet`, you used `first()` and `last()` from the `SortedSet` interface. There was no single "ordered collection" abstraction with first, last, and add/remove-at-end operations.
 
@@ -332,15 +339,23 @@ This is the safety mechanism of scoped values. They are not global variables. Th
 
 ### A Common Mistake: Thinking Scoped Values Are a Drop-In Replacement for ThreadLocal in All Cases
 
-Scoped values are designed for immutable context data that flows down a call tree. They are not a general replacement for `ThreadLocal` when you need mutable per-thread state that can be changed by different parts of the code. If you have a `ThreadLocal` that is written to by many parts of the code at different times, scoped values are not a direct replacement — you would need to restructure the code to bind the value once at the top of the scope.
+Scoped values are designed for immutable context data that flows down a call tree.
+
+They are not a general replacement for `ThreadLocal` when you need mutable per-thread state that can be changed by different parts of the code.
+
+If you have a `ThreadLocal` that is written to by many parts of the code at different times, scoped values are not a direct replacement — you would need to restructure the code to bind the value once at the top of the scope.
 
 Also, scoped values in Java 21 are an incubating API. The exact API may change before standardisation. If you use them in production, pin your Java version and be prepared for the API to evolve.
 
 ## Where This Shows Up in an Organization
 
-Sequenced collections appear in code that works with ordered collections — lists, sets with encounter order, and maps that preserve insertion order. They are especially useful in generic code that needs to access first and last elements uniformly, and in code that needs to iterate in reverse without copying. If you have Java 21+, you can start using `getFirst()`, `getLast()`, and `reversed()` on any ordered collection, and your code becomes more uniform.
+Sequenced collections appear in code that works with ordered collections — lists, sets with encounter order, and maps that preserve insertion order. They are especially useful in generic code that needs to access first and last elements uniformly, and in code that needs to iterate in reverse without copying.
 
-Scoped values appear in request-handling code, especially with structured concurrency. If you are building a web service with virtual threads and structured concurrency, scoped values are the way to carry request context (user, permissions, trace ID) through the call tree without passing it as a parameter and without the leak and cleanup problems of `ThreadLocal`. They are also useful in any code that uses `StructuredTaskScope` and needs subtasks to inherit context.
+If you have Java 21+, you can start using `getFirst()`, `getLast()`, and `reversed()` on any ordered collection, and your code becomes more uniform.
+
+Scoped values appear in request-handling code, especially with structured concurrency. If you are building a web service with virtual threads and structured concurrency, scoped values are the way to carry request context (user, permissions, trace ID) through the call tree without passing it as a parameter and without the leak and cleanup problems of `ThreadLocal`.
+
+They are also useful in any code that uses `StructuredTaskScope` and needs subtasks to inherit context.
 
 ## Common Mistakes
 
@@ -356,11 +371,19 @@ Scoped values appear in request-handling code, especially with structured concur
 
 ## For the Practice Lab
 
-In the lab, you will see a helper that prints the first and last elements of a collection using `get(0)` and `get(size()-1)`, and a method that only works on `List`. Refactor it to use `SequencedCollection` so it works on any ordered collection, including a `LinkedHashSet` and a `List.of(...)`. Then add a `reversed()` call and show that mutating the reversed view mutates the original. For scoped values, write a request handler that binds a user name and permissions as scoped values, reads them in a deep call stack without passing them as parameters, and forks a subtask that inherits them. Finally, demonstrate the error from reading a scoped value outside its scope.
+In the lab, you will see a helper that prints the first and last elements of a collection using `get(0)` and `get(size()-1)`, and a method that only works on `List`. Refactor it to use `SequencedCollection` so it works on any ordered collection, including a `LinkedHashSet` and a `List.of(...)`. Then add a `reversed()` call and show that mutating the reversed view mutates the original.
+
+For scoped values, write a request handler that binds a user name and permissions as scoped values, reads them in a deep call stack without passing them as parameters, and forks a subtask that inherits them. Finally, demonstrate the error from reading a scoped value outside its scope.
 
 ## Summary
 
-Java 21 added sequenced collections — `SequencedCollection`, `SequencedSet`, and `SequencedMap` — that give every ordered collection a uniform set of first/last accessors and a `reversed()` view. A `List` is a `SequencedCollection`, a `LinkedHashSet` is a `SequencedSet`, and a `LinkedHashMap` is a `SequencedMap`. These interfaces make it easier to write uniform code over ordered collections and to access first and last elements without remembering which interface provides which method. Separately, scoped values (`ScopedValue`) give you a way to share immutable data within a thread and its subtasks without the problems of `ThreadLocal`. You bind a value with `ScopedValue.where(value).run(...)`, and any code in the scope reads it with `get()`. In a `StructuredTaskScope`, subtasks inherit the bindings. Scoped values avoid the leak and cleanup issues of `ThreadLocal` and are the preferred choice for per-call-tree context data in new code on Java 21+. The common mistakes are reading a scoped value outside its scope and treating `reversed()` as a copy.
+Java 21 added sequenced collections — `SequencedCollection`, `SequencedSet`, and `SequencedMap` — that give every ordered collection a uniform set of first/last accessors and a `reversed()` view. A `List` is a `SequencedCollection`, a `LinkedHashSet` is a `SequencedSet`,
+
+and a `LinkedHashMap` is a `SequencedMap`. These interfaces make it easier to write uniform code over ordered collections and to access first and last elements without remembering which interface provides which method.
+
+Separately, scoped values (`ScopedValue`) give you a way to share immutable data within a thread and its subtasks without the problems of `ThreadLocal`.
+
+You bind a value with `ScopedValue.where(value).run(...)`, and any code in the scope reads it with `get()`. In a `StructuredTaskScope`, subtasks inherit the bindings. Scoped values avoid the leak and cleanup issues of `ThreadLocal` and are the preferred choice for per-call-tree context data in new code on Java 21+. The common mistakes are reading a scoped value outside its scope and treating `reversed()` as a copy.
 
 ## References
 

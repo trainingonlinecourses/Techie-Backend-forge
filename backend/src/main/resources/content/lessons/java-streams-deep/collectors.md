@@ -12,6 +12,11 @@ docs:
 
 # Collectors and Aggregation
 
+
+## In plain words
+
+collect is where streams turn into the structures you actually need — maps, grouped lists, joins, and stats. Collectors is a toolbox of composable ...
+
 `collect` is where streams turn into the structures you actually need — maps, grouped lists, joins, and stats. `Collectors` is a toolbox of composable accumulators; `groupingBy` and friends replace entire loops of "if not containsKey, create list, add".
 
 ## The Collector Contract

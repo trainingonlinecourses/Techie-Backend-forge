@@ -12,6 +12,11 @@ docs:
 
 # Composing Functions — Building Pipelines from Small Pieces
 
+
+## In plain words
+
+A Function<T,R is a single brick: "T in, R out." Real programs need multistep processing — clean, validate, transform, format. Two ways to do that:
+
 ## The Concept: Functions as Lego Bricks
 
 A `Function<T,R>` is a single brick: "T in, R out." Real programs need multi-step processing — clean, validate, transform, format. Two ways to do that:
@@ -99,13 +104,17 @@ public class ComposeDemo {
 
 **Part 1 — the pipeline.** Three tiny functions compose into one: `trim.andThen(lower).andThen(wordCount)` — `"  Hello World  "` → `"Hello World"` → `"hello world"` → `2`. Each step is independently testable: you can test `trim` alone, `lower` alone, `wordCount` alone. The pipeline is just *wiring*. If a later step needs changing, only that step changes.
 
-**Part 2 — currying and partial application.** `x -> y -> x * y` is a **curried** function: a function that *returns* a function. `multiply.apply(2)` *partially applies* the first argument, producing a specialized function (`doubleIt`). This is how you make reusable, configured behaviors from a general template — e.g., `discount(0.2)` returns the "apply 20% off" function. Note the arrow chains right-associatively: `x -> (y -> x * y)`.
+**Part 2 — currying and partial application.** `x -> y -> x * y` is a **curried** function: a function that *returns* a function. `multiply.apply(2)` *partially applies* the first argument, producing a specialized function (`doubleIt`).
+
+This is how you make reusable, configured behaviors from a general template — e.g., `discount(0.2)` returns the "apply 20% off" function. Note the arrow chains right-associatively: `x -> (y -> x * y)`.
 
 **Part 3 — streams as composition.** The Stream API is composition in practice: each `.map`/`.filter` stage is a function in the pipeline. The stages stay small, pure, and testable; the pipeline reads top to bottom as a data-flow description.
 
 ## Pure Functions Make Composition Possible
 
-Composition only behaves predictably if the pieces are **pure**: same input → same output, no hidden state, no side effects (no printing, no mutating globals, no I/O inside). If `trim` secretly incremented a counter or depended on the time of day, composing it would be a minefield — order and timing would change results. This is why functional style pushes side effects to the *edges* of the program: pure core, impure boundary.
+Composition only behaves predictably if the pieces are **pure**: same input → same output, no hidden state, no side effects (no printing, no mutating globals, no I/O inside). If `trim` secretly incremented a counter or depended on the time of day, composing it would be a minefield — order and timing would change results.
+
+This is why functional style pushes side effects to the *edges* of the program: pure core, impure boundary.
 
 // PURE — safe to compose, test, reuse
 Function<Order, Double> subtotal = o -> o.items().stream().mapToDouble(Item::price).sum();

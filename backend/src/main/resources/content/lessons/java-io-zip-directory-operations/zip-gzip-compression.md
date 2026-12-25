@@ -12,6 +12,13 @@ docs:
 ---
 # ZIP and GZIP Compression in Java
 
+
+## In plain words
+
+Java has built-in support for the two most common compression formats: ZIP (a container format that can hold many files with a directory structure) and GZIP (single-file compression). This lesson explains ZipOutputStream and ZipInputStream for creating and reading ZIP archives, GZIPOutputStream and GZIPInputStream for single-file compression, the underlying Deflater and Inflater, and the checksum options.
+
+It covers the mechanics, the gotchas, and the real-world patterns for compressing and decompressing data.
+
 ## The Concept, From Zero
 
 Compression reduces the size of data so it takes less space to store and less time to transfer. Java's `java.util.zip` package gives you the tools to compress data in two common formats: **ZIP** and **GZIP**, and the underlying compressor **Deflater** and decompressor **Inflater** that both formats use.
@@ -477,11 +484,17 @@ The key skill is knowing which format to use. If you need to bundle multiple fil
 
 ## For the Practice Lab
 
-In the lab, you will see a workspace with two text files and a broken ZIP creation that forgets `closeEntry()`. Fix the creation so the ZIP archive is valid, then read the archive back and extract the entries. Then add GZIP compression and decompression for one of the files and verify the decompressed content matches the original. Finally, add a checksum step that computes a CRC-32 of the original file and compares it with the CRC of the decompressed file (which GZIP verifies automatically, but you can compute it explicitly for learning).
+In the lab, you will see a workspace with two text files and a broken ZIP creation that forgets `closeEntry()`. Fix the creation so the ZIP archive is valid, then read the archive back and extract the entries. Then add GZIP compression and decompression for one of the files and verify the decompressed content matches the original.
+
+Finally, add a checksum step that computes a CRC-32 of the original file and compares it with the CRC of the decompressed file (which GZIP verifies automatically, but you can compute it explicitly for learning).
 
 ## Summary
 
-Java's `java.util.zip` package provides `ZipOutputStream` and `ZipInputStream` for ZIP archives (multi-file containers) and `GZIPOutputStream` and `GZIPInputStream` for single-file GZIP compression. Both use the DEFLATE algorithm internally, via `Deflater` and `Inflater`. To create a ZIP archive, open a `ZipOutputStream`, call `putNextEntry` for each entry, write the data, and call `closeEntry` — forgetting `closeEntry` corrupts the archive. To read a ZIP, open a `ZipInputStream`, call `getNextEntry` in a loop, read each entry's data, and close the entry. To compress with GZIP, wrap an output stream with `GZIPOutputStream` and write; to decompress, wrap an input stream with `GZIPInputStream` and read. GZIP verifies a CRC-32 checksum on decompression; for ZIP and raw compression, you can use `CheckedOutputStream` and `CheckedInputStream` for explicit checksums. Use ZIP for multi-file archives, GZIP for single-file compression, and `Deflater`/`Inflater` for low-level control over compression level and strategy.
+Java's `java.util.zip` package provides `ZipOutputStream` and `ZipInputStream` for ZIP archives (multi-file containers) and `GZIPOutputStream` and `GZIPInputStream` for single-file GZIP compression. Both use the DEFLATE algorithm internally, via `Deflater` and `Inflater`. To create a ZIP archive, open a `ZipOutputStream`, call `putNextEntry` for each entry, write the data, and call `closeEntry` — forgetting `closeEntry` corrupts the archive.
+
+To read a ZIP, open a `ZipInputStream`, call `getNextEntry` in a loop, read each entry's data, and close the entry.
+
+To compress with GZIP, wrap an output stream with `GZIPOutputStream` and write; to decompress, wrap an input stream with `GZIPInputStream` and read. GZIP verifies a CRC-32 checksum on decompression; for ZIP and raw compression, you can use `CheckedOutputStream` and `CheckedInputStream` for explicit checksums. Use ZIP for multi-file archives, GZIP for single-file compression, and `Deflater`/`Inflater` for low-level control over compression level and strategy.
 
 ## References
 

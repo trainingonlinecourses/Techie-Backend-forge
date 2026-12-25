@@ -16,7 +16,11 @@ docs:
 
 ## The Concept: Generics Are a Compile-Time Illusion
 
-Here is the single most important fact about Java generics, and almost every "weird" generics error traces back to it: **the JVM has no idea generics exist.** When your `.java` file is compiled, the compiler uses the generic types to check your code thoroughly — then it *erases* them. Every `<String>`, `<Integer>`, and `<? extends Number>` is stripped out of the bytecode and replaced with plain types plus inserted casts. This process is called **type erasure**, and it was a deliberate design decision made in 2004 to keep Java backward compatible: code written before Java 5 (which had no generics) still runs on modern JVMs, because the bytecode looks just like the old non-generic bytecode.
+Here is the single most important fact about Java generics, and almost every "weird" generics error traces back to it: **the JVM has no idea generics exist.** When your `.java` file is compiled, the compiler uses the generic types to check your code thoroughly — then it *erases* them.
+
+Every `<String>`, `<Integer>`, and `<? extends Number>` is stripped out of the bytecode and replaced with plain types plus inserted casts.
+
+This process is called **type erasure**, and it was a deliberate design decision made in 2004 to keep Java backward compatible: code written before Java 5 (which had no generics) still runs on modern JVMs, because the bytecode looks just like the old non-generic bytecode.
 
 **The mental model:** think of generics as sticky notes the compiler uses while checking your work. After the check passes, the notes are removed before the code ships to the JVM. The JVM only ever sees the underlying "raw" class with casts sprinkled in.
 
@@ -50,7 +54,9 @@ Box box = new Box();          // no type arguments survive
 String s = (String) box.get(); // a cast is inserted for you
 ```
 
-Notice the key mechanics: `T` was replaced with `Object` (its erasure), and the compiler inserted a cast at the point where you read a value back. The type checking happened at compile time; the runtime only needs the cast to keep the old bytecode contract. This is why your `get()` call can never throw a surprise `ClassCastException` — the compiler already verified that only `String`s went in.
+Notice the key mechanics: `T` was replaced with `Object` (its erasure), and the compiler inserted a cast at the point where you read a value back. The type checking happened at compile time; the runtime only needs the cast to keep the old bytecode contract.
+
+This is why your `get()` call can never throw a surprise `ClassCastException` — the compiler already verified that only `String`s went in.
 
 ## Bounded Parameters Erase to Their Bound
 
@@ -88,7 +94,9 @@ List<String> strings = new ArrayList();   // raw ArrayList!
 
 the compiler can't verify safety, so it emits an **unchecked warning**. The danger: after erasure, that raw `ArrayList` is identical to a `List<Integer>` you might create elsewhere. If you pass the raw list somewhere expecting `List<Integer>`, and it happens to contain a `String`, you get a `ClassCastException` *at runtime* — the one thing generics were supposed to prevent.
 
-This situation — a variable of a parameterized type pointing to an object of a different parameterized type — is called **heap pollution**. The classic breeding ground is mixing raw types with generics, or doing unsafe unchecked casts like `(List<String>) someObject`. The rule for clean code: **never use raw types, and treat every unchecked warning as a bug report.** If a warning is truly unavoidable (some library interop requires it), suppress it narrowly with `@SuppressWarnings("unchecked")` and add a comment explaining *why* it's safe.
+This situation — a variable of a parameterized type pointing to an object of a different parameterized type — is called **heap pollution**. The classic breeding ground is mixing raw types with generics, or doing unsafe unchecked casts like `(List<String>) someObject`. The rule for clean code: **never use raw types, and treat every unchecked warning as a bug report.
+
+** If a warning is truly unavoidable (some library interop requires it), suppress it narrowly with `@SuppressWarnings("unchecked")` and add a comment explaining *why* it's safe.
 
 ## Bridge Methods: Erasure's Hidden Gift
 
@@ -104,7 +112,9 @@ class Child extends Parent {
     public int compareTo(Child other) { ... }
 }
 
-After erasure, `Child.compareTo(Child)` does *not* override `Parent.compareTo(Parent)` — the signatures differ. To preserve polymorphic behavior, the compiler generates a hidden **bridge method**: `compareTo(Parent other) { return compareTo((Child) other); }`. It bridges the erased signature to your real method. You never see bridge methods in source; you'll only notice them in decompiled bytecode or when reflection reports two seemingly duplicate methods. This is erasure working *for* you, keeping virtual dispatch correct.
+After erasure, `Child.compareTo(Child)` does *not* override `Parent.compareTo(Parent)` — the signatures differ. To preserve polymorphic behavior, the compiler generates a hidden **bridge method**: `compareTo(Parent other) { return compareTo((Child) other); }`. It bridges the erased signature to your real method.
+
+You never see bridge methods in source; you'll only notice them in decompiled bytecode or when reflection reports two seemingly duplicate methods. This is erasure working *for* you, keeping virtual dispatch correct.
 
 ## Can You Get the Type Back? Yes — With a Trick
 
@@ -127,7 +137,19 @@ This is how libraries like Jackson, Gson, and Spring's `ParameterizedTypeReferen
 
 ## Recap
 
-Type erasure means generics exist only at compile time: `T` becomes `Object` (or its bound), and casts are inserted at read sites. This explains every generics restriction — no `instanceof T`, no `new T[]`, no static `T`, no generic exceptions. It also explains unchecked warnings, which are the compiler telling you it could not verify safety and heap pollution is possible. Bridge methods keep polymorphism intact across erasure, and the generic-supertype metadata gives reflection a narrow back door that frameworks exploit. Internalize erasure and the rest of generics — including the error messages — becomes predictable.
+Type erasure means generics exist only at compile time: `T` becomes `Object` (or its bound), and casts are inserted at read sites. This explains every generics restriction — no `instanceof T`, no `new T[]`, no static `T`, no generic exceptions. It also explains unchecked warnings, which are the compiler telling you it could not verify safety and heap pollution is possible.
+
+Bridge methods keep polymorphism intact across erasure, and the generic-supertype metadata gives reflection a narrow back door that frameworks exploit. Internalize erasure and the rest of generics — including the error messages — becomes predictable.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Type Erasure — What the JVM Actually Sees");
+    }
+}
+```
 
 ## References
 

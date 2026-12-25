@@ -11,6 +11,11 @@ docs:
 
 # Service Discovery with Eureka
 
+
+## In plain words
+
+The registry pattern, running a Eureka server, registering clients, heartbeats and load balancing with lb://.
+
 ## The problem
 
 In a monolith, services are in one process — no "where is it?" question. Split the process and every client needs an address. You could hardcode URLs… until you scale to 3 instances, redeploy on a new IP, or a service dies.

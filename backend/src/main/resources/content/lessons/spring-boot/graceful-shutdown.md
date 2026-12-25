@@ -11,9 +11,15 @@ docs:
 
 # Graceful Shutdown — Draining Traffic Without Dropping Work
 
+
+## In plain words
+
+Why hard kills lose requests, how server.shutdown=graceful and lifecycle hooks drain in-flight work, and the org patterns for zero-downtime deploys.
+
 ## The concept: what happens when a deploy kills your instance
 
-When Kubernetes or a deploy script stops a pod, it sends **SIGTERM**. A Spring Boot app that does nothing special **stops accepting new work immediately and exits** — in-flight requests are cut off mid-flight, background jobs die, and a transaction that was mid-commit may be aborted. Users see 502s and dropped payments. **Graceful shutdown** means: stop taking *new* work, let *in-flight* work finish, then exit. Spring Boot supports it with one property:
+When Kubernetes or a deploy script stops a pod, it sends **SIGTERM**. A Spring Boot app that does nothing special **stops accepting new work immediately and exits** — in-flight requests are cut off mid-flight, background jobs die, and a transaction that was mid-commit may be aborted.
+Users see 502s and dropped payments. **Graceful shutdown** means: stop taking *new* work, let *in-flight* work finish, then exit.
 
 ```properties
 server.shutdown=graceful   # Tomcat/Jetty/Netty: stop new connections, drain active ones
@@ -108,6 +114,16 @@ Set `server.shutdown=graceful`, keep the lifecycle timeout (say 30s) *under* the
 - Use readiness probes + preStop so no *new* traffic arrives while draining.
 - Drain custom workers with flag + `shutdown()` + `awaitTermination` in `@PreDestroy`.
 - Graceful shutdown is a cap, not a guarantee — design idempotent consumers so interrupted work can resume.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Graceful Shutdown — Draining Traffic Without Dropping Work");
+    }
+}
+```
 
 ## References
 

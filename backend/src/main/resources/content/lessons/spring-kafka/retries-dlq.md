@@ -11,6 +11,11 @@ docs:
 
 # Retries & Dead Letter Queues
 
+
+## In plain words
+
+RetryableTopic, exponential backoff, DLT handlers, poison messages, and deserialization errors.
+
 ## Why you need retries and a DLT
 
 A consumer fails for two very different reasons:
@@ -105,7 +110,11 @@ public void onPaymentCaptured(PaymentCaptured event) {
 - A DLT handler that **rethrows** is a bug — it restarts the whole retry cycle or crashes the consumer; log + alert instead.
 - Replay strategy: republish DLT records to the main topic after the root cause is fixed (a small "replay tool" is worth building once).
 
-> **Why it matters (organizational view)** — Retry/DLT is the org's *failure policy for events*, and it must be standardized: every listener gets bounded retries with backoff, every service has a DLT per topic, and **every DLT has an owner and an alert**. The DLT is not a trash can — it's the queue where permanently-failed events wait for a human decision (fix data, fix code, discard). Teams that skip DLTs get stuck consumers, mysterious lag, and silent data loss. Agree on the convention: `@RetryableTopic` by default, `ErrorHandlingDeserializer` always, DLT alerts routed to the owning team.
+> **Why it matters (organizational view)** — Retry/DLT is the org's *failure policy for events*, and it must be standardized: every listener gets bounded retries with backoff, every service has a DLT per topic, and **every DLT has an owner and an alert**.
+
+> The DLT is not a trash can — it's the queue where permanently-failed events wait for a human decision (fix data, fix code, discard).
+
+> Teams that skip DLTs get stuck consumers, mysterious lag, and silent data loss. Agree on the convention: `@RetryableTopic` by default, `ErrorHandlingDeserializer` always, DLT alerts routed to the owning team.
 
 ## Key takeaways
 

@@ -9,6 +9,11 @@ docs:
 ---
 # Method Handles — The Modern Reflection Alternative
 
+
+## In plain words
+
+What MethodHandles are, how they compare to reflection, lookup contexts, performance characteristics, and when to use them in framework code.
+
 ## The Concept, From Zero
 
 Method handles are Java's modern alternative to `java.lang.reflect`. They provide direct access to methods, constructors, and fields — but with better performance because they can be optimized by the JVM (inlined, compiled, etc.).

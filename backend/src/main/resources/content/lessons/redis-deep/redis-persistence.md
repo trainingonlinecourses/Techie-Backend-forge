@@ -16,9 +16,13 @@ docs:
 
 ## The Concept: What Happens When Redis Restarts?
 
-Redis is *in-memory* — its entire dataset lives in RAM, and RAM is volatile: power loss, crash, or restart wipes it. For a cache, that's often fine (a cold cache rebuilds itself from the database). But for session data, leaderboards, queues, or any Redis data you'd hate to lose, you need **persistence**: a mechanism that saves the dataset to disk so Redis can recover it after a restart.
+Redis is *in-memory* — its entire dataset lives in RAM, and RAM is volatile: power loss, crash, or restart wipes it. For a cache, that's often fine (a cold cache rebuilds itself from the database).
 
-**The mental model:** think of a spreadsheet you're editing. RDB persistence is like periodically saving a full copy of the file (snapshot). AOF persistence is like keeping an *append-only transaction log* — every change is written to a journal as it happens. The snapshot gives you a consistent point-in-time copy; the journal lets you replay *every* change. Each has different costs, and Redis lets you run both, neither, or one.
+But for session data, leaderboards, queues, or any Redis data you'd hate to lose, you need **persistence**: a mechanism that saves the dataset to disk so Redis can recover it after a restart.
+
+**The mental model:** think of a spreadsheet you're editing. RDB persistence is like periodically saving a full copy of the file (snapshot). AOF persistence is like keeping an *append-only transaction log* — every change is written to a journal as it happens.
+
+The snapshot gives you a consistent point-in-time copy; the journal lets you replay *every* change. Each has different costs, and Redis lets you run both, neither, or one.
 
 ## RDB: Point-in-Time Snapshots
 
@@ -39,7 +43,9 @@ dir /var/lib/redis/
 
 **How it works:** when a save condition triggers, Redis **forks** — creates a child process — and the child writes the snapshot while the parent keeps serving. The fork's copy-on-write memory means the snapshot is a consistent view even while writes continue. You can also trigger snapshots manually: `SAVE` (blocking) or `BGSAVE` (background, non-blocking).
 
-**The trade-offs:** RDB is compact (compressed binary) and loads *very fast* on startup — the file is a single consistent image. But the snapshot cadence means **changes since the last snapshot are lost** on a crash. With `save 60 10000`, a crash could lose up to 60 seconds of writes. RDB is the right choice when you tolerate some loss (pure caching) or want the fastest restarts.
+**The trade-offs:** RDB is compact (compressed binary) and loads *very fast* on startup — the file is a single consistent image. But the snapshot cadence means **changes since the last snapshot are lost** on a crash.
+
+With `save 60 10000`, a crash could lose up to 60 seconds of writes. RDB is the right choice when you tolerate some loss (pure caching) or want the fastest restarts.
 
 ## AOF: The Append-Only Journal
 
@@ -100,7 +106,9 @@ On a corrupted AOF, Redis 7 auto-repairs via the truncated-tail heuristic (you c
 
 ## Recap
 
-Redis persistence answers "what survives a restart?" RDB saves full point-in-time snapshots — compact, fast to load, but loses writes since the last snapshot. AOF journals every command — fine-grained durability dialed by `appendfsync` (`everysec` is the production default), kept compact by rewrites. Running both gives the best of each. But persistence is not a database replacement: keep the authoritative copy in Postgres, add replication for node failures, and back up externally for disasters. Know your loss window — it's the number-one Redis production question — and configure it deliberately.
+Redis persistence answers "what survives a restart?" RDB saves full point-in-time snapshots — compact, fast to load, but loses writes since the last snapshot. AOF journals every command — fine-grained durability dialed by `appendfsync` (`everysec` is the production default), kept compact by rewrites. Running both gives the best of each.
+
+But persistence is not a database replacement: keep the authoritative copy in Postgres, add replication for node failures, and back up externally for disasters. Know your loss window — it's the number-one Redis production question — and configure it deliberately.
 
 ## References
 

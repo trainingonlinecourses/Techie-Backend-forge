@@ -12,6 +12,11 @@ docs:
 
 # Time Zones and ZonedDateTime — "Where" Matters
 
+
+## In plain words
+
+3:30 PM" is not a moment — it's a local clock reading. To pin it to the timeline you must add where: 3:30 PM in which place? That's what a time zo...
+
 ## The Concept: What a Time Zone Actually Is
 
 "3:30 PM" is not a moment — it's a *local clock reading*. To pin it to the timeline you must add **where**: 3:30 PM in which place? That's what a time zone provides.

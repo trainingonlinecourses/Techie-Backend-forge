@@ -9,6 +9,11 @@ docs:
 ---
 # Structured Logging — Machine-Readable Logs
 
+
+## In plain words
+
+JSON log format, log aggregation with ELK/Datadog, key-value logging, and why structured logs are essential for production observability.
+
 ## The Concept, From Zero
 
 Structured logging outputs logs as JSON instead of plain text. This makes them machine-parseable for searching, filtering, and alerting in tools like ELK, Datadog, or CloudWatch.

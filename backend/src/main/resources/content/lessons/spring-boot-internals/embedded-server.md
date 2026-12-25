@@ -12,6 +12,11 @@ docs:
 
 # The Embedded Server — Tomcat Inside Your App
 
+
+## In plain words
+
+In the classic Spring era, deploying meant: install Tomcat on a server, drop your app's WAR file into Tomcat's webapps folder, and hope the Tomcat ...
+
 ## The Concept: No More External Server Installation
 
 In the classic Spring era, deploying meant: install Tomcat on a server, drop your app's **WAR** file into Tomcat's `webapps` folder, and hope the Tomcat version matched your app's expectations. Two separate lifecycles, two separate upgrade paths, config split between server and app.

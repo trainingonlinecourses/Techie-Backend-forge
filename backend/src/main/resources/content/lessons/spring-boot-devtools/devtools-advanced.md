@@ -10,6 +10,11 @@ docs:
 ---
 # DevTools Advanced — Customizing Restart, LiveReload, and Remote Debug
 
+
+## In plain words
+
+Advanced DevTools configuration: custom restart triggers, conditional restart exclusions, remote application debugging, resource-only restart for frontend dev, and performance tuning.
+
 ## The Concept, From Zero
 
 The default DevTools setup works for simple projects, but larger organizations need fine-grained control: "Don't restart when my test files change", "Only restart when I explicitly ask", "I need to debug the remote staging server from my IDE".

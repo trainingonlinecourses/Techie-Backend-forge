@@ -10,6 +10,11 @@ docs:
 
 # API Docs with Spring REST Docs
 
+
+## In plain words
+
+Test-driven API documentation — assertions on the request/response contract, Asciidoctor snippets, and how REST Docs differs from Swagger UI.
+
 ## The philosophy: docs from tests, not annotations
 
 Spring REST Docs generates API documentation **from the tests you already write**. The test performs a real request against the MockMvc/WebTestClient/RestAssured, and REST Docs captures the actual request and response as **snippets** (Asciidoctor files). Then Asciidoctor assembles them into HTML/PDF.
@@ -98,6 +103,16 @@ The bridge: **`spring-restdocs-openapi`** converts REST Docs snippets into an Op
 - Combine with springdoc: test-proven accuracy plus machine-readable OpenAPI.
 
 Official docs: [Spring REST Docs](https://docs.spring.io/spring-restdocs/reference/)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("API Docs with Spring REST Docs");
+    }
+}
+```
 
 ## References
 

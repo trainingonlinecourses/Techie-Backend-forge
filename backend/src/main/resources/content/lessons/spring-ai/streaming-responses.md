@@ -11,6 +11,11 @@ docs:
 
 # Streaming AI Responses — Server-Sent Events with Spring AI
 
+
+## In plain words
+
+Streaming token-by-token responses from AI models using Flux, SSE endpoints, and the patterns that make AI chat feel instant. Beginner-friendly with line-by-line code.
+
 ## What is Streaming? (From Zero)
 
 When you ask ChatGPT a question, you don't wait 10 seconds for the full answer — you see it **appear word by word** in real-time. This is **streaming**: the AI generates tokens one at a time, and each token is sent to the client immediately instead of waiting for the complete response.

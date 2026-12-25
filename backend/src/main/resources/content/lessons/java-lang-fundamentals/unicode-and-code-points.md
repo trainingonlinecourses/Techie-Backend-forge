@@ -18,6 +18,11 @@ docs:
 ---
 # Unicode and Code Points — What a char Really Is
 
+
+## In plain words
+
+A char is not a character — it is a UTF-16 code unit. Here is why "𝕏".length() is 2, why emoji break toUpperCase(), and how to handle text correctly with code points.
+
 ## The idea in one sentence
 
 A `char` holds a 16-bit UTF-16 code unit, but a real "character" (a code point) can need
@@ -26,11 +31,9 @@ contains emoji, math symbols, or any character beyond the BMP.
 
 ## Why char is 16 bits in the first place
 
-When Java was designed in 1995, Unicode had fewer than 65,536 characters, so the plan was
-simple: **one character = one 16-bit `char`**. Then Unicode kept growing. Characters beyond
-U+FFFF (the "supplementary" range — emoji, rare scripts, math alphabets) do not fit in 16
-bits, so UTF-16 encodes them as a **surrogate pair**: two `char` values, a high surrogate
-(U+D800–U+DBFF) followed by a low surrogate (U+DC00–U+DFFF).
+When Java was designed in 1995, Unicode had fewer than 65,536 characters, so the plan was simple: **one character = one 16-bit `char`**.
+
+Then Unicode kept growing. Characters beyond U+FFFF (the "supplementary" range — emoji, rare scripts, math alphabets) do not fit in 16 bits, so UTF-16 encodes them as a **surrogate pair**: two `char` values, a high surrogate (U+D800–U+DBFF) followed by a low surrogate (U+DC00–U+DFFF).
 
 So Java text is a sequence of UTF-16 code units, and the *character* you see on screen may
 be one unit or two:
@@ -191,16 +194,9 @@ public class CodePointToolkit {
 
 ## Rules to internalize
 
-1. **Never trust `length()` for user-visible limits** — use `codePointCount`, or accept
-   that limits are in "storage units" (many real systems — databases, Twitter-length APIs —
-   define limits in UTF-16 units deliberately).
-2. **Never split strings with raw index math on user text** — use
-   `offsetByCodePoints` / `codePointBefore`.
-3. **For casing, counting, comparing "characters", prefer the `codePoints()` stream** —
-   it turns a confusing array of surrogates into a plain stream of `int` code points.
-4. **Grapheme clusters are one level above.** A user-perceived character can be *multiple*
-   code points (🚀 + variation selector, family emoji = 4 people joined by ZWJ). Java's
-   `BreakIterator` (ICU in the JDK) handles those when you truly need "what the user sees".
+1. **Never trust `length()` for user-visible limits** — use `codePointCount`, or accept    that limits are in "storage units" (many real systems — databases, Twitter-length APIs —    define limits in UTF-16 units deliberately). 2. **Never split strings with raw index math on user text** — use    `offsetByCodePoints` / `codePointBefore`. 3. **For casing, counting, comparing "characters", prefer the `codePoints()` stream** —    it turns a confusing array of surrogates into a plain stream of `int` code points.
+
+4. **Grapheme clusters are one level above.** A user-perceived character can be *multiple*    code points (🚀 + variation selector, family emoji = 4 people joined by ZWJ). Java's    `BreakIterator` (ICU in the JDK) handles those when you truly need "what the user sees".
 
 ## How this shows up in backends
 

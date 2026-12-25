@@ -9,6 +9,11 @@ docs:
 ---
 # Annotation Retention and Targets — Where Annotations Live
 
+
+## In plain words
+
+Understanding SOURCE, CLASS, and RUNTIME retention, ElementType targets, when to use each, and how the JVM handles annotation data at compile time vs runtime.
+
 ## The Concept, From Zero
 
 Every annotation you create needs two decisions:
@@ -42,6 +47,12 @@ The annotation is discarded after the compiler processes it. It never appears in
 @Target(ElementType.METHOD)
 public @interface Override { }  // like the real @Override
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Defines `Override`.
+- Uses an interface.
 
 **When to use:** Compile-time checks only. The compiler can warn you (e.g., "this method doesn't override anything"), but no framework can read it at runtime.
 ```java

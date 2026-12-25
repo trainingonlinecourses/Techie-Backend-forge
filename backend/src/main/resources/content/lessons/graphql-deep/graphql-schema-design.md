@@ -12,6 +12,11 @@ docs:
 
 # GraphQL Schema Design — Types, Queries, and Mutations
 
+
+## In plain words
+
+GraphQL's defining idea: the client asks for exactly the fields it wants — no overfetching (getting 50 fields when you need 3), no underfetching (n...
+
 ## The Concept: The Schema Is the API Contract
 
 GraphQL's defining idea: **the client asks for exactly the fields it wants** — no over-fetching (getting 50 fields when you need 3), no under-fetching (needing 3 requests because no single endpoint has all the data). One endpoint, one query language, and the **schema** is the contract describing everything a client may ask for.

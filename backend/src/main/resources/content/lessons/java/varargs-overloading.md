@@ -11,6 +11,11 @@ docs:
 
 # Varargs, Method Overloading & Overriding — Signatures That Work
 
+
+## In plain words
+
+How varargs desugar, the overload resolution rules, @Override discipline, and the signature-design patterns that keep APIs clean and bug-free.
+
 ## The concept: three signature tools
 
 **Varargs** (`String... args`) lets a method take a variable number of arguments. Under the hood it's **exactly an array parameter** — `f(String... a)` compiles to `f(String[] a)` — with the compiler wrapping call-site arguments:

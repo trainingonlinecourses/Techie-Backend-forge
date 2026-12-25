@@ -12,6 +12,11 @@ docs:
 
 # HTTP Methods — The Verbs of the Web
 
+
+## In plain words
+
+HTTP is a requestresponse protocol with a small set of methods (verbs) that say what the client wants done with the resource at the URL. The URL na...
+
 ## The Concept: The Same URL, Different Intentions
 
 ```java

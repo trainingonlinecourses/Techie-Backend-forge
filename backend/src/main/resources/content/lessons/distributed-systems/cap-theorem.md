@@ -12,6 +12,11 @@ docs:
 
 # The CAP Theorem and Consistency Models
 
+
+## In plain words
+
+Every distributed system makes the same fundamental trade — and most teams discover it by accident in production. The CAP theorem and its successor...
+
 Every distributed system makes the same fundamental trade — and most teams discover it by accident in production. The CAP theorem and its successor PACELC give you the vocabulary to make that trade *deliberately*: what consistency your system promises, and what it does when the network partitions.
 
 ## CAP: Three Properties, Pick Two
@@ -148,6 +153,16 @@ The fix is a *decision*, not code: the DB is the source of truth (strong), the c
 | In Spring | DB strong, cache/queue eventual — by design |
 
 CAP isn't a pick-two menu at design time — it's a per-operation decision at runtime: which data must be strong, which can lag, and what happens during a partition. Decide the consistency budget for each feature, write it down, and let the DB anchor strong consistency while caches and replicas converge.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("The CAP Theorem and Consistency Models");
+    }
+}
+```
 
 ## References
 

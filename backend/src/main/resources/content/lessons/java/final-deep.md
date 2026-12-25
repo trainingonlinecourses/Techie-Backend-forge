@@ -11,6 +11,11 @@ docs:
 
 # The Final Keyword — Variables, Methods, and Classes
 
+
+## In plain words
+
+What final actually guarantees at the JVM level, final vs effectively-final for lambdas, final fields and safe publication, and why some teams ban final locals while others require it everywhere.
+
 ## The concept
 
 The `final` keyword is a compile-time and runtime guarantee about **immutability and non-overridability**. It has three distinct meanings depending on where you place it, and each one serves a different safety purpose.

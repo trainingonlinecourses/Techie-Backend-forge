@@ -18,7 +18,9 @@ docs:
 
 An **annotation** is metadata attached to code — a label on a class, method, field, or parameter. By itself, an annotation does *nothing*: it's inert data. Its power comes from the *consumers* — the compiler, annotation processors, and runtime frameworks that read it and change behavior accordingly.
 
-**The mental model:** an annotation is a sticky note on a piece of code. The sticky note doesn't change the code — but the *person who reads it* (Spring at startup, the compiler during build, a linter) changes what they do with the code. `@Override` tells the compiler "this should override a parent method — check it." `@Transactional` tells Spring "wrap this method in a transaction." The annotation is the message; the framework is the reader.
+**The mental model:** an annotation is a sticky note on a piece of code. The sticky note doesn't change the code — but the *person who reads it* (Spring at startup, the compiler during build, a linter) changes what they do with the code.
+
+`@Override` tells the compiler "this should override a parent method — check it." `@Transactional` tells Spring "wrap this method in a transaction." The annotation is the message; the framework is the reader.
 
 This is the single most important idea in modern Java: **frameworks like Spring are annotation-driven**. When you write `@RestController`, `@Service`, `@Autowired`, `@GetMapping`, you're not calling framework code — you're *labeling* your code, and Spring's machinery reads the labels at startup and wires everything up. Understanding annotations is understanding how Spring works.
 
@@ -54,7 +56,9 @@ import java.lang.annotation.*;
 - Defines `SourceOnly` and `ClassOnly` and 1 more type(s).
 - Uses an interface.
 
-**Why retention matters:** `@Override` and `@SuppressWarnings` are `SOURCE` — the compiler reads them, then discards them; keeping them at runtime would waste memory for zero benefit. `@FunctionalInterface` is also `SOURCE` — it only guides the compiler. Spring's annotations (`@Service`, `@Transactional`, `@GetMapping`) are `RUNTIME` — Spring's `ApplicationContext` reads them with reflection *while your app runs*. If you write a custom annotation your framework needs to see at runtime, it must be `RUNTIME`; this is the most common annotation bug.
+**Why retention matters:** `@Override` and `@SuppressWarnings` are `SOURCE` — the compiler reads them, then discards them; keeping them at runtime would waste memory for zero benefit. `@FunctionalInterface` is also `SOURCE` — it only guides the compiler. Spring's annotations (`@Service`, `@Transactional`, `@GetMapping`) are `RUNTIME` — Spring's `ApplicationContext` reads them with reflection *while your app runs*.
+
+If you write a custom annotation your framework needs to see at runtime, it must be `RUNTIME`; this is the most common annotation bug.
 
 ## Where It Can Be Applied: Target
 
@@ -187,11 +191,15 @@ A processor is registered via `META-INF/services/javax.annotation.processing.Pro
 
 ## Annotation vs Interface: Don't Be Confused
 
-An annotation *type* (`@interface`) looks like an interface but isn't: its members are called elements, can only return primitives, `String`, `Class`, enums, other annotations, or arrays of these — never objects with behavior. And critically, an annotation type is **instantiated by the runtime**, not by you: there's no `new RateLimit()`. The JVM/compiler fabricates the implementation when it reads the label. Don't try to give annotations logic; they're data.
+An annotation *type* (`@interface`) looks like an interface but isn't: its members are called elements, can only return primitives, `String`, `Class`, enums, other annotations, or arrays of these — never objects with behavior. And critically, an annotation type is **instantiated by the runtime**, not by you: there's no `new RateLimit()`.
+
+The JVM/compiler fabricates the implementation when it reads the label. Don't try to give annotations logic; they're data.
 
 ## Recap
 
-Annotations are metadata labels that do nothing by themselves — their power is in the readers: the compiler (`@Override`, `@SuppressWarnings`), annotation processors (Lombok's code generation), and runtime frameworks (Spring's entire wiring model). Three decisions define your annotation: **retention** (SOURCE/CLASS/RUNTIME — must be RUNTIME for frameworks), **target** (where it can sit), and its **elements** (parameters with defaults). Reading them is a simple reflection pattern: `isAnnotationPresent` + `getAnnotation`. Master annotations and you stop seeing Spring as magic and start seeing it as a metadata reader — your `@Service`, `@Transactional`, and `@GetMapping` labels are just data, and the framework is the machinery that acts on them.
+Annotations are metadata labels that do nothing by themselves — their power is in the readers: the compiler (`@Override`, `@SuppressWarnings`), annotation processors (Lombok's code generation), and runtime frameworks (Spring's entire wiring model). Three decisions define your annotation: **retention** (SOURCE/CLASS/RUNTIME — must be RUNTIME for frameworks), **target** (where it can sit), and its **elements** (parameters with defaults).
+
+Reading them is a simple reflection pattern: `isAnnotationPresent` + `getAnnotation`. Master annotations and you stop seeing Spring as magic and start seeing it as a metadata reader — your `@Service`, `@Transactional`, and `@GetMapping` labels are just data, and the framework is the machinery that acts on them.
 
 ## References
 

@@ -9,6 +9,11 @@ docs:
 ---
 # Scanner & User Input — Reading Data the Safe Way
 
+
+## In plain words
+
+How Scanner tokenizes input, the notorious nextInt-vs-nextLine newline trap, validation loops, and why server-side Java reads configuration instead of keyboards.
+
 ## The Concept, From Zero
 
 Every program eventually needs data from outside itself. In desktop tools and coding exercises that data comes from **standard input** (the keyboard). Java's most beginner-friendly tool for it is `java.util.Scanner` — a text parser that breaks an incoming stream into **tokens** (words, numbers, lines) and converts them to typed values.

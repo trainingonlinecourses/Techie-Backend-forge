@@ -16,11 +16,19 @@ docs:
 
 ## The Concept: Attacking Through the Browser
 
-Two of the most misunderstood web attacks share a theme: they abuse the *browser's trust*. **XSS (Cross-Site Scripting)** makes your application *execute the attacker's JavaScript* in a victim's browser — giving the attacker everything the page can do. **CSRF (Cross-Site Request Forgery)** makes the victim's browser *send authenticated requests* the victim never intended — "you logged into my bank; now this page quietly tells your bank to transfer money." One executes attacker code in your app; the other rides the victim's session to your app.
+Two of the most misunderstood web attacks share a theme: they abuse the *browser's trust*. **XSS (Cross-Site Scripting)** makes your application *execute the attacker's JavaScript* in a victim's browser — giving the attacker everything the page can do.
 
-**The mental model — XSS:** your page is a stage, and the attacker's script is an uninvited actor. Anywhere your app renders *untrusted input as HTML*, the input can contain `<script>` (or event handlers like `<img onerror=...>`) that runs with your page's privileges: read cookies, call your APIs as the logged-in user, deface the page. The browser trusts your origin — so the attacker's code, once inside your origin, gets that trust.
+**CSRF (Cross-Site Request Forgery)** makes the victim's browser *send authenticated requests* the victim never intended — "you logged into my bank; now this page quietly tells your bank to transfer money.
 
-**The mental model — CSRF:** the browser is a butler that carries the session cookie *automatically* to your origin, no matter who asked. A malicious page on another origin can submit a form or fire an image request to `https://bank.com/transfer?to=attacker&amount=1000` — and the butler (browser) attaches your bank session cookie, because the request goes *to your origin*. The server can't tell the difference between "you clicked transfer" and "another page made the browser do it."
+" One executes attacker code in your app; the other rides the victim's session to your app.
+
+**The mental model — XSS:** your page is a stage, and the attacker's script is an uninvited actor. Anywhere your app renders *untrusted input as HTML*, the input can contain `<script>` (or event handlers like `<img onerror=...
+
+>`) that runs with your page's privileges: read cookies, call your APIs as the logged-in user, deface the page. The browser trusts your origin — so the attacker's code, once inside your origin, gets that trust.
+
+**The mental model — CSRF:** the browser is a butler that carries the session cookie *automatically* to your origin, no matter who asked. A malicious page on another origin can submit a form or fire an image request to `https://bank.
+
+com/transfer?to=attacker&amount=1000` — and the butler (browser) attaches your bank session cookie, because the request goes *to your origin*. The server can't tell the difference between "you clicked transfer" and "another page made the browser do it.
 
 ## XSS: The Three Flavors
 
@@ -131,7 +139,9 @@ public class CorsConfig {
     }
 }
 
-**The critical distinction:** CORS controls *reading responses from other origins* — it does NOT stop the browser from *sending* requests (the CSRF vector). A `fetch` from evil.com to bank.com is *sent* regardless of CORS; CORS only decides whether evil.com can *read the response*. And a misconfigured CORS (`Access-Control-Allow-Origin: *` with credentials) turns same-origin protection off entirely. **Configure CORS as an exact allowlist** — never a wildcard with credentials — and keep CSRF protection for cookie-based sessions.
+**The critical distinction:** CORS controls *reading responses from other origins* — it does NOT stop the browser from *sending* requests (the CSRF vector). A `fetch` from evil.com to bank.com is *sent* regardless of CORS; CORS only decides whether evil.
+
+com can *read the response*. And a misconfigured CORS (`Access-Control-Allow-Origin: *` with credentials) turns same-origin protection off entirely. **Configure CORS as an exact allowlist** — never a wildcard with credentials — and keep CSRF protection for cookie-based sessions.
 
 ## The Defense Summary
 
@@ -143,7 +153,19 @@ public class CorsConfig {
 
 ## Recap
 
-XSS and CSRF are browser-trust attacks: XSS makes your page *execute attacker JavaScript* (reflected, stored, or DOM) — prevented by output escaping at the framework level, with CSP and HttpOnly cookies as the safety net. CSRF makes the victim's browser *send authenticated requests* the victim never intended — prevented by Spring Security's CSRF tokens (default), SameSite cookies, and Origin checks; token-based APIs are inherently resistant. CORS is the separate rule about cross-origin *reads*, configured as an exact allowlist and never as a credentials-bearing wildcard. The mental model to keep: **the browser trusts your origin and auto-sends your cookies — your defenses must ensure that trust can only be used by your page, for your user's intent.**
+XSS and CSRF are browser-trust attacks: XSS makes your page *execute attacker JavaScript* (reflected, stored, or DOM) — prevented by output escaping at the framework level, with CSP and HttpOnly cookies as the safety net. CSRF makes the victim's browser *send authenticated requests* the victim never intended — prevented by Spring Security's CSRF tokens (default), SameSite cookies, and Origin checks; token-based APIs are inherently resistant.
+
+CORS is the separate rule about cross-origin *reads*, configured as an exact allowlist and never as a credentials-bearing wildcard. The mental model to keep: **the browser trusts your origin and auto-sends your cookies — your defenses must ensure that trust can only be used by your page, for your user's intent.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("XSS and CSRF — The Browser Attacks");
+    }
+}
+```
 
 ## References
 

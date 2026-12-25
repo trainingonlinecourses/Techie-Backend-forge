@@ -9,6 +9,11 @@ docs:
 ---
 # Module Services — ServiceLoader and Provides/Uses
 
+
+## In plain words
+
+How JPMS services work, the provides/uses mechanism, ServiceLoader integration, and how to create pluggable architectures with modules.
+
 ## The Concept, From Zero
 
 JPMS services let modules expose implementations through interfaces without revealing the implementation class. This is the module system's version of the Service Provider Interface (SPI).
@@ -23,6 +28,12 @@ module payment.stripe {
 ```java
     requires payment.api;
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
+
     provides com.payment.api.PaymentProvider
         with com.stripe.StripePaymentProvider;
 }
@@ -123,6 +134,12 @@ module logging.logback {
 ```java
     requires logging.api;
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
+
     provides com.logging.api.LoggerProvider
         with com.logging.logback.LogbackLoggerProvider;
 }
@@ -131,6 +148,12 @@ module logging.log4j {
 ```java
     requires logging.api;
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
+
     provides com.logging.api.LoggerProvider
         with com.logging.log4j.Log4jLoggerProvider;
 }

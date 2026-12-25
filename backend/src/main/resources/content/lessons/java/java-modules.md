@@ -228,6 +228,16 @@ open module com.myapp.test {
 
 Official docs: [JPMS Tutorial](https://docs.oracle.com/en/java/javase/21/language/java-platform-module-system.html) · [Project Jigsaw](https://openjdk.org/projects/jigsaw/)
 
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Java Platform Module System (JPMS) — Java 9+ Modules");
+    }
+}
+```
+
 ## References
 
 - [dev.java — the official OpenJDK site](https://dev.java/)

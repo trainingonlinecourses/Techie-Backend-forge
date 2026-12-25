@@ -18,7 +18,9 @@ docs:
 
 Docker gives you containers — isolated processes with their own filesystem. But running containers at scale (dozens of machines, hundreds of containers, crashes, scaling, updates) is a *cluster-management* problem. **Kubernetes** (K8s) is the operating system for that cluster: it schedules containers onto machines, restarts them when they die, scales them up and down, load-balances traffic, rolls out updates, and stores configuration — declaratively.
 
-**The mental model:** Kubernetes is an orchestrator, like a conductor for a fleet of microservices. You *declare* the desired state ("I want 3 replicas of the payments service, image v2.1, port 8080") — the **control plane** (the brain) reads your declaration and drives the **worker nodes** (the muscles) to match it. When a container dies, Kubernetes sees the desired state (3 replicas) vs actual (2), and schedules a replacement. You never tell Kubernetes *how* — you tell it *what*, and it converges.
+**The mental model:** Kubernetes is an orchestrator, like a conductor for a fleet of microservices. You *declare* the desired state ("I want 3 replicas of the payments service, image v2.1, port 8080") — the **control plane** (the brain) reads your declaration and drives the **worker nodes** (the muscles) to match it.
+
+When a container dies, Kubernetes sees the desired state (3 replicas) vs actual (2), and schedules a replacement. You never tell Kubernetes *how* — you tell it *what*, and it converges.
 
 **Why containers weren't enough:** a lone Docker container on a server has no self-healing, no load balancing, no multi-machine scheduling, no rolling updates. Kubernetes provides all of it — and it's the standard way Spring Boot apps run in production (that's what this module is really about: your Spring Boot jar inside a container, scheduled and healed by K8s).
 
@@ -75,7 +77,9 @@ spec:
         - containerPort: 8080
 ```
 
-**Why pods and not bare containers?** The pod is the scheduling unit — Kubernetes schedules pods, not containers. It gives containers in the same pod a shared identity (IP, localhost, shared volumes) — the pattern for sidecars (a logging sidecar next to the app container). The key facts: **each pod gets its own IP**; **pods are ephemeral** — treat them as cattle (they die and are replaced, with new IPs); and the stable way to reach pods is the *Service*, not the pod IP.
+**Why pods and not bare containers?** The pod is the scheduling unit — Kubernetes schedules pods, not containers. It gives containers in the same pod a shared identity (IP, localhost, shared volumes) — the pattern for sidecars (a logging sidecar next to the app container).
+
+The key facts: **each pod gets its own IP**; **pods are ephemeral** — treat them as cattle (they die and are replaced, with new IPs); and the stable way to reach pods is the *Service*, not the pod IP.
 
 ## Declarative State: The Core Loop
 
@@ -101,7 +105,9 @@ spec:
           ports: [{ containerPort: 8080 }]
 ```
 
-The **Deployment controller** in the control plane watches: "3 replicas desired" vs pods actually running. A pod dies → controller creates a replacement. You scale by editing `replicas: 5` → the controller creates 2 more. You upgrade by changing the image → the controller does a **rolling update** (new pods start, old pods drain, zero downtime). This convergence loop — declare, watch, converge — is the entire philosophy of Kubernetes.
+The **Deployment controller** in the control plane watches: "3 replicas desired" vs pods actually running. A pod dies → controller creates a replacement. You scale by editing `replicas: 5` → the controller creates 2 more.
+
+You upgrade by changing the image → the controller does a **rolling update** (new pods start, old pods drain, zero downtime). This convergence loop — declare, watch, converge — is the entire philosophy of Kubernetes.
 
 ## The Service: The Stable Front Door
 
@@ -129,7 +135,9 @@ Other pods call `http://payments:80` — the service name resolves via cluster D
 
 ## Recap
 
-Kubernetes is an operating system for container clusters: the **control plane** (API server, etcd, scheduler, controllers) holds and drives the desired state, while **worker nodes** (kubelet + runtime + kube-proxy) execute it. The **pod** is the atomic scheduling unit — ephemeral, labeled, reachable via **Services** that never change. You interact by *declaring* state (`kubectl apply` a Deployment: "3 replicas of payments:2.1"), and controllers converge the cluster to match — replacing dead pods, scaling, rolling updates. The mental shift is the deepest one: from "operate processes" to "declare desired state and let the system converge." Master pods, deployments, services, and the convergence loop, and everything else in Kubernetes is detail.
+Kubernetes is an operating system for container clusters: the **control plane** (API server, etcd, scheduler, controllers) holds and drives the desired state, while **worker nodes** (kubelet + runtime + kube-proxy) execute it. The **pod** is the atomic scheduling unit — ephemeral, labeled, reachable via **Services** that never change. You interact by *declaring* state (`kubectl apply` a Deployment: "3 replicas of payments:2.
+
+1"), and controllers converge the cluster to match — replacing dead pods, scaling, rolling updates. The mental shift is the deepest one: from "operate processes" to "declare desired state and let the system converge." Master pods, deployments, services, and the convergence loop, and everything else in Kubernetes is detail.
 
 ## References
 

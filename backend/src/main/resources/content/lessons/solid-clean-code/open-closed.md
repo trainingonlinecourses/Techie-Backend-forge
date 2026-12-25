@@ -12,6 +12,11 @@ docs:
 
 # OCP — Open/Closed Principle
 
+
+## In plain words
+
+The Open/Closed Principle (the O in SOLID) is a oneliner with huge consequences:
+
 ## The Concept: Add Behavior Without Editing Old Code
 
 The **Open/Closed Principle** (the *O* in SOLID) is a one-liner with huge consequences:

@@ -14,6 +14,11 @@ docs:
 
 # Optional, Nullability and Error Handling
 
+
+## In plain words
+
+Null references cause more production bugs than any other single feature. Optional is Java's answer for nullable return values; the exception hiera...
+
 Null references cause more production bugs than any other single feature. `Optional` is Java's answer for *nullable return values*; the exception hierarchy and fail-fast discipline cover everything else. This lesson is the modern null-and-error playbook.
 
 ## Optional: For Return Values Only

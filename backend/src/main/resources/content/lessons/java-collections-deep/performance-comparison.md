@@ -14,6 +14,11 @@ docs:
 
 # Collections Performance & Memory
 
+
+## In plain words
+
+BigO is theory; real collections have constants, memory layouts, and cache behavior. This lesson covers the practical performance landscape: ArrayL...
+
 Big-O is theory; real collections have constants, memory layouts, and cache behavior. This lesson covers the practical performance landscape: `ArrayList` vs `LinkedList` (the answer may surprise you), memory overhead per collection, and the "fastest" option per scenario.
 
 ## The Big-O Table (Worst Case)
@@ -197,6 +202,16 @@ Need order-preserving dedupe?        → LinkedHashSet
 | Memory ≠ entries | Capacity drives iteration/memory |
 
 Performance in collections is mostly *avoiding the wrong structure*: don't scan lists for membership, don't box millions of primitives, don't let ArrayLists grow 13 times. Pick the structure by access pattern, size it up front, and measure when it matters.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Collections Performance & Memory");
+    }
+}
+```
 
 ## References
 

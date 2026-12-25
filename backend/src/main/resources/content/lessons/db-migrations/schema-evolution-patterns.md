@@ -11,6 +11,11 @@ docs:
 
 # Schema Evolution Patterns
 
+
+## In plain words
+
+The expansion-contraction pattern, online migrations without downtime, and the habits that keep a production schema change boring.
+
 ## The four-phase lifecycle of every schema change
 
 A production schema change touches running code — the safe way is **expansion-contraction** (also called *parallel change*), spread over releases:
@@ -38,7 +43,9 @@ Each phase is a **separate deploy**. The mistake that breaks prod: doing all fou
 
 ## Renames, not renames
 
-Rename a column in three steps (add new → dual-write → drop old), never one `ALTER TABLE ... RENAME`. Same for renaming a table, changing a type, or moving data between tables: **the schema and the code drift in lockstep**, one release at a time. The rename in one shot works only if you accept downtime and a hard cutover — which is a product decision, not a DB decision.
+Rename a column in three steps (add new → dual-write → drop old), never one `ALTER TABLE ... RENAME`. Same for renaming a table, changing a type, or moving data between tables: **the schema and the code drift in lockstep**, one release at a time.
+
+The rename in one shot works only if you accept downtime and a hard cutover — which is a product decision, not a DB decision.
 
 ## Backfills: the forgotten half
 

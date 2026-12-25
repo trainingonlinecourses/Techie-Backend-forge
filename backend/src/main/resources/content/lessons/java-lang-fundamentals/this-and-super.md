@@ -10,9 +10,16 @@ capstone: false
 ---
 # this and super — Talking to the Current Object and Its Parent
 
+
+## In plain words
+
+this is a reference to the current object; super reaches the parent class's version of a field, method, or constructor. Nearly every Java bug around inheritance comes from misreading which one is in play. This lesson builds both from first principles with runnable examples.
+
 ## The Concept, From Zero
 
-When a method runs, it always runs *for some object*. `this` is the keyword that refers to that object — the one the method was called on. `super` is not quite an object reference; it's a way to say "use the **parent class's** version of this member, not mine." Both exist because names can be ambiguous: a field can share a name with a parameter, and a method can be overridden by a subclass.
+When a method runs, it always runs *for some object*. `this` is the keyword that refers to that object — the one the method was called on. `super` is not quite an object reference; it's a way to say "use the **parent class's** version of this member, not mine.
+
+" Both exist because names can be ambiguous: a field can share a name with a parameter, and a method can be overridden by a subclass.
 
 ### The three jobs of `this`
 
@@ -125,11 +132,15 @@ public class AuditedAccount extends Account {
 - Defines `AuditedAccount`.
 - Uses inheritance.
 
-If you omit `super(...)`, the compiler inserts `super()` — the parent's *no-arg* constructor. If the parent has no no-arg constructor (like our `Account`, which only defined a two-arg one), the code **doesn't compile** until you call a valid parent constructor explicitly. This is the classic "implicit super constructor is undefined" error, and now you know exactly what it means: the parent must be initialized before the child can run.
+If you omit `super(...)`, the compiler inserts `super()` — the parent's *no-arg* constructor. If the parent has no no-arg constructor (like our `Account`, which only defined a two-arg one), the code **doesn't compile** until you call a valid parent constructor explicitly.
+
+This is the classic "implicit super constructor is undefined" error, and now you know exactly what it means: the parent must be initialized before the child can run.
 
 ### How it plays together at runtime
 
-A method call like `account.withdraw(50)` is **dynamic dispatch**: the JVM looks at the *actual* object's class (`AuditedAccount`), finds `withdraw` there, and runs it — even if the variable's declared type is the parent `Account`. `super.withdraw(...)` is the exception: it deliberately skips the override and jumps one level up. And note `this` works fine in `static` contexts' *absence*: a `static` method belongs to the class, not an object, so `this` doesn't exist there — that's why `main` can't read instance fields directly.
+A method call like `account.withdraw(50)` is **dynamic dispatch**: the JVM looks at the *actual* object's class (`AuditedAccount`), finds `withdraw` there, and runs it — even if the variable's declared type is the parent `Account`. `super.withdraw(...)` is the exception: it deliberately skips the override and jumps one level up.
+
+And note `this` works fine in `static` contexts' *absence*: a `static` method belongs to the class, not an object, so `this` doesn't exist there — that's why `main` can't read instance fields directly.
 
 ## Common Mistakes
 

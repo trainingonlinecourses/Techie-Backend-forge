@@ -16,9 +16,13 @@ docs:
 
 ## The Concept: JSON Speed Is a Configuration, Not Luck
 
-For most APIs, Jackson's speed is a non-issue — the database and the network dominate. But at high throughput (a gateway, a log pipeline, a busy search indexer), JSON becomes the bottleneck, and the difference between a tuned and an untuned mapper is **10× or more**. This lesson is the performance playbook: the *habits* (reuse the mapper, cache the ObjectMapper) and the *levers* (streaming for bulk, serialization features for leaner output) that make Jackson fast without micro-optimization.
+For most APIs, Jackson's speed is a non-issue — the database and the network dominate. But at high throughput (a gateway, a log pipeline, a busy search indexer), JSON becomes the bottleneck, and the difference between a tuned and an untuned mapper is **10× or more**.
 
-**The mental model:** each `new ObjectMapper()` is expensive (it builds an internal registry of serializers for every type it sees). Jackson is designed to be **created once and reused forever** — thread-safe after configuration. The fastest Jackson is the one that never re-learns your types. From there, the speed story is about *how much work per byte*: streaming writes with no intermediate buffers, features that skip unnecessary output, and avoiding the reflection-heavy paths where cheap alternatives exist.
+This lesson is the performance playbook: the *habits* (reuse the mapper, cache the ObjectMapper) and the *levers* (streaming for bulk, serialization features for leaner output) that make Jackson fast without micro-optimization.
+
+**The mental model:** each `new ObjectMapper()` is expensive (it builds an internal registry of serializers for every type it sees). Jackson is designed to be **created once and reused forever** — thread-safe after configuration. The fastest Jackson is the one that never re-learns your types.
+
+From there, the speed story is about *how much work per byte*: streaming writes with no intermediate buffers, features that skip unnecessary output, and avoiding the reflection-heavy paths where cheap alternatives exist.
 
 ## Habit 1: One Mapper, Reused Forever
 
@@ -135,7 +139,9 @@ Lesson l = lessonReader.readValue(messageJson);
 
 ## Recap
 
-Jackson performance is mostly *habits*: one reused `ObjectMapper` (Spring's bean — thread-safe, never recreate), compact output with `NON_NULL` inclusion, and ISO dates. For bulk work, **stream** with `JsonGenerator` (O(1) memory per record) and cache **`ObjectReader`**s per type for hot deserialization loops. The wins are large (often 2–10×) and nearly free — they come from configuration and reuse, not exotic tricks. And the discipline matters too: measure first, fix the database when JSON isn't the bottleneck, and reserve protobuf-style alternatives for the pipelines where Jackson's easy wins are already exhausted.
+Jackson performance is mostly *habits*: one reused `ObjectMapper` (Spring's bean — thread-safe, never recreate), compact output with `NON_NULL` inclusion, and ISO dates. For bulk work, **stream** with `JsonGenerator` (O(1) memory per record) and cache **`ObjectReader`**s per type for hot deserialization loops. The wins are large (often 2–10×) and nearly free — they come from configuration and reuse, not exotic tricks.
+
+And the discipline matters too: measure first, fix the database when JSON isn't the bottleneck, and reserve protobuf-style alternatives for the pipelines where Jackson's easy wins are already exhausted.
 
 ## References
 

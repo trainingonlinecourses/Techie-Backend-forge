@@ -11,6 +11,11 @@ docs:
 
 # AssertJ — Fluent Assertions
 
+
+## In plain words
+
+Readable, failure-rich assertions — extracting fields, list/map matchers, exception assertions and soft assertions that collect every failure.
+
 ## Why AssertJ
 
 JUnit's `assertEquals` works, but its failure messages are terse and the API is limited. AssertJ is a **fluent assertion library**: `assertThat(actual).…` reads like a sentence, fails with messages that show the actual vs expected values, and covers collections, maps, exceptions, dates, paths and more — without a single custom matcher.
@@ -130,6 +135,16 @@ assertThat(Path.of("target/test.csv")).exists().isRegularFile().hasSizeGreaterTh
 - AssertJ asserts *results*; Mockito stubs *behavior*.
 
 Official docs: [AssertJ](https://assertj.github.io/doc/) · [AssertJ features](https://www.assertj.org/assertj-core-features-highlight.html)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("AssertJ — Fluent Assertions");
+    }
+}
+```
 
 ## References
 

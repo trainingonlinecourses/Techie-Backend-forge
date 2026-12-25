@@ -1,13 +1,18 @@
 ---
-title: Happens-Before Relationship — Why Threads Don't See Each Other's Writes
-summary: What the Java Memory Model is, happens-before rules, visibility problems, volatile, synchronized, and how organizations write correct concurrent code.
+title: thread visibility Relationship — Why Threads Don't See Each Other's Writes
+summary: What the Java Memory Model is, thread-visibility rules, visibility problems, volatile, synchronized, and how organizations write correct concurrent code.
 order: 2
 minutes: 30
 topics: [memory-model, happens-before, visibility, volatile, synchronized, java-concurrency]
 docs:
   - https://docs.oracle.com/javase/specs/jls/se17/html/jls-17.html
 ---
-# Happens-Before Relationship — Why Threads Don't See Each Other's Writes
+# thread visibility Relationship — Why Threads Don't See Each Other's Writes
+
+
+## In plain words
+
+What the Java Memory Model is, thread visibility rules, visibility problems, volatile, synchronized, and how organizations write correct concurrent code.
 
 ## The Concept, From Zero
 
@@ -16,7 +21,7 @@ When multiple threads access shared data, the JVM and CPU can reorder operations
 
 **What this code does — step by step:**
 
-1. DANGEROUS: No happens-before guarantee
+1. DANGEROUS: No thread visibility guarantee
 2. Thread 1
 3. `sharedData.ready = true;` — Might be reordered before data = 42!
 4. Thread 2

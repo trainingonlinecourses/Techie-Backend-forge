@@ -12,6 +12,11 @@ docs:
 
 # NamedParameterJdbcTemplate
 
+
+## In plain words
+
+? placeholders are positional — pass 7 parameters and pray you remember the order. NamedParameterJdbcTemplate names each parameter (:title, :level)...
+
 `?` placeholders are positional — pass 7 parameters and pray you remember the order. `NamedParameterJdbcTemplate` names each parameter (`:title`, `:level`) and binds by name. For any query with more than 3 parameters, it's the difference between fragile and readable.
 
 ## Setup

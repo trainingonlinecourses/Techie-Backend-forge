@@ -9,6 +9,11 @@ docs:
 ---
 # Initializer Blocks & Initialization Order — The Hidden Constructor Code
 
+
+## In plain words
+
+Instance initializer blocks, static initializer blocks, the exact execution order rules, and why organizations mostly avoid them in favor of clearer alternatives.
+
 ## The Concept, From Zero
 
 Java gives you **four** places to initialize an object's fields — most beginners know only two:

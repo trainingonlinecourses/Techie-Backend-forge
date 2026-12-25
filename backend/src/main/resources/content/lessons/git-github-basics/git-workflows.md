@@ -12,6 +12,11 @@ docs:
 
 # Git Workflows — How Teams Actually Use Git
 
+
+## In plain words
+
+Git gives you branches, merges, and remotes — but how a team uses them is the workflow: which branches exist, when things merge, who reviews, where...
+
 ## The Concept: Git Is a Tool; the Workflow Is the Agreement
 
 Git gives you branches, merges, and remotes — but *how a team uses them* is the **workflow**: which branches exist, when things merge, who reviews, where CI runs. The workflow is the team's social contract — and it matters more than any single Git command.

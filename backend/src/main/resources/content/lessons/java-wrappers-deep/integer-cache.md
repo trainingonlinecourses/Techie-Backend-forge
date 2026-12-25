@@ -9,6 +9,11 @@ docs:
 ---
 # The Integer Cache and Wrapper Interning
 
+
+## In plain words
+
+How Java caches Integer, Long, Byte, Short, and Character objects, the -128 to 127 range, Integer.valueOf(), and when to care about object identity.
+
 ## The Concept, From Zero
 
 Java caches small wrapper objects to avoid creating millions of identical objects. When you write `Integer x = 42`, Java calls `Integer.valueOf(42)` which returns a cached object for values -128 to 127.

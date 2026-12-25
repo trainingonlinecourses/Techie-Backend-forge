@@ -12,6 +12,11 @@ docs:
 
 # The Spring Cache Abstraction
 
+
+## In plain words
+
+Spring's cache abstraction decouples your code from any concrete cache — you annotate methods with @Cacheable and Spring handles store/retrieve thr...
+
 Spring's cache abstraction decouples your code from any concrete cache — you annotate methods with `@Cacheable` and Spring handles store/retrieve through a `CacheManager`. Swap the implementation (in-memory, Redis, Caffeine) by changing one bean.
 
 ## Enabling Caching

@@ -12,6 +12,11 @@ docs:
 
 # Configuration Properties — Typed, Bound Configuration
 
+
+## In plain words
+
+The naive way to read configuration in Spring is @Value:
+
 ## The Concept: From Scattered Properties to a Typed Object
 
 The naive way to read configuration in Spring is `@Value`:

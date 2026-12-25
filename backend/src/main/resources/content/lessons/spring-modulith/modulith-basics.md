@@ -11,6 +11,11 @@ docs:
 
 # Spring Modulith — Application Modules
 
+
+## In plain words
+
+Enforcing the module map in code — @ApplicationModule, the dependency rule, named interfaces and how Spring Modulith verifies your architecture.
+
 ## What Spring Modulith is
 
 Spring Modulith makes the **modular monolith** (previous lesson) enforceable in code. It formalizes the module map: each package is an application module, and the framework verifies at test time that modules only talk to each other through their **API surface** — not by reaching into internals. Modularity becomes a compile-time-adjacent fact instead of a code-review hope.

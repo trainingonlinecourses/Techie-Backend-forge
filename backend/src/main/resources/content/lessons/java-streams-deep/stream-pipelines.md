@@ -12,6 +12,11 @@ docs:
 
 # Stream Pipelines Under the Hood
 
+
+## In plain words
+
+Streams look like fluent chains — but understanding them as lazy, pullbased pipelines is what separates working code from code that's correct by ac...
+
 Streams look like fluent chains — but understanding them as **lazy, pull-based pipelines** is what separates working code from code that's correct by accident. This lesson covers the execution model: stages, laziness, short-circuiting, and the one-pass traversal rule.
 
 ## The Execution Model
@@ -205,6 +210,16 @@ Primitive streams are both faster (no boxing) and have the numeric ops you need.
 | Primitives | IntStream etc. avoid boxing |
 
 Streams are a *pull-based pipeline*, not a loop with method syntax. Think in stages: what does each element pass through, what buffers, what stops early. Master the model and every pipeline you write becomes predictable — including the ones you debug at 2 AM.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Stream Pipelines Under the Hood");
+    }
+}
+```
 
 ## References
 

@@ -11,6 +11,11 @@ docs:
 
 # @DataJpaTest in Depth — Real JPA Against a Real Database
 
+
+## In plain words
+
+The slice test for repositories, why H2 differs from Postgres, flush/clear assertions, and Testcontainers for the real thing.
+
 ## The concept: the persistence slice
 
 `@DataJpaTest` boots only the **JPA layer** — repositories, the `EntityManager`, and the transaction machinery — without controllers, services, or security:

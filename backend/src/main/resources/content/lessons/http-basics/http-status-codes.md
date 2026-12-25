@@ -12,6 +12,11 @@ docs:
 
 # HTTP Status Codes — The Outcome, in Three Digits
 
+
+## In plain words
+
+Every HTTP response begins with a status line — three digits that tell the client what happened in a machinereadable way. The first digit is the cl...
+
 ## The Concept: The First Line of Every Response
 
 Every HTTP response begins with a status line — three digits that tell the client *what happened* in a machine-readable way. The first digit is the **class**:

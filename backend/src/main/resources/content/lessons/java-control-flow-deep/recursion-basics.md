@@ -10,6 +10,11 @@ capstone: false
 ---
 # Recursion Basics — A Method That Calls Itself
 
+## In plain words
+
+Recursion means a method calls itself to solve a smaller version of the same problem.
+
+
 ## The Concept, From Zero
 
 Recursion is one of those ideas that sounds intimidating and is actually tiny: **a method calls itself**. That's it. The real skill is knowing how to stop it from calling itself forever, and what the computer is doing behind the scenes while it happens.

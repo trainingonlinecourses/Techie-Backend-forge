@@ -12,6 +12,11 @@ docs:
 
 # Cron Expressions Deep Dive
 
+
+## In plain words
+
+Cron is the de facto language for calendarbased scheduling. Spring's variant has six fields — seconds first — which differs from the fivefield Unix...
+
 Cron is the de facto language for calendar-based scheduling. Spring's variant has **six fields** — seconds first — which differs from the five-field Unix cron. Misunderstanding that one detail is the most common cron bug in Spring applications.
 
 ## The Six Fields

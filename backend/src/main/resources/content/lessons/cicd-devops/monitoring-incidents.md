@@ -14,6 +14,11 @@ docs:
 
 # Production Monitoring & Incident Response
 
+
+## In plain words
+
+Deployments are the easy part; operating production is where systems live or die. This lesson covers the operational layer: what to log, how to res...
+
 ```java
 Deployments are the easy part; **operating** production is where systems live or die. This lesson covers the operational layer: what to log, how to respond to incidents, and how to turn outages into improvements.
 ```

@@ -12,6 +12,11 @@ docs:
 
 # Queues, Deques and PriorityQueue
 
+
+## In plain words
+
+Queues are the backbone of producerconsumer systems, task processing, and buffering. This lesson covers the Queue/Deque families — including the Pr...
+
 Queues are the backbone of producer-consumer systems, task processing, and buffering. This lesson covers the Queue/Deque families — including the `PriorityQueue` heap that everyone misuses — and when each variant is the right choice.
 
 ## The Queue Contract
@@ -195,6 +200,16 @@ void arrayDequeWorksAsStack() {
 | DelayQueue | offer/poll | By delay expiry |
 
 Queues are simple to name and subtle to choose: `ArrayDeque` for plain FIFO/LIFO, `PriorityQueue` when priority matters, blocking variants for producer-consumer. The failure modes are equally subtle — mutate a queued object's priority and your "priority" queue quietly becomes random order.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Queues, Deques and PriorityQueue");
+    }
+}
+```
 
 ## References
 

@@ -11,6 +11,11 @@ docs:
 
 # Assertions and Debugging — Catching Bugs at the Source
 
+
+## In plain words
+
+Programming-by-contract with assert, when assertions are disabled, assert vs validation, jdb basics, logging diagnostics, and how organizations use assertions as executable documentation.
+
 ## The concept
 
 An **assertion** is a statement that declares something you believe to be true at that point in the code. If it is false, the program is in an inconsistent state — a bug.

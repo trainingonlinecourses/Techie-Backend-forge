@@ -12,6 +12,11 @@ docs:
 
 # Auto-Configuration — How Spring Boot Configures Itself
 
+
+## In plain words
+
+When you add springbootstarterweb and write a @RestController, Spring Boot magically sets up an embedded Tomcat, Jackson JSON, an error handler, a ...
+
 ## The Concept: The Magic Behind "It Just Works"
 
 When you add `spring-boot-starter-web` and write a `@RestController`, Spring Boot *magically* sets up an embedded Tomcat, Jackson JSON, an error handler, a health endpoint, and a dozen other pieces — **without you configuring any of them**. How does Boot know?

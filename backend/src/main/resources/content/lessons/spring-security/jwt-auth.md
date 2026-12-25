@@ -11,6 +11,11 @@ docs:
 
 # Stateless JWT Authentication
 
+
+## In plain words
+
+The JWT structure, issuing and validating tokens with Nimbus, and a stateless filter for REST APIs.
+
 ## Why JWT for APIs
 
 A **stateless** API keeps no server-side session. The client proves identity on every request with a signed token:

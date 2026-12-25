@@ -12,6 +12,11 @@ docs:
 
 # The N+1 Problem and DataLoader — Batching Field Resolution
 
+
+## In plain words
+
+The resolver chain is elegant — and potentially catastrophic for performance. Consider the innocent query:
+
 ## The Concept: The Resolver Chain's Hidden Cost
 
 The resolver chain is elegant — and potentially catastrophic for performance. Consider the innocent query:

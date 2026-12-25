@@ -10,6 +10,11 @@ docs:
 ---
 # DTO Pattern — Never Expose Your Entities to the Outside World
 
+
+## In plain words
+
+What DTOs are, why you need them, how to map entities to DTOs and back, and how organizations use them to decouple internal models from API contracts.
+
 ## The Concept, From Zero
 
 ### What is a DTO?
@@ -347,6 +352,22 @@ A fintech startup exposes a REST API for account management. Initially, they ret
 - `CreateAccountRequest` validates all required fields before processing
 
 The API contract is now independent of the database schema — they can refactor entities without breaking clients.
+
+## Key Takeaways
+
+- Understand and apply **dto** in real code.
+- Understand and apply **data-transfer-object** in real code.
+- Understand and apply **entity-mapping** in real code.
+- Understand and apply **record-dto** in real code.
+- Understand and apply **mapstruct** in real code.
+
+## Key Takeaways
+
+- Understand and apply **dto** in real code.
+- Understand and apply **data-transfer-object** in real code.
+- Understand and apply **entity-mapping** in real code.
+- Understand and apply **record-dto** in real code.
+- Understand and apply **mapstruct** in real code.
 
 ## References
 

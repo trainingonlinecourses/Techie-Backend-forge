@@ -16,9 +16,13 @@ docs:
 
 ## The Concept: The Bridge Between Java Objects and JSON
 
-Every Spring Boot REST API lives on a JSON bridge: the request body arrives as JSON text, becomes a Java object, flows through your service, and returns as JSON. **Jackson** is that bridge — the de-facto standard JSON library for Java (Spring Boot uses it by default). At its heart is a single class: **`ObjectMapper`**, which converts Java objects to JSON (**serialization**) and JSON back to Java objects (**deserialization**).
+Every Spring Boot REST API lives on a JSON bridge: the request body arrives as JSON text, becomes a Java object, flows through your service, and returns as JSON. **Jackson** is that bridge — the de-facto standard JSON library for Java (Spring Boot uses it by default).
 
-**The mental model:** `ObjectMapper` is a two-way translator. Its `writeValueAsString(obj)` speaks Java → JSON; its `readValue(json, Class)` speaks JSON → Java. The translation rules — which fields become which keys, how dates and nulls are handled, how unknown fields are treated — are the *configuration*, and they're where the craft lives. Spring Boot auto-configures an `ObjectMapper` bean (with sensible defaults for web apps); you customize it when the defaults don't fit.
+At its heart is a single class: **`ObjectMapper`**, which converts Java objects to JSON (**serialization**) and JSON back to Java objects (**deserialization**).
+
+**The mental model:** `ObjectMapper` is a two-way translator. Its `writeValueAsString(obj)` speaks Java → JSON; its `readValue(json, Class)` speaks JSON → Java. The translation rules — which fields become which keys, how dates and nulls are handled, how unknown fields are treated — are the *configuration*, and they're where the craft lives.
+
+Spring Boot auto-configures an `ObjectMapper` bean (with sensible defaults for web apps); you customize it when the defaults don't fit.
 
 ## The Core Two Operations
 
@@ -138,7 +142,9 @@ class LessonController {
 
 ## Recap
 
-Jackson is the Java↔JSON bridge: `ObjectMapper.writeValueAsString` serializes (getters/accessors → keys), `readValue` deserializes (constructor/setters ← keys), and collections need `TypeReference` for their element types. The configuration dials — `FAIL_ON_UNKNOWN_PROPERTIES`, date formats, the JavaTimeModule — are what make the bridge behave like a REST API expects. Spring Boot wires an auto-configured mapper into `@RequestBody`/`@ResponseBody`, so your DTOs and records flow across the wire with zero ceremony. Master the core two operations and the dials, and the JSON layer of your API becomes invisible — until you need `@JsonProperty`, custom serializers, or the polymorphic features of the next lessons.
+Jackson is the Java↔JSON bridge: `ObjectMapper.writeValueAsString` serializes (getters/accessors → keys), `readValue` deserializes (constructor/setters ← keys), and collections need `TypeReference` for their element types. The configuration dials — `FAIL_ON_UNKNOWN_PROPERTIES`, date formats, the JavaTimeModule — are what make the bridge behave like a REST API expects. Spring Boot wires an auto-configured mapper into `@RequestBody`/`@ResponseBody`, so your DTOs and records flow across the wire with zero ceremony.
+
+Master the core two operations and the dials, and the JSON layer of your API becomes invisible — until you need `@JsonProperty`, custom serializers, or the polymorphic features of the next lessons.
 
 ## References
 

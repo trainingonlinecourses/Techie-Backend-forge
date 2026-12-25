@@ -11,6 +11,11 @@ docs:
 
 # Test Slices Deep — @WebMvcTest, @DataJpaTest and Custom Slices
 
+
+## In plain words
+
+How test slices load a subset of the context, the difference between MockMvc and TestRestTemplate, writing your own custom slice, and avoiding the most common mistakes.
+
 ## The concept: test a slice, not the whole stack
 
 `@SpringBootTest` loads the entire application context — every bean, every configuration. For a unit test of a single controller, that's wasteful and slow. Test slices load only the beans needed for that layer: `@WebMvcTest` loads controllers + MVC infrastructure, `@DataJpaTest` loads repositories + embedded database, `@JsonTest` loads only Jackson. The result: faster tests, clearer isolation, and focused failures.

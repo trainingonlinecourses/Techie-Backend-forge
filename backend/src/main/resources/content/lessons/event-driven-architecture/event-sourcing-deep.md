@@ -18,9 +18,13 @@ docs:
 
 Conventional persistence stores the *current state*: an account row says `balance = 500`. **Event sourcing** stores the *history*: a ledger of every event — `Opened(0)`, `Deposited(200)`, `Withdrew(50)`, `Deposited(350)`. The current balance is not stored; it's **derived by replaying the events**. The events are the source of truth; the current state is just a *projection* of them.
 
-**The mental model:** a bank statement vs a ledger. The statement (current-state model) tells you the balance *now* — but not *why*, and you can't reconstruct the past. The ledger (event sourcing) records every transaction — the balance is whatever you get by adding them up, *at any point in time*. The ledger can't be "edited" (only appended to), it answers "what happened and when," and you can rebuild any historical balance. That's event sourcing: **append-only events as the system of record.**
+**The mental model:** a bank statement vs a ledger. The statement (current-state model) tells you the balance *now* — but not *why*, and you can't reconstruct the past. The ledger (event sourcing) records every transaction — the balance is whatever you get by adding them up, *at any point in time*.
 
-**Why this is radical and powerful:** the event log is the *complete, immutable, auditable history* — perfect for compliance ("show every change to this order"), debugging ("what exactly happened?"), temporal queries ("the balance on March 3"), and — the killer feature — **the events are already the integration events**: the same `OrderPlaced` you persist is the event you publish. No dual-write, no outbox: the state and the event stream are the same thing.
+The ledger can't be "edited" (only appended to), it answers "what happened and when," and you can rebuild any historical balance. That's event sourcing: **append-only events as the system of record.
+
+**Why this is radical and powerful:** the event log is the *complete, immutable, auditable history* — perfect for compliance ("show every change to this order"), debugging ("what exactly happened?"), temporal queries ("the balance on March 3"), and — the killer feature — **the events are already the integration events**: the same `OrderPlaced` you persist is the event you publish.
+
+No dual-write, no outbox: the state and the event stream are the same thing.
 
 ## The Core Mechanics
 
@@ -116,7 +120,7 @@ public void on(MoneyDeposited e) {
 ```
 
 <!-- why -->
-**What this code does — step by step:**
+**What this code shows — step by step:**
 
 1. A projection: consume events, update a denormalized read model: (with Spring's EventListener / @TransactionalEventListener)
 2. upsert the read model: accounts_summary.updated_at, total deposits...
@@ -148,7 +152,9 @@ public void on(MoneyDeposited e) {
 
 ## Recap
 
-Event sourcing stores the history, not the state: commands validate and produce events, the event store appends them immutably, and aggregates reconstruct their state by replay. Snapshots accelerate long replays; projections (read models) make the events queryable — leading naturally to CQRS with the event store as the write side. The gains are profound — complete audit, temporal queries, no lost-update races, events-as-integration — and the costs are real: eventual consistency, event-store infrastructure, schema evolution via upcasting, and genuine complexity. Choose it for the ledger-like cores where history *is* the product, and keep the rest of the system conventionally simple.
+Event sourcing stores the history, not the state: commands validate and produce events, the event store appends them immutably, and aggregates reconstruct their state by replay. Snapshots accelerate long replays; projections (read models) make the events queryable — leading naturally to CQRS with the event store as the write side.
+
+The gains are profound — complete audit, temporal queries, no lost-update races, events-as-integration — and the costs are real: eventual consistency, event-store infrastructure, schema evolution via upcasting, and genuine complexity. Choose it for the ledger-like cores where history *is* the product, and keep the rest of the system conventionally simple.
 
 ## References
 

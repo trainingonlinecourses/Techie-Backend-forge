@@ -11,6 +11,11 @@ docs:
 
 # Abstract Classes vs Interfaces — When to Use Which
 
+
+## In plain words
+
+The contract difference between abstract classes and interfaces, diamond problem rules, when an abstract class beats an interface, and the Java 8+ default-method overlap that confuses every team.
+
 ## The concept
 
 In Java you define contracts — shapes that other classes must follow. There are two mechanisms: **abstract classes** and **interfaces**. Understanding when each one is appropriate is one of the most important design decisions you will make.
@@ -83,9 +88,6 @@ public abstract class PaymentProcessor {
 ```
 
 <!-- why -->
-**What this code shows:**
-- Defines `PaymentProcessor` with methods `process()`, `validate()`, `charge()`.
-- Uses conditionals.
 
 
 
@@ -105,6 +107,11 @@ public class CreditCardProcessor extends PaymentProcessor {
     }
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+- Defines `PaymentProcessor` with methods `process()`, `validate()`, `charge()`.
+- Uses conditionals.
 
 <!-- why -->
 **What this code shows:**

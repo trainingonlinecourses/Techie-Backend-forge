@@ -12,6 +12,11 @@ docs:
 
 # Async Execution with @Async
 
+
+## In plain words
+
+@Async moves a method's execution onto a separate thread, freeing the caller immediately. It's the standard way to fireandforget side effects (noti...
+
 `@Async` moves a method's execution onto a separate thread, freeing the caller immediately. It's the standard way to fire-and-forget side effects (notifications, cache warming, webhooks) and to parallelize independent work.
 
 ## Enabling Async

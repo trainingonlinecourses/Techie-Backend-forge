@@ -12,6 +12,11 @@ docs:
 
 # Functional Style — Pitfalls and When to Stop
 
+
+## In plain words
+
+The previous lessons sold the functional style hard — and it is powerful. But every technique has a failure mode, and functional Java has several c...
+
 ## The Concept: Functional Style Is a Tool, Not a Religion
 
 The previous lessons sold the functional style hard — and it *is* powerful. But every technique has a failure mode, and functional Java has several classic ones that produce subtle bugs, cryptic performance problems, and unreadable code. This lesson is the reality check: what breaks, why, and how to recognize when a plain loop or a named method is the better tool.
@@ -39,7 +44,9 @@ items.stream()
 
 - Uses lambda expressions.
 
-**Why it's wrong:** `forEach` with a side effect on *external* state abandons everything functional style promises. The stream's internal iteration order is not guaranteed (and with `parallel()` it's genuinely concurrent) — so `log` ends up in an arbitrary order, and concurrent writers can corrupt it. If you need a result from the stream, **collect it**; if you need a side effect per element, use a plain `for` loop, which is honest about what it does.
+**Why it's wrong:** `forEach` with a side effect on *external* state abandons everything functional style promises. The stream's internal iteration order is not guaranteed (and with `parallel()` it's genuinely concurrent) — so `log` ends up in an arbitrary order, and concurrent writers can corrupt it.
+
+If you need a result from the stream, **collect it**; if you need a side effect per element, use a plain `for` loop, which is honest about what it does.
 
 ## The Code Walkthrough
 

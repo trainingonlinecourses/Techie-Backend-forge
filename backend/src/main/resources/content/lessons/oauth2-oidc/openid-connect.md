@@ -16,9 +16,13 @@ docs:
 
 ## The Concept: Who Are You? (Not Just: What May You Do?)
 
-OAuth2 answers "what can this app do *for* the user?" — but it famously does **not** answer "who *is* the user?" A resource server can verify a token's validity and scope while remaining ignorant of the person behind it. **OpenID Connect (OIDC)** is OAuth2 extended with *authentication*: it adds the **ID token** — a JWT asserting the user's identity — plus standardized discovery and user-profile endpoints. "Sign in with Google" is OIDC; the API call afterward is OAuth2.
+OAuth2 answers "what can this app do *for* the user?" — but it famously does **not** answer "who *is* the user?" A resource server can verify a token's validity and scope while remaining ignorant of the person behind it.
 
-**The mental model:** OAuth2 is the valet key (access); OIDC is the *photo ID* (identity). When you sign in with Google, you get both: the ID token is the ID card the app checks to know it's you ("Ada, verified by Google"), and the access token is the valet key it uses to act for you. The distinction is why the two coexist: authorization without authentication is meaningless ("this app may read lessons — for whom?"), and OIDC is the standard way to add the "for whom."
+**OpenID Connect (OIDC)** is OAuth2 extended with *authentication*: it adds the **ID token** — a JWT asserting the user's identity — plus standardized discovery and user-profile endpoints. "Sign in with Google" is OIDC; the API call afterward is OAuth2.
+
+**The mental model:** OAuth2 is the valet key (access); OIDC is the *photo ID* (identity). When you sign in with Google, you get both: the ID token is the ID card the app checks to know it's you ("Ada, verified by Google"), and the access token is the valet key it uses to act for you.
+
+The distinction is why the two coexist: authorization without authentication is meaningless ("this app may read lessons — for whom?"), and OIDC is the standard way to add the "for whom.
 
 ## The ID Token
 
@@ -40,7 +44,9 @@ The ID token is a JWT with a special purpose and standardized claims:
 }
 ```
 
-**The critical difference from the access token:** the ID token's **audience is the *client* (your app)**, not a resource server. The access token is for the API; the ID token is for your application to establish the user's identity. The `sub` claim is the durable user identifier — the value you store in your users table (the `sub` from Google is *stable* for a given user+client, unlike an email that can change).
+**The critical difference from the access token:** the ID token's **audience is the *client* (your app)**, not a resource server. The access token is for the API; the ID token is for your application to establish the user's identity.
+
+The `sub` claim is the durable user identifier — the value you store in your users table (the `sub` from Google is *stable* for a given user+client, unlike an email that can change).
 
 **The validation checklist for the ID token (client-side):** signature (verify with the issuer's public key), `iss` (the expected identity provider), `aud` (must be *your client id*), `exp` (fresh), and **`nonce`** — the anti-replay claim: your app sends a random nonce at login start and verifies it comes back in the ID token, proving this token belongs to *this* login session, not a replayed one.
 
@@ -63,7 +69,9 @@ GET https://auth.academy.com/.well-known/openid-configuration
 }
 ```
 
-**Why discovery matters:** a client needs *six* endpoints and behaviors configured to integrate with a provider. Discovery reduces that to *one URL* (the issuer) — the client fetches everything else. This is exactly why Spring Security's `spring.security.oauth2.client.provider.google.issuer-uri=...` works with one line: the framework reads the discovery document and configures itself. The `jwks_uri` in the document is how the client finds the keys to verify ID tokens (the JWKS from the previous lesson).
+**Why discovery matters:** a client needs *six* endpoints and behaviors configured to integrate with a provider. Discovery reduces that to *one URL* (the issuer) — the client fetches everything else. This is exactly why Spring Security's `spring.
+
+security.oauth2.client.provider.google.issuer-uri=...` works with one line: the framework reads the discovery document and configures itself. The `jwks_uri` in the document is how the client finds the keys to verify ID tokens (the JWKS from the previous lesson).
 
 ## The UserInfo Endpoint
 
@@ -134,7 +142,9 @@ Spring Security's OAuth2 *client* support (with `spring-boot-starter-oauth2-clie
 
 ## Recap
 
-OpenID Connect layers authentication on OAuth2: the **ID token** (a JWT whose *audience is the client*, asserting the user's identity via `sub`, `email`, `name`) plus **discovery** (one well-known URL exposing every endpoint) and the **UserInfo** endpoint. The `openid` scope is the switch that activates it; the ID token's validation (signature, `iss`, `aud` = your client id, `exp`, **nonce**) is what makes the identity trustworthy. Spring Security's OAuth2 client runs the whole flow from an issuer URI, handing you an `OidcUser` with the claims. The mental model to keep: **access token = what the app may do (OAuth2); ID token = who the user is (OIDC)** — two tokens, one login, complementary jobs.
+OpenID Connect layers authentication on OAuth2: the **ID token** (a JWT whose *audience is the client*, asserting the user's identity via `sub`, `email`, `name`) plus **discovery** (one well-known URL exposing every endpoint) and the **UserInfo** endpoint. The `openid` scope is the switch that activates it; the ID token's validation (signature, `iss`, `aud` = your client id, `exp`, **nonce**) is what makes the identity trustworthy.
+
+Spring Security's OAuth2 client runs the whole flow from an issuer URI, handing you an `OidcUser` with the claims. The mental model to keep: **access token = what the app may do (OAuth2); ID token = who the user is (OIDC)** — two tokens, one login, complementary jobs.
 
 ## References
 

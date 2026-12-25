@@ -10,6 +10,11 @@ docs:
 
 # Spring Boot HTTP Interface Clients — Declarative REST
 
+
+## In plain words
+
+The declarative HTTP interface pattern, @HttpExchange, WebClient for reactive clients, RestTemplate evolution, interceptors, error handling, and how organizations build resilient service-to-service communication.
+
 ## The concept
 
 Instead of manually constructing HTTP requests with `RestTemplate` or `WebClient`, you define an **interface** that describes the remote API. Spring generates a proxy implementation that translates your method calls into HTTP requests. This is the same pattern Feign, Retrofit, and gRPC use — declare what you want, let the framework handle the plumbing.

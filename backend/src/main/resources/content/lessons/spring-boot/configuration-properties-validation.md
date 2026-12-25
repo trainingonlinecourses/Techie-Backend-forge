@@ -11,6 +11,11 @@ docs:
 
 # @ConfigurationProperties Validation — Failing Fast on Bad Config
 
+
+## In plain words
+
+Typed binding vs @Value, validation with jakarta annotations, nested properties, and why validated config prevents silent misconfig in prod.
+
 ## The concept: typed, validated, fail-fast configuration
 
 `@Value("${app.payments.timeout}")` is fine for one-off values, but it has three production problems:

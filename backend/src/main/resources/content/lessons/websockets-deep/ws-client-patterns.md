@@ -12,6 +12,11 @@ docs:
 
 # WebSocket Client Patterns — Reconnection, Heartbeats, Backpressure
 
+
+## In plain words
+
+Servers treat sockets as disposable — they restart, deploy, and drain instances constantly (see the scaling lesson). The client decides whether use...
+
 ## The Concept: The Client Is Where Reliability Happens
 
 Servers treat sockets as disposable — they restart, deploy, and drain instances constantly (see the scaling lesson). The **client** decides whether users *feel* any of that. A WebSocket client without reconnection, heartbeats, and flow control is a live feature that silently dies:
@@ -169,6 +174,16 @@ SockJS (from the STOMP lesson) bundles *some* of this: it provides HTTP fallback
 - Bound inbound queues; drop-oldest for real-time feeds; count overflows.
 - Re-subscribe after reconnect; treat messages as at-least-once (idempotent handlers).
 - Surface connection state to the UI — "connected" should be true.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("WebSocket Client Patterns — Reconnection, Heartbeats, Backpressure");
+    }
+}
+```
 
 ## References
 

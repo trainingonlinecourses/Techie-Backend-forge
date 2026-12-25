@@ -11,6 +11,11 @@ docs:
 
 # AOP & Proxies
 
+
+## In plain words
+
+Aspects, pointcuts, advice types, how Spring AOP works — and the self-invocation trap that bites everyone.
+
 ## What AOP is for
 
 **Aspect-oriented programming** lets you apply cross-cutting concerns — logging, timing, auditing, retries — *declaratively*, without copying code into every method. You write the concern once (the **aspect**) and point it at many join points.
@@ -106,7 +111,9 @@ public class OrderService {
 
 `TransactionInterceptor` → `PlatformTransactionManager` → begin → binds connection to the **thread** (`TransactionSynchronizationManager`) → DAOs reuse that connection → commit/rollback at method exit. That's why `@Transactional` silently breaks when you hop threads — the connection is bound to the calling thread.
 
-> **Why it matters (organizational view)** — AOP is the mechanism behind Spring's most-used annotations, so "why isn't my transaction starting?" is usually answered by "self-invocation" or "wrong visibility (private methods can't be advised)." Teams standardize on: public methods only for proxied annotations, no cross-bean self-calls, `@Transactional` on service methods (not private helpers), and new AOP aspects reviewed carefully — they run on *every* matching call.
+> **Why it matters (organizational view)** — AOP is the mechanism behind Spring's most-used annotations, so "why isn't my transaction starting?" is usually answered by "self-invocation" or "wrong visibility (private methods can't be advised).
+
+> " Teams standardize on: public methods only for proxied annotations, no cross-bean self-calls, `@Transactional` on service methods (not private helpers), and new AOP aspects reviewed carefully — they run on *every* matching call.
 
 ## Key takeaways
 

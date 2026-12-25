@@ -10,6 +10,11 @@ docs:
 ---
 # Spring Caching — Speed Up Your App Without Changing Code
 
+
+## In plain words
+
+How @Cacheable works, cache eviction strategies, multi-tier caching with Caffeine + Redis, and how organizations use caching to handle millions of requests.
+
 ## The Concept, From Zero
 
 ### What is Caching?
@@ -337,6 +342,22 @@ An e-commerce platform serves 100,000 requests/second. Product catalog queries h
 - Average response time drops from 50ms to 0.5ms
 - Redis handles cache invalidation across 20 server instances
 - Caffeine handles in-memory caching with 95% hit rate
+
+## Key Takeaways
+
+- Understand and apply **caching** in real code.
+- Understand and apply **@cacheable** in real code.
+- Understand and apply **@cacheevict** in real code.
+- Understand and apply **cache-manager** in real code.
+- Understand and apply **caffeine** in real code.
+
+## Key Takeaways
+
+- Understand and apply **caching** in real code.
+- Understand and apply **@cacheable** in real code.
+- Understand and apply **@cacheevict** in real code.
+- Understand and apply **cache-manager** in real code.
+- Understand and apply **caffeine** in real code.
 
 ## References
 

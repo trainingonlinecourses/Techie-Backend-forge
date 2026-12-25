@@ -11,6 +11,11 @@ docs:
 
 # Deploying Spring Boot to Kubernetes
 
+
+## In plain words
+
+Probes, resource limits, rolling updates and graceful shutdown — the deployment manifest details that separate a demo from a production Spring app.
+
 ## The production deployment
 
 ```yaml

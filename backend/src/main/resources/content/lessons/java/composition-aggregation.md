@@ -148,6 +148,11 @@ Department mathDept = new Department("Mathematics");
 mathDept.addProfessor(p1);
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
+
 ### Visual Clue in UML
 ```
 Department ◇──── Professor
@@ -258,6 +263,11 @@ myCar.start();
 
 myCar = null;
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
 
 ### Visual Clue in UML
 ```
@@ -534,6 +544,11 @@ post.listComments();
 post.deletePost();
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
+
 ### Scenario 3: Company Hierarchy (Mixed)
 
 
@@ -616,6 +631,11 @@ marketing.hire(bob);
 
 google = null;
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
 
 ---
 

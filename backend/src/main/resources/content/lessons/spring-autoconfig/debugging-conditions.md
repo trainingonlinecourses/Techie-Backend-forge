@@ -10,6 +10,11 @@ docs:
 ---
 # Debugging Auto-Configuration — Understanding Why Beans Are Created (or Not)
 
+
+## In plain words
+
+How to debug auto-configuration with --debug, condition reports, Actuator endpoints, and the tools that make Spring Boot's magic transparent.
+
 ## The Concept, From Zero
 
 Spring Boot creates dozens of beans automatically. Sometimes a bean you expect isn't created, or an unexpected bean appears. How do you figure out why?

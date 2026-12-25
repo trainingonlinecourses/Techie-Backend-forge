@@ -16,9 +16,13 @@ docs:
 
 ## The Concept: Stable Names for Ephemeral Pods
 
-Pods die and get replaced with new IPs — so direct pod addressing is useless for anything stable. **Services** are the abstraction that fixes this: a stable name and IP that load-balances across a set of pods. **Ingress** is the layer above — how external HTTP traffic gets from the internet to your services with path/host routing, TLS, and clean URLs. Between them they answer: "how does anything find anything, inside and outside the cluster?"
+Pods die and get replaced with new IPs — so direct pod addressing is useless for anything stable. **Services** are the abstraction that fixes this: a stable name and IP that load-balances across a set of pods. **Ingress** is the layer above — how external HTTP traffic gets from the internet to your services with path/host routing, TLS, and clean URLs.
 
-**The mental model:** pods are employees with constantly-changing desk numbers. A Service is the company switchboard: "call extension 8080 (the service name) and the operator routes to whichever employee is free." The switchboard's number never changes even as employees come and go. Ingress is the front desk: it reads the visitor's request ("POST /api/payments") and directs them to the right department (service) — with a badge check (TLS) at the door.
+Between them they answer: "how does anything find anything, inside and outside the cluster?
+
+**The mental model:** pods are employees with constantly-changing desk numbers. A Service is the company switchboard: "call extension 8080 (the service name) and the operator routes to whichever employee is free." The switchboard's number never changes even as employees come and go.
+
+Ingress is the front desk: it reads the visitor's request ("POST /api/payments") and directs them to the right department (service) — with a badge check (TLS) at the door.
 
 ## The Service Types: The Exposure Ladder
 
@@ -59,7 +63,9 @@ spec:
       targetPort: 8080
 ```
 
-**How the routing works under the hood:** the Service's `selector` picks the backing pods by label. The control plane maintains an **Endpoints** list (the current pod IPs), and **kube-proxy** on each node programs the network rules (iptables/ipvs) so traffic to the service IP reaches a live pod — with round-robin load balancing across replicas. The pod IPs in the list change as pods come and go; the service never changes. That's the whole magic: *label selection + a stable front + kube-proxy rules*.
+**How the routing works under the hood:** the Service's `selector` picks the backing pods by label. The control plane maintains an **Endpoints** list (the current pod IPs), and **kube-proxy** on each node programs the network rules (iptables/ipvs) so traffic to the service IP reaches a live pod — with round-robin load balancing across replicas.
+
+The pod IPs in the list change as pods come and go; the service never changes. That's the whole magic: *label selection + a stable front + kube-proxy rules*.
 
 ## Service Discovery: How Pods Find Each Other
 
@@ -110,7 +116,11 @@ spec:
       secretName: academy-tls
 ```
 
-**Walking through it:** one Ingress object, one external entry point (an **Ingress controller** — nginx, Traefik, AWS ALB — must be running to implement it). Requests to `api.academy.com/payments/...` route to the payments Service; `/users/...` to the users Service. TLS terminates *at the Ingress* (the controller holds the certificate from the `Secret`), so your Spring Boot apps can run plain HTTP inside — the Ingress is the edge. Path rewriting (`rewrite-target: /$2`) strips the `/payments` prefix before forwarding, so the backend sees `/...` — a frequent source of "why is my path 404" confusion.
+**Walking through it:** one Ingress object, one external entry point (an **Ingress controller** — nginx, Traefik, AWS ALB — must be running to implement it). Requests to `api.academy.com/payments/...` route to the payments Service; `/users/...
+
+` to the users Service. TLS terminates *at the Ingress* (the controller holds the certificate from the `Secret`), so your Spring Boot apps can run plain HTTP inside — the Ingress is the edge.
+
+Path rewriting (`rewrite-target: /$2`) strips the `/payments` prefix before forwarding, so the backend sees `/...` — a frequent source of "why is my path 404" confusion.
 
 **Host-based routing** is the same object's other power: `api.academy.com` → API services, `admin.academy.com` → admin services, `www.academy.com` → the frontend — one Ingress, many hosts.
 
@@ -146,7 +156,9 @@ This says: only pods labeled `app: users` may reach payments pods on port 8080. 
 
 ## Recap
 
-Services give stable names and load balancing over ephemeral pods — `ClusterIP` for internal calls (the default, resolved by cluster DNS), `NodePort` and `LoadBalancer` for outward exposure. Ingress is the single smart front door: one controller routes external HTTP(S) by host and path to different services, terminates TLS at the edge, and rewrites paths. Services are discovered by DNS name (`payments` or `payments.prod.svc`), and NetworkPolicy provides the cluster firewall. The three habits: select by label carefully (check `kubectl get endpoints`), configure *service names* not pod IPs, and treat Ingress as the edge (TLS there, plain HTTP inside). Master services + ingress and your services become reachable, stable, and secure — the plumbing of every real deployment.
+Services give stable names and load balancing over ephemeral pods — `ClusterIP` for internal calls (the default, resolved by cluster DNS), `NodePort` and `LoadBalancer` for outward exposure. Ingress is the single smart front door: one controller routes external HTTP(S) by host and path to different services, terminates TLS at the edge, and rewrites paths. Services are discovered by DNS name (`payments` or `payments.
+
+prod.svc`), and NetworkPolicy provides the cluster firewall. The three habits: select by label carefully (check `kubectl get endpoints`), configure *service names* not pod IPs, and treat Ingress as the edge (TLS there, plain HTTP inside). Master services + ingress and your services become reachable, stable, and secure — the plumbing of every real deployment.
 
 ## References
 

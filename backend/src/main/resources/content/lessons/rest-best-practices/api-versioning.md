@@ -12,6 +12,11 @@ docs:
 
 # API Versioning Strategies
 
+
+## In plain words
+
+APIs evolve, but consumers don't update at your pace. Versioning is how you change behavior without breaking the clients you already have. Four str...
+
 APIs evolve, but consumers don't update at your pace. Versioning is how you change behavior without breaking the clients you already have. Four strategies exist; each trades discoverability against cleanliness.
 
 ## Strategy 1: URI Path Versioning
@@ -164,6 +169,11 @@ public ResponseEntity<CourseV1Dto> getV1(@PathVariable Long id) {
         .body(CourseV1Dto.from(courseService.findById(id)));
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Uses generics.
 
 ## Spring's Mapping-Level Versioning
 

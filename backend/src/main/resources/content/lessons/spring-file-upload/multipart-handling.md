@@ -9,6 +9,11 @@ docs:
 ---
 # Multipart File Upload — Handling File Submissions
 
+
+## In plain words
+
+How Spring Boot handles multipart uploads, MultipartFile API, configuration limits, storage strategies, and controller patterns for file handling.
+
 ## The Concept, From Zero
 
 Multipart is the HTTP standard for uploading files. Spring Boot wraps the raw multipart data in `MultipartFile` objects that are easy to work with.

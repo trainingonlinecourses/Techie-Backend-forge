@@ -9,6 +9,11 @@ docs:
 ---
 # Enum Validation & State Machines — Beyond Simple Constants
 
+
+## In plain words
+
+Using enums for input validation, state machines, and strategy dispatch — patterns that eliminate null checks, reduce if-else chains, and make invalid states unrepresentable.
+
 ## The Concept, From Zero
 
 Enums in Java are not just named constants. Each enum constant is a full class instance with fields, methods, and constructors. This makes enums perfect for patterns that eliminate entire categories of bugs:

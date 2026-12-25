@@ -11,6 +11,11 @@ docs:
 
 # HandlerMethodArgumentResolver — Custom Controller Parameters
 
+
+## In plain words
+
+How Spring fills controller parameters, the built-in resolvers, and custom resolvers for current-user, tenant, and header-injected arguments.
+
 ## The concept: who fills the parameters?
 
 A controller method declares parameters (`@PathVariable Long id`, `@RequestParam String q`, `@RequestBody OrderDto body`, `Principal principal`) — and Spring fills them via **argument resolvers**, a chain of `HandlerMethodArgumentResolver`s, each of which *supports* certain parameter types and *resolves* the value. The framework ships ~20 built-ins:

@@ -11,6 +11,11 @@ docs:
 
 # Method Security — @PreAuthorize, @PostAuthorize and the Expression Language
 
+
+## In plain words
+
+Enforcing authorization inside methods with @PreAuthorize/@PostAuthorize, SpEL expressions, @Secured and @RolesAllowed, and when method security beats URL rules.
+
 ## The concept: authorization where the data is
 
 URL-based rules (`/api/orders/**` needs `ROLE_ADMIN`) authorize at the **edge** — they know the path but not the *data*. Method security authorizes **at the method that touches the resource**, where the actual object is in hand. That's the difference between "any admin can read any order" and "an admin can only read orders in their own tenant" — the second is only expressible inside the method.

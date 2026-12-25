@@ -11,6 +11,11 @@ docs:
 
 # Inversion of Control & the ApplicationContext — Complete Beginner's Guide
 
+
+## In plain words
+
+What IoC really means, how the container builds and wires beans step by step, why singleton statelessness matters, and the prototype injection trap.
+
 ## What is Inversion of Control (IoC)?
 
 **IoC means: the framework calls your code, not the other way around.**

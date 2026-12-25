@@ -11,6 +11,11 @@ docs:
 
 # Capstone — Domain Model & Business Logic
 
+
+## In plain words
+
+The Money value object, Account and Transfer entities, and transfer business rules with invariants.
+
 Open `projects/payments-api/src/main/java/com/example/payments/` and follow along.
 
 ## Money: never double, always BigDecimal

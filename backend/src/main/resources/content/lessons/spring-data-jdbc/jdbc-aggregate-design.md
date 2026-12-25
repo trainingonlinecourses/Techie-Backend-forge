@@ -12,6 +12,11 @@ docs:
 
 # Aggregate Design — Choosing the Boundaries
 
+
+## In plain words
+
+The central design decision in Spring Data JDBC is the aggregate: the cluster of objects that are loaded, saved, and deleted as one unit. The term ...
+
 ## The Concept: What Belongs Together Gets Stored Together
 
 The central design decision in Spring Data JDBC is the **aggregate**: the cluster of objects that are loaded, saved, and deleted **as one unit**. The term comes from Domain-Driven Design: an aggregate is a consistency boundary — everything inside it changes together and is persisted together.

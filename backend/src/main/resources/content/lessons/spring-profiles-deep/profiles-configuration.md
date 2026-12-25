@@ -9,6 +9,11 @@ docs:
 ---
 # Spring Profiles — Environment-Specific Configuration
 
+
+## In plain words
+
+What profiles are, activating profiles, profile-specific properties, @Profile annotation, YAML multi-document, and how organizations manage dev/test/prod configurations.
+
 ## The Concept, From Zero
 
 Different environments need different configurations:

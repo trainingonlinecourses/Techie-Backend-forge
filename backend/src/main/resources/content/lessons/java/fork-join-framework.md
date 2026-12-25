@@ -11,6 +11,11 @@ docs:
 
 # The Fork/Join Framework — Divide-and-Conquer Parallelism
 
+
+## In plain words
+
+RecursiveTask and RecursiveAction, work-stealing queues, when ForkJoinPool beats ExecutorService, and the parallel stream trap.
+
 ## The concept: split work, solve subproblems, combine results
 
 The Fork/Join framework is Java's answer to divide-and-conquer algorithms. You split a big task into smaller subtasks (fork), solve each independently, and merge the results (join). Under the hood, a **work-stealing** thread pool keeps all cores busy — idle threads steal tasks from busy ones, eliminating the bottlenecks that plague traditional thread pools.

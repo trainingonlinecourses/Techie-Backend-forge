@@ -18,9 +18,13 @@ docs:
 
 A **dynamic proxy** is an object created *at runtime* that implements one or more interfaces you name, but with no hand-written class behind it. Instead, every method call on the proxy is routed to a single handler — `InvocationHandler.invoke(...)` — which can do *anything*: log the call, check permissions, measure time, forward to a real implementation, or change the behavior entirely.
 
-**The mental model:** imagine a celebrity's assistant who answers every phone call. You dial the celebrity's number (the interface), but the assistant picks up (the proxy). The assistant can screen calls, take messages, log everything, or patch you through to the celebrity (the real implementation). The caller never knows the difference — they're talking to the interface, not to a specific person. The proxy *is* the interface; it just delegates to your handler for every call.
+**The mental model:** imagine a celebrity's assistant who answers every phone call. You dial the celebrity's number (the interface), but the assistant picks up (the proxy). The assistant can screen calls, take messages, log everything, or patch you through to the celebrity (the real implementation).
 
-**Why this matters:** this is the foundation of Spring AOP and `@Transactional`. When you annotate a Spring bean method with `@Transactional`, Spring doesn't change your class — it creates a *proxy* of your bean at runtime, and the proxy's handler starts a transaction before delegating to your real method, then commits or rolls back after. `@Async`, `@Cacheable`, security checks, and audit logging all work the same way: proxies intercept the call, add the cross-cutting behavior, and delegate.
+The caller never knows the difference — they're talking to the interface, not to a specific person. The proxy *is* the interface; it just delegates to your handler for every call.
+
+**Why this matters:** this is the foundation of Spring AOP and `@Transactional`. When you annotate a Spring bean method with `@Transactional`, Spring doesn't change your class — it creates a *proxy* of your bean at runtime, and the proxy's handler starts a transaction before delegating to your real method, then commits or rolls back after.
+
+`@Async`, `@Cacheable`, security checks, and audit logging all work the same way: proxies intercept the call, add the cross-cutting behavior, and delegate.
 
 ## Building a Proxy Step by Step
 
@@ -142,11 +146,15 @@ This is a miniature `@Transactional` — Spring's actual implementation does exa
 
 ## Beyond JDK Proxies: Bytecode Generation
 
-JDK dynamic proxies are the pure-reflection path — but they only do interfaces. The more powerful family of tools *generates bytecode* at runtime: **CGLIB** subclasses a class (intercepting even non-interface methods), and **Byte Buddy / ASM** (used by Mockito, Hibernate, and modern Spring) manipulate bytecode directly for maximum flexibility and speed. Spring Boot 3 defaults to CGLIB-style proxying (`proxyTargetClass = true`) for all beans, which is why your `@Service` classes work without interfaces. The concept is identical — intercept calls, add behavior, delegate — only the mechanism (interface vs subclass vs bytecode) differs.
+JDK dynamic proxies are the pure-reflection path — but they only do interfaces. The more powerful family of tools *generates bytecode* at runtime: **CGLIB** subclasses a class (intercepting even non-interface methods), and **Byte Buddy / ASM** (used by Mockito, Hibernate, and modern Spring) manipulate bytecode directly for maximum flexibility and speed.
+
+Spring Boot 3 defaults to CGLIB-style proxying (`proxyTargetClass = true`) for all beans, which is why your `@Service` classes work without interfaces. The concept is identical — intercept calls, add behavior, delegate — only the mechanism (interface vs subclass vs bytecode) differs.
 
 ## Recap
 
-A dynamic proxy is a runtime-generated stand-in for an interface that routes every call through an `InvocationHandler`, letting you add before/after behavior — logging, transactions, caching, security — without touching the business class. It's the engine of Spring AOP: `@Transactional`, `@Async`, and `@Cacheable` are all proxies. The trade-offs to respect: interfaces only (for JDK proxies), self-invocation bypasses the proxy, final/private methods are invisible to it, and identity shifts. Understand the proxy and Spring's "magic" becomes a concrete, debuggable mechanism — and the classic `@Transactional`-not-working bugs become predictable.
+A dynamic proxy is a runtime-generated stand-in for an interface that routes every call through an `InvocationHandler`, letting you add before/after behavior — logging, transactions, caching, security — without touching the business class. It's the engine of Spring AOP: `@Transactional`, `@Async`, and `@Cacheable` are all proxies.
+
+The trade-offs to respect: interfaces only (for JDK proxies), self-invocation bypasses the proxy, final/private methods are invisible to it, and identity shifts. Understand the proxy and Spring's "magic" becomes a concrete, debuggable mechanism — and the classic `@Transactional`-not-working bugs become predictable.
 
 ## References
 

@@ -12,6 +12,11 @@ docs:
 
 # Instant and Duration — Moments and Elapsed Time
 
+
+## In plain words
+
+Two of the most important time concepts have nothing to do with calendars, months, or time zones:
+
 ## The Concept: The Two Ideas That Don't Care About Calendars
 
 Two of the most important time concepts have **nothing to do with calendars, months, or time zones**:

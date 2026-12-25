@@ -10,6 +10,11 @@ docs:
 
 # Spring Data REST — Complete Beginner's Guide
 
+
+## In plain words
+
+Auto-exposing repositories as HAL+JSON APIs, pagination, filtering, projections, and when REST endpoints should be explicit instead.
+
 ## What Spring Data REST does
 
 Spring Data REST automatically exposes your JPA repositories as **REST endpoints** — no controller code needed. It generates CRUD operations, pagination, sorting, and hypermedia links (HAL+JSON format).

@@ -10,6 +10,11 @@ docs:
 ---
 # Advanced Projects — CQRS, Event Sourcing, Saga, and Distributed Patterns
 
+
+## In plain words
+
+Build 5 advanced distributed system projects — CQRS Order System, Event Sourcing Bank, Saga Orchestration, Distributed Configuration, and Service Mesh — each demonstrating production-grade patterns for complex domains.
+
 ## Project 21: CQRS Order System
 
 ### What is CQRS?

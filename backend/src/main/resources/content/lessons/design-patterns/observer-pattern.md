@@ -12,13 +12,17 @@ docs:
 
 # Observer Pattern — Notifying When Things Change
 
+
+## In plain words
+
+Think of a news subscription. You don't call the newspaper every morning asking "is there news yet?" — you subscribe, and the paper pushes new edit...
+
 ## The Concept: "Tell Me When It Happens"
 
 Think of a news subscription. You don't call the newspaper every morning asking "is there news yet?" — you **subscribe**, and the paper *pushes* new editions to you. That's the Observer pattern: a **subject** (the news publisher) maintains a list of **observers** (subscribers) and notifies them automatically whenever its state changes.
 
 In code, this solves a fundamental coupling problem. Consider a `UserService` that creates a user. Without observers:
 
-```java
 void createUser(User u) {
     repo.save(u);
     emailService.sendWelcome(u);        // UserService KNOWS about email
@@ -26,21 +30,18 @@ void createUser(User u) {
     auditLog.record(u);                 // ...and audit
     // adding a 5th consequence = editing UserService again
 }
-```
 
 `UserService` is coupled to every downstream concern, and every new concern edits it. With observers, `UserService` just publishes an event ("a user was created") and knows nothing about who listens:
 
-```java
 // UserService: publishes; has NO knowledge of listeners
 eventPublisher.publish(new UserCreatedEvent(u));
-```
 
 Email, analytics, and audit each become *observers* that subscribe to `UserCreatedEvent` — added and removed without touching `UserService`. This is **decoupling**: the producer and consumers depend only on the *event type*, never on each other.
 
 ## The Code Walkthrough
 
 
-**What this code does — step by step:**
+**What this code shows — step by step:**
 
 1. ---- 1. The event: what happened ----
 2. ---- 2. The subject (publisher): manages observers and notifies ----
@@ -54,7 +55,6 @@ Email, analytics, and audit each become *observers* that subscribe to `UserCreat
 
 The same code, clean:
 
-```java
 import java.util.*;
 
 record UserCreatedEvent(String username, String email) {}
@@ -102,7 +102,6 @@ public class ObserverDemo {
 
     }
 }
-```
 
 <!-- why -->
 **What this code shows:**
@@ -138,7 +137,7 @@ Spring uses both: `ApplicationEventPublisher` is observer-style (in-process); Ka
 Spring's event system *is* the Observer pattern with all the plumbing done:
 
 
-**What this code does — step by step:**
+**What this code shows — step by step:**
 
 1. 1. An event — plain record
 2. 2. Publish — inject the publisher anywhere
@@ -150,7 +149,6 @@ Spring's event system *is* the Observer pattern with all the plumbing done:
 
 The same code, clean:
 
-```java
 record UserCreatedEvent(String username) {}
 
 @Service
@@ -168,7 +166,6 @@ class WelcomeEmailListener {
     void onUserCreated(UserCreatedEvent event) {
     }
 }
-```
 
 <!-- why -->
 **What this code shows:**
@@ -203,7 +200,18 @@ Add `@Async` to the listener method (plus `@EnableAsync`) to handle it on anothe
 - Spring gives you the pattern free: `ApplicationEventPublisher.publishEvent` + `@EventListener`.
 - Pub-sub (Kafka/RabbitMQ) is the cross-process sibling; events stay immutable; watch sync cost and exceptions.
 
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Observer Pattern — Notifying When Things Change");
+    }
+}
+```
+
 ## References
 
 - [GeeksforGeeks — Java](https://www.geeksforgeeks.org/java/java/)
 - [refactoring.guru/design-patterns](https://refactoring.guru/design-patterns)
+

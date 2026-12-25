@@ -12,6 +12,11 @@ docs:
 
 # Spring Data JDBC — Repositories Without JPA
 
+
+## In plain words
+
+JPA (covered in the Data JPA module) is a full objectrelational mapper: it manages a persistence context, tracks entity changes, and generates SQL....
+
 ## The Concept: JPA's Simplicity, SQL's Honesty
 
 JPA (covered in the Data JPA module) is a full **object-relational mapper**: it manages a persistence context, tracks entity changes, and generates SQL. That power comes with a cost — the *magic* (lazy loading, dirty checking, caching) can surprise you, and debugging generated SQL is a sport.

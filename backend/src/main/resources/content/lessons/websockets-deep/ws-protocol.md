@@ -12,6 +12,11 @@ docs:
 
 # The WebSocket Protocol — Full-Duplex Over One Connection
 
+
+## In plain words
+
+HTTP is a requestresponse protocol: the client asks, the server answers, the connection closes (or idles). For realtime features — chat, live notif...
+
 ## The Concept: The Phone Call After the Handshake
 
 HTTP is a *request-response* protocol: the client asks, the server answers, the connection closes (or idles). For real-time features — chat, live notifications, stock tickers, collaborative editing — polling (asking every 2 seconds) wastes bandwidth and adds latency. What you want is a **two-way open line**: the server can *push* at any moment, without the client asking.
@@ -124,6 +129,12 @@ public class WebSocketConfig implements WebSocketConfigurer {
     }
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Defines `WebSocketConfig` with methods `registerWebSocketHandlers()`.
+- Uses interface implementation.
 
 The handler is registered at the `/ws/chat` path; clients connect with `new WebSocket("wss://.../ws/chat")`. `setAllowedOrigins` is the WebSocket equivalent of CORS — without it (or with `*`), any website can open a socket to your server.
 

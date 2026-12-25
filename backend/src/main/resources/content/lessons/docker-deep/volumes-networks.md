@@ -12,6 +12,11 @@ docs:
 
 # Volumes and Networks — State and Connectivity
 
+
+## In plain words
+
+Two facts shape everything about running containers:
+
 ## The Concept: Containers Are Ephemeral; Data and Networks Are Not
 
 Two facts shape everything about running containers:

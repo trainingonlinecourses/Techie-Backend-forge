@@ -10,6 +10,11 @@ docs:
 
 # Modulith Events — Reliable In-Process Messaging
 
+
+## In plain words
+
+Application events with publication tracking — event publishing, listeners, completion handling and the outbox-in-process pattern.
+
 ## The problem plain Spring events don't solve
 
 Spring's `ApplicationEventPublisher` is in-memory and fire-and-forget: if the listener throws, the event is **lost**. In a modular monolith, a lost `OrderPaid` event means fulfillment never ships — the failure is silent and data-dependent. Spring Modulith's **event publication registry** gives application events the reliability of the outbox pattern, in-process.

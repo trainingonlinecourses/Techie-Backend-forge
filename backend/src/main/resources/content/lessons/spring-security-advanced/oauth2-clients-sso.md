@@ -11,6 +11,11 @@ docs:
 
 # OAuth2 Client — Login with Google, GitHub & SSO
 
+
+## In plain words
+
+Adding "Sign in with …" to your app — the OAuth2 client filter chain, provider registration, user info mapping and the OIDC login flow.
+
 ## The other side of OAuth2
 
 The **client** is the app with the "Sign in with Google / GitHub / your-company-SSO" button. Spring Security's OAuth2 **client** support implements the whole dance for you — redirect to the provider, receive the callback, exchange the code, and create a local authenticated user.

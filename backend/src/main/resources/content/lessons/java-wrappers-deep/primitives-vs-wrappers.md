@@ -9,6 +9,11 @@ docs:
 ---
 # Primitives vs Wrappers — When to Use Which
 
+
+## In plain words
+
+The trade-offs between primitives and wrapper objects, performance, nullability, generics requirements, and API design decisions.
+
 ## The Concept, From Zero
 
 Primitives (`int`, `double`, `boolean`) are fast and simple. Wrappers (`Integer`, `Double`, `Boolean`) add object features: nullability, generics support, and utility methods.

@@ -10,6 +10,13 @@ docs:
 ---
 # Text Blocks — Multiline Strings Without the Escaping Nightmare
 
+
+## In plain words
+
+A text block is a multiline string literal delimited by three double-quote characters. It lets you write HTML, JSON, SQL, and other structured text directly in Java code without escaping every newline and quote.
+
+This lesson explains the syntax, how indentation is stripped, when escaping is still needed, and the situations where a text block is cleaner than a regular string — and when it is not.
+
 ## The Concept, From Zero
 
 Before text blocks, writing a multiline string in Java was painful. You had to write one long line, or you had to concatenate several lines with `+` and `\n`, and every double-quote inside the string had to be escaped with a backslash.
@@ -63,15 +70,21 @@ String html = """
     """;
 ```
 
-In this example, the source lines inside the text block are indented to align with the surrounding code. The compiler finds the minimum indentation among the lines (the lines with `<html>`, `<body>`, etc. have more indentation, but the line with `"""` and the lines with the HTML tags all contribute to the common whitespace calculation) and strips it. The resulting string starts at the first non-whitespace character of each line after stripping.
+In this example, the source lines inside the text block are indented to align with the surrounding code. The compiler finds the minimum indentation among the lines (the lines with `<html>`, `<body>`, etc. have more indentation, but the line with `"""` and the lines with the HTML tags all contribute to the common whitespace calculation) and strips it.
 
-The closing `"""` matters. Where you put it controls how much whitespace is stripped. If you put the closing `"""` at the start of a line with no leading whitespace, the minimum indentation is zero, and no whitespace is stripped — every line keeps its indentation exactly as you typed it. If you indent the closing `"""` to match the content, the common indentation is stripped.
+The resulting string starts at the first non-whitespace character of each line after stripping.
+
+The closing `"""` matters. Where you put it controls how much whitespace is stripped. If you put the closing `"""` at the start of a line with no leading whitespace, the minimum indentation is zero, and no whitespace is stripped — every line keeps its indentation exactly as you typed it.
+
+If you indent the closing `"""` to match the content, the common indentation is stripped.
 
 This is a common source of confusion. The position of the closing delimiter controls the stripping. A good habit is to put the closing `"""` on its own line, aligned with the content you want to be leftmost, and to preview the resulting string if the exact whitespace matters.
 
 #### Escape Processing
 
-Text blocks still process escape sequences. `\n` is still a newline, `\t` is a tab, `\\` is a backslash, and `\"` is a double-quote. Even though you do not need to escape a `"` in most cases (because the delimiter is `"""`), you can still write `\"` if you want, and you still need `\\` to get a literal backslash and `\n` to get a newline.
+Text blocks still process escape sequences.
+
+`\n` is still a newline, `\t` is a tab, `\\` is a backslash, and `\"` is a double-quote. Even though you do not need to escape a `"` in most cases (because the delimiter is `"""`), you can still write `\"` if you want, and you still need `\\` to get a literal backslash and `\n` to get a newline.
 
 This means a text block is not a "raw string." It still understands escape sequences. If you want a literal backslash followed by a `n`, you write `\\n`. If you want the actual characters backslash and `n`, that is `\\n`.
 
@@ -152,7 +165,9 @@ String tricky = """
 
 ### The Indentation Gotcha
 
-The most common mistake with text blocks is misunderstanding the indentation stripping. The compiler does not strip all indentation — it strips the **minimum** indentation across all lines (including the closing delimiter line). If you put the closing `"""` at the very left margin (no indentation), the minimum indentation is zero, and no whitespace is stripped — every line keeps its source-code indentation, which is usually not what you want.
+The most common mistake with text blocks is misunderstanding the indentation stripping.
+
+The compiler does not strip all indentation — it strips the **minimum** indentation across all lines (including the closing delimiter line). If you put the closing `"""` at the very left margin (no indentation), the minimum indentation is zero, and no whitespace is stripped — every line keeps its source-code indentation, which is usually not what you want.
 
 The same code, clean:
 
@@ -331,11 +346,17 @@ String greeting = """
 
 ## For the Practice Lab
 
-In the lab, you will see a helper that builds an HTML email body using string concatenation with explicit `\n` and escaped quotes. Rewrite it as a text block, then add a JSON payload as a text block. Then break the indentation deliberately by moving the closing `"""` to column 0 and observe the extra leading whitespace in the output. Finally, add a `\s` to one line to preserve trailing spaces and print the result with visible markers so you can see the difference.
+In the lab, you will see a helper that builds an HTML email body using string concatenation with explicit `\n` and escaped quotes. Rewrite it as a text block, then add a JSON payload as a text block. Then break the indentation deliberately by moving the closing `"""` to column 0 and observe the extra leading whitespace in the output.
+
+Finally, add a `\s` to one line to preserve trailing spaces and print the result with visible markers so you can see the difference.
 
 ## Summary
 
-A text block is a multiline string literal delimited by `"""`. It is cleaner than concatenation and escaping for JSON, HTML, SQL, and other structured multiline text. The compiler strips incidental leading whitespace based on the minimum indentation across all lines, including the closing delimiter — so the position of the closing `"""` controls the result. Escape sequences still apply: `\\` for a backslash, `\n` for a newline, `\"` for a quote (usually optional inside a text block but needed for three consecutive quotes), and `\s` to preserve trailing whitespace. Text blocks are standard in Java 15 and later. Use them for static structured text; use `String.formatted()` or a template engine for dynamic content.
+A text block is a multiline string literal delimited by `"""`. It is cleaner than concatenation and escaping for JSON, HTML, SQL, and other structured multiline text. The compiler strips incidental leading whitespace based on the minimum indentation across all lines, including the closing delimiter — so the position of the closing `"""` controls the result.
+
+Escape sequences still apply: `\\` for a backslash, `\n` for a newline, `\"` for a quote (usually optional inside a text block but needed for three consecutive quotes), and `\s` to preserve trailing whitespace.
+
+Text blocks are standard in Java 15 and later. Use them for static structured text; use `String.formatted()` or a template engine for dynamic content.
 
 ## References
 

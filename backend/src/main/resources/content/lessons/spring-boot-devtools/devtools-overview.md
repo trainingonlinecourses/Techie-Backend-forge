@@ -10,6 +10,11 @@ docs:
 ---
 # Spring Boot DevTools — Development Productivity
 
+
+## In plain words
+
+How Spring Boot DevTools accelerates development with automatic restarts, LiveReload, property defaults, and remote debugging — and why it's automatically disabled in production.
+
 ## The Concept, From Zero
 
 When you're developing, every small code change requires a full restart of your Spring Boot application. This can take 5-15 seconds for a large project — and you do it hundreds of times a day.
@@ -178,6 +183,16 @@ This gives you local restart capability while the app runs on a remote server.
 | Watching too many paths | Slow polling, CPU waste | Use `exclude` to skip test/build directories |
 | Ignoring `quiet-period` | Rapid saves cause multiple restarts | Set `quiet-period: 500ms` for stability |
 | Using DevTools with dev profile | DevTools runs regardless of profile | It's classpath-based, not profile-based |
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Spring Boot DevTools — Development Productivity");
+    }
+}
+```
 
 ## References
 

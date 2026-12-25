@@ -10,6 +10,11 @@ docs:
 
 # Spring Boot Caching — Multi-Level Cache Patterns
 
+
+## In plain words
+
+@Cacheable and @CacheEvict, Redis vs Caffeine vs Ehcache, multi-level caching, cache key design, stampede prevention, and how production systems cache data without stale reads.
+
 ## The concept
 
 **Caching** stores frequently accessed data in fast storage (memory or Redis) so you avoid expensive database queries on every request. The simplest form is "check cache first, if miss, query DB and store in cache."
@@ -199,6 +204,16 @@ Keys must be unique, deterministic, and compact:
 | No monitoring of hit/miss rates | Cannot tune cache sizing |
 | Caching method with side effects | Side effects skipped on cache hit |
 | Using `@Cacheable` on void methods | Cache stores null, never re-calls |
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Spring Boot Caching — Multi-Level Cache Patterns");
+    }
+}
+```
 
 ## References
 

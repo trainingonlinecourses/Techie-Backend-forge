@@ -11,6 +11,11 @@ docs:
 
 # Spring Data MongoDB
 
+
+## In plain words
+
+Documents, collections and the MongoRepository — embedding vs. referencing, @Document mapping, GeoJSON, aggregations and the schema-flexibility trade-off.
+
 ## The document model
 
 MongoDB stores **BSON documents** in collections — no fixed schema, no joins. The entire mindset shift from SQL: you model *documents as you read them*, and you decide up front whether data lives **inside** a document (embedded) or **in another collection** (referenced).
@@ -100,6 +105,16 @@ The selling point is no-migration schema evolution (add a field, old docs just l
 - No schema means validate at the boundary and version your documents.
 
 Official docs: [Spring Data MongoDB](https://docs.spring.io/spring-data/mongodb/reference/) · [MongoDB Manual](https://www.mongodb.com/docs/manual/)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Spring Data MongoDB");
+    }
+}
+```
 
 ## References
 

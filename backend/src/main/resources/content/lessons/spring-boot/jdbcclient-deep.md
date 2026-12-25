@@ -11,6 +11,11 @@ docs:
 
 # Spring JdbcClient — Modern JDBC
 
+
+## In plain words
+
+Fluent builder API for SQL queries, named parameters, batch operations, stored procedures, and replacing JdbcTemplate in new projects.
+
 ## What Is JdbcClient?
 
 **JdbcClient** (introduced in Spring 6.1) is a modern replacement for `JdbcTemplate` that provides a fluent, builder-style API for database operations. It's like `RestClient` but for SQL.

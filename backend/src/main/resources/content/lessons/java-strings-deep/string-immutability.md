@@ -12,6 +12,11 @@ docs:
 
 # Why Strings Are Immutable
 
+
+## In plain words
+
+Imagine you write your name on a piece of paper. Now imagine that any program running on your computer could quietly erase part of your name and wr...
+
 ## The Concept: What Does "Immutable" Even Mean?
 
 Imagine you write your name on a piece of paper. Now imagine that any program running on your computer could quietly erase part of your name and write something else on that same paper — and every other copy of your name in the system would change too. That would be chaos, right?
@@ -35,7 +40,9 @@ you might think `name` changed from `"Sateesh"` to `"SATEESH"`. But what actuall
 
 ### 1. Security
 
-`String` is used everywhere for sensitive data: usernames, file paths, class names, database URLs. If a `String` could be mutated in place, a malicious method could take the string you passed it, mutate it silently, and the caller would never know. With immutability, when you pass a `String` to a method, you are **guaranteed** it comes back unchanged. This is a hard guarantee you can build security logic on.
+`String` is used everywhere for sensitive data: usernames, file paths, class names, database URLs. If a `String` could be mutated in place, a malicious method could take the string you passed it, mutate it silently, and the caller would never know.
+
+With immutability, when you pass a `String` to a method, you are **guaranteed** it comes back unchanged. This is a hard guarantee you can build security logic on.
 
 ### 2. Thread Safety
 

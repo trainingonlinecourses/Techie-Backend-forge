@@ -10,6 +10,11 @@ docs:
 
 # Productionizing AI — Costs, Guardrails & MCP
 
+
+## In plain words
+
+Cost control, caching, fallbacks, guardrails, streaming UX and the MCP ecosystem.
+
 ## Cost control
 
 LLM calls cost money per token — the org controls it with:

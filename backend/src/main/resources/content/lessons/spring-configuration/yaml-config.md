@@ -12,6 +12,11 @@ docs:
 
 # YAML Configuration — Structured and Readable
 
+
+## In plain words
+
+application.properties is a flat list of key=value lines. As config grows, that gets repetitive and hard to group:
+
 ## The Concept: Properties with Structure
 
 `application.properties` is a flat list of `key=value` lines. As config grows, that gets repetitive and hard to group:
@@ -154,6 +159,16 @@ Both formats are equivalent to Spring — **choose one per project and be consis
 - Indentation is the syntax — spaces, never tabs; wrong indentation binds to nothing.
 - YAML and properties are interchangeable to Spring; pick one, stay consistent.
 - Same secret rules apply: `${VAR}` placeholders, never committed credentials.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("YAML Configuration — Structured and Readable");
+    }
+}
+```
 
 ## References
 

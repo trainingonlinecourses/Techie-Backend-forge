@@ -12,6 +12,11 @@ docs:
 
 # Capstone — Payments API: Architecture & Layering
 
+
+## In plain words
+
+The full project we build together — a layered payments API with JWT security, JPA, tests and Docker.
+
 This module is a **complete, runnable backend project** — `projects/payments-api/` in this repository. Every lesson maps to real code you can open, run, and extend. Build order: architecture → domain → API → security → tests.
 
 ## The requirements
@@ -98,6 +103,16 @@ curl localhost:8081/api/accounts -H "Authorization: Bearer $TOKEN"
 - The project is real — open `projects/payments-api` and follow along.
 
 **Official docs:** [Spring Boot reference](https://docs.spring.io/spring-boot/reference/)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Capstone — Payments API: Architecture & Layering");
+    }
+}
+```
 
 ## References
 

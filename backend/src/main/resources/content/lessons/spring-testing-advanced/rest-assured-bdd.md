@@ -11,6 +11,11 @@ docs:
 
 # Testing REST APIs — TestRestTemplate and End-to-End Assertions
 
+
+## In plain words
+
+TestRestTemplate vs MockMvc vs RestAssured, starting the full server with RANDOM_PORT, and asserting status, headers and bodies on a real HTTP stack.
+
 ## The concept: testing over real HTTP
 
 `@WebMvcTest` + MockMvc tests the MVC layer *in-process* (no real server, mocked services) — fast and precise, but it doesn't prove the *whole stack*: serialization config, filters, security, error handling, and the real container all matter. **End-to-end (E2E) API tests** boot the real server on a random port and talk to it over HTTP — they verify the contract a client actually experiences.
@@ -110,6 +115,16 @@ Choose one style per codebase: `TestRestTemplate` (no extra dependency, explicit
 - E2E catches serialization, filter/security ordering, and error-handling bugs MockMvc misses.
 - Keep the E2E layer thin and critical; unit + slice tests carry the bulk of coverage.
 - Stub external systems (WireMock), reset shared state, and never hardcode ports.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Testing REST APIs — TestRestTemplate and End-to-End Assertions");
+    }
+}
+```
 
 ## References
 

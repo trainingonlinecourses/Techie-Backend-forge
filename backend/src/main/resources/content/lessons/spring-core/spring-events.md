@@ -11,6 +11,11 @@ docs:
 
 # Application Events & Decoupling
 
+
+## In plain words
+
+Publish-subscribe inside the JVM, @EventListener, transactional events and when to reach for a broker.
+
 ## The pattern
 
 Spring's `ApplicationEventPublisher` gives you **in-process pub/sub**: one bean publishes, others listen, and neither knows the other exists. That's decoupling: `OrderService` doesn't import `AuditService`, `EmailService`, or `InventoryService`.

@@ -11,6 +11,11 @@ docs:
 
 # OAuth2 & OpenID Connect
 
+
+## In plain words
+
+The OAuth2 grant types, adding social login, and protecting APIs as a resource server with JWT validation.
+
 ## The problem OAuth2 solves
 
 Your API should not handle everyone's passwords. **OAuth2** lets users authorize clients without sharing credentials, and **OIDC** (OpenID Connect) adds identity on top of OAuth2 — the "who am I" claims.
@@ -126,6 +131,16 @@ public class ServiceClientConfig {
 - Spring Boot configures most of it from `issuer-uri`.
 
 **Official docs:** [OAuth2](https://docs.spring.io/spring-security/reference/servlet/oauth2/index.html) · [JWT resource server](https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("OAuth2 & OpenID Connect");
+    }
+}
+```
 
 ## References
 

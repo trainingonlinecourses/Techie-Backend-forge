@@ -12,6 +12,11 @@ docs:
 
 # Normalization — Designing Tables That Don't Lie
 
+
+## In plain words
+
+Why bother? Consider what happens with redundant data:
+
 ## The Concept: One Fact, One Place
 
 **Normalization** is the systematic process of organizing tables so that **each fact is stored once** — no redundancy, no contradictions, no accidental data corruption. The rules come in numbered "normal forms" (1NF, 2NF, 3NF...), each removing a specific class of problem.

@@ -10,6 +10,11 @@ docs:
 ---
 # Microservices Projects — 10 Complete Distributed Systems
 
+
+## In plain words
+
+Build 10 real-world Spring Boot microservices — Order Processing, Auth Service, Notification, File Storage, Search, Payment Gateway, Chat System, API Gateway, Circuit Breaker Demo, and Event-Driven System — each with Docker, Kubernetes, and testing.
+
 ## Why Microservices?
 
 Microservices split a large application into small, independent services that communicate over the network. Each service:

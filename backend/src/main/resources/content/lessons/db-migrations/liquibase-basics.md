@@ -11,6 +11,11 @@ docs:
 
 # Liquibase — Declarative ChangeSets
 
+
+## In plain words
+
+Database refactoring as versioned changeSets — XML/YAML/SQL changelogs, rollbacks, contexts and the differences from Flyway.
+
 ## The model
 
 Liquibase manages schema evolution as a **changelog** of **changeSets** — each one a named, ordered, checksummed unit of change. The structural difference from Flyway: changeSets are *declarative* (tool-agnostic XML/YAML describing "add a column", "create an index") rather than raw SQL — Liquibase generates the dialect-specific DDL for your database.

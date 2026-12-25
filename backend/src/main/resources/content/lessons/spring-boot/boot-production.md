@@ -11,6 +11,11 @@ docs:
 
 # Production Readiness
 
+
+## In plain words
+
+Profiles, logging, graceful shutdown, Docker, health probes and the 12-factor checklist.
+
 ## The production checklist
 
 - [ ] Runs from one artifact (`java -jar app.jar`) — no source, no IDE
@@ -103,6 +108,16 @@ Liveness = "restart me"; readiness = "stop routing to me". Boot provides both gr
 - 12-factor is the shared contract between dev and ops.
 
 **Official docs:** [Deployment](https://docs.spring.io/spring-boot/reference/deployment/index.html) · [12-factor](https://12factor.net)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Production Readiness");
+    }
+}
+```
 
 ## References
 

@@ -11,6 +11,11 @@ docs:
 
 # ArrayList and HashMap Internals — How They Actually Work
 
+
+## In plain words
+
+Under the hood: array resizing, load factor, hash collision handling, treeification, and why a wrong initial capacity or hashCode() can destroy application performance.
+
 ## The concept
 
 Every Java developer uses `ArrayList` and `HashMap` daily. But understanding *how* they work under the hood is the difference between code that runs in O(n) when it should run in O(1), and code that takes 2 seconds instead of 2 milliseconds.

@@ -10,6 +10,11 @@ docs:
 
 # Error Handling — Skip, Retry & Rollback
 
+
+## In plain words
+
+Making batch jobs resilient — skip policies for bad records, retry with backoff for transient failures, rollback rules, and writing to a failure log.
+
 ## The three levers
 
 Batch jobs fail in two flavors: **poison records** (this row is bad, always will be) and **transient failures** (DB down for 2 seconds, will recover). Spring Batch gives you a different lever for each:
@@ -29,6 +34,11 @@ Batch jobs fail in two flavors: **poison records** (this row is bad, always will
     .noRollback(ValidationException.class)                // don't waste a rollback
     .build();
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Uses generics.
 
 ## Skip: poison records must not kill the job
 
@@ -103,6 +113,16 @@ Assert on `jobExecution.getExitStatus()` and `stepExecution.getSkipCount()` — 
 - Never retry permanent errors; never skip transient ones without a limit.
 
 Official docs: [Fault Tolerance](https://docs.spring.io/spring-batch/reference/step/fault-tolerant.html)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Error Handling — Skip, Retry & Rollback");
+    }
+}
+```
 
 ## References
 

@@ -14,6 +14,11 @@ docs:
 
 # Try-with-Resources — Safe Resource Management
 
+
+## In plain words
+
+File handles, network sockets, database connections — Java calls these resources, and every one of them is a limited, shared, kernelbacked thing. Y...
+
 ## The Concept: Who Closes the Door?
 
 ```java
@@ -48,7 +53,9 @@ public class Main {
 - Uses exception handling with try/catch.
 - Uses conditionals.
 
-**Why this is fragile:** three separate things can go wrong. First, `close()` throws a checked `IOException` that itself needs handling. Second, if `readLine()` throws and then `close()` also throws, the *second* exception silently replaces the first — you lose the original failure, and debugging becomes archaeology. Third, you must remember the null-check and the finally block *every single time* — and with nested resources (a file reader wrapping a stream wrapping a socket), the nesting explodes into pyramids of try/finally.
+**Why this is fragile:** three separate things can go wrong. First, `close()` throws a checked `IOException` that itself needs handling. Second, if `readLine()` throws and then `close()` also throws, the *second* exception silently replaces the first — you lose the original failure, and debugging becomes archaeology.
+
+Third, you must remember the null-check and the finally block *every single time* — and with nested resources (a file reader wrapping a stream wrapping a socket), the nesting explodes into pyramids of try/finally.
 
 Java 7 gave us the tool that makes all of this vanish: **try-with-resources**.
 
@@ -226,7 +233,11 @@ Note the guard inside `close()` — it makes close idempotent (safe to call twic
 
 ## Recap
 
-Resources are scarce kernel-level things, and leaking them is the classic invisible production bug. try-with-resources makes the compiler generate correct closing for you: declare `AutoCloseable` resources in the parentheses, and `close()` runs automatically — normally and on exceptions — in reverse declaration order. When both the body and `close()` throw, the body's exception propagates and the close failure is preserved as a *suppressed* exception instead of destroying the original. Prefer it over manual try/finally for every closable resource, and implement `AutoCloseable` in your own classes that own external resources. The result is shorter code that is also *more* correct — the best kind of refactoring.
+Resources are scarce kernel-level things, and leaking them is the classic invisible production bug. try-with-resources makes the compiler generate correct closing for you: declare `AutoCloseable` resources in the parentheses, and `close()` runs automatically — normally and on exceptions — in reverse declaration order.
+
+When both the body and `close()` throw, the body's exception propagates and the close failure is preserved as a *suppressed* exception instead of destroying the original.
+
+Prefer it over manual try/finally for every closable resource, and implement `AutoCloseable` in your own classes that own external resources. The result is shorter code that is also *more* correct — the best kind of refactoring.
 
 ## References
 

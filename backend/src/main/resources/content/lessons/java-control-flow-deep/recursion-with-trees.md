@@ -10,6 +10,11 @@ capstone: false
 ---
 # Recursion with Trees — Where Recursion Earns Its Keep
 
+
+## In plain words
+
+File systems, JSON, and organizational charts are all trees — data defined in terms of itself. This lesson shows why the recursive solution mirrors the data shape, builds a directory-tree walker and a size calculator, and covers depth-first vs. breadth-first traversal.
+
 ## The Concept, From Zero
 
 A **tree** is any data shape where each thing contains more of the same kind of thing: a folder contains folders and files; a JSON object contains nested JSON objects; a company department contains sub-departments. The definition refers to itself — so the cleanest way to process it also refers to itself. This is the case where recursion isn't a puzzle, it's the natural fit.
@@ -54,7 +59,9 @@ public class TreeWalker {
 - Uses file I/O with the NIO API.
 - Uses loops.
 
-Notice how the code *reads like the problem*: "print this folder, then for each child — if it's a folder, print it the same way one level deeper; if it's a file, print it." Try expressing the same thing with nested loops and you'll quickly drown in loop variables for "which level am I on now?" The recursion carries that state for free: `depth` is a parameter, one per stack frame, exactly matching one folder level.
+Notice how the code *reads like the problem*: "print this folder, then for each child — if it's a folder, print it the same way one level deeper; if it's a file, print it." Try expressing the same thing with nested loops and you'll quickly drown in loop variables for "which level am I on now?
+
+" The recursion carries that state for free: `depth` is a parameter, one per stack frame, exactly matching one folder level.
 
 ### Doing something with the result: total size
 

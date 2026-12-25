@@ -11,6 +11,11 @@ docs:
 
 # Cloud-Native Production — Complete Beginner's Guide
 
+
+## In plain words
+
+Health checks, readiness probes, graceful shutdown, externalized config, and the 12-factor checklist for deploying Spring Boot to the cloud.
+
 ## What "cloud-native" means
 
 A **cloud-native** application is designed to run in dynamic, automated environments (Kubernetes, ECS, Cloud Run). It's not about "being in the cloud" — it's about following patterns that make deployment, scaling, and recovery automatic.

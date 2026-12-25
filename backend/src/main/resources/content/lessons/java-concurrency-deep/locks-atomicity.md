@@ -12,12 +12,17 @@ docs:
 
 # Locks, Atomicity and Visibility
 
+
+## In plain words
+
+Concurrency bugs are invisible: no compile error, no crash — just wrong results under load. This lesson covers the three pillars — atomicity (indiv...
+
 Concurrency bugs are invisible: no compile error, no crash — just wrong results under load. This lesson covers the three pillars — **atomicity** (indivisible operations), **visibility** (seeing others' writes), and **ordering** — and the tools: `synchronized`, `ReentrantLock`, atomics, and `volatile`.
 
 ## The Three Problems
 
 1. **Atomicity** — a check-then-act race: two threads read the same value, both increment, one update is lost.
-2. **Visibility** — thread A writes, thread B never sees it (no happens-before edge).
+2. **Visibility** — thread A writes, thread B never sees it (no thread visibility edge).
 3. **Ordering** — the JVM reorders instructions; without synchronization, your "obvious" order isn't.
 
 ## volatile: Visibility Only

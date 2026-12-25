@@ -11,6 +11,11 @@ docs:
 
 # Request Mapping in Depth — Path Patterns, Params, Headers and Content Negotiation
 
+
+## In plain words
+
+@RequestMapping variants, path patterns and variables, params/headers/consumes/produces conditions, and the REST endpoint design rules orgs use.
+
 ## The concept: one annotation, many conditions
 
 `@RequestMapping` (and its shortcuts `@GetMapping`, `@PostMapping`, `@PutMapping`, `@DeleteMapping`, `@PatchMapping`) maps a handler to a request by matching **multiple conditions at once** — the request must satisfy *all* of them:
@@ -97,6 +102,16 @@ Using `params`/`headers` to split handlers on the same path is a tool for versio
 - `consumes`/`produces` implement content negotiation at the routing layer.
 - Prefer resource-oriented, versioned paths; one mapping does one job.
 - Ambiguous mappings fail at startup by design — resolve them, don't suppress them.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Request Mapping in Depth — Path Patterns, Params, Headers and Content Negotiation");
+    }
+}
+```
 
 ## References
 

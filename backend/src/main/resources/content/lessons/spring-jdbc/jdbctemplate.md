@@ -12,6 +12,11 @@ docs:
 
 # JdbcTemplate Fundamentals
 
+
+## In plain words
+
+Spring Data JPA is great — until you need exact SQL, raw performance, or a query JPA can't express. JdbcTemplate is the middle ground: full SQL con...
+
 Spring Data JPA is great — until you need exact SQL, raw performance, or a query JPA can't express. `JdbcTemplate` is the middle ground: full SQL control with no boilerplate. No connection management, no try/finally, no checked exceptions — just SQL and mapping.
 
 ## Setup
@@ -66,6 +71,11 @@ private static final RowMapper<Course> courseRowMapper = (rs, rowNum) ->
         rs.getInt("minutes"));
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
+
 Or with a `BeanPropertyRowMapper` for simple cases (column names → property names):
 
 return jdbcTemplate.queryForObject(
@@ -74,6 +84,11 @@ return jdbcTemplate.queryForObject(
     new BeanPropertyRowMapper<>(Course.class),
     id);
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
 
 ## The Query Method Family
 
@@ -95,6 +110,12 @@ public List<Course> findByLevel(String level) {
 public long countByLevel(String level) {
     return jdbcTemplate.queryForObject(
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Defines `countByLevel()`.
+
         "SELECT COUNT(*) FROM courses WHERE level = ?",
         Long.class, level);
 }
@@ -118,6 +139,11 @@ public boolean deleteIfExists(Long id) {
     return jdbcTemplate.update("DELETE FROM courses WHERE id = ?", id) > 0;
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Defines `deleteIfExists()`.
 
 ### Insert With Generated Keys
 
@@ -189,10 +215,21 @@ jdbcTemplate.query(
 
 // ✅ SAFE: parameterized
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
+
 jdbcTemplate.query(
 ```java
     "SELECT * FROM courses WHERE title = ?", courseRowMapper, title);
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
 
 A parameterized query cannot be injected — the value is data, never code. This is the single most important rule of raw SQL in any language.
 
@@ -215,6 +252,11 @@ private static final RowMapper<CourseRow> ROW_MAPPER = (rs, n) ->
     new CourseRow(rs.getLong("id"), rs.getString("title"),
         rs.getString("level"), rs.getInt("minutes"));
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
 
 public List<CourseRow> findAll() {
     return jdbcTemplate.query("SELECT * FROM courses ORDER BY id", ROW_MAPPER);

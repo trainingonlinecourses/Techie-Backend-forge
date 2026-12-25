@@ -12,6 +12,11 @@ docs:
 
 # Gateways and Transformers — The Integration Toolkit
 
+
+## In plain words
+
+Messaging systems have a set of recurring problems: how do I expose messaging to business code? How do I reshape a message? How do I route it based...
+
 ## The Concept: The Enterprise Integration Patterns
 
 Messaging systems have a set of recurring problems: *how do I expose messaging to business code? How do I reshape a message? How do I route it based on content? How do I split one message into many (or merge many into one)?* These were catalogued in the classic book **Enterprise Integration Patterns** (EIP), and Spring Integration implements each one as a first-class component:

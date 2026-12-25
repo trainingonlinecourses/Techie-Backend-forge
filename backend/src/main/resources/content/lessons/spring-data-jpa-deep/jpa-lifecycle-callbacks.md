@@ -11,6 +11,11 @@ docs:
 
 # Entity Lifecycle Callbacks — @PrePersist, @PostLoad and @EntityListeners
 
+
+## In plain words
+
+The persist/load/update/remove lifecycle, callback annotations, entity listeners vs callbacks, and the production patterns (hashing, defaults, timestamps).
+
 ## The concept: hooks around persistence events
 
 JPA defines a **lifecycle**: new → managed → detached → removed. At each transition the persistence provider fires **callback events**, and you can attach methods that run at those moments. The annotations:

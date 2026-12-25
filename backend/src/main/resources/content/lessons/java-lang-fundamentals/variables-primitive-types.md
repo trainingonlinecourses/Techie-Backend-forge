@@ -10,6 +10,11 @@ docs:
 ---
 # Variables and Primitive Types — The Building Blocks of State
 
+
+## In plain words
+
+Every Java program stores data in variables, and every variable has a type. The eight primitive types — byte, short, int, long, float, double, char, boolean — are the only types that are not objects. This lesson explains each one, the ranges they cover, the default values they get, and the mistakes that come from treating them as interchangeable.
+
 ## The Concept, From Zero
 
 A variable in Java is a named location that holds a value. The name and the type are fixed when you declare the variable; the value can change (unless the variable is `final`). The type is the contract: it says what kind of value the variable can hold and what operations are legal on it.
@@ -469,11 +474,17 @@ The `char` and UTF-16 detail shows up when validating input lengths. A form fiel
 
 ## For the Practice Lab
 
-In the lab, you will see a starter `VariablesExercise.java` with several deliberate bugs: a `float` assigned from a `double` literal without the `f` suffix, a `long` assigned a large literal without the `L` suffix, a `boolean` used in an arithmetic expression, a local variable read before assignment, and an integer overflow waiting to happen. Fix each bug, then add a small section that demonstrates `Math.addExact` throwing on overflow and a `BigDecimal` addition that stays exact — that is the moment the difference between `double` and `BigDecimal` becomes concrete.
+In the lab, you will see a starter `VariablesExercise.java` with several deliberate bugs: a `float` assigned from a `double` literal without the `f` suffix, a `long` assigned a large literal without the `L` suffix, a `boolean` used in an arithmetic expression, a local variable read before assignment, and an integer overflow waiting to happen.
+
+Fix each bug, then add a small section that demonstrates `Math.addExact` throwing on overflow and a `BigDecimal` addition that stays exact — that is the moment the difference between `double` and `BigDecimal` becomes concrete.
 
 ## Summary
 
-Java has eight primitive types: `byte`, `short`, `int`, `long` (integers), `float`, `double` (floating-point), `char` (16-bit Unicode), and `boolean` (true/false). They are not objects and hold their values directly. Fields get default values (0, 0.0, false, '\u0000'); local variables do not and must be assigned before use. Integer arithmetic wraps on overflow silently unless you use `Math.addExact`; floating-point arithmetic is not exact for many decimal values, so money belongs in `BigDecimal`. The `char` type is a 16-bit Unicode code unit, not a small integer, and a `String`'s `length()` counts `char` values, not visible characters. The choice of primitive is a choice about range, precision, memory, and correctness — and getting it wrong is how subtle production bugs happen.
+Java has eight primitive types: `byte`, `short`, `int`, `long` (integers), `float`, `double` (floating-point), `char` (16-bit Unicode), and `boolean` (true/false). They are not objects and hold their values directly. Fields get default values (0, 0.0, false, '\u0000'); local variables do not and must be assigned before use.
+
+Integer arithmetic wraps on overflow silently unless you use `Math.addExact`; floating-point arithmetic is not exact for many decimal values, so money belongs in `BigDecimal`.
+
+The `char` type is a 16-bit Unicode code unit, not a small integer, and a `String`'s `length()` counts `char` values, not visible characters. The choice of primitive is a choice about range, precision, memory, and correctness — and getting it wrong is how subtle production bugs happen.
 
 ## References
 

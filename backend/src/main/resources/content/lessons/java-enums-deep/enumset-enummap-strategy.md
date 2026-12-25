@@ -10,6 +10,11 @@ docs:
 ---
 # EnumSet, EnumMap & Strategy Pattern — Enums Beyond Basics
 
+
+## In plain words
+
+Using EnumSet for bit-vector-fast set operations, EnumMap for enum-keyed performance, and implementing the Strategy pattern with enums that have abstract methods.
+
 ## The Concept, From Zero
 
 Java enums are not just named constants — they are **full classes** that can have fields, methods, constructors, and even abstract methods. When you combine this with `EnumSet` and `EnumMap`, you get data structures that are **orders of magnitude faster** than their generic counterparts (`HashSet`, `HashMap`).

@@ -12,6 +12,11 @@ docs:
 
 # GraphQL Resolvers — How Fields Get Their Values
 
+
+## In plain words
+
+In REST, an endpoint returns a preshaped object. In GraphQL, the client selects fields — so the server can't know in advance what to fetch. The ans...
+
 ## The Concept: Every Field Is a Function
 
 In REST, an endpoint returns a pre-shaped object. In GraphQL, the client *selects fields* — so the server can't know in advance what to fetch. The answer: **every field is resolved by a function** (a resolver). The execution engine walks the query tree, calling a resolver per field:

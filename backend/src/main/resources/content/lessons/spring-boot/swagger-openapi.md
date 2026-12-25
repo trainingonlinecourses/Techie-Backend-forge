@@ -11,6 +11,11 @@ docs:
 
 # API Documentation with OpenAPI / Swagger — Living Documentation
 
+
+## In plain words
+
+springdoc-openapi setup, @Operation and @Schema annotations, grouping, authentication in docs, Swagger UI, and how organizations maintain API docs that stay in sync with code.
+
 ## The concept
 
 OpenAPI (formerly Swagger) is a standard for describing REST APIs. Springdoc-openapi generates OpenAPI 3.0 specs from your Spring code. Swagger UI renders a browsable, interactive API explorer from that spec.
@@ -64,6 +69,12 @@ public class OrderController {
     @Operation(summary = "Create a new order")
     @PostMapping
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
+
     public ResponseEntity<Order> createOrder(
             @RequestBody @Schema(description = "Order creation request") OrderRequest request) {
         Order order = orderService.create(request);
@@ -81,6 +92,12 @@ public record OrderResponse(
 ```java
     @Schema(description = "Current order status", allowableValues = {"CREATED", "PAID", "SHIPPED", "DELIVERED"})
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
+
     String status,
 
     @Schema(description = "Total amount in USD", example = "99.99")
@@ -94,6 +111,11 @@ public record OrderResponse(
 ```java
 ) {}
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
 
 ## API grouping
 
@@ -141,6 +163,12 @@ public class OpenApiGroupConfig {
     public GroupedOpenApi userApis() {
         return GroupedOpenApi.builder()
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Defines `userApis()`.
+
             .group("Users")
             .pathsToMatch("/api/users/**")
             .build();

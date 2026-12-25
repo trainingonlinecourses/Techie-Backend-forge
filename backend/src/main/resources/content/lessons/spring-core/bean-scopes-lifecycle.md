@@ -11,6 +11,11 @@ docs:
 
 # Bean Scopes & Lifecycle
 
+
+## In plain words
+
+The full lifecycle of a bean — instantiation to destruction — plus the stereotypes and @Bean patterns.
+
 ## The complete lifecycle
 
 ```
@@ -122,7 +127,9 @@ public class GoodService {
 - **`@Bean` methods**: explicit factories for third-party or parameterized beans.
 - **Auto-configuration**: Boot's `@ConditionalOnXxx` classes add beans when conditions match (a DataSource if H2 is on the classpath, etc.).
 
-> **Why it matters (organizational view)** — Lifecycle knowledge pays off in production: "why is my cache cold?" (missed @PostConstruct or eager init), "why do I get a different object than the one I configured?" (proxy), "why is state leaking between users?" (mutable singleton). The standard: services hold only final injected deps; state lives in entities, request scopes, or the database — never in singleton fields.
+> **Why it matters (organizational view)** — Lifecycle knowledge pays off in production: "why is my cache cold?" (missed @PostConstruct or eager init), "why do I get a different object than the one I configured?
+
+> " (proxy), "why is state leaking between users?" (mutable singleton). The standard: services hold only final injected deps; state lives in entities, request scopes, or the database — never in singleton fields.
 
 ## Key takeaways
 

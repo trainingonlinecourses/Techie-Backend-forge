@@ -10,6 +10,11 @@ docs:
 
 # ApplicationRunner & CommandLineRunner — Startup Work After Context Load
 
+
+## In plain words
+
+Running code after the context starts, the difference between the two runner interfaces, ordering, and the startup-job scenarios teams use them for.
+
 ## The concept: what runs after the context is ready
 
 When a Spring Boot app starts, `SpringApplication.run()` does three phases:
@@ -100,6 +105,14 @@ public class ExternalDependencyCheck implements ApplicationRunner {
     }
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Defines `ExternalDependencyCheck` with methods `run()`.
+- Uses lambda expressions.
+- Uses interface implementation.
+- Uses conditionals.
 
 **Scenario 4 — data migration step.** A one-time rename/backfill runner, guarded by a flag so it runs exactly once per environment:
 ```java

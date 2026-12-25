@@ -13,6 +13,11 @@ docs:
 
 # Java Enums Deep — More Than Just Named Constants
 
+
+## In plain words
+
+Java enums are full classes with constructors, fields, methods, and even abstract methods — enabling the strategy pattern, type-safe state machines, and more.
+
 ## The Concept, From Zero
 
 Most beginners think enums are just a fancy way to write `public static final int`:

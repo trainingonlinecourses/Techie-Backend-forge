@@ -76,7 +76,9 @@ public class HttpClientDemo {
 - Uses the `HttpClient` API.
 - Uses generics.
 
-**Walking through it:** the `HttpClient` builder sets *client-wide* policy: connect timeout, redirect strategy (`NORMAL` follows redirects only for GET; `ALWAYS` follows for all verbs; `NEVER` for manual control), and preferred protocol version. The `HttpRequest` builder sets *per-request* details: URI, headers, and a whole-request timeout that aborts if the response doesn't complete. `send(request, handler)` is **synchronous** — the calling thread blocks until the response arrives, and `BodyHandlers.ofString()` tells the client to assemble the body into a `String`. The result is a typed `HttpResponse<String>` with everything at your fingertips.
+**Walking through it:** the `HttpClient` builder sets *client-wide* policy: connect timeout, redirect strategy (`NORMAL` follows redirects only for GET; `ALWAYS` follows for all verbs; `NEVER` for manual control), and preferred protocol version. The `HttpRequest` builder sets *per-request* details: URI, headers, and a whole-request timeout that aborts if the response doesn't complete.
+
+`send(request, handler)` is **synchronous** — the calling thread blocks until the response arrives, and `BodyHandlers.ofString()` tells the client to assemble the body into a `String`. The result is a typed `HttpResponse<String>` with everything at your fingertips.
 
 ## Synchronous vs Asynchronous — send vs sendAsync
 
@@ -111,7 +113,9 @@ public class AsyncDemo {
     }
 }
 
-**Walking through it:** each `sendAsync` starts a request without blocking the caller — the three requests run *concurrently* (this is where HTTP/2 shines: one connection multiplexes them). `CompletableFuture.allOf(...)` waits for all three; `.thenApply` runs once everything completes and combines the bodies; `combined.get()` is the *only* blocking call, at the very end. The total time is roughly the slowest single request, not the sum — that's the concurrency win. This pattern (async composition) is what reactive frameworks build on, and it's available in plain Java.
+**Walking through it:** each `sendAsync` starts a request without blocking the caller — the three requests run *concurrently* (this is where HTTP/2 shines: one connection multiplexes them). `CompletableFuture.allOf(...)` waits for all three; `.thenApply` runs once everything completes and combines the bodies; `combined.
+
+get()` is the *only* blocking call, at the very end. The total time is roughly the slowest single request, not the sum — that's the concurrency win. This pattern (async composition) is what reactive frameworks build on, and it's available in plain Java.
 
 ## POST with a JSON Body
 
@@ -194,11 +198,15 @@ ws.sendText("hello", true);   // send a text frame
 
 ## Choosing HttpClient vs Spring's RestClient
 
-For plain Java, `HttpClient` is the standard. In a Spring Boot app you'll often see `RestTemplate` (legacy), `RestClient` (the modern synchronous choice), or `WebClient` (reactive) — all of which can delegate to `HttpClient` under the hood. The rules: **plain Java / JDK-only** → `HttpClient`; **Spring Boot, synchronous** → `RestClient`; **reactive stack** → `WebClient`. The concepts you've learned here (request builders, status checks, error-vs-status distinction, timeouts) transfer directly to all of them.
+For plain Java, `HttpClient` is the standard. In a Spring Boot app you'll often see `RestTemplate` (legacy), `RestClient` (the modern synchronous choice), or `WebClient` (reactive) — all of which can delegate to `HttpClient` under the hood.
+
+The rules: **plain Java / JDK-only** → `HttpClient`; **Spring Boot, synchronous** → `RestClient`; **reactive stack** → `WebClient`. The concepts you've learned here (request builders, status checks, error-vs-status distinction, timeouts) transfer directly to all of them.
 
 ## Recap
 
-`java.net.http.HttpClient` is the modern, built-in HTTP client: configure one client (timeouts, redirects, HTTP/2), build fluent requests, and send them synchronously (`send`) or asynchronously (`sendAsync` returning `CompletableFuture`). Body handlers give typed results (`ofString`, `ofFile`, custom), and the API covers POST bodies, WebSockets, and concurrency composition. The two habits to internalize: **network failures throw, HTTP errors don't** — check `statusCode()` — and async + `allOf`/`thenApply` turns N sequential requests into one concurrent batch. Master this client and you have the JDK's full HTTP story in one clean API.
+`java.net.http.HttpClient` is the modern, built-in HTTP client: configure one client (timeouts, redirects, HTTP/2), build fluent requests, and send them synchronously (`send`) or asynchronously (`sendAsync` returning `CompletableFuture`). Body handlers give typed results (`ofString`, `ofFile`, custom), and the API covers POST bodies, WebSockets, and concurrency composition.
+
+The two habits to internalize: **network failures throw, HTTP errors don't** — check `statusCode()` — and async + `allOf`/`thenApply` turns N sequential requests into one concurrent batch. Master this client and you have the JDK's full HTTP story in one clean API.
 
 ## References
 

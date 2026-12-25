@@ -10,6 +10,11 @@ capstone: false
 ---
 # JShell — Running Java Without a Project
 
+
+## In plain words
+
+JShell is Java's REPL, shipped with the JDK since Java 9: type an expression, see the result immediately. The fastest way to test an API, check a regex, or learn a new class — no file, no class, no main method. This lesson gets you productive in ten minutes.
+
 ## The Concept, From Zero
 
 Every Java program you write needs a class, a `main` method, a compile step, a run step. That ceremony is right for applications and wrong for answering a question like "what does `LocalDate.plusDays` return again?" **JShell** (since Java 9) removes the ceremony: it's a **read–eval–print loop** — you type Java, it runs immediately and prints the result.
@@ -114,6 +119,16 @@ Note the boundary: JShell is a *development-time* tool. It's not on production s
 - [ ] I can define and redefine a method without leaving the session.
 - [ ] I can import a package and use `/vars` and `/methods` to inspect state.
 - [ ] I can name three debugging/learning tasks where JShell beats writing a test class.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("JShell — Running Java Without a Project");
+    }
+}
+```
 
 ## References
 

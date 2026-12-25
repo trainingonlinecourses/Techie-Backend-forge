@@ -12,6 +12,11 @@ docs:
 
 # CacheManagers Compared
 
+
+## In plain words
+
+Spring's CacheManager is the plug point of the whole abstraction. Understand the four real options — and how to mix them — and you can pick the rig...
+
 Spring's `CacheManager` is the plug point of the whole abstraction. Understand the four real options — and how to mix them — and you can pick the right store per deployment with zero code changes.
 
 ## The Four CacheManagers
@@ -197,6 +202,16 @@ public class CacheAdminService {
 | Mixed workloads | CompositeCacheManager |
 
 The abstraction exists so this decision is a configuration choice, not a rewrite. Pick Caffeine for single-node, Redis for scale-out, and Composite when both workloads coexist.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("CacheManagers Compared");
+    }
+}
+```
 
 ## References
 

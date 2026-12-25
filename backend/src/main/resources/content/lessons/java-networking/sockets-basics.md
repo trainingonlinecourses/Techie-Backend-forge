@@ -18,9 +18,13 @@ docs:
 
 Every network conversation in Java — HTTP requests, database connections, message queues — ultimately runs over **sockets**. A socket is the endpoint of a two-way communication link between two programs, possibly on different machines. One program opens a *server* socket and waits; the other opens a *client* socket and connects; once connected, both sides send and receive bytes.
 
-**The mental model:** think of a phone call. The server is the business that publishes its phone number (IP address + port) and has someone waiting by the phone (`ServerSocket.accept()` — blocking until someone calls). The client dials the number (`new Socket(host, port)`). When the call connects, both people can talk at once — that's full-duplex communication over two streams. The call stays open until either side hangs up; the bytes flowing are whatever the protocol defines (HTTP text, JSON, binary data).
+**The mental model:** think of a phone call. The server is the business that publishes its phone number (IP address + port) and has someone waiting by the phone (`ServerSocket.accept()` — blocking until someone calls). The client dials the number (`new Socket(host, port)`).
 
-**Key distinction — TCP vs UDP.** TCP (the default `Socket`) is the *reliable, ordered* channel: bytes arrive in order, missing data is retransmitted, and the connection is established with a three-way handshake. UDP (`DatagramSocket`) is *fire-and-forget*: faster, no guarantees — packets can arrive out of order or not at all. HTTP, databases, and almost everything you build use TCP. DNS, video streaming, and gaming use UDP where speed beats reliability. This module focuses on TCP.
+When the call connects, both people can talk at once — that's full-duplex communication over two streams. The call stays open until either side hangs up; the bytes flowing are whatever the protocol defines (HTTP text, JSON, binary data).
+
+**Key distinction — TCP vs UDP.** TCP (the default `Socket`) is the *reliable, ordered* channel: bytes arrive in order, missing data is retransmitted, and the connection is established with a three-way handshake. UDP (`DatagramSocket`) is *fire-and-forget*: faster, no guarantees — packets can arrive out of order or not at all.
+
+HTTP, databases, and almost everything you build use TCP. DNS, video streaming, and gaming use UDP where speed beats reliability. This module focuses on TCP.
 
 ## A Complete Server, Line by Line
 
@@ -151,7 +155,9 @@ try (ServerSocket server = new ServerSocket(9090)) {
 - Uses lambda expressions.
 - Uses loops.
 
-Now the accept loop never blocks on a conversation. This is exactly how the first generation of web servers worked — and it's the problem **virtual threads** (Java 21) and **NIO** solve with far better scalability: virtual threads let you write this same blocking style with thousands of concurrent clients, and NIO/reactor models (Netty, Spring WebFlux) avoid threads per connection entirely. You'll see both in the later lessons of this module.
+Now the accept loop never blocks on a conversation. This is exactly how the first generation of web servers worked — and it's the problem **virtual threads** (Java 21) and **NIO** solve with far better scalability: virtual threads let you write this same blocking style with thousands of concurrent clients, and NIO/reactor models (Netty, Spring WebFlux) avoid threads per connection entirely.
+
+You'll see both in the later lessons of this module.
 
 ## Common Failure Modes
 
@@ -162,7 +168,11 @@ Now the accept loop never blocks on a conversation. This is exactly how the firs
 
 ## Recap
 
-Sockets are the two endpoints of a network conversation — the server listens (`ServerSocket.accept()` blocks for callers), the client dials (`new Socket(host, port)`), and once connected both sides exchange bytes through layered streams. TCP gives reliability and ordering; UDP trades them for speed. The `accept → handle → repeat` loop with a thread per client is the classic server architecture, and its scalability limits drive the virtual-thread and NIO approaches in the next lessons. Master this foundation and everything above it — HTTP, databases, messaging — becomes a protocol layered on the same mechanism you just built.
+Sockets are the two endpoints of a network conversation — the server listens (`ServerSocket.accept()` blocks for callers), the client dials (`new Socket(host, port)`), and once connected both sides exchange bytes through layered streams. TCP gives reliability and ordering; UDP trades them for speed.
+
+The `accept → handle → repeat` loop with a thread per client is the classic server architecture, and its scalability limits drive the virtual-thread and NIO approaches in the next lessons.
+
+Master this foundation and everything above it — HTTP, databases, messaging — becomes a protocol layered on the same mechanism you just built.
 
 ## References
 

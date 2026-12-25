@@ -18,14 +18,16 @@ docs:
 
 The classic server is one thread per client. It works until you have thousands of concurrent connections: each thread costs ~1MB of stack and scheduling overhead, and at 10,000 clients you're out of memory long before you're out of work. **NIO (New I/O, since Java 1.4)** attacks the problem differently: **non-blocking channels + a single selector thread**.
 
-**The mental model:** imagine a hotel concierge with a switchboard of blinking lights. The thread-per-client model assigns a dedicated operator to every guest — expensive. The NIO model has ONE operator watching the whole switchboard. When a line blinks (a client has data ready), the operator handles that line *then moves on*. Idle clients cost nothing — no thread is waiting on them. The switchboard is the **`Selector`**; the blinking lights are **readiness events** ("this channel has data to read", "this channel can accept writes").
+**The mental model:** imagine a hotel concierge with a switchboard of blinking lights. The thread-per-client model assigns a dedicated operator to every guest — expensive. The NIO model has ONE operator watching the whole switchboard. When a line blinks (a client has data ready), the operator handles that line *then moves on*.
+
+Idle clients cost nothing — no thread is waiting on them. The switchboard is the **`Selector`**; the blinking lights are **readiness events** ("this channel has data to read", "this channel can accept writes").
 
 This is the **reactor pattern** — the architecture behind Netty, Node.js, Redis's single-threaded server, and Spring WebFlux's Netty-based engine. When you hear "event loop" or "reactive," this is the mechanism underneath.
 
 ## The Core Pieces
 
 
-**What this code does — step by step:**
+**What this code shows — step by step:**
 
 1. 1. The selector — ONE operator watching all channels.
 2. 2. Open a server channel and put it in NON-BLOCKING mode.
@@ -43,7 +45,6 @@ This is the **reactor pattern** — the architecture behind Netty, Node.js, Redi
 
 The same code, clean:
 
-```java
 import java.nio.ByteBuffer;
 import java.nio.channels.*;
 import java.net.*;
@@ -91,7 +92,6 @@ public class NioServer {
         }
     }
 }
-```
 
 **Walking through it, line by line:**
 
@@ -116,20 +116,20 @@ Thread-per-client with 10,000 connections = 10,000 threads ≈ 10GB of stacks + 
 
 ## The Trade-Off: Power vs Complexity
 
-NIO is powerful but *harder to write correctly* than blocking I/O. The event loop forces you to manage state across callbacks ("this client is halfway through sending a multi-part message — where did I leave off?"), handle partial reads (a message may arrive in several chunks), and think about backpressure (what if the client reads slower than you write?). **This is why production code rarely uses raw NIO** — it uses Netty or Spring WebFlux, which encapsulate all of it. Your practical takeaway: understand the selector model (it's the theory behind every modern server), but use the frameworks rather than hand-rolling event loops.
+NIO is powerful but *harder to write correctly* than blocking I/O. The event loop forces you to manage state across callbacks ("this client is halfway through sending a multi-part message — where did I leave off?"), handle partial reads (a message may arrive in several chunks), and think about backpressure (what if the client reads slower than you write?
+
+). **This is why production code rarely uses raw NIO** — it uses Netty or Spring WebFlux, which encapsulate all of it. Your practical takeaway: understand the selector model (it's the theory behind every modern server), but use the frameworks rather than hand-rolling event loops.
 
 ## Buffers: The NIO Data Type
 
 NIO replaces streams with **`ByteBuffer`** — a positioned view over a byte array with four key properties: `position` (where you're reading/writing), `limit` (end of valid data), `capacity` (total size), and `flip()` (prepare for reading after writing). The classic choreography:
 
-```java
 ByteBuffer buf = ByteBuffer.allocate(1024);
 channel.read(buf);      // channel writes INTO the buffer; position advances
 buf.flip();             // flip: limit = position; position = 0  -> ready to read
 byte[] data = new byte[buf.remaining()];
 buf.get(data);          // read the data out
 buf.clear();            // reset for reuse
-```
 
 <!-- why -->
 **What this code shows:**
@@ -140,9 +140,22 @@ Mastering `flip`/`clear` is the NIO rite of passage — get them backwards and y
 
 ## Recap
 
-NIO networking replaces "a thread per client" with a single selector thread watching many non-blocking channels: register channels for interest (`OP_ACCEPT`, `OP_READ`), call `select()` to block until events arrive, and handle each ready channel without blocking. It's the reactor pattern behind Netty, Node.js, and WebFlux, and it scales to tens of thousands of connections on one thread. The cost is complexity — partial reads, state across callbacks, buffer management — which is why you should *understand* NIO but *use* the frameworks built on it. And remember the alternatives: NIO.2's async channels and Java 21's virtual threads solve the same scaling problem in different ways, each with its own sweet spot.
+NIO networking replaces "a thread per client" with a single selector thread watching many non-blocking channels: register channels for interest (`OP_ACCEPT`, `OP_READ`), call `select()` to block until events arrive, and handle each ready channel without blocking. It's the reactor pattern behind Netty, Node.js, and WebFlux, and it scales to tens of thousands of connections on one thread.
+
+The cost is complexity — partial reads, state across callbacks, buffer management — which is why you should *understand* NIO but *use* the frameworks built on it. And remember the alternatives: NIO.2's async channels and Java 21's virtual threads solve the same scaling problem in different ways, each with its own sweet spot.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("NIO Networking — Selectors and Non-Blocking I/O");
+    }
+}
+```
 
 ## References
 
 - [W3Schools — Java Tutorial](https://www.w3schools.com/java/)
 - [Oracle — The Java™ Tutorials](https://docs.oracle.com/javase/tutorial/networking/index.html)
+

@@ -12,6 +12,11 @@ docs:
 
 # Gradle: The Modern Alternative
 
+
+## In plain words
+
+Gradle is the build tool of Android and a growing share of the JVM world. Where Maven is XML and fixed lifecycles, Gradle is a programmable build w...
+
 Gradle is the build tool of Android and a growing share of the JVM world. Where Maven is XML and fixed lifecycles, Gradle is a **programmable build** with a task graph and incremental execution. This lesson covers the DSL, tasks, dependencies, and when Gradle beats Maven.
 
 ## The build.gradle.kts (Kotlin DSL)

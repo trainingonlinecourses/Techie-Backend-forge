@@ -12,6 +12,11 @@ docs:
 
 # Modern Collection APIs
 
+
+## In plain words
+
+Java 9–21 added factory methods, copyOf, and streamfriendly toArray overloads that replaced a decade of boilerplate. This lesson is the modern coll...
+
 Java 9–21 added factory methods, `copyOf`, and stream-friendly `toArray` overloads that replaced a decade of boilerplate. This lesson is the modern collection idiom: immutable collections by default, defensive copies without hand-rolling, and the small APIs that make collection code shorter and safer.
 
 ## Immutable Factories
@@ -210,6 +215,16 @@ void copyOfIsolatesFromSource() {
 | `toArray(IntFunction)` | Java 11 | Stream → array |
 
 Modern collection code defaults to immutable, uses factory methods for literals, and copies defensively at boundaries. The result: fewer aliasing bugs, easier concurrency, and code that states its contract in the type system.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Modern Collection APIs");
+    }
+}
+```
 
 ## References
 

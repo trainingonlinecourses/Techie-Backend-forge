@@ -12,6 +12,11 @@ docs:
 
 # Rate Limiting — Protecting Capacity
 
+
+## In plain words
+
+Every service has a capacity: threads, DB connections, API quota, cost. Rate limiting is the mechanism that caps how many requests a caller may mak...
+
 ## The Concept: Too Much of a Good Thing
 
 Every service has a capacity: threads, DB connections, API quota, cost. **Rate limiting** is the mechanism that caps *how many requests a caller may make in a window* — protecting the service from overload, abuse, and runaway costs.

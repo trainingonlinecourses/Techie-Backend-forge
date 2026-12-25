@@ -12,6 +12,11 @@ docs:
 
 # SRP — Single Responsibility Principle
 
+
+## In plain words
+
+The Single Responsibility Principle (the S in SOLID) says: a class should have one reason to change. It should do one job — and do it completely — ...
+
 ## The Concept: One Class, One Reason to Change
 
 The **Single Responsibility Principle** (the *S* in SOLID) says: a class should have **one reason to change**. It should do one job — and do it completely — rather than being a grab-bag of unrelated tasks.

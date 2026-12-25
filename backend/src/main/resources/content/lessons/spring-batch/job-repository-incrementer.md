@@ -229,6 +229,16 @@ public class DataMigrationConfig {
 | Using same parameters for different jobs | Confusing job instances | Use incrementer to differentiate runs |
 | Not monitoring job repository | Can't debug failures | Query metadata tables for execution history |
 
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Job Repository & Incrementer — Tracking Batch State");
+    }
+}
+```
+
 ## References
 
 - [W3Schools — Java Tutorial](https://www.w3schools.com/java/)

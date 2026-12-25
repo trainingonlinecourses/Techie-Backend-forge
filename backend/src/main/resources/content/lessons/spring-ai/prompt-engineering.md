@@ -39,26 +39,9 @@ public class PromptPatterns {
 
     private final ChatClient chatClient;
 
-    // Pattern 1: Role + Constraints + Format
-    public String explainConcept(String topic) {
-        return chatClient.prompt()
-            .system("""
-                ROLE: You are a senior Java developer with 10 years of experience.
-                CONSTRAINTS:
-                - Explain concepts as if teaching a junior developer
-                - Use real-world analogies before technical explanations
-                - Always include a code example
-                - Never use jargon without defining it first
-                FORMAT:
-                1. Analogy (2-3 sentences)
-                2. Technical explanation (3-5 sentences)
-                3. Code example with comments
-                4. Common mistake to avoid
-                """)
-            .user("Explain " + topic)
-            .call()
-            .content();
-    }
+// Pattern 1: Role + Constraints + Format     public String explainConcept(String topic) {         return chatClient.prompt()             .system("""                 ROLE: You are a senior Java developer with 10 years of experience.                 CONSTRAINTS:                 - Explain concepts as if teaching a junior developer                 - Use real-world analogies before technical explanations                 - Always include a code example                 - Never use jargon without defining it first                 FORMAT:                 1.
+
+Analogy (2-3 sentences)                 2. Technical explanation (3-5 sentences)                 3. Code example with comments                 4. Common mistake to avoid                 """)             .user("Explain " + topic)             .call()             .
 
     // Pattern 2: Chain of Thought (step-by-step reasoning)
     public String solveProblem(String problem) {
@@ -302,20 +285,9 @@ public String reviewWithStandards(String code, List<String> standards) {
 
 ### Scenario 3: Multi-Language Content Generation
 
-public String generateMultilingual(String content, String targetLanguage) {
-    return chatClient.prompt()
-        .system("""
-            You are a professional translator specializing in technical content.
-            Rules:
-            - Preserve all code blocks unchanged
-            - Keep technical terms in English with translated explanation in parentheses
-            - Maintain the same formatting and structure
-            - For Java terms, provide both translated and English: "HashMap (哈希映射)"
-            """)
-        .user("Translate to " + targetLanguage + ":\n" + content)
-        .call()
-        .content();
-}
+public String generateMultilingual(String content, String targetLanguage) {     return chatClient.prompt()         .system("""             You are a professional translator specializing in technical content.             Rules:             - Preserve all code blocks unchanged             - Keep technical terms in English with translated explanation in parentheses             - Maintain the same formatting and structure             - For Java terms, provide both translated and English: "HashMap (哈希映射)"             """)         .
+
+user("Translate to " + targetLanguage + ":\n" + content)         .call()         .
 
 ---
 

@@ -11,6 +11,11 @@ docs:
 
 # Capstone — REST API & Error Handling
 
+
+## In plain words
+
+Controllers, DTOs, validation and the uniform error contract in the payments API.
+
 Open `projects/payments-api/src/main/java/com/example/payments/` and follow along.
 
 ## DTOs: records at the boundary

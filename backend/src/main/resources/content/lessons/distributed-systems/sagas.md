@@ -12,6 +12,11 @@ docs:
 
 # Sagas: Choreography and Orchestration
 
+
+## In plain words
+
+A transaction spanning multiple services cannot use a database rollback — each service commits independently. The saga pattern is the distributed a...
+
 A transaction spanning multiple services cannot use a database rollback — each service commits independently. The **saga pattern** is the distributed alternative: a sequence of local transactions with **compensating actions** that undo completed steps when a later step fails. This lesson covers both saga styles and how to implement them.
 
 ## The Problem

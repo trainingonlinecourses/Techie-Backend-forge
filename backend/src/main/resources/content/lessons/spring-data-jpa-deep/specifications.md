@@ -12,6 +12,11 @@ docs:
 
 # Specifications and Dynamic Queries
 
+
+## In plain words
+
+Filter forms with ten optional fields can't use one hardcoded query. Specifications — Spring Data's wrapper around the Criteria API — let you compo...
+
 Filter forms with ten optional fields can't use one hardcoded query. **Specifications** — Spring Data's wrapper around the Criteria API — let you compose query predicates dynamically and type-safely. This is the production answer to "how do I build the WHERE clause at runtime?"
 
 ## The Problem

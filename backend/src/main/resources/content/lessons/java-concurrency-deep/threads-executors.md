@@ -12,6 +12,11 @@ docs:
 
 # Threads and ExecutorService
 
+
+## In plain words
+
+Threads are Java's unit of concurrent execution — and the most misused abstraction in the language. Creating threads directly is almost always wron...
+
 Threads are Java's unit of concurrent execution — and the most misused abstraction in the language. Creating threads directly is almost always wrong; `ExecutorService` gives you pools, reuse, and lifecycle control. This lesson is the foundation: threads, tasks, pools, and the shutdown dance.
 
 ## Threads: The Raw Material

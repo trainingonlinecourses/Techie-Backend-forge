@@ -13,6 +13,11 @@ docs:
 
 # Password Storage — BCrypt, Argon2 and DelegatingPasswordEncoder
 
+
+## In plain words
+
+Why plaintext and hashes without salt fail, BCrypt/Argon2 semantics, the {id} encoded-password format, and the upgrade path for legacy systems.
+
 ## The concept: how a password should be stored
 
 A password is never stored "as is" — the server stores a **one-way hash** so a database leak doesn't leak credentials. But hash quality matters enormously:

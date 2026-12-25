@@ -9,6 +9,11 @@ docs:
 ---
 # Validating Configuration Properties — Fail Fast on Bad Config
 
+
+## In plain words
+
+How to validate @ConfigurationProperties with @Validated, using Jakarta Validation annotations, nested properties, and custom validators.
+
 ## The Concept, From Zero
 
 Spring Boot can validate configuration properties at startup using Jakarta Validation. This catches bad config immediately instead of failing at runtime.

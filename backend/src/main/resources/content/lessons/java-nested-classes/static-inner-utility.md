@@ -9,6 +9,11 @@ docs:
 ---
 # Static Nested vs Inner Classes — When to Use Which
 
+
+## In plain words
+
+The difference between static nested classes, inner classes, anonymous classes, and local classes, with guidance on memory implications and when each type is appropriate.
+
 ## The Concept, From Zero
 
 Java lets you define classes inside other classes. There are four types, and the key difference is whether they hold a reference to the outer class instance:

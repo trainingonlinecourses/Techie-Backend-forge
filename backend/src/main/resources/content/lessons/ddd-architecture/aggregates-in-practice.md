@@ -12,6 +12,11 @@ docs:
 
 # Aggregates in Practice
 
+
+## In plain words
+
+The aggregate is DDD's most consequential (and most misused) idea: it defines the consistency boundary — the set of objects that change together at...
+
 The aggregate is DDD's most consequential (and most misused) idea: it defines the **consistency boundary** — the set of objects that change together atomically. Getting aggregate size right is a design decision with direct performance and correctness consequences.
 
 ## What an Aggregate Really Is

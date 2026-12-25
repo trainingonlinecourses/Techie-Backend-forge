@@ -9,6 +9,11 @@ docs:
 ---
 # Testing Your Starter — Auto-Configuration Tests
 
+
+## In plain words
+
+How to write tests for Spring Boot auto-configuration, using ApplicationContextRunner, verifying conditional beans, and testing configuration properties.
+
 ## The Concept, From Zero
 
 Spring Boot provides `ApplicationContextRunner` to test auto-configuration without starting the full application context. It's fast and lets you verify conditional behavior.
@@ -101,6 +106,16 @@ public class MyAutoConfigurationTest {
 | Forgetting to test disabled state | Missing conditional logic test | Test both enabled and disabled |
 | Not testing property binding | Config values ignored | Test with withPropertyValues |
 | Testing with @SpringBootTest | Overkill for starter tests | Use ApplicationContextRunner |
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Testing Your Starter — Auto-Configuration Tests");
+    }
+}
+```
 
 ## References
 

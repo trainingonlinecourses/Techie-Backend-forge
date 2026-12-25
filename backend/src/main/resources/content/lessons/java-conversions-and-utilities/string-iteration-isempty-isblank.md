@@ -10,6 +10,11 @@ docs:
 ---
 # String Iteration, isEmpty vs isBlank, and String Inspection — How to Look at a String Correctly
 
+
+## In plain words
+
+How to iterate a String character by character, code-point by code-point, and line by line. The difference between isEmpty() and isBlank(), why isBlank() catches the "user entered only spaces" case that isEmpty misses, and how to inspect strings safely without off-by-one errors.
+
 ## The Concept, From Zero
 
 A `String` in Java is a sequence of UTF-16 code units. Three ways to iterate it, each for a different purpose:
@@ -190,9 +195,13 @@ The modern, safer alternatives — `codePoints()`, `lines()`, `toCharArray()`, e
 
 **Scenario 2: Processing a log file line by line.** You read a log file into a `String` (or receive it as a multiline string) and want to process each line. `lines().forEach(line -> analyze(line))` is cleaner than `split("\r?\n")` and handles all line separator styles. It also does not include trailing empty lines (a `split` might).
 
-**Scenario 3: Counting characters in a string that may contain emoji.** A social media app shows "X characters remaining" for a post. If you use `length()`, an emoji counts as 2 (two UTF-16 code units). The user sees "2 characters remaining" when they typed one emoji, which is confusing. Using `codePointCount(0, length())` counts real characters, so one emoji = 1 character. This is the correct count for user-facing character limits.
+**Scenario 3: Counting characters in a string that may contain emoji.** A social media app shows "X characters remaining" for a post. If you use `length()`, an emoji counts as 2 (two UTF-16 code units).
 
-**Scenario 4: Inspecting a string for hidden whitespace.** A user copies a value from a spreadsheet and pastes it into a form. The pasted value may have leading/trailing spaces or a trailing newline. `isBlank()` detects if the whole string is whitespace; `trim()` removes the surrounding whitespace; `strip()` (Java 11, Unicode-aware) removes Unicode whitespace. Checking `s.strip().isEmpty()` is the modern pattern for "is this string meaningful after removing surrounding whitespace?"
+The user sees "2 characters remaining" when they typed one emoji, which is confusing. Using `codePointCount(0, length())` counts real characters, so one emoji = 1 character. This is the correct count for user-facing character limits.
+
+**Scenario 4: Inspecting a string for hidden whitespace.** A user copies a value from a spreadsheet and pastes it into a form. The pasted value may have leading/trailing spaces or a trailing newline.
+
+`isBlank()` detects if the whole string is whitespace; `trim()` removes the surrounding whitespace; `strip()` (Java 11, Unicode-aware) removes Unicode whitespace. Checking `s.strip().isEmpty()` is the modern pattern for "is this string meaningful after removing surrounding whitespace?
 
 ### Common Mistakes
 
@@ -207,11 +216,17 @@ The modern, safer alternatives — `codePoints()`, `lines()`, `toCharArray()`, e
 
 ## For the Practice Lab
 
-In the lab, you will start with a multiline string that includes emoji, CJK characters, and mixed line separators. You will iterate it three ways: `charAt` in a for-loop, `codePoints()`, and `lines()`. You will print each iteration and compare — seeing that `charAt` splits emoji into surrogates while `codePoints()` keeps them whole. Then you will build a validation function that uses `isBlank()` to reject whitespace-only input, and test it with `""`, `"   "`, `"\t\n"`, `"Jo"`, and `"  Jo  "`. You will compare with the `isEmpty()` version and see that `isEmpty()` lets `"   "` through. Finally, you will implement a character counter that uses `codePointCount` (correct) vs `length()` (wrong for emoji) and verify the difference with a string containing emoji.
+In the lab, you will start with a multiline string that includes emoji, CJK characters, and mixed line separators. You will iterate it three ways: `charAt` in a for-loop, `codePoints()`, and `lines()`. You will print each iteration and compare — seeing that `charAt` splits emoji into surrogates while `codePoints()` keeps them whole.
+
+Then you will build a validation function that uses `isBlank()` to reject whitespace-only input, and test it with `""`, `"   "`, `"\t\n"`, `"Jo"`, and `"  Jo  "`.
+
+You will compare with the `isEmpty()` version and see that `isEmpty()` lets `"   "` through. Finally, you will implement a character counter that uses `codePointCount` (correct) vs `length()` (wrong for emoji) and verify the difference with a string containing emoji.
 
 ## Summary
 
-Iterate a `String` the way that matches your purpose: `charAt` + for-loop for legacy code or when you need indices; `codePoints()` for real Unicode character iteration (emoji, CJK safe); `lines()` for multiline text processing (handles all line separators). `isEmpty()` only catches the empty string; `isBlank()` catches empty **and** whitespace-only — use `isBlank()` for input validation to reject space-only submissions. Beware off-by-one errors with `charAt` and `<= length()`. Use `strip()` (Java 11) for Unicode-aware trimming, and `codePointCount` for user-facing character counts. When working with text that may contain emoji or supplementary characters, `codePoints()` is the correct tool — `charAt` and `length()` work at the UTF-16 code-unit level and can misrepresent real characters.
+Iterate a `String` the way that matches your purpose: `charAt` + for-loop for legacy code or when you need indices; `codePoints()` for real Unicode character iteration (emoji, CJK safe); `lines()` for multiline text processing (handles all line separators). `isEmpty()` only catches the empty string; `isBlank()` catches empty **and** whitespace-only — use `isBlank()` for input validation to reject space-only submissions.
+
+Beware off-by-one errors with `charAt` and `<= length()`. Use `strip()` (Java 11) for Unicode-aware trimming, and `codePointCount` for user-facing character counts. When working with text that may contain emoji or supplementary characters, `codePoints()` is the correct tool — `charAt` and `length()` work at the UTF-16 code-unit level and can misrepresent real characters.
 
 ## References
 

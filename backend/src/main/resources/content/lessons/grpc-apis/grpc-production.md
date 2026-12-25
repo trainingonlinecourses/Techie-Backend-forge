@@ -12,6 +12,11 @@ docs:
 
 # gRPC in Production
 
+
+## In plain words
+
+The .proto is done and the calls work locally. Production gRPC adds five concerns: TLS, load balancing (HTTP/2 changes everything), browser access ...
+
 The .proto is done and the calls work locally. Production gRPC adds five concerns: TLS, load balancing (HTTP/2 changes everything), browser access (gRPC-Web), observability, and health checking. This lesson covers each with the standard solutions.
 
 ## TLS: Never Plaintext in Production

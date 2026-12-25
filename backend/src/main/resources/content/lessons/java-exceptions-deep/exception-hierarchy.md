@@ -16,9 +16,13 @@ docs:
 
 ## The Concept: Failure Is Data, Not Chaos
 
-When a program fails, the worst thing it can do is fail *silently* — corrupt data, skip a step, and pretend everything is fine. Java's answer to failure is a structured object: an **exception**. When something goes wrong, the program "throws" a description of the problem (a Java object), and the runtime carries that object up the call stack until something "catches" it. Crucially, this is not chaos — it's a *data structure with rules*, and every exception in Java lives in one well-defined family tree.
+When a program fails, the worst thing it can do is fail *silently* — corrupt data, skip a step, and pretend everything is fine. Java's answer to failure is a structured object: an **exception**. When something goes wrong, the program "throws" a description of the problem (a Java object), and the runtime carries that object up the call stack until something "catches" it.
 
-**The mental model:** imagine a restaurant kitchen. A cook who burns a dish doesn't just stand there silently serving charred food — they call out the problem. The shout travels up the chain (line cook → sous chef → head chef) until someone who can handle it hears it. The shout is the exception object; the chain is the call stack; the person who handles it is the catch block. If nobody hears the shout, the kitchen shuts down (the program crashes).
+Crucially, this is not chaos — it's a *data structure with rules*, and every exception in Java lives in one well-defined family tree.
+
+**The mental model:** imagine a restaurant kitchen. A cook who burns a dish doesn't just stand there silently serving charred food — they call out the problem. The shout travels up the chain (line cook → sous chef → head chef) until someone who can handle it hears it.
+
+The shout is the exception object; the chain is the call stack; the person who handles it is the catch block. If nobody hears the shout, the kitchen shuts down (the program crashes).
 
 ## The Family Tree
 
@@ -87,11 +91,15 @@ public class HierarchyDemo {
 }
 ```
 
-**Walking through it:** the first `try` block throws `NullPointerException`, a `RuntimeException`. Notice the code *compiles* even without the try/catch — unchecked. We add the catch to demonstrate the flow: the thrown object travels up, matches the catch clause's type, and the handler runs. The second block calls `Thread.sleep(10)`, which *declares* `throws InterruptedException` — a checked exception. If you removed the try/catch, this program would **not compile**. The compiler literally refuses to ship code that ignores a declared checked failure. That's the checked/unchecked contract in action.
+**Walking through it:** the first `try` block throws `NullPointerException`, a `RuntimeException`. Notice the code *compiles* even without the try/catch — unchecked. We add the catch to demonstrate the flow: the thrown object travels up, matches the catch clause's type, and the handler runs.
+
+The second block calls `Thread.sleep(10)`, which *declares* `throws InterruptedException` — a checked exception. If you removed the try/catch, this program would **not compile**. The compiler literally refuses to ship code that ignores a declared checked failure. That's the checked/unchecked contract in action.
 
 ## Why Checked Exceptions Exist (and Why Opinions Differ)
 
-Checked exceptions are Java's most controversial feature. Their defenders say: a file-read API *must* force you to think about "what if the file doesn't exist?" — otherwise failures slip silently into production. Their critics (including many language designers) say the forcing leads to boilerplate `try/catch` blocks that either swallow exceptions (`catch (Exception e) {}` — the worst line in Java) or clutter every method signature with `throws`.
+Checked exceptions are Java's most controversial feature.
+
+Their defenders say: a file-read API *must* force you to think about "what if the file doesn't exist?" — otherwise failures slip silently into production. Their critics (including many language designers) say the forcing leads to boilerplate `try/catch` blocks that either swallow exceptions (`catch (Exception e) {}` — the worst line in Java) or clutter every method signature with `throws`.
 
 **Where the industry has landed:** modern Java practice is more nuanced than the strict checked/unchecked split. The pragmatic rules used by most Spring, Kafka, and microservice codebases:
 
@@ -120,7 +128,9 @@ catch (IOException e) {
 
 ## Recap
 
-All Java failures are `Throwable` objects in a strict hierarchy: `Error` for platform catastrophes (don't catch), `Exception` for program failures, with `RuntimeException` and its subclasses unchecked (bugs — don't force handling) and everything else checked (environmental failures — the compiler forces planning). The hierarchy isn't bureaucracy: it encodes *what kind of failure this is and who is responsible for responding to it*. Master the three branches, respect the checked/unchecked contract, wrap-and-rethrow across layers, and never swallow — and exception handling stops being boilerplate and starts being the safety net of your design.
+All Java failures are `Throwable` objects in a strict hierarchy: `Error` for platform catastrophes (don't catch), `Exception` for program failures, with `RuntimeException` and its subclasses unchecked (bugs — don't force handling) and everything else checked (environmental failures — the compiler forces planning). The hierarchy isn't bureaucracy: it encodes *what kind of failure this is and who is responsible for responding to it*.
+
+Master the three branches, respect the checked/unchecked contract, wrap-and-rethrow across layers, and never swallow — and exception handling stops being boilerplate and starts being the safety net of your design.
 
 ## References
 

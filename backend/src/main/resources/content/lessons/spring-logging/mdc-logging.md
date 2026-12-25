@@ -9,6 +9,11 @@ docs:
 ---
 # MDC Logging — Context Across Threads
 
+
+## In plain words
+
+How the MDC (Mapped Diagnostic Context) works, adding request-scoped data to logs, thread propagation, and production logging patterns.
+
 ## The Concept, From Zero
 
 MDC (Mapped Diagnostic Context) lets you add key-value data to all log lines from the current thread. It's how you add request IDs, user IDs, and other context to logs without passing them everywhere.

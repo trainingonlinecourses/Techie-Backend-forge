@@ -11,9 +11,16 @@ docs:
 
 # Type Casting — Widening, Narrowing, Autoboxing and Unboxing
 
+
+## In plain words
+
+When Java promotes numbers automatically, when it truncates silently, how autoboxing creates hidden object allocations, and the integer-cache trap that makes == lie.
+
 ## The concept: type conversions are everywhere
 
-Every time you pass a `long` to an `int` parameter, assign a `double` to a `float`, or put a primitive into a collection, Java performs a type conversion. Some conversions are safe and invisible (widening), others lose data silently (narrowing), and autoboxing creates hidden objects that hurt performance in tight loops. Understanding these conversions prevents subtle bugs — especially the Integer cache, where `==` on wrapped integers *appears* to work until it doesn't.
+Every time you pass a `long` to an `int` parameter, assign a `double` to a `float`, or put a primitive into a collection, Java performs a type conversion. Some conversions are safe and invisible (widening), others lose data silently (narrowing), and autoboxing creates hidden objects that hurt performance in tight loops.
+
+Understanding these conversions prevents subtle bugs — especially the Integer cache, where `==` on wrapped integers *appears* to work until it doesn't.
 
 ## Widening conversions — safe and invisible
 
@@ -228,6 +235,11 @@ BigDecimal amount = new BigDecimal(19.99);  // may be 19.9899999...
 BigDecimal amount = new BigDecimal("19.99");
 BigDecimal fromCents = BigDecimal.valueOf(1999L).movePointLeft(2);  // exact: 19.99
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Uses `BigDecimal` for exact decimal math.
 
 **Configuration parsing:** safe integer parsing with defaults:
 ```java

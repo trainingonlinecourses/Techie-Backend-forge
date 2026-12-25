@@ -11,6 +11,11 @@ docs:
 
 # Interface Defaults and Static Methods — Contracts That Implement Code
 
+
+## In plain words
+
+How default methods solve the diamond problem in interface hierarchies, why static methods on interfaces exist, and the patterns that replace abstract base classes.
+
 ## The concept: interfaces can now carry code
 
 Before Java 8, interfaces were pure contracts — methods with no body. Adding a new method to a widely-implemented interface broke every implementor. Default methods solved this by letting interfaces provide a method body that implementors inherit unless they override it. Static methods on interfaces gave them a namespace for factory methods and utilities without needing a separate helper class.

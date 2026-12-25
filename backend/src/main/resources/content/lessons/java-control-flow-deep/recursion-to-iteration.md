@@ -10,6 +10,11 @@ capstone: false
 ---
 # Recursion to Iteration — When to Convert, and How
 
+
+## In plain words
+
+Every recursive method can be rewritten with a loop, and vice versa. This lesson shows the mechanical conversions (head/tail recursion, accumulator loops, explicit stacks), the cost model behind the choice, and the rule of thumb production code actually uses.
+
 ## The Concept, From Zero
 
 Recursion and loops are two syntaxes for the same underlying machine: repeat work until a stopping condition. The call stack does implicitly what a loop does with explicit variables. Knowing both directions of conversion matters for two reasons: you can *read* any recursive solution by mentally converting it to a loop, and you can *fix* a stack overflow by converting recursion to iteration.
@@ -20,16 +25,19 @@ When the recursive call is the **very last thing** the method does, with nothing
 
 Countdown from the previous lesson is tail recursive:
 
-```java
-static void countDown(int n) {
-    if (n == 0) {                    // base case = loop exit condition
-        System.out.println("Liftoff!");
-        return;
+public class Main {
+
+    public static void main(String[] args) {
+        static void countDown(int n) {
+            if (n == 0) {                    // base case = loop exit condition
+                System.out.println("Liftoff!");
+                return;
+            }
+            System.out.println(n);
+            countDown(n - 1);                // tail call: nothing happens after
+        }
     }
-    System.out.println(n);
-    countDown(n - 1);                // tail call: nothing happens after
 }
-```
 
 <!-- why -->
 **What this code shows:**
@@ -39,15 +47,18 @@ static void countDown(int n) {
 
 becomes:
 
-```java
-static void countDownLoop(int n) {
-    while (n != 0) {                 // base case becomes the exit condition
-        System.out.println(n);
-        n = n - 1;                   // recursive argument becomes the update
+public class Main {
+
+    public static void main(String[] args) {
+        static void countDownLoop(int n) {
+            while (n != 0) {                 // base case becomes the exit condition
+                System.out.println(n);
+                n = n - 1;                   // recursive argument becomes the update
+            }
+            System.out.println("Liftoff!");
+        }
     }
-    System.out.println("Liftoff!");
 }
-```
 
 Same output, no stack growth. The loop variables (`n`) play the role of the parameters in each stack frame.
 
@@ -55,7 +66,6 @@ Same output, no stack growth. The loop variables (`n`) play the role of the para
 
 Factorial is *not* tail recursive — `return n * factorial(n - 1)` has a multiplication waiting after the call. But you can restructure it so the result is carried **into** the call instead of combined **out of** it:
 
-```java
 static long factorialLoop(int n) {
     long result = 1;
     while (n > 1) {                  // recursive case = the loop condition
@@ -64,7 +74,6 @@ static long factorialLoop(int n) {
     }
     return result;                   // the base-case value
 }
-```
 
 <!-- why -->
 **What this code shows:**
@@ -77,21 +86,29 @@ This is the general recipe: the accumulator variable (`result`) replaces the ret
 
 Some recursive shapes don't fit a single loop — recursion that branches (a call making *two* recursive calls), or work that must happen *after* the child call returns. The universal conversion tool is an **explicit stack** (`ArrayDeque`): you manage the frames yourself.
 
+
+**What this code does — step by step:**
+
+1. Walk a nested folder structure without recursion.
+2. `stack.push("project/src");` — start where recursion would start
+3. `while (!stack.isEmpty()) {` — "not at the base case yet"
+4. `String dir = stack.pop();` — take one pending piece of work
+5. In real code: list files; push subdirectories so they're handled later. The LIFO order is exactly what the call stack would have done.
+
+The same code, clean:
+
 ```java
 import java.util.ArrayDeque;
 import java.util.Deque;
 
 public class FileWalker {
     public static void main(String[] args) {
-        // Walk a nested folder structure without recursion.
         Deque<String> stack = new ArrayDeque<>();
-        stack.push("project/src");                       // start where recursion would start
+        stack.push("project/src");
 
-        while (!stack.isEmpty()) {                       // "not at the base case yet"
-            String dir = stack.pop();                    // take one pending piece of work
+        while (!stack.isEmpty()) {
+            String dir = stack.pop();
             System.out.println("visiting " + dir);
-            // In real code: list files; push subdirectories so they're handled later.
-            // The LIFO order is exactly what the call stack would have done.
             if (dir.contains("src")) {
                 stack.push("project/src/main");
                 stack.push("project/src/test");
@@ -145,3 +162,4 @@ Use iteration when the shape is **linear** (counting, summing, searching a list)
 - [W3Schools — Java While Loop](https://www.w3schools.com/java/java_while_loop.asp)
 - [Codecademy — Loops in Java](https://www.codecademy.com/learn/learn-java/modules/learn-java-loops)
 - [Learn Java Online — Interactive exercises](https://www.learnjavaonline.org/)
+

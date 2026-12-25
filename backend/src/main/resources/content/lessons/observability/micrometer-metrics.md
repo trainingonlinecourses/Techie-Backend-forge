@@ -12,6 +12,11 @@ docs:
 
 # Micrometer Metrics Fundamentals
 
+
+## In plain words
+
+Observability has three pillars: metrics (numbers), logs (events), and traces (request paths). Micrometer is Spring Boot's metrics facade — a vendo...
+
 Observability has three pillars: **metrics** (numbers), **logs** (events), and **traces** (request paths). Micrometer is Spring Boot's metrics facade — a vendor-neutral API that can emit to Prometheus, Datadog, Graphite, or any other backend with a one-line configuration change.
 
 ## Why Micrometer

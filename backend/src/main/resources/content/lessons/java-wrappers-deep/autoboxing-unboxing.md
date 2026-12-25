@@ -9,6 +9,11 @@ docs:
 ---
 # Autoboxing and Unboxing — Primitive-Wrapper Conversion
 
+
+## In plain words
+
+How Java automatically converts between primitives and wrapper objects, the Integer cache, performance implications, and common pitfalls.
+
 ## The Concept, From Zero
 
 Java automatically converts primitives to wrapper objects (autoboxing) and back (unboxing). This lets you use `int` where `Integer` is expected and vice versa.

@@ -9,6 +9,11 @@ docs:
 ---
 # Default Methods — Evolving Interfaces Without Breaking Code
 
+
+## In plain words
+
+Why default methods exist, syntax, the diamond problem, static interface methods, and how they power the entire Java collections framework upgrade.
+
 ## The Concept, From Zero
 
 Before Java 8, interfaces could only have abstract methods. If you wanted to add a new method to an interface, you had to update every class that implemented it — potentially thousands of classes.

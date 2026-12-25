@@ -16,9 +16,13 @@ docs:
 
 ## The Concept: An In-Memory Data Structure Server
 
-**Redis** is an open-source, in-memory data store — but calling it a "cache" undersells it. Redis is really a **server for data structures**: you send it commands over a lightweight protocol, and it manipulates rich structures (strings, lists, sets, hashes, sorted sets, streams) *in memory*, with sub-millisecond latency. Because everything lives in RAM, it's orders of magnitude faster than a disk-backed database — which is why it sits in front of databases, powering caches, sessions, rate limiters, leaderboards, and queues.
+**Redis** is an open-source, in-memory data store — but calling it a "cache" undersells it. Redis is really a **server for data structures**: you send it commands over a lightweight protocol, and it manipulates rich structures (strings, lists, sets, hashes, sorted sets, streams) *in memory*, with sub-millisecond latency.
 
-**The mental model:** Redis is a giant, fast, shared dictionary with *typed values*. Unlike a plain key-value store where values are opaque blobs, Redis knows what each value *is* (a list? a set? a hash?) and can run efficient operations *inside* the structure server-side — `LPUSH`, `SADD`, `ZINCRBY` — without shipping data back and forth to your application. The operations live next to the data, so they're atomic and fast.
+Because everything lives in RAM, it's orders of magnitude faster than a disk-backed database — which is why it sits in front of databases, powering caches, sessions, rate limiters, leaderboards, and queues.
+
+**The mental model:** Redis is a giant, fast, shared dictionary with *typed values*. Unlike a plain key-value store where values are opaque blobs, Redis knows what each value *is* (a list? a set? a hash? ) and can run efficient operations *inside* the structure server-side — `LPUSH`, `SADD`, `ZINCRBY` — without shipping data back and forth to your application.
+
+The operations live next to the data, so they're atomic and fast.
 
 **Why in-memory matters:** a disk read is ~10,000× slower than a RAM read. Databases optimize for durability and big data; Redis optimizes for *speed* on the working set. The classic architecture: hot data lives in Redis (fast reads), the authoritative copy lives in Postgres (durable writes) — Redis as a caching layer in front of the database, exactly how Spring Boot apps wire it.
 
@@ -79,7 +83,9 @@ public class RedisStructures {
 
 ## Key Design: The Colon Namespace
 
-Redis has one flat key space — no tables, no schemas. The convention is the **colon-namespace**: `user:42:name`, `product:1:price`, `order:2024:count`. The "table" is the key prefix; the "row" is the middle part; the "column" is the suffix (or a hash's fields). This is Redis's "schema": you design it in the keys. The trade-off is freedom (any key shape) and the discipline is yours (keep prefixes consistent, and keep keys *queryable* — since there's no SQL, you plan access patterns *before* storing).
+Redis has one flat key space — no tables, no schemas. The convention is the **colon-namespace**: `user:42:name`, `product:1:price`, `order:2024:count`. The "table" is the key prefix; the "row" is the middle part; the "column" is the suffix (or a hash's fields).
+
+This is Redis's "schema": you design it in the keys. The trade-off is freedom (any key shape) and the discipline is yours (keep prefixes consistent, and keep keys *queryable* — since there's no SQL, you plan access patterns *before* storing).
 
 ## TTL: The Expiry That Makes Caching Work
 
@@ -114,7 +120,9 @@ p.sync();   // all 1000 sent together
 
 ## Recap
 
-Redis is an in-memory data-structure server: typed values under string keys, manipulated by atomic commands with sub-millisecond latency. Strings (with `incr` and TTL) power counters and caches; lists build queues; sets do membership and set algebra; hashes model objects; sorted sets run leaderboards and rankings. The colon-namespace is your schema, TTLs keep caches fresh, and pipelining/transactions get throughput. Master these five structures and you can build caching, sessions, rate limiting, and queues — the pillars of every production Spring Boot app — without a single custom data structure of your own.
+Redis is an in-memory data-structure server: typed values under string keys, manipulated by atomic commands with sub-millisecond latency. Strings (with `incr` and TTL) power counters and caches; lists build queues; sets do membership and set algebra; hashes model objects; sorted sets run leaderboards and rankings. The colon-namespace is your schema, TTLs keep caches fresh, and pipelining/transactions get throughput.
+
+Master these five structures and you can build caching, sessions, rate limiting, and queues — the pillars of every production Spring Boot app — without a single custom data structure of your own.
 
 ## References
 

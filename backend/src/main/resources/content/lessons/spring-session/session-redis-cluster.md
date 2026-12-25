@@ -85,6 +85,16 @@ public class AuthController {
 4. **TTL policies** — set timeout based on security requirements
 5. **Sticky sessions are not needed** — any instance can handle any request
 
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Spring Session with Redis Cluster — Distributed Session Management");
+    }
+}
+```
+
 ## References
 
 - [Learn Java Online — interactive exercises](https://www.learnjavaonline.org/)

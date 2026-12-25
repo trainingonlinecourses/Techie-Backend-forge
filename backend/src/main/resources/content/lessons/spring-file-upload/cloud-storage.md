@@ -9,6 +9,11 @@ docs:
 ---
 # Cloud Storage Integration — S3, GCS, and Azure Blob
 
+
+## In plain words
+
+Integrating cloud storage with Spring Boot, AWS S3 setup, pre-signed URLs, multipart upload for large files, and cost optimization.
+
 ## The Concept, From Zero
 
 Cloud object stores (S3, GCS, Azure Blob) handle file storage at scale — unlimited capacity, built-in redundancy, and CDN integration. Spring Boot integrates via AWS SDK or Spring Cloud GCP.

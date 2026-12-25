@@ -9,6 +9,11 @@ docs:
 ---
 # Automatic Modules — Legacy JARs in the Module System
 
+
+## In plain words
+
+What automatic modules are, how they get their names, the migration path from classpath to module path, and how organizations adopt JPMS incrementally.
+
 ## The Concept, From Zero
 
 Not all JARs have a `module-info.java`. The module system handles these as **automatic modules** — JARs that act like modules without explicit configuration:
@@ -104,6 +109,16 @@ module com.my.library {
 | Forgetting `opens` for reflection | Runtime errors with Spring/Jackson | Add `opens` for reflective access |
 | Automatic module name conflicts | Two JARs with same derived name | Use `Automatic-Module-Name` in MANIFEST.MF |
 | Not testing on module path | Classpath works but module path breaks | Test with `--module-path` during migration |
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Automatic Modules — Legacy JARs in the Module System");
+    }
+}
+```
 
 ## References
 

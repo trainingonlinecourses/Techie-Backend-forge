@@ -12,6 +12,11 @@ docs:
 
 # Virtual Threads (Project Loom)
 
+
+## In plain words
+
+Virtual threads (Java 21) are the biggest concurrency change since lambdas: millions of lightweight threads that make blocking I/O cheap. The class...
+
 Virtual threads (Java 21) are the biggest concurrency change since lambdas: **millions of lightweight threads** that make blocking I/O cheap. The classic "one thread per request" model — previously impossible at scale — is back, and Spring Boot 3.2 can run it with one property.
 
 ## The Problem Virtual Threads Solve
@@ -227,6 +232,16 @@ For most backend services, virtual threads make reactive unnecessary: same scala
 | Structured concurrency | Preview: scoped, leak-free task groups |
 
 Virtual threads make blocking I/O scalable again — millions of cheap threads, plain code, one property in Spring Boot. They're the pragmatic alternative to reactive complexity for the vast majority of backend workloads: same concurrency, dramatically simpler code.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Virtual Threads (Project Loom)");
+    }
+}
+```
 
 ## References
 

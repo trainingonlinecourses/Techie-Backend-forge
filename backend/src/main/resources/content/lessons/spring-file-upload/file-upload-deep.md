@@ -10,6 +10,11 @@ docs:
 ---
 # File Upload & Download — Handling Binary Data in REST APIs
 
+
+## In plain words
+
+MultipartFile handling, storage strategies (local vs S3), streaming large files, virus scanning, and how organizations manage file uploads at scale.
+
 ## The Concept, From Zero
 
 ### What is File Upload?
@@ -164,6 +169,22 @@ public class SecureFileController {
 ### Real-World Organization Scenario
 
 A document management platform handles 10,000 file uploads/day. They use multipart upload to S3, virus scanning via ClamAV, and streaming downloads. Each upload: validates type → scans virus → stores in S3 → creates metadata record. Downloads stream directly from S3 without loading into server memory. The system handles files up to 100MB without issues.
+
+## Key Takeaways
+
+- Understand and apply **file-upload** in real code.
+- Understand and apply **multipart** in real code.
+- Understand and apply **multipartfile** in real code.
+- Understand and apply **s3-upload** in real code.
+- Understand and apply **file-storage** in real code.
+
+## Key Takeaways
+
+- Understand and apply **file-upload** in real code.
+- Understand and apply **multipart** in real code.
+- Understand and apply **multipartfile** in real code.
+- Understand and apply **s3-upload** in real code.
+- Understand and apply **file-storage** in real code.
 
 ## References
 

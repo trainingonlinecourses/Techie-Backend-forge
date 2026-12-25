@@ -9,6 +9,11 @@ docs:
 ---
 # Custom Annotations — Metadata for Your Code
 
+
+## In plain words
+
+What annotations are, how to create custom ones, annotation retention, targets, processing with reflection, and how organizations use annotations for frameworks.
+
 ## The Concept, From Zero
 
 Annotations are metadata you attach to code. They don't do anything by themselves — they need a processor (like Spring, JUnit, or your own reflection code) to act on them:

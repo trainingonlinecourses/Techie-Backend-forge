@@ -11,6 +11,11 @@ docs:
 
 # Authentication Providers — How Spring Actually Authenticates
 
+
+## In plain words
+
+AuthenticationManager, ProviderManager, DaoAuthenticationProvider, custom providers for LDAP/OTP/SSO, and the chain that decides "who are you?".
+
 ## The concept: the authentication pipeline
 
 Authentication in Spring Security is a **chain of responsibility** with three moving parts:

@@ -11,6 +11,11 @@ docs:
 
 # File Upload and Download — Multipart, Storage, and Streaming
 
+
+## In plain words
+
+MultipartFile handling, file size limits, streaming large files to S3/local disk, download with Content-Disposition, and how organizations handle file uploads safely without running out of memory.
+
 ## The concept
 
 File uploads use **multipart/form-data** encoding — the browser wraps the file content in a boundary-delimited MIME message and sends it as a POST body. Spring's `MultipartFile` abstraction gives you a clean API to receive, inspect, and store the file.
@@ -82,6 +87,14 @@ public class FileStorageService {
 }
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Defines `FileUploadController` and `FileStorageService` with methods `upload()`, `store()`.
+- Uses exception handling with try/catch.
+- Uses file I/O with the NIO API.
+- Uses conditionals.
+
 ## Download: streaming with Content-Disposition
 
 ```java
@@ -105,6 +118,13 @@ public ResponseEntity<Resource> download(
         .body(resource);
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Uses file I/O with the NIO API.
+- Uses conditionals.
+- Uses generics.
 
 ## Upload to S3 — streaming without buffering the entire file
 
@@ -141,6 +161,12 @@ public class S3FileStorageService {
     }
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Defines `S3FileStorageService` with methods `store()`.
+- Uses exception handling with try/catch.
 
 `RequestBody.fromInputStream()` streams directly to S3 without buffering the full file. The `file.getSize()` lets S3 set the `Content-Length` header.
 
@@ -214,6 +240,13 @@ public ResponseEntity<ImportResult> importOrders(@RequestParam("file") Multipart
 }
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Uses method references.
+- Uses conditionals.
+- Uses generics.
+
 ### Scenario 3: presigned URL for direct client-to-S3 upload
 
 ```java
@@ -239,6 +272,11 @@ public ResponseEntity<PresignedUrl> getPresignedUploadUrl(
     ));
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Uses generics.
 
 The client uploads directly to S3 using the presigned URL — the file never touches your server.
 

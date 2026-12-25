@@ -11,6 +11,11 @@ docs:
 
 # HTTP Clients — RestClient, WebClient & HTTP Interfaces
 
+
+## In plain words
+
+Calling other services from Spring — the modern RestClient, reactive WebClient, and Spring 6 HTTP interface clients, with timeouts, retries and error handling.
+
 ## Choosing a client
 
 | Client | Model | Use |
@@ -87,6 +92,11 @@ Flux<Event> events = client.get().uri("/events")
     .retrieve().bodyToFlux(Event.class);
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Uses generics.
+
 Blocking-free end to end (Netty, no thread-per-request), streaming bodies, backpressure — the WebFlux module covers the model; here the point is: in a **reactive** stack, use WebClient; in a servlet stack, RestClient is simpler and debuggable.
 
 ## HTTP interfaces: a typed client from an interface (Spring 6)
@@ -103,6 +113,9 @@ public interface PaymentApi {
 }
 ```
 
+<!-- why -->
+
+
 ```java
 @Bean
 PaymentApi paymentApi(RestClient.Builder builder) {     // or WebClient for reactive
@@ -111,6 +124,11 @@ PaymentApi paymentApi(RestClient.Builder builder) {     // or WebClient for reac
         .build().createClient(PaymentApi.class);
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+- Defines `PaymentApi`.
+- Uses an interface.
 
 One interface = both the client contract and (with OpenAPI tooling) the source of truth. `@GetExchange`/`@PostExchange`/`@PutExchange`/`@DeleteExchange` mirror the annotation family you already know from controllers — the HTTP interface is the natural fit when you and the upstream share a contract.
 

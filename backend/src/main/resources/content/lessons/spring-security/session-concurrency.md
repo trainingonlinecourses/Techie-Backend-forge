@@ -10,6 +10,11 @@ docs:
 
 # Session Management & Concurrency Control
 
+
+## In plain words
+
+Concurrent session control, session fixation protection, session timeout, and how to handle "one session per user" vs "multiple sessions" policies. Beginner-friendly with line-by-line code.
+
 ## What is Session Management? (From Zero)
 
 When a user logs in, the server creates a **session** — a server-side record that this user is authenticated. The user gets a session ID (usually in a cookie), and every subsequent request includes that cookie so the server knows who they are.

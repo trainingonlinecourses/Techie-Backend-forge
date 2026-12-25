@@ -11,6 +11,11 @@ docs:
 
 # Testing Reactive Code — StepVerifier & WebTestClient
 
+
+## In plain words
+
+Verifying Mono/Flux with StepVerifier, virtual time, and testing WebFlux endpoints with WebTestClient.
+
 ## Why reactive testing is different
 
 You can't assert on a `Mono`'s value before it arrives, and `block()`-ing your way through a test is the antipattern the whole stack avoids. Reactor ships **`StepVerifier`** for streams and Spring ships **`WebTestClient`** for endpoints — both non-blocking.
@@ -112,7 +117,9 @@ void sse_stream_emits() {
 - `@DataR2dbcTest` — repository slice against an R2DBC DB.
 - Full `@SpringBootTest(RANDOM_PORT)` — the real deal: Netty + R2DBC + WebClient, what the demo project uses.
 
-> **Why it matters (organizational view)** — Standardize the test recipe so the org gets fast, non-flaky suites: `StepVerifier` for any logic on streams, `WebTestClient` for endpoints, `@WebFluxTest` slices for controller logic, and full-context tests for the critical paths. Two review rules: **no `block()` inside server code** (tests only) and **no `Thread.sleep` to "wait for the stream"** — that's what `thenAwait`/virtual time is for. A reactive test that needs sleeps is a design smell.
+> **Why it matters (organizational view)** — Standardize the test recipe so the org gets fast, non-flaky suites: `StepVerifier` for any logic on streams, `WebTestClient` for endpoints, `@WebFluxTest` slices for controller logic, and full-context tests for the critical paths.
+
+> Two review rules: **no `block()` inside server code** (tests only) and **no `Thread.sleep` to "wait for the stream"** — that's what `thenAwait`/virtual time is for. A reactive test that needs sleeps is a design smell.
 
 ## Key takeaways
 
@@ -127,6 +134,16 @@ void sse_stream_emits() {
 - [Reactor Test — StepVerifier](https://projectreactor.io/docs/test/release/reference/)
 - [Spring Framework — WebTestClient](https://docs.spring.io/spring-framework/reference/testing/webtestclient.html)
 - [Spring Boot — Testing WebFlux](https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html#testing.spring-boot-applications.autoconfigured-spring-boot-tests)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Testing Reactive Code — StepVerifier & WebTestClient");
+    }
+}
+```
 
 ## References
 

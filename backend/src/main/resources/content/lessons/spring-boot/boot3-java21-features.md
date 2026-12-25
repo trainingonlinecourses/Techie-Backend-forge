@@ -11,6 +11,11 @@ docs:
 
 # Spring Boot 3 & Java 21 — The Modern Stack
 
+
+## In plain words
+
+Virtual threads, records and pattern matching with Spring, Docker Compose support, Problem Details, and the modernization checklist orgs follow.
+
 ## The concept: the baseline for new builds
 
 Spring Boot 3.x (jakarta namespace, Java 17+) and Java 21 (the current LTS) together define the modern backend baseline. For organizations, the combination is not just "newer" — it changes *how* code is written: less boilerplate, cheaper concurrency, and cleaner configuration. The features teams actually adopt:
@@ -123,6 +128,16 @@ Developers get a one-command reproducible stack (`docker compose up` or just run
 - Records + constructor binding replace DTO boilerplate; sealed types + switch give exhaustive dispatch.
 - Docker Compose integration gives reproducible dev/CI stacks.
 - Modernize incrementally: migrate namespace/properties first, then adopt features per service.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Spring Boot 3 & Java 21 — The Modern Stack");
+    }
+}
+```
 
 ## References
 

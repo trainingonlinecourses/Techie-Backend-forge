@@ -9,6 +9,11 @@ docs:
 ---
 # Packages & Imports — Organizing a Codebase That Scales
 
+
+## In plain words
+
+What packages really are (namespaces + folders), how imports work under the hood, wildcard vs explicit imports, fully-qualified names, and the package structures real organizations use.
+
 ## The Concept, From Zero
 
 A **package** does two jobs at once:

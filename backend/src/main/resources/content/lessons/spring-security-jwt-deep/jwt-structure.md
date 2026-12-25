@@ -12,6 +12,11 @@ docs:
 
 # JWT Structure — What's Actually in a Token
 
+
+## In plain words
+
+A JWT (JSON Web Token) is a compact, URLsafe string that carries claims (statements about a subject — "user 42 is an admin", "this token expires at...
+
 ## The Concept: A Signed, Self-Contained Statement
 
 A **JWT** (JSON Web Token) is a compact, URL-safe string that carries **claims** (statements about a subject — "user 42 is an admin", "this token expires at ...") and is **cryptographically signed** so nobody can tamper with it. It solves a core stateless-auth problem: *how does a server trust "who you are" without looking anything up?*

@@ -16,9 +16,13 @@ docs:
 
 ## The Concept: The Locked Envelope Over the Socket
 
-A raw socket sends bytes in plaintext: anyone on the network path (a Wi-Fi eavesdropper, a router, an ISP) can read everything — passwords, tokens, credit card numbers. **TLS (Transport Layer Security)**, the successor to SSL, wraps the socket in a *cryptographic envelope*: the two parties first prove their identities with **certificates**, then negotiate a secret key, then exchange data encrypted with that key. Everything HTTPS does, it does through TLS.
+A raw socket sends bytes in plaintext: anyone on the network path (a Wi-Fi eavesdropper, a router, an ISP) can read everything — passwords, tokens, credit card numbers. **TLS (Transport Layer Security)**, the successor to SSL, wraps the socket in a *cryptographic envelope*: the two parties first prove their identities with **certificates**, then negotiate a secret key, then exchange data encrypted with that key.
 
-**The mental model:** TLS is a two-phase conversation. Phase one, the **handshake**: the client says "hello," the server presents its **certificate** (a signed statement of "I am api.example.com" issued by a trusted authority), the client verifies the signature, and both sides derive a shared secret via public-key cryptography. Phase two: all further messages are encrypted with the shared secret — fast symmetric encryption. The envelope is closed; only the two parties hold the key.
+Everything HTTPS does, it does through TLS.
+
+**The mental model:** TLS is a two-phase conversation. Phase one, the **handshake**: the client says "hello," the server presents its **certificate** (a signed statement of "I am api.example.com" issued by a trusted authority), the client verifies the signature, and both sides derive a shared secret via public-key cryptography.
+
+Phase two: all further messages are encrypted with the shared secret — fast symmetric encryption. The envelope is closed; only the two parties hold the key.
 
 ## The Three Questions TLS Answers
 
@@ -57,7 +61,9 @@ ctx.init(null, trustAll, new SecureRandom());
 // Now every certificate is "accepted" — including an attacker's.
 ```
 
-**Why it's catastrophic:** `checkServerTrusted` doing nothing means the client accepts *any* certificate — including one a man-in-the-middle generates on the spot. The encryption still happens, but you're encrypting to the *attacker*. This pattern appears in tutorials to bypass self-signed certificates in dev, then gets copy-pasted into production. If you must bypass verification in a dev environment, scope it to dev config only and add a loud comment; in production, fix the certificate problem, don't disable the check.
+**Why it's catastrophic:** `checkServerTrusted` doing nothing means the client accepts *any* certificate — including one a man-in-the-middle generates on the spot. The encryption still happens, but you're encrypting to the *attacker*. This pattern appears in tutorials to bypass self-signed certificates in dev, then gets copy-pasted into production.
+
+If you must bypass verification in a dev environment, scope it to dev config only and add a loud comment; in production, fix the certificate problem, don't disable the check.
 
 ## The Correct Ways to Handle "Certificate Problems"
 
@@ -138,11 +144,17 @@ public class TlsClient {
 - Defines `TlsClient` with methods `main()`.
 - Uses loops.
 
-**Walking through it:** `SSLContext.getDefault()` gives the properly-configured default (trust store + modern protocols). `createSocket` makes the connection; `startHandshake()` runs the cryptographic negotiation and **throws** if the certificate chain or hostname fails verification — that throw is the security working. After a successful handshake, the socket behaves like any socket, but everything is encrypted. If this were a plain `Socket`, the same "GET" line would fly across the network readable by anyone.
+**Walking through it:** `SSLContext.getDefault()` gives the properly-configured default (trust store + modern protocols). `createSocket` makes the connection; `startHandshake()` runs the cryptographic negotiation and **throws** if the certificate chain or hostname fails verification — that throw is the security working.
+
+After a successful handshake, the socket behaves like any socket, but everything is encrypted. If this were a plain `Socket`, the same "GET" line would fly across the network readable by anyone.
 
 ## Recap
 
-TLS is the encrypted envelope over the socket: a certificate-verified handshake followed by symmetric encryption, providing confidentiality, integrity, and server authentication. Java handles it automatically for HTTPS — your main job is to *not break the defaults*: never install trust-all `TrustManager`s or hostname-verifier bypasses in production, keep modern protocols (TLS 1.2/1.3), and solve real certificate problems with a proper CA or a scoped custom trust store. When you must write TLS code directly, use the default `SSLContext`, verify via the handshake's exceptions, and treat every "just skip the check" snippet as the security hole it is. Encryption you can't authenticate is just encryption to the attacker.
+TLS is the encrypted envelope over the socket: a certificate-verified handshake followed by symmetric encryption, providing confidentiality, integrity, and server authentication. Java handles it automatically for HTTPS — your main job is to *not break the defaults*: never install trust-all `TrustManager`s or hostname-verifier bypasses in production, keep modern protocols (TLS 1.
+
+2/1.3), and solve real certificate problems with a proper CA or a scoped custom trust store.
+
+When you must write TLS code directly, use the default `SSLContext`, verify via the handshake's exceptions, and treat every "just skip the check" snippet as the security hole it is. Encryption you can't authenticate is just encryption to the attacker.
 
 ## References
 

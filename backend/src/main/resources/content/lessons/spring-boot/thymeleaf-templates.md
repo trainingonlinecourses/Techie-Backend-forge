@@ -10,6 +10,11 @@ docs:
 ---
 # Thymeleaf — Server-Side HTML Templates in Spring Boot
 
+
+## In plain words
+
+How Thymeleaf renders HTML on the server with natural templating, th:text vs th:utext security, iteration and conditionals, form binding to objects, and when organizations choose it over a JS frontend.
+
 ## The Concept, From Zero
 
 So far this curriculum has served JSON from REST endpoints, rendered by a React frontend. But plenty of production systems — admin panels, internal tools, email templates, marketing pages — use **server-side rendering** instead: the *server* produces complete HTML, and the browser just displays it.
@@ -170,6 +175,16 @@ Fragments are how template projects get a shared navbar/footer without a JS fram
 | `th:utext` on user content | Stored XSS | Always `th:text`; sanitize before ever using utext |
 | Forgetting the no-arg constructor on form DTOs | Cryptic binding 500s | Forms need default construction (or records with matching binder) |
 | Rendering after POST without redirect | Refresh resubmits the form | POST-redirect-GET pattern |
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Thymeleaf — Server-Side HTML Templates in Spring Boot");
+    }
+}
+```
 
 ## References
 

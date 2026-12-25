@@ -19,15 +19,25 @@ Java 1.2 (sold as "Java 2") replaced the two one-size-fits-all classes of 1.0 �
 
 In 1.0 you had exactly two choices, and both were wrong in the same way:
 
+
+**What this code does — step by step:**
+
+1. The 1.0 way (display only — Vector is still legal, just wrong for new code):
+2. `Vector names = new Vector();` — grows by doubling, synchronized (slow)
+3. `Hashtable ages = new Hashtable();` — key-value, synchronized, no nulls
+4. `Object first = names.firstElement();` — returns Object — you must cast
+5. `String n = (String) first;` — wrong guess = ClassCastException at runtime
+
+The same code, clean:
+
 ```java
-// The 1.0 way (display only — Vector is still legal, just wrong for new code):
-Vector names = new Vector();          // grows by doubling, synchronized (slow)
+Vector names = new Vector();
 names.addElement("Ada");
-Hashtable ages = new Hashtable();     // key-value, synchronized, no nulls
+Hashtable ages = new Hashtable();
 ages.put("Ada", 36);
 
-Object first = names.firstElement();  // returns Object — you must cast
-String n = (String) first;            // wrong guess = ClassCastException at runtime
+Object first = names.firstElement();
+String n = (String) first;
 ```
 
 **Step by step:**
@@ -65,7 +75,6 @@ The rules the framework set — and every Java API since has followed:
 
 ## Collections in action (runnable)
 
-```java
 import java.util.*;
 
 public class CollectionsEra {
@@ -86,7 +95,6 @@ public class CollectionsEra {
         System.out.println("Distinct keys: " + size);
     }
 }
-```
 
 
 > 🔧 **Try it:** run this in **Practice**. Predict each printed line *before* running — especially what a missing key returns.
@@ -107,7 +115,6 @@ public class CollectionsEra {
 
 Before the framework, `Vector` gave you `Enumeration` (`hasMoreElements()`/`nextElement()`). The Collections Framework standardized on `Iterator` with a crucial addition — **`remove()`**, the only safe way to delete while iterating:
 
-```java
 // Display only: the remove-while-iterating pattern
 Iterator<String> it = words.iterator();
 while (it.hasNext()) {
@@ -115,7 +122,6 @@ while (it.hasNext()) {
         it.remove();          // safe — the collection knows about the cursor
     }
 }
-```
 
 **Step by step:**
 
@@ -147,9 +153,20 @@ while (it.hasNext()) {
 
 <!-- answers: Vector/Hashtable — Object-typed (casts) and synchronized-everything; HashSet — O(1) contains; null flows on and explodes far from the cause -->
 
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Java 2 (1998) — The Collections Framework Replaces Vector and Hashtable");
+    }
+}
+```
+
 ## References
 
 - [Oracle — official JDK documentation](https://docs.oracle.com/javase/8/docs/technotes/guides/collections/overview.html)
 - [dev.java — the official OpenJDK site](https://dev.java/learn/api/collections-framework/)
 - [W3Schools — Java Tutorial](https://www.w3schools.com/java/)
 - [Oracle — official JDK documentation](https://docs.oracle.com/javase/8/docs/technotes/guides/lang/enhancements.html)
+

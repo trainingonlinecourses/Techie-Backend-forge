@@ -9,6 +9,11 @@ docs:
 ---
 # Streaming Downloads — Serving Files Efficiently
 
+
+## In plain words
+
+How to serve files as downloads, streaming large files without buffering in memory, Content-Disposition headers, and range requests for partial downloads.
+
 ## The Concept, From Zero
 
 Streaming downloads send file data directly from source to client without loading the entire file into memory. This is essential for large files.
@@ -136,6 +141,16 @@ public class DownloadController {
 | Missing Content-Disposition | Browser displays instead of downloads | Always set attachment header |
 | Not setting Content-Length | No progress bar for client | Calculate and set size |
 | Not flushing output stream | Client hangs waiting | Flush after each chunk |
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Streaming Downloads — Serving Files Efficiently");
+    }
+}
+```
 
 ## References
 

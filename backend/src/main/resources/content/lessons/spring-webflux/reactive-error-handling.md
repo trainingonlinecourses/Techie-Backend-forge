@@ -11,6 +11,11 @@ docs:
 
 # Reactive Error Handling — Graceful Failures in WebFlux
 
+
+## In plain words
+
+Error handling in reactive streams — onErrorResume, onErrorReturn, retry patterns, global error handlers, and the patterns that prevent cascading failures. Beginner-friendly with line-by-line code.
+
 ## Why Error Handling is Different in Reactive (From Zero)
 
 In traditional imperative code, you use try-catch:

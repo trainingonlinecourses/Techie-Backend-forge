@@ -11,6 +11,11 @@ docs:
 
 # Authorization — Roles, URL Rules & Method Security
 
+
+## In plain words
+
+URL-based rules vs method security, @PreAuthorize, authorities and the differences between roles and permissions.
+
 ## Two places to enforce rules
 
 | Layer | Where | Use for |

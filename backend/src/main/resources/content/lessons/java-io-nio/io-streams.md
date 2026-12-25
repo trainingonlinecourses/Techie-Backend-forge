@@ -12,6 +12,11 @@ docs:
 
 # I/O Streams — Bytes and the Stream Model
 
+
+## In plain words
+
+Think of water flowing through a pipe. You don't load the entire ocean into the pipe at once — water arrives continuously, in whatever amount the p...
+
 ## The Concept: What Is a Stream?
 
 Think of water flowing through a pipe. You don't load the entire ocean into the pipe at once — water arrives continuously, in whatever amount the pipe delivers at each moment, and you take what you need as it flows.
@@ -85,7 +90,9 @@ public class StreamDemo {
 
 ### Walking Through Each Part
 
-**Part 1 — writing with decoration.** `new FileOutputStream("out.bin")` is the raw byte sink to the file. Wrapping it in `BufferedOutputStream` adds an internal buffer (8 KB by default): the `write` calls land in the buffer, and the buffer is flushed to disk in bigger, fewer system calls. **Decorating** — wrapping one stream in another to add behavior — is the core design pattern of `java.io` (it's the Decorator pattern).
+**Part 1 — writing with decoration.** `new FileOutputStream("out.bin")` is the raw byte sink to the file. Wrapping it in `BufferedOutputStream` adds an internal buffer (8 KB by default): the `write` calls land in the buffer, and the buffer is flushed to disk in bigger, fewer system calls.
+
+**Decorating** — wrapping one stream in another to add behavior — is the core design pattern of `java.io` (it's the Decorator pattern).
 
 **Part 2 — reading in a loop.** The universal read idiom:
 ```java

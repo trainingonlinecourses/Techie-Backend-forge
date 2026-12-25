@@ -12,6 +12,11 @@ docs:
 
 # Composing Resilience — Timeout, Retry, Breaker, Bulkhead, Fallback
 
+
+## In plain words
+
+No single pattern is enough. A complete resilience story composes five layers, each with a distinct job:
+
 ## The Concept: The Five-Layer Defense
 
 No single pattern is enough. A complete resilience story composes five layers, each with a distinct job:
@@ -170,6 +175,16 @@ Annotations compose on one method; Resilience4j wraps them in the declared order
 - Fallbacks serve valid, *marked*, measured, logged degraded responses.
 - Annotations compose in Spring; config stays tunable in properties.
 - Fault-injection testing proves the stack works when it matters.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Composing Resilience — Timeout, Retry, Breaker, Bulkhead, Fallback");
+    }
+}
+```
 
 ## References
 

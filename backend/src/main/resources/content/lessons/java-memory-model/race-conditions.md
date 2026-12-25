@@ -9,6 +9,11 @@ docs:
 ---
 # Race Conditions — Finding and Fixing Concurrency Bugs
 
+
+## In plain words
+
+What race conditions are, common patterns that cause them, how to detect them, and strategies for prevention using synchronization and atomic variables.
+
 ## The Concept, From Zero
 
 A race condition happens when the outcome depends on the timing of thread execution. Two threads read the same data, both decide to act, and one thread's work overwrites the other's.

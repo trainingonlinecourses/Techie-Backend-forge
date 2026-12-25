@@ -12,6 +12,11 @@ docs:
 
 # gRPC Clients, Streaming and Deadlines
 
+
+## In plain words
+
+The client side of gRPC comes in three stubs — blocking, async, and streaming — generated from the same .proto. This lesson covers all three, plus ...
+
 The client side of gRPC comes in three stubs — blocking, async, and streaming — generated from the same .proto. This lesson covers all three, plus the two production essentials: deadlines and channel reuse.
 
 ## The Three Stubs

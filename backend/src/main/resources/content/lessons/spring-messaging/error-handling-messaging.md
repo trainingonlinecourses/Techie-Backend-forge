@@ -12,6 +12,11 @@ docs:
 
 # Error Handling — Dead Letters, Retries, and Poison Messages
 
+
+## In plain words
+
+When a method throws, the caller gets the exception in a stack trace. When a message consumer throws, there's often no caller — the message came fr...
+
 ## The Concept: Messages Fail Differently Than Method Calls
 
 When a method throws, the caller gets the exception in a stack trace. When a **message consumer** throws, there's often no caller — the message came from a channel or broker. The failure must be handled *by the messaging infrastructure itself*: retried, routed to an error channel, or parked in a **dead letter queue** (DLQ) for human inspection.
@@ -68,10 +73,6 @@ public class OrderConsumer {
 ```
 
 <!-- why -->
-**What this code shows:**
-- Defines `OrderConsumer` with methods `handle()`, `onError()`.
-- Uses conditionals.
-- When run, it prints: “order ”, “FINAL failure for order ”
 
 
 
@@ -110,6 +111,12 @@ public class RetryConfig {
     }
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+- Defines `OrderConsumer` with methods `handle()`, `onError()`.
+- Uses conditionals.
+- When run, it prints: “order ”, “FINAL failure for order ”
 
 <!-- why -->
 **What this code shows:**

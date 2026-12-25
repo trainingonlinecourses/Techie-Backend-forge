@@ -9,6 +9,11 @@ docs:
 ---
 # Method References — Lambdas That Just Point at Existing Code
 
+
+## In plain words
+
+The four kinds of method references (static, bound, unbound, constructor), how the compiler translates them, and where organizations use them to make stream pipelines read like sentences.
+
 ## The Concept, From Zero
 
 A **method reference** is a shortcut: when a lambda does nothing but call one existing method, you can name that method instead of writing the lambda.
@@ -163,6 +168,16 @@ Map<Long, Order> byId = orders.stream()
 | Ambiguous overloads with `::new` | "Cannot resolve constructor" or surprising pick | Fall back to an explicit lambda naming types |
 | Checked exceptions inside referenced methods | Streams can't throw IOException from map() | Wrap, or move I/O out of pipelines |
 | Overusing refs where logic is nontrivial | Dense unreadable chains | Rule of thumb: only when it reads like English |
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Method References — Lambdas That Just Point at Existing Code");
+    }
+}
+```
 
 ## References
 

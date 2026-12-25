@@ -9,6 +9,11 @@ docs:
 ---
 # var — Local Variable Type Inference
 
+
+## In plain words
+
+What var does, when to use it, when NOT to use it, effectively final rules, and how organizations standardize its usage.
+
 ## The Concept, From Zero
 
 Before Java 10 (available in Java 11 LTS), you had to declare the type of every local variable:

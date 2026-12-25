@@ -9,6 +9,11 @@ docs:
 ---
 # Testing Module Systems — Strategies and Tools
 
+
+## In plain words
+
+How to test JPMS modules, module path testing, --add-reads for test access, and verifying module boundaries with jdeps.
+
 ## The Concept, From Zero
 
 Testing modules means verifying that exports, requires, and opens directives are correct. Tools like `jdeps` analyze module dependencies, and test frameworks need special handling to access internal APIs.
@@ -86,6 +91,16 @@ java --module-path libs/ \
 | Not using jdeps | Undetected module boundary violations | Add jdeps check to CI |
 | Forgetting --add-reads for test modules | Test can't access production code | Add requires and --add-reads |
 | Ignoring split package warnings | Runtime failures | Fix before deploying |
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Testing Module Systems — Strategies and Tools");
+    }
+}
+```
 
 ## References
 

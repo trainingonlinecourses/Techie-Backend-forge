@@ -12,6 +12,11 @@ docs:
 
 # RestClient Configuration — Timeouts, Errors, and Interceptors
 
+
+## In plain words
+
+A bare RestClient call works great when the server responds quickly with 200. Production is when the server is slow, down, or returns errors — and ...
+
 ## The Concept: A Client Is Only as Good as Its Failure Behavior
 
 A bare `RestClient` call works great when the server responds quickly with 200. Production is when the server is *slow*, *down*, or returns *errors* — and that's exactly when configuration decides whether your app survives:
@@ -90,7 +95,9 @@ public class RestClientConfig {
 
 ### Walking Through Each Part
 
-**Part 1 — timeouts.** `ClientHttpRequestFactorySettings` configures the underlying HTTP client (the JDK client, Apache, or Jetty — Boot's default is the JDK `HttpClient`). `withConnectTimeout` bounds how long establishing the connection may take; `withReadTimeout` bounds how long a response may take once connected. **Without these, a dead server hangs your request indefinitely.** Choose values per service: a fast internal API → 2–5s; a slow third party → 10–30s.
+**Part 1 — timeouts.** `ClientHttpRequestFactorySettings` configures the underlying HTTP client (the JDK client, Apache, or Jetty — Boot's default is the JDK `HttpClient`). `withConnectTimeout` bounds how long establishing the connection may take; `withReadTimeout` bounds how long a response may take once connected.
+
+**Without these, a dead server hangs your request indefinitely.** Choose values per service: a fast internal API → 2–5s; a slow third party → 10–30s.
 
 **Part 2 — the interceptor.** A `ClientHttpRequestInterceptor` wraps every request: it sees the request, can modify it (add headers), then calls `execution.execute` to proceed down the chain, and sees the response on the way back. The "filter" concept for HTTP clients. Uses: logging (shown), auth-token injection, correlation-ID propagation, retry logic.
 

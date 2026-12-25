@@ -22,7 +22,9 @@ Imagine you are a librarian who receives boxes of books. Before generics existed
 
 **The second headache: you had to cast on the way out.** Since the box could contain anything, every time you took something out you had to tell the compiler "trust me, this is a Book": `Book b = (Book) box.get();`. Casts are ugly, repetitive, and hide bugs until runtime.
 
-Generics solve both problems with a single idea: **let the type be a parameter of the class or method, decided at the point of use, and have the compiler check it for you.** Instead of a box of `Object`, you write `Box<Book>`. The angle brackets `<Book>` say: "this box is specialized for books." Now the compiler refuses to let you put a DVD in, and when you take something out you get a `Book` directly — no cast, no surprise crashes.
+Generics solve both problems with a single idea: **let the type be a parameter of the class or method, decided at the point of use, and have the compiler check it for you.** Instead of a box of `Object`, you write `Box<Book>`.
+
+The angle brackets `<Book>` say: "this box is specialized for books." Now the compiler refuses to let you put a DVD in, and when you take something out you get a `Book` directly — no cast, no surprise crashes.
 
 **The mental model to keep:** a generic class is like a template with blank slots. The slots (`<T>`, `<E>`, `<K>`, `<V>`) get filled in with real types when the code is used. The compiler then re-checks your entire program with those slots filled, catching mistakes at compile time instead of production time.
 
@@ -129,7 +131,9 @@ Understanding erasure prevents entire categories of confusion. When you see "unc
 
 Modern Java (since 7) lets you write `Box<String> box = new Box<>();` — the empty `<>` is the **diamond operator**, and the compiler infers the type from the left-hand side. Writing `new Box<String>()` is redundant but harmless.
 
-A **raw type** is a generic class used without any type argument: `Box box = new Box();`. Raw types exist only for backward compatibility with pre-generics code. When you use one, every generic method on it is unchecked — you lose all compile-time safety. Your own code should never use raw types; when you encounter them in legacy code, adding the type arguments is one of the cheapest, safest improvements you can make.
+A **raw type** is a generic class used without any type argument: `Box box = new Box();`. Raw types exist only for backward compatibility with pre-generics code. When you use one, every generic method on it is unchecked — you lose all compile-time safety.
+
+Your own code should never use raw types; when you encounter them in legacy code, adding the type arguments is one of the cheapest, safest improvements you can make.
 
 ## Common Beginner Mistakes
 
@@ -139,7 +143,9 @@ A **raw type** is a generic class used without any type argument: `Box box = new
 
 ## Recap
 
-Generics are compile-time type parameters: they let one class definition serve many types while the compiler verifies every use. Type erasure means the JVM sees plain `Object`-based classes with inserted casts, which explains why you can't reflect on `T`, instantiate `T`, or use `T` in statics. The payoff is code that fails at compile time instead of production, needs no casts, and documents itself. Master this foundation and the wildcard rules, generic methods, and bounded parameters in the following lessons will feel natural rather than mysterious.
+Generics are compile-time type parameters: they let one class definition serve many types while the compiler verifies every use. Type erasure means the JVM sees plain `Object`-based classes with inserted casts, which explains why you can't reflect on `T`, instantiate `T`, or use `T` in statics.
+
+The payoff is code that fails at compile time instead of production, needs no casts, and documents itself. Master this foundation and the wildcard rules, generic methods, and bounded parameters in the following lessons will feel natural rather than mysterious.
 
 ## References
 

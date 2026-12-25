@@ -10,6 +10,11 @@ docs:
 
 # Parameterized & Repeated Tests
 
+
+## In plain words
+
+One test, many inputs — @ParameterizedTest with sources, argument conversion, and the table-driven tests that kill copy-paste test code.
+
 ## The copy-paste test smell
 
 Three tests that differ only in input/output are three maintenance problems:
@@ -126,6 +131,16 @@ void totalNeverNegative(Order o) {
 - Fix the logic once; the whole table re-verifies — parameterized tests make edge cases cheap to add.
 
 Official docs: [JUnit 5 Parameterized Tests](https://junit.org/junit5/docs/current/user-guide/#writing-tests-parameterized-tests)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Parameterized & Repeated Tests");
+    }
+}
+```
 
 ## References
 

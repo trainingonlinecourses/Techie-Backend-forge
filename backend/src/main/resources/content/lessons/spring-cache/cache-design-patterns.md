@@ -14,6 +14,11 @@ docs:
 
 # Cache Design Patterns & Anti-Patterns
 
+
+## In plain words
+
+The annotations are syntax; the patterns are the actual design. This lesson covers the four canonical caching patterns, how they map to Spring, and...
+
 ```java
 The annotations are syntax; the **patterns** are the actual design. This lesson covers the four canonical caching patterns, how they map to Spring, and the anti-patterns that silently corrupt production data.
 ```

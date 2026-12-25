@@ -9,6 +9,11 @@ docs:
 ---
 # Java Serialization Best Practices — When and How to Serialize Safely
 
+
+## In plain words
+
+The serialization contract, serialVersionUID, Externalizable for performance, serialization proxies for safety, and when to avoid Java serialization entirely.
+
 ## The Concept, From Zero
 
 **Serialization** is converting an object to a byte stream so it can be saved to a file, sent over a network, or stored in a database. **Deserialization** is converting it back.

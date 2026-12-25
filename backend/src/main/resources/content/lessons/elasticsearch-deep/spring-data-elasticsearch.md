@@ -16,7 +16,9 @@ docs:
 
 ## The Concept: Spring Data for Search
 
-Spring Data Elasticsearch brings the repository pattern to Elasticsearch: `@Document` classes map to indices, repository interfaces provide derived queries, and the same conventions you know from JPA/MongoDB apply. The twist: because search is *scored and flexible*, the framework also exposes the raw **Query DSL** through `ElasticsearchOperations` — so you get the CRUD convenience of Spring Data and the full power of the query language when you need it.
+Spring Data Elasticsearch brings the repository pattern to Elasticsearch: `@Document` classes map to indices, repository interfaces provide derived queries, and the same conventions you know from JPA/MongoDB apply.
+
+The twist: because search is *scored and flexible*, the framework also exposes the raw **Query DSL** through `ElasticsearchOperations` — so you get the CRUD convenience of Spring Data and the full power of the query language when you need it.
 
 **The mental model:** `ElasticsearchRepository` is the CRUD doorway (save, findById, delete — mapped to index operations). `ElasticsearchOperations` (the search template, like `MongoTemplate`) is the power doorway — native queries, aggregations, custom mappings, anything the DSL can express. Repositories for the 90% case, the operations template for the 10% that needs the whole language.
 
@@ -63,7 +65,9 @@ public class Product {
     // getters/setters...
 }
 
-**Walking through it:** `@Document(indexName)` maps the class to an index; `@Field(type)` declares each field's Elasticsearch type — the mapping annotations from the mapping lesson, in Java. The `text` + `keyword` sub-field pattern (`name` searchable, `name.keyword` sortable) is expressed directly. Spring creates/updates the index from these annotations on startup (`spring.elasticsearch...index.auto-create`), which is convenient for dev — production typically manages mappings explicitly (index templates, migrations) and relies on the annotations for the definition.
+**Walking through it:** `@Document(indexName)` maps the class to an index; `@Field(type)` declares each field's Elasticsearch type — the mapping annotations from the mapping lesson, in Java. The `text` + `keyword` sub-field pattern (`name` searchable, `name.keyword` sortable) is expressed directly.
+
+Spring creates/updates the index from these annotations on startup (`spring.elasticsearch...index.auto-create`), which is convenient for dev — production typically manages mappings explicitly (index templates, migrations) and relies on the annotations for the definition.
 
 ## The Repository
 
@@ -145,7 +149,9 @@ public class ProductSearchService {
 - Uses conditionals.
 - Uses generics.
 
-**Walking through it:** `Criteria` is the type-safe query builder — `and`, `matches` (analyzed full-text), `is` (term), `lessThanEqual` (range) compose into a query with the familiar Java fluency. `operations.search(query, Product.class)` runs it and returns `SearchHits<Product>` — which carries the hits *and their scores*, plus facets/aggregations. For the full Query DSL (bool/must/filter with boosts), `NativeQuery` accepts raw Lucene query builders — the entire Elasticsearch query language, from Spring. **SearchHits is the return type to know**: `hit.getContent()`, `hit.getScore()`, and `searchHits.getTotalHits()` give you results plus the relevance data the whole engine exists to produce.
+**Walking through it:** `Criteria` is the type-safe query builder — `and`, `matches` (analyzed full-text), `is` (term), `lessThanEqual` (range) compose into a query with the familiar Java fluency. `operations.search(query, Product.class)` runs it and returns `SearchHits<Product>` — which carries the hits *and their scores*, plus facets/aggregations.
+
+For the full Query DSL (bool/must/filter with boosts), `NativeQuery` accepts raw Lucene query builders — the entire Elasticsearch query language, from Spring. **SearchHits is the return type to know**: `hit.getContent()`, `hit.getScore()`, and `searchHits.getTotalHits()` give you results plus the relevance data the whole engine exists to produce.
 
 ## Index Management and the Write Side
 
@@ -177,7 +183,11 @@ The engineering rule: **the database is authoritative; the index is a derived, e
 
 ## Recap
 
-Spring Data Elasticsearch gives you repository-style CRUD (`ElasticsearchRepository` with derived methods) and full query power (`ElasticsearchOperations` with `Criteria`, `NativeQuery`, and `SearchHits` carrying scores). `@Document`/`@Field` annotations declare the mapping — including the `text`+`keyword` sub-field pattern — and `IndexOperations` manages the index lifecycle. The two habits to take away: use repositories for standard access and the search template for relevance search; and treat the index as a **derived, eventually-consistent projection of the database** — synced deliberately (dual-write, outbox, or CDC), rebuilt from the source of truth when it drifts. Search is a feature you add to your data, not a second database you must keep perfectly in lockstep.
+Spring Data Elasticsearch gives you repository-style CRUD (`ElasticsearchRepository` with derived methods) and full query power (`ElasticsearchOperations` with `Criteria`, `NativeQuery`, and `SearchHits` carrying scores).
+
+`@Document`/`@Field` annotations declare the mapping — including the `text`+`keyword` sub-field pattern — and `IndexOperations` manages the index lifecycle. The two habits to take away: use repositories for standard access and the search template for relevance search; and treat the index as a **derived, eventually-consistent projection of the database** — synced deliberately (dual-write, outbox, or CDC), rebuilt from the source of truth when it drifts.
+
+Search is a feature you add to your data, not a second database you must keep perfectly in lockstep.
 
 ## References
 

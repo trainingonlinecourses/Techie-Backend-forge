@@ -12,6 +12,11 @@ docs:
 
 # Sets, Maps and the equals/hashCode Contract
 
+
+## In plain words
+
+Sets and maps are their contracts: equals/hashCode decide membership, compareTo decides order, and the concrete class decides the strategy. This le...
+
 Sets and maps *are* their contracts: `equals`/`hashCode` decide membership, `compareTo` decides order, and the concrete class decides the strategy. This lesson covers each variant, the contract rules that break them silently, and the specialized maps that are faster than HashMap for common cases.
 
 ## The Contract That Everything Depends On

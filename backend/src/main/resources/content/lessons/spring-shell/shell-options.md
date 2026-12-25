@@ -9,6 +9,11 @@ docs:
 ---
 # Shell Options — Parameters, Defaults, and Validation
 
+
+## In plain words
+
+How to define shell command options, default values, required vs optional parameters, value providers, and tab completion.
+
 ## The Concept, From Zero
 
 Shell options are the parameters your commands accept. Spring Shell handles parsing `--flag value` syntax, tab completion, and help generation automatically.
@@ -24,6 +29,11 @@ public String search(
 }
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Defines `search()`.
+
 ---
 
 ## Option Types
@@ -36,6 +46,11 @@ public String rm(@ShellOption String filename) { ... }
 // Usage: rm --filename file.txt
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Defines `rm()`.
+
 ### Optional with Default
 
 ```java
@@ -43,6 +58,11 @@ public String rm(@ShellOption String filename) { ... }
 public String ls(@ShellOption(defaultValue = ".") String path) { ... }
 // Usage: ls  OR  ls --path /tmp
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Defines `ls()`.
 
 ### Nullable (can be explicitly null)
 
@@ -53,6 +73,11 @@ public String greet(@ShellOption(defaultValue = ShellOption.NULL) String name) {
 }
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Defines `greet()`.
+
 ### Multiple Values
 
 ```java
@@ -60,6 +85,11 @@ public String greet(@ShellOption(defaultValue = ShellOption.NULL) String name) {
 public String process(@ShellOption String... files) { ... }
 // Usage: process --files a.txt b.txt c.txt
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Defines `process()`.
 
 ---
 

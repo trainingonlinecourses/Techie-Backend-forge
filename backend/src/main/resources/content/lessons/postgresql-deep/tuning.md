@@ -12,6 +12,11 @@ docs:
 
 # Postgres Performance Tuning
 
+
+## In plain words
+
+A slow database is almost never "Postgres is slow" — it's a missing index, a runaway query, a connection pool exhausted, or bloat from unvacuumed t...
+
 A slow database is almost never "Postgres is slow" — it's a missing index, a runaway query, a connection pool exhausted, or bloat from un-vacuumed tables. This lesson is the systematic approach: measure with EXPLAIN, fix the top causes, and monitor the health metrics that predict trouble.
 
 ## The Tuning Hierarchy

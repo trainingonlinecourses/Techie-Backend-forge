@@ -11,6 +11,11 @@ docs:
 
 # Distributed Data Consistency — The Complete Guide
 
+
+## In plain words
+
+Choosing a consistency model — ACID within a service, eventual consistency between them, and the idempotency + reconciliation toolkit. Beginner-friendly with line-by-line code.
+
 ## What is Distributed Data Consistency? (From Zero)
 
 In a single database, you get **ACID** guarantees — when you write data, every subsequent read sees that write immediately. This is called **strong consistency**.

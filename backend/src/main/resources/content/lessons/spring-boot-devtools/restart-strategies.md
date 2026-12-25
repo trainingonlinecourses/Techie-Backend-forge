@@ -9,6 +9,11 @@ docs:
 ---
 # Restart Strategies — Configuring Fast Development
 
+
+## In plain words
+
+How DevTools restart works, custom restart triggers, restart exclusions, baseline performance, and when to use restart vs LiveReload.
+
 ## The Concept, From Zero
 
 DevTools restart uses a custom ClassLoader to load only your classes (not third-party JARs). This makes restart much faster — typically 1-2 seconds instead of 5-10 seconds.

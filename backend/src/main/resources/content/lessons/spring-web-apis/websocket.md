@@ -11,6 +11,11 @@ docs:
 
 # WebSockets & STOMP in Spring
 
+
+## In plain words
+
+Full-duplex browser-server communication — STOMP over WebSocket, @MessageMapping handlers, broker configuration, and when WebSocket beats polling and SSE.
+
 ## The three realtime options
 
 | Technique | Direction | Best for |

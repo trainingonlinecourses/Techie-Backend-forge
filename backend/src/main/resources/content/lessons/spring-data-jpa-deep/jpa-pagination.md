@@ -11,6 +11,11 @@ docs:
 
 # Pagination & Sorting — Pageable, Page vs Slice, and Keyset Pagination
 
+
+## In plain words
+
+Pageable and Sort, the difference between Page and Slice, the COUNT query cost, and keyset pagination for deep pages.
+
 ## The concept: don't load the whole table
 
 Any list that can grow — orders, users, log rows — must be paginated: fetch a *page* of N rows instead of everything. Spring Data's `Pageable`/`Sort` turn this into a one-line repository signature, but choosing the right variant matters because the cost differs dramatically.
@@ -37,7 +42,9 @@ Page:   SELECT * ... LIMIT 20 OFFSET 40  +  SELECT COUNT(*) WHERE ...      (2 qu
 Slice:  SELECT * ... LIMIT 21 OFFSET 40                                    (1 query, +1 row)
 ```
 
-**Org rule:** use `Slice` (or plain `List` + `PageRequest`) when the UI only needs "next / previous" — which is most infinite-scroll and cursor UIs. Use `Page` only when the UI genuinely shows total pages (and the count query is cheap or cached). For search-heavy backends, `Page` on a huge filtered set can dominate the request cost — a classic "why is my search slow?" answer.
+**Org rule:** use `Slice` (or plain `List` + `PageRequest`) when the UI only needs "next / previous" — which is most infinite-scroll and cursor UIs. Use `Page` only when the UI genuinely shows total pages (and the count query is cheap or cached).
+
+For search-heavy backends, `Page` on a huge filtered set can dominate the request cost — a classic "why is my search slow?" answer.
 
 ## Pageable from the controller
 
@@ -59,16 +66,9 @@ Binding `Pageable` directly from query params (`?page=&size=&sort=`) is the Spri
 
 Offset pagination (`LIMIT x OFFSET y`) degrades: to fetch page 10,000, the database still scans 200,000 rows to skip them. **Keyset (seek) pagination** instead fetches rows *after a known key* — no offset, always index-range reads, O(1)-ish per page:
 
-public interface OrderRepository extends JpaRepository<Order, Long> {
-    // keyset: rows strictly after (createdAt, id) — a stable, unique sort key
-    @Query("select o from Order o where (o.createdAt > :cursorTime) " +
-           "   or (o.createdAt = :cursorTime and o.id > :cursorId) " +
-           "order by o.createdAt asc, o.id asc")
-    List<Order> findAfter(@Param("cursorTime") Instant cursorTime,
-                          @Param("cursorId") Long cursorId,
-                          @Param("limit") int limit);
-}
-// page 2 = findAfter(cursorTime of last row of page 1, cursorId of last row of page 1, 20)
+public interface OrderRepository extends JpaRepository<Order, Long> {     // keyset: rows strictly after (createdAt, id) — a stable, unique sort key     @Query("select o from Order o where (o.createdAt > :cursorTime) " +            "   or (o.createdAt = :cursorTime and o.
+
+id > :cursorId) " +            "order by o.createdAt asc, o.
 
 The cursor is the *last seen* (`createdAt`, `id`) pair — the composite key must be unique and stable, which `(createdAt, id)` guarantees. This is the pattern for **infinite scroll, activity feeds, and exports over large tables** — where offset pages 100+ make the database crawl. (Many teams adopt the same idea at the API level as cursor-based pagination: `?cursor=...`.)
 
@@ -97,6 +97,16 @@ The cursor is the *last seen* (`createdAt`, `id`) pair — the composite key mus
 - Offset pagination degrades on deep pages — keyset/seek pagination by a stable `(key, id)` cursor.
 - Clamp `size`, whitelist sort keys, keep sort columns indexed.
 - Choose per scenario: admin lists → `Page`; feeds/exports → `Slice` or keyset.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Pagination & Sorting — Pageable, Page vs Slice, and Keyset Pagination");
+    }
+}
+```
 
 ## References
 

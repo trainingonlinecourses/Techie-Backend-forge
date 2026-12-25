@@ -12,6 +12,11 @@ docs:
 
 # Springdoc — OpenAPI in Spring Boot
 
+
+## In plain words
+
+Most apps need nothing beyond the dependency. The configuration work begins when you want to customize: the API's metadata (title, version, descrip...
+
 ## The Concept: The Least-Setup Documentation You'll Ever Do
 
 **springdoc-openapi** is the library that brings OpenAPI to Spring Boot: add one dependency, and your controllers become a live API spec + interactive UI. It works by scanning `@RestController`s and their annotations at startup and building an `OpenAPI` object — the in-memory spec that `/v3/api-docs` serializes.

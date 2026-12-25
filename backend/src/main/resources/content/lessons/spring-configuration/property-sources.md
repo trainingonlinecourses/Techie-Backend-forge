@@ -12,6 +12,11 @@ docs:
 
 # Property Sources — Where Configuration Comes From
 
+
+## In plain words
+
+The Environment is Spring's unified view of configuration: a list of property sources (each a Maplike of key → value), consulted in order. Every ${...
+
 ## The Concept: One Abstraction Over Many Places
 
 The `Environment` is Spring's unified view of configuration: a list of **property sources** (each a `Map`-like of key → value), consulted in order. Every `${...}` placeholder you've seen — in `@Value`, XML, `@ConfigurationProperties` — is resolved by asking the `Environment`: "walk the sources from highest precedence down; first source that has the key wins."

@@ -11,6 +11,11 @@ docs:
 
 # Spring Transaction Management In Depth — @Transactional Pitfalls
 
+
+## In plain words
+
+Transaction propagation, isolation levels, rollback rules, self-invocation, @Transactional on private methods, and how organizations prevent lost updates and phantom reads in production databases.
+
 ## The concept
 
 `@Transactional` is Spring's declarative transaction management. You annotate a method (or class) and Spring wraps it in a database transaction: start, execute, commit on success, rollback on exception.

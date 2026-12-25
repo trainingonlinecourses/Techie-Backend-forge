@@ -12,6 +12,11 @@ docs:
 
 # gRPC vs REST: Choosing the Right Protocol
 
+
+## In plain words
+
+gRPC and REST are both servicetoservice protocols — but they optimize for different worlds. This lesson is the honest comparison: where each wins, ...
+
 gRPC and REST are both service-to-service protocols — but they optimize for different worlds. This lesson is the honest comparison: where each wins, where each hurts, and the decision framework for your specific situation.
 
 ## The Head-to-Head

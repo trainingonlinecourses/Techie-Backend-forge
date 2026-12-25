@@ -57,6 +57,14 @@ public class JavaFive {
 }
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Defines `JavaFive` with methods `main()`.
+- Uses the `List` collection.
+- Uses loops.
+- Uses generics.
+
 
 > 🔧 **Try it in Practice**, then break it on purpose: change one `langs.add(...)` argument to a number and watch the *compile* fail — that compile-time refusal is the entire point of generics.
 

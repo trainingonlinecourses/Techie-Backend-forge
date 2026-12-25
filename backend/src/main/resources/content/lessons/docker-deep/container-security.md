@@ -12,6 +12,11 @@ docs:
 
 # Container Security — Hardening Your Images
 
+
+## In plain words
+
+Containers provide isolation — but the isolation has limits: the kernel is shared with the host, and a compromised container is a beachhead for the...
+
 ## The Concept: The Container Is a Castle Wall, Not a Vault
 
 Containers provide **isolation** — but the isolation has limits: the kernel is shared with the host, and a compromised container is a beachhead for the attacker. Container security is about making that beachhead as small and as unprofitable as possible.

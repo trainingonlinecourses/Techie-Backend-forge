@@ -61,7 +61,9 @@ module academy.payments {
     requires org.hibernate.orm.core;
 }
 
-**Walking through it:** the `api` and `dto` packages are *exported* — controllers and clients compile against them. The `domain` and `config` packages are *opened* — Hibernate can set private fields on entities, Jackson can serialize them, and Spring can reflect into config classes. Notice the asymmetry: `exports` is about *compile-time visibility* (can other modules reference these types?), while `opens` is about *runtime reflection* (can frameworks reach the private parts?). A package can be both (`exports` AND `opens`) — export for API consumers, open for frameworks.
+**Walking through it:** the `api` and `dto` packages are *exported* — controllers and clients compile against them. The `domain` and `config` packages are *opened* — Hibernate can set private fields on entities, Jackson can serialize them, and Spring can reflect into config classes.
+
+Notice the asymmetry: `exports` is about *compile-time visibility* (can other modules reference these types?), while `opens` is about *runtime reflection* (can frameworks reach the private parts?). A package can be both (`exports` AND `opens`) — export for API consumers, open for frameworks.
 
 ## The Real World: Most Projects Stay on the Classpath
 
@@ -75,7 +77,9 @@ java --add-opens java.base/java.lang=ALL-UNNAMED \
      -jar app.jar
 ```
 
-`--add-opens java.base/java.util=ALL-UNNAMED` means: "open the package `java.util` in module `java.base` to the unnamed module" — i.e., to your whole classpath app. Spring Boot's docs list exactly which opens flags you need, and tools like Gradle's `application` plugin and Docker images bake them in. You don't usually *write* these by choice; you add them one at a time when a framework error tells you which package it needs.
+`--add-opens java.base/java.util=ALL-UNNAMED` means: "open the package `java.util` in module `java.base` to the unnamed module" — i.e., to your whole classpath app. Spring Boot's docs list exactly which opens flags you need, and tools like Gradle's `application` plugin and Docker images bake them in.
+
+You don't usually *write* these by choice; you add them one at a time when a framework error tells you which package it needs.
 
 ## Why `setAccessible(true)` Now Throws
 
@@ -105,7 +109,19 @@ Learning reflection on modern Java means learning these too: the language keeps 
 
 ## Recap
 
-Java 9's module system upgraded encapsulation from convention to enforcement: modules declare `exports` (compile-time visibility) and `opens` (deep-reflection permission), and reflection into anything else throws `InaccessibleObjectException`. Most applications live in the unnamed module on the classpath and only meet the wall when frameworks reflect into JDK internals — solved with `--add-opens` flags, one package at a time. Modern frameworks minimize the need via `privateLookupIn`, and records/sealed classes integrate cleanly with reflection. The practical takeaways: if you write a module, `opens` only what frameworks need; if you run on the classpath, keep the documented `--add-opens` set handy; and remember that `setAccessible(true)` is now a permission question, not a technique.
+Java 9's module system upgraded encapsulation from convention to enforcement: modules declare `exports` (compile-time visibility) and `opens` (deep-reflection permission), and reflection into anything else throws `InaccessibleObjectException`. Most applications live in the unnamed module on the classpath and only meet the wall when frameworks reflect into JDK internals — solved with `--add-opens` flags, one package at a time.
+
+Modern frameworks minimize the need via `privateLookupIn`, and records/sealed classes integrate cleanly with reflection. The practical takeaways: if you write a module, `opens` only what frameworks need; if you run on the classpath, keep the documented `--add-opens` set handy; and remember that `setAccessible(true)` is now a permission question, not a technique.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Reflection and the Module System — Opens and Exports");
+    }
+}
+```
 
 ## References
 

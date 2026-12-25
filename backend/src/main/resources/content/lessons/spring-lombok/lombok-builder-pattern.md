@@ -9,6 +9,11 @@ docs:
 ---
 # Builder Pattern — @Builder Deep Dive
 
+
+## In plain words
+
+How @Builder works, custom builder names, builder inheritance, @SuperBuilder, and when to use builders vs constructors vs records.
+
 ## The Concept, From Zero
 
 ```java

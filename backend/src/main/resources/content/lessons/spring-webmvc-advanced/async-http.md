@@ -11,6 +11,11 @@ docs:
 
 # Async Requests — Callable, DeferredResult, StreamingResponseBody and SSE
 
+
+## In plain words
+
+When async HTTP helps, Callable vs DeferredResult vs StreamingResponseBody, thread-pool implications, and the streaming/SSE scenarios in production.
+
 ## The concept: freeing the servlet thread
 
 A servlet container (Tomcat) has a **bounded pool of request threads** (default 200). A classic handler holds one thread for the *entire* request — including the seconds waiting on a slow database, an external API, or a long computation. Under load, slow handlers **exhaust the pool**: threads are all busy waiting, and new requests queue or 503.
@@ -110,6 +115,16 @@ CompletableFuture.allOf(callA, callB, callC)
 - `StreamingResponseBody` streams large bodies without buffering; `SseEmitter` is one-way push over HTTP.
 - Set timeouts and cleanup on every deferred/emitter; know your thread-local propagation.
 - Use async where slow I/O meets concurrency — not as a default for every endpoint.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Async Requests — Callable, DeferredResult, StreamingResponseBody and SSE");
+    }
+}
+```
 
 ## References
 

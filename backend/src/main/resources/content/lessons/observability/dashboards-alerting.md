@@ -12,6 +12,11 @@ docs:
 
 # Dashboards and Alerting
 
+
+## In plain words
+
+Metrics without dashboards are numbers; dashboards without alerts are archaeology. This lesson covers the standard stack — Prometheus scrapes, Graf...
+
 Metrics without dashboards are numbers; dashboards without alerts are archaeology. This lesson covers the standard stack — Prometheus scrapes, Grafana visualizes, Alertmanager pages — and, more importantly, *what to alert on* so you're woken up for signal, not noise.
 
 ## The Stack

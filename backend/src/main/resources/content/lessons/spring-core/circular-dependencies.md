@@ -11,6 +11,11 @@ docs:
 
 # Circular Dependencies — Why They Happen and How to Break Them
 
+
+## In plain words
+
+The bean cycle failure, constructor vs field injection behavior, and the refactors (extract, ObjectProvider, @Lazy) that eliminate cycles cleanly.
+
 ## The concept: bean A needs B, B needs A
 
 A circular dependency is `A` needing `B`, `B` needing `A` (possibly through a longer chain). The container cannot construct either first — every constructor is waiting on the other. Spring's failure message is famous:
@@ -20,7 +25,9 @@ BeanCurrentlyInCreationException: Error creating bean with name 'a':
 Requested bean is currently in creation: Is there an unresolvable circular reference?
 ```
 
-**Constructor injection fails hard** on cycles — and that's a feature: the cycle is a design smell, and the error surfaces at startup, forcing you to fix it. **Field/setter injection "works"** because Spring creates the bean (with null fields), then wires them later — but the resulting object can be **half-constructed** when methods run during wiring, and the cycle stays hidden until something misbehaves in production.
+**Constructor injection fails hard** on cycles — and that's a feature: the cycle is a design smell, and the error surfaces at startup, forcing you to fix it.
+
+**Field/setter injection "works"** because Spring creates the bean (with null fields), then wires them later — but the resulting object can be **half-constructed** when methods run during wiring, and the cycle stays hidden until something misbehaves in production.
 
 ## Why cycles are usually a design smell
 

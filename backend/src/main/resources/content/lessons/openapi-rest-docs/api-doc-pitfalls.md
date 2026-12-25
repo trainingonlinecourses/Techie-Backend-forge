@@ -12,11 +12,18 @@ docs:
 
 # API Documentation — Pitfalls and Best Practices
 
+
+## In plain words
+
+Your API's documentation is the first impression a consumer has of your product. Bad docs cost real money: developers abandon APIs they can't figur...
+
 ## The Concept: Documentation Is User Experience for Developers
 
 Your API's documentation is the *first impression* a consumer has of your product. Bad docs cost real money: developers abandon APIs they can't figure out, ticket volume rises, and integrations stall. Good docs — even minimal ones — are a competitive advantage.
 
-The sad truth about API docs: **they rot**. The endpoint changes, the field is renamed, the error semantics shift — and the docs describe a ghost. The whole point of the tooling in this module (springdoc, REST Docs, contract-first) is to make rot *impossible* or *visible*. This lesson covers the practices that keep documentation useful — and the pitfalls that make it worse than no docs at all.
+The sad truth about API docs: **they rot**. The endpoint changes, the field is renamed, the error semantics shift — and the docs describe a ghost. The whole point of the tooling in this module (springdoc, REST Docs, contract-first) is to make rot *impossible* or *visible*.
+
+This lesson covers the practices that keep documentation useful — and the pitfalls that make it worse than no docs at all.
 
 ## The Code Walkthrough — DTO Hygiene (the #1 Doc Quality Factor)
 

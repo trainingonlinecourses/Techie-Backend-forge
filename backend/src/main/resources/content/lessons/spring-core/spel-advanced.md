@@ -11,6 +11,11 @@ docs:
 
 # SpEL Advanced — Expressions in Security, Caching and Configuration
 
+
+## In plain words
+
+The SpEL evaluation model, where SpEL appears in production (security, caching, @Value, routing), and the security/performance rules for untrusted expressions.
+
 ## The concept: Spring's expression language
 
 **SpEL** (Spring Expression Language) is a small expression language evaluated at runtime: literals, property access, method calls, operators, collections, and safe navigation (`?.`). Its value is that expressions are **data** — stored in annotations, config files, or databases and evaluated later against a context.
@@ -116,6 +121,16 @@ public void onLargePayment(PaymentEvent event) { ... }
 - Master `?:`, `?.`, `?[...]`, `![...]` for null-safety and collection logic.
 - Expressions are unchecked strings — test every security/cache expression you write.
 - Parse once and reuse for performance; scope contexts to the minimum capability.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("SpEL Advanced — Expressions in Security, Caching and Configuration");
+    }
+}
+```
 
 ## References
 

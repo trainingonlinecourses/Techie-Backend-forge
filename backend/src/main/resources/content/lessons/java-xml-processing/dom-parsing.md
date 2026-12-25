@@ -10,6 +10,11 @@ docs:
 ---
 # DOM Parsing — Loading XML Into a Navigable Tree
 
+
+## In plain words
+
+How the Document Object Model builds a full in-memory tree from XML, node traversal, modification, and serialization back to string or file.
+
 ## The Concept, From Zero
 
 Imagine you receive an XML file that describes a company's entire organizational chart — departments, employees, projects — all nested inside each other. **DOM (Document Object Model) parsing** reads this entire file at once and builds a **tree structure** in memory where every element, attribute, and text node is an object you can navigate, modify, and delete.

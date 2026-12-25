@@ -16,9 +16,13 @@ docs:
 
 ## The Concept: Proving Who You Are, and Limiting What You Can Do
 
-Two separate jobs, one acronym away from each other, and both in the Top 10: **authentication** — proving *who* you are (A07, Identification and Authentication Failures) — and **authorization** — enforcing *what* you may do (A01, Broken Access Control, the #1 web risk). The devastating bugs usually aren't in the login itself; they're in the *forgotten checks* after it: the endpoint that trusts "the user is logged in" and never asks "should *this* user access *this* object?"
+Two separate jobs, one acronym away from each other, and both in the Top 10: **authentication** — proving *who* you are (A07, Identification and Authentication Failures) — and **authorization** — enforcing *what* you may do (A01, Broken Access Control, the #1 web risk).
 
-**The mental model:** authentication is the ID check at the door; authorization is the permissions inside. The door check (login) is well-guarded in most apps — it's the *rooms* that leak: an authenticated student walking into the admin office, or into *another student's* exam. Broken access control is "the door was fine; the room doors were open." The most common real-world form is **IDOR** (Insecure Direct Object Reference): the app uses a user-supplied identifier to fetch an object, and never verifies the caller may see that object.
+The devastating bugs usually aren't in the login itself; they're in the *forgotten checks* after it: the endpoint that trusts "the user is logged in" and never asks "should *this* user access *this* object?
+
+**The mental model:** authentication is the ID check at the door; authorization is the permissions inside. The door check (login) is well-guarded in most apps — it's the *rooms* that leak: an authenticated student walking into the admin office, or into *another student's* exam.
+
+Broken access control is "the door was fine; the room doors were open." The most common real-world form is **IDOR** (Insecure Direct Object Reference): the app uses a user-supplied identifier to fetch an object, and never verifies the caller may see that object.
 
 ## IDOR: The #1 Real-World Bug
 
@@ -142,7 +146,9 @@ Beyond IDOR, broken access control has more faces:
 
 ## Recap
 
-Authentication (who you are) and authorization (what you may do) are separate jobs with separate failure modes. **Broken access control** — the #1 risk — is almost always **IDOR**: trusting a client-supplied id without checking ownership. The fix is defense in depth: deny-by-default routing, `@PreAuthorize` at the resource, and ownership checks for every object reference — with roles coming from the server, never the client. **Authentication failures** are weak credential handling (bcrypt/Argon2, never plaintext), credential stuffing (rate limits, MFA), and weak sessions (HttpOnly/Secure/SameSite, rotation, timeouts — Spring's defaults). The habit that prevents the whole class: **after every authentication check, ask the authorization question — "and should THIS caller do THIS thing to THIS object?" — and let the code answer explicitly.**
+Authentication (who you are) and authorization (what you may do) are separate jobs with separate failure modes. **Broken access control** — the #1 risk — is almost always **IDOR**: trusting a client-supplied id without checking ownership. The fix is defense in depth: deny-by-default routing, `@PreAuthorize` at the resource, and ownership checks for every object reference — with roles coming from the server, never the client.
+
+**Authentication failures** are weak credential handling (bcrypt/Argon2, never plaintext), credential stuffing (rate limits, MFA), and weak sessions (HttpOnly/Secure/SameSite, rotation, timeouts — Spring's defaults). The habit that prevents the whole class: **after every authentication check, ask the authorization question — "and should THIS caller do THIS thing to THIS object?" — and let the code answer explicitly.
 
 ## References
 

@@ -9,6 +9,11 @@ docs:
 ---
 # Optional — Handling Null the Type-Safe Way
 
+
+## In plain words
+
+Why null is dangerous, what Optional solves, creating and using Optionals, and how organizations eliminate NullPointerExceptions.
+
 ## The Concept, From Zero
 
 `NullPointerException` is the most common runtime error in Java. Tony Hoare, who invented null calls it his "billion-dollar mistake."

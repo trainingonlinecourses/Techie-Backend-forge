@@ -14,7 +14,9 @@ docs:
 
 ## The Concept: Why Java Needed a Second I/O Model
 
-The classic `java.io` streams are **blocking**: when you call `in.read()`, your thread sits and waits until bytes actually arrive. For a simple file copy that's fine. But think about a chat server with 10,000 connected clients. The naive blocking design needs **one thread per client** — and each thread costs about 1 MB of stack. 10,000 clients = 10 GB of thread stacks and brutal context switching. Servers that scale need a different idea.
+The classic `java.io` streams are **blocking**: when you call `in.read()`, your thread sits and waits until bytes actually arrive. For a simple file copy that's fine. But think about a chat server with 10,000 connected clients.
+
+The naive blocking design needs **one thread per client** — and each thread costs about 1 MB of stack. 10,000 clients = 10 GB of thread stacks and brutal context switching. Servers that scale need a different idea.
 
 **NIO** (New I/O, `java.nio`, Java 1.4) introduced:
 

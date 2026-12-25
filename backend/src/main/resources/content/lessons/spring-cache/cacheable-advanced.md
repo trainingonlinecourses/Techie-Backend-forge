@@ -12,6 +12,11 @@ docs:
 
 # @CachePut, @CacheEvict and Cache Consistency
 
+
+## In plain words
+
+@Cacheable only reads. Writes need @CachePut (update the cache alongside the write) and @CacheEvict (invalidate). Choosing the right one — and the ...
+
 `@Cacheable` only reads. Writes need `@CachePut` (update the cache alongside the write) and `@CacheEvict` (invalidate). Choosing the right one — and the right order — is the difference between a cache that helps and a cache that serves stale data.
 
 ## @CachePut: Write-Through

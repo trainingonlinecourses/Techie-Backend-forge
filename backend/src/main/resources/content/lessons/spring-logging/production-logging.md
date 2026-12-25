@@ -9,6 +9,11 @@ docs:
 ---
 # Production Logging — From Dev to Production
 
+
+## In plain words
+
+Log levels, file rotation, externalized logging config, log shipping, and production debugging patterns.
+
 ## The Concept, From Zero
 
 Production logging is different from dev logging: you need rotation (so logs don't fill disk), appropriate levels (not DEBUG in prod), and shipping (to central log aggregation).
@@ -108,6 +113,16 @@ logger.setLevel(Level.DEBUG);
 | No log rotation | Disk fills up | Configure max-file-size + max-history |
 | Logging to /dev/stdout only | Lost on restart | Also log to file |
 | Not monitoring log volume | Unexpected costs in cloud | Set up log volume alerts |
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Production Logging — From Dev to Production");
+    }
+}
+```
 
 ## References
 

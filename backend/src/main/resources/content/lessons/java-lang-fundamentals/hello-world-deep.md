@@ -12,7 +12,9 @@ docs:
 
 ## The Concept, From Zero
 
-The Java Hello World program is the first thing almost every learner writes, and it is easy to treat it as a ritual — type the three lines, run `javac`, run `java`, move on. But behind those three lines sits almost the entire machinery of the Java platform. Understanding that machinery is what turns "I know how to write Hello World" into "I know how Java actually starts and runs a program."
+The Java Hello World program is the first thing almost every learner writes, and it is easy to treat it as a ritual — type the three lines, run `javac`, run `java`, move on. But behind those three lines sits almost the entire machinery of the Java platform.
+
+Understanding that machinery is what turns "I know how to write Hello World" into "I know how Java actually starts and runs a program.
 
 A Hello World program in Java is:
 
@@ -59,7 +61,9 @@ A common question is why `main` is `static`. The answer is historical and practi
 
 This is the line that produces output. `System` is a class in the `java.lang` package (automatically imported). `out` is a static field of type `PrintStream` that represents the standard output stream — by default, the console. `println` is a method that writes a line of text followed by a line separator.
 
-`System.out` is not a local variable you declared; it is provided by the JRE. The JVM initialises `System.out` during startup, wiring it to the standard output of the process (which is usually the console, but in a server can be redirected to a file or a log collector). This is why the same `println` call works in a terminal and in a Docker container — the environment decides where `out` points.
+`System.out` is not a local variable you declared; it is provided by the JRE. The JVM initialises `System.out` during startup, wiring it to the standard output of the process (which is usually the console, but in a server can be redirected to a file or a log collector).
+
+This is why the same `println` call works in a terminal and in a Docker container — the environment decides where `out` points.
 
 ## What Happens When You Run `javac HelloWorld.java`
 
@@ -203,13 +207,19 @@ public static void main(java.lang.String[]);
     36: return
 ```
 
-You do not need to memorise bytecode, but the structure is worth seeing. Each `getstatic` fetches `System.out`. Each `ldc` loads a constant (a string). Each `invokevirtual` calls a method. The numbers like `#2` refer to entries in the constant pool. What you wrote as one line of Java — `System.out.println("Hello, World");` — becomes four bytecode instructions. The JVM executes these, and the operating system shows the output.
+You do not need to memorise bytecode, but the structure is worth seeing. Each `getstatic` fetches `System.out`. Each `ldc` loads a constant (a string). Each `invokevirtual` calls a method. The numbers like `#2` refer to entries in the constant pool.
+
+What you wrote as one line of Java — `System.out.println("Hello, World");` — becomes four bytecode instructions. The JVM executes these, and the operating system shows the output.
 
 ## Where This Shows Up in an Organization
 
-In a backend team, "Hello World" is not just a beginner exercise — the same startup machinery runs every time a Spring Boot application starts. When you run `java -jar app.jar`, the launcher finds the main class declared in the JAR's manifest, the JVM loads it, and Spring's `main` method starts the application context. The difference between a Hello World program and a Spring Boot application is the complexity of what `main` does, not the startup mechanism — both go through the same load, link, initialise, find `main`, execute steps.
+In a backend team, "Hello World" is not just a beginner exercise — the same startup machinery runs every time a Spring Boot application starts. When you run `java -jar app.jar`, the launcher finds the main class declared in the JAR's manifest, the JVM loads it, and Spring's `main` method starts the application context.
 
-Understanding this is practical. If a deployed JAR fails with `Could not find or load main class`, the problem is in the classloading step — the classpath is wrong, the manifest points to the wrong class, or the JAR was built incorrectly. If it fails with `Main method not found`, the manifest points to a class that does not have the right `main` signature. If a program behaves differently on two machines, it may be a classpath or JRE vs JDK issue, not a bug in the code.
+The difference between a Hello World program and a Spring Boot application is the complexity of what `main` does, not the startup mechanism — both go through the same load, link, initialise, find `main`, execute steps.
+
+Understanding this is practical. If a deployed JAR fails with `Could not find or load main class`, the problem is in the classloading step — the classpath is wrong, the manifest points to the wrong class, or the JAR was built incorrectly. If it fails with `Main method not found`, the manifest points to a class that does not have the right `main` signature.
+
+If a program behaves differently on two machines, it may be a classpath or JRE vs JDK issue, not a bug in the code.
 
 The `System.getProperty` calls are also used heavily in real applications. Code often checks `System.getProperty("os.name")` to adapt to Windows vs Linux, `System.getProperty("user.home")` to find a config directory, or `System.getProperty("java.version")` to enable newer features on newer JVMs. A Spring Boot application might use system properties to switch behaviour between development and production without recompiling.
 
@@ -226,11 +236,17 @@ The `System.getProperty` calls are also used heavily in real applications. Code 
 
 ## For the Practice Lab
 
-In the lab, you will see a starter `HelloWorld.java` with deliberate mistakes — a file named incorrectly, a `main` method with the wrong signature (missing `static`, or `String[] args` replaced with `String args`), and a `println` that prints `args` directly instead of `args.length`. Fix each one so the program compiles and runs correctly, then add a line that prints the operating system name and the file separator (`File.separator`) so the output differs between Windows and Linux — that is the moment you see the JVM adapting to its environment.
+In the lab, you will see a starter `HelloWorld.java` with deliberate mistakes — a file named incorrectly, a `main` method with the wrong signature (missing `static`, or `String[] args` replaced with `String args`), and a `println` that prints `args` directly instead of `args.length`.
+
+Fix each one so the program compiles and runs correctly, then add a line that prints the operating system name and the file separator (`File.separator`) so the output differs between Windows and Linux — that is the moment you see the JVM adapting to its environment.
 
 ## Summary
 
-Running a Hello World program exercises the entire Java startup sequence: the compiler turns source into bytecode, the launcher starts a JVM process, the classloader loads the class, the JVM verifies and prepares it, static initialisers run, the launcher finds and calls `main`, and the execution engine runs the bytecode. The `main` method is not special to the language — it is special to the launcher, which looks for a method with that exact signature. `System.out` is a `PrintStream` the JVM sets up during startup. Understanding these steps is what turns the ritual of typing `javac` and `java` into a mental model of how Java actually runs.
+Running a Hello World program exercises the entire Java startup sequence: the compiler turns source into bytecode, the launcher starts a JVM process, the classloader loads the class, the JVM verifies and prepares it, static initialisers run, the launcher finds and calls `main`, and the execution engine runs the bytecode.
+
+The `main` method is not special to the language — it is special to the launcher, which looks for a method with that exact signature.
+
+`System.out` is a `PrintStream` the JVM sets up during startup. Understanding these steps is what turns the ritual of typing `javac` and `java` into a mental model of how Java actually runs.
 
 ## References
 

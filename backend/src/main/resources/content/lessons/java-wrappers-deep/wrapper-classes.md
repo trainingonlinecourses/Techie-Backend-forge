@@ -9,6 +9,11 @@ docs:
 ---
 # Wrapper Classes — Autoboxing, Caching, and Pitfalls
 
+
+## In plain words
+
+What wrapper classes are, autoboxing/unboxing, the Integer cache, NumberFormatException, and how organizations handle type conversions safely.
+
 ## The Concept, From Zero
 
 Java has 8 primitive types (`int`, `double`, `boolean`, etc.) and 8 corresponding **wrapper classes** (`Integer`, `Double`, `Boolean`, etc.):

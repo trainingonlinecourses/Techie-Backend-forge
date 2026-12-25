@@ -12,6 +12,11 @@ docs:
 
 # Redis as the Cache Store
 
+
+## In plain words
+
+Singleinstance apps can use Caffeine. The moment you scale out, every replica needs the same cache — that's what Redis provides: a shared, networka...
+
 Single-instance apps can use Caffeine. The moment you scale out, every replica needs the same cache — that's what Redis provides: a shared, network-accessible cache with TTLs, eviction policies, and atomic operations.
 
 ## Setup
@@ -178,6 +183,16 @@ L1 gives sub-microsecond hits; L2 gives cluster consistency with a 30s lag. The 
 | Hot data | Optional Caffeine L1 in front of Redis |
 
 Redis turns Spring's cache abstraction into a cluster-wide facility with TTLs, distributed locks, and predictable failure modes — the production-grade answer to "which cache should I use?"
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Redis as the Cache Store");
+    }
+}
+```
 
 ## References
 

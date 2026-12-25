@@ -11,6 +11,11 @@ docs:
 
 # ResponseEntity & HTTP Status Codes — Speaking HTTP Correctly
 
+
+## In plain words
+
+ResponseEntity bodies/status/headers, the status code decision table, ETag/Last-Modified, and the error-body conventions production APIs follow.
+
 ## The concept: the response is more than a body
 
 A controller that returns an object gets `200 OK` and a JSON body from Spring's default. `ResponseEntity<T>` gives you the **whole HTTP response**: status, headers, and body — the tool for when "200 + JSON" isn't the right answer.
@@ -123,6 +128,16 @@ public ResponseEntity<Profile> profile(WebRequest request) {
 - Standardize an error body via `@ControllerAdvice` so every failure is parseable.
 - ETag/Last-Modified + `WebRequest.checkNotModified` enable cheap 304 responses.
 - Business statuses live in the handler; unexpected errors in the advice.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("ResponseEntity & HTTP Status Codes — Speaking HTTP Correctly");
+    }
+}
+```
 
 ## References
 

@@ -11,6 +11,11 @@ docs:
 
 # Java Cryptography Architecture — Complete Beginner's Guide
 
+
+## In plain words
+
+How Java's security API works, message digests, digital signatures, key management, and the crypto operations every backend dev should know.
+
 ## What is JCA?
 
 The **Java Cryptography Architecture (JCA)** is Java's built-in framework for security operations: hashing, encryption, digital signatures, and key management. It provides a **provider-based** architecture — you use the API, and the actual crypto implementation is pluggable.
@@ -203,6 +208,16 @@ byte[] encrypted = cipher.doFinal(data.getBytes());
 - Never hardcode keys — use keystores, vaults, or environment variables
 
 **Official docs:** [JCA Reference Guide](https://docs.oracle.com/en/java/javase/21/security/java-cryptography-architecture-jca-reference-guide.html) · [Standard Names](https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Java Cryptography Architecture — Complete Beginner's Guide");
+    }
+}
+```
 
 ## References
 

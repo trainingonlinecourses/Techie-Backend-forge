@@ -12,6 +12,11 @@ docs:
 
 # Protocol Buffers Fundamentals
 
+
+## In plain words
+
+Protocol Buffers (protobuf) is Google's binary serialization format — the contract language of gRPC. Where JSON is humanreadable and wasteful, prot...
+
 Protocol Buffers (protobuf) is Google's binary serialization format — the contract language of gRPC. Where JSON is human-readable and wasteful, protobuf is compact, fast, versioned, and code-generated. This lesson covers the `.proto` language itself; gRPC builds on it next.
 
 ## Why Binary Serialization
@@ -118,6 +123,11 @@ Payment p = Payment.newBuilder().setCardToken("tok_123").build();
 // Setting bankIban clears cardToken — only one is set
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
+
 ## Maps
 
 ```proto
@@ -132,6 +142,11 @@ Metadata m = Metadata.newBuilder()
 ```java
     .build();
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
 
 ## Defaults in proto3
 
@@ -148,6 +163,11 @@ Proto3 fields have **implicit defaults** — no `null`:
 ```java
 course.hasAuthor();    // presence check for messages
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
 
 This is why the enum's first value must be a meaningful default (`STATUS_UNSPECIFIED = 0`), not a real state.
 
@@ -227,6 +247,11 @@ String json = JsonFormat.printer().print(course);
 Course fromJson = JsonFormat.parser().parse(json, Course.class);
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
+
 ## Testing Protobuf
 
 ```java
@@ -247,6 +272,11 @@ void oneofSetsExactlyOneField() {
     assertTrue(p.hasBankIban());
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
 
 ## Summary
 

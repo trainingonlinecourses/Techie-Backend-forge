@@ -16,9 +16,13 @@ docs:
 
 ## The Concept: The Dual-Write Problem
 
-When an event must be published *because* a database row changed, you face the **dual-write problem**: two systems (the database and the broker) must both change — and you can't do both atomically. Write the DB first, then publish → a crash between them loses the event (a subscriber never learns the order exists). Publish first, then write → a crash or a failed write leaves an event for something that never happened. Neither order is atomic, and the retry attempts make it worse (publish twice → duplicate events).
+When an event must be published *because* a database row changed, you face the **dual-write problem**: two systems (the database and the broker) must both change — and you can't do both atomically. Write the DB first, then publish → a crash between them loses the event (a subscriber never learns the order exists).
 
-**The mental model:** you must mail a letter (publish the event) at the exact moment you update the register (save the order). But the mailbox and the register are on opposite sides of town (separate systems). Any sequence — register then mailbox, mailbox then register — has a window where a disaster (crash) leaves them inconsistent. The **outbox pattern** solves it with a trick: **put the letter in a tray next to the register** — the event is written *in the same transaction* as the order — and a dedicated courier (the relay) delivers tray letters to the mailbox afterward.
+Publish first, then write → a crash or a failed write leaves an event for something that never happened. Neither order is atomic, and the retry attempts make it worse (publish twice → duplicate events).
+
+**The mental model:** you must mail a letter (publish the event) at the exact moment you update the register (save the order). But the mailbox and the register are on opposite sides of town (separate systems). Any sequence — register then mailbox, mailbox then register — has a window where a disaster (crash) leaves them inconsistent.
+
+The **outbox pattern** solves it with a trick: **put the letter in a tray next to the register** — the event is written *in the same transaction* as the order — and a dedicated courier (the relay) delivers tray letters to the mailbox afterward.
 
 ## The Pattern in Action
 
@@ -134,7 +138,21 @@ The framework choice is secondary: the *pattern* — write the event in the busi
 
 ## Recap
 
-The outbox pattern solves the dual-write problem — "change the database AND publish an event, atomically" — by writing the event into an `outbox_events` table *in the same transaction* as the business change, then having a relay publish pending events afterward (a scheduled poller or Debezium's CDC) and mark them done only on broker acknowledgment. The guarantees: no lost events, no phantom events, duplicates possible but harmless with idempotent consumers. It's the pragmatic substitute for distributed transactions — a single local transaction plus a relay — and it's the pattern every reliable event-driven system is built on. The discipline: keep the event in the business transaction, relay with acknowledgment, order by creation, and consume idempotently.
+The outbox pattern solves the dual-write problem — "change the database AND publish an event, atomically" — by writing the event into an `outbox_events` table *in the same transaction* as the business change, then having a relay publish pending events afterward (a scheduled poller or Debezium's CDC) and mark them done only on broker acknowledgment.
+
+The guarantees: no lost events, no phantom events, duplicates possible but harmless with idempotent consumers.
+
+It's the pragmatic substitute for distributed transactions — a single local transaction plus a relay — and it's the pattern every reliable event-driven system is built on. The discipline: keep the event in the business transaction, relay with acknowledgment, order by creation, and consume idempotently.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("The Outbox Pattern — Atomic Writes to the Database and the Broker");
+    }
+}
+```
 
 ## References
 

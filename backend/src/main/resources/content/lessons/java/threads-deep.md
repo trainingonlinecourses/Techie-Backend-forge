@@ -11,6 +11,11 @@ docs:
 
 # Java Threads Deep — Lifecycle, States and Coordination
 
+
+## In plain words
+
+Thread states from NEW to TERMINATED, synchronized blocks and the monitor, wait/notify protocol, daemon threads, and how production code coordinates thousands of concurrent workers without deadlocks.
+
 ## The concept
 
 A **thread** is the smallest unit of execution inside a Java process. Every Java application starts with one thread (the main thread), but modern servers spawn hundreds or thousands of threads to handle concurrent requests. Understanding threads — how they start, how they wait, how they coordinate, and how they die — is essential for writing correct concurrent code.

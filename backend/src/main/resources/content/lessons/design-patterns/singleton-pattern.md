@@ -12,6 +12,11 @@ docs:
 
 # Singleton — One Instance, Shared Everywhere
 
+
+## In plain words
+
+Some things in a program should exist exactly once: a database connection pool, a logger, a configuration object, a randomnumber generator's seed. ...
+
 ## The Concept: Exactly One
 
 Some things in a program should exist exactly once: a database connection pool, a logger, a configuration object, a random-number generator's seed. Creating a second instance would be wasteful at best, *wrong* at worst (two pools holding the same connection budget, two configs disagreeing).

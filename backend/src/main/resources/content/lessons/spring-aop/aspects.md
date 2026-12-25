@@ -12,6 +12,11 @@ docs:
 
 # Creating and Configuring Aspects
 
+
+## In plain words
+
+Aspects are the building blocks of AOP — they combine pointcuts with advice to create modular, reusable crosscutting concerns. This lesson covers h...
+
 Aspects are the building blocks of AOP — they combine pointcuts with advice to create modular, reusable cross-cutting concerns. This lesson covers how to create, configure, and manage aspects in Spring.
 
 ## Defining an Aspect

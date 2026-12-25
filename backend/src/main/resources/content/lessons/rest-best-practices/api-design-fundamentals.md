@@ -12,6 +12,11 @@ docs:
 
 # REST API Design Fundamentals
 
+
+## In plain words
+
+REST is a set of architectural constraints, not a URL style guide. This lesson covers the five constraints, what they imply for Spring controllers,...
+
 REST is a set of architectural constraints, not a URL style guide. This lesson covers the five constraints, what they imply for Spring controllers, and the concrete decisions that make an API predictable: nouns, verbs, status codes, and idempotency.
 
 ## The Five REST Constraints
@@ -187,6 +192,16 @@ public ResponseEntity<CourseDto> get(@PathVariable Long id) {
 - ✅ Versioning strategy decided up front
 
 These fundamentals are the contract your API's consumers depend on. The next lessons build on them: error handling, pagination, versioning, and rate limiting.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("REST API Design Fundamentals");
+    }
+}
+```
 
 ## References
 

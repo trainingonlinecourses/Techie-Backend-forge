@@ -12,6 +12,11 @@ docs:
 
 # Starters — Curated Dependency Bundles
 
+
+## In plain words
+
+In raw Spring (no Boot), wiring up a web app meant adding half a dozen dependencies by hand — springwebmvc, springcontext, jacksondatabind, tomcate...
+
 ## The Concept: One Dependency, One Working Subsystem
 
 In raw Spring (no Boot), wiring up a web app meant adding **half a dozen dependencies by hand** — `spring-webmvc`, `spring-context`, `jackson-databind`, `tomcat-embed-core`, `hibernate-validator`, ... — and getting the *versions* right so they all interoperate. Miss one or mix versions, and you get `NoClassDefFoundError` at runtime, hours deep in Maven hell.
@@ -161,6 +166,16 @@ For multi-module enterprise builds with a company parent POM, teams import the B
 - Drivers (Postgres, MySQL, H2) are added separately, usually `runtime` scope.
 - Starters + auto-configuration = "add a dependency, it just works".
 - Check `mvn dependency:tree` to see what your starters actually pulled in.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Starters — Curated Dependency Bundles");
+    }
+}
+```
 
 ## References
 

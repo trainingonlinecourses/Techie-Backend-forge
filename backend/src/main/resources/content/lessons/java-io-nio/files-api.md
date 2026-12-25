@@ -12,6 +12,11 @@ docs:
 
 # The Files API — Modern File Handling
 
+
+## In plain words
+
+Before Java 7, file code was java.io.File — a class that bundled a name with operations, and couldn't express many realworld paths (symbolic links,...
+
 ## The Concept: Path Instead of File
 
 Before Java 7, file code was `java.io.File` — a class that bundled a *name* with *operations*, and couldn't express many real-world paths (symbolic links, UNC paths, filesystems other than the default).

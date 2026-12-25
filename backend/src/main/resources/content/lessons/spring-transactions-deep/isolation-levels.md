@@ -12,6 +12,11 @@ docs:
 
 # Isolation Levels and Locking
 
+
+## In plain words
+
+Isolation controls what a transaction sees of other transactions' uncommitted changes. The four levels trade consistency against concurrency, and t...
+
 Isolation controls **what a transaction sees of other transactions' uncommitted changes**. The four levels trade consistency against concurrency, and the two locking strategies (pessimistic/optimistic) decide *how* conflicts are prevented. This lesson covers both halves with the Postgres behavior as the reference.
 
 ## The Four Anomalies

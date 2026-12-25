@@ -16,7 +16,9 @@ docs:
 
 ## The Concept: The Pipes That Decide the Semantics
 
-The channel is the *pipe* of the integration — but not all pipes behave alike. The channel type you choose *is* the integration's semantics: **direct** channels are synchronous calls (transactional, blocking), **queue** channels are async buffers (decoupled, buffered), **publish-subscribe** channels broadcast to every subscriber, and **priority** channels reorder by importance. Choosing wrong is how integrations deadlock, drop messages, or silently reorder them — so the channel decision deserves deliberate thought, not the default.
+The channel is the *pipe* of the integration — but not all pipes behave alike. The channel type you choose *is* the integration's semantics: **direct** channels are synchronous calls (transactional, blocking), **queue** channels are async buffers (decoupled, buffered), **publish-subscribe** channels broadcast to every subscriber, and **priority** channels reorder by importance.
+
+Choosing wrong is how integrations deadlock, drop messages, or silently reorder them — so the channel decision deserves deliberate thought, not the default.
 
 **The mental model:** a direct channel is a phone call — connected the instant you dial, synchronous, one listener. A queue channel is a mailbox — you drop the letter and leave; the recipient collects it whenever. A publish-subscribe channel is a town crier — *everyone* hears it. Each serves a different need, and the *channel* (not the endpoints) embodies that difference.
 
@@ -31,7 +33,9 @@ MessageChannel ordersChannel() {
 
 **The semantics:** the sender invokes the receiver *in the same thread* — a synchronous method call through the message abstraction. `channel.send(message)` blocks until the (single) subscriber's endpoint finishes.
 
-**Why it's the default:** transactions and error handling stay in the caller's thread. If the flow must be *transactional* ("consume this JMS message, transform it, and write to the DB — all-or-nothing"), the direct channel is the vehicle: the whole chain runs inside the consuming transaction. The backpressure is natural: a slow consumer blocks the producer. **The caveat:** the synchronous chain runs *in your request thread* — a long pipeline (file processing, slow API calls) ties up the thread; that's when a queue or an async poller is the right switch.
+**Why it's the default:** transactions and error handling stay in the caller's thread. If the flow must be *transactional* ("consume this JMS message, transform it, and write to the DB — all-or-nothing"), the direct channel is the vehicle: the whole chain runs inside the consuming transaction.
+
+The backpressure is natural: a slow consumer blocks the producer. **The caveat:** the synchronous chain runs *in your request thread* — a long pipeline (file processing, slow API calls) ties up the thread; that's when a queue or an async poller is the right switch.
 
 <!-- why -->
 **What this code shows:**
@@ -73,7 +77,11 @@ public void auditToDatabase(Object payload) { ... }
 public void auditToKafka(Object payload) { ... }
 ```
 
-**The semantics:** one message in, N copies out — each subscriber processes independently, in its own error context. This is the event-driven "multiple reactions to one fact" pattern in channel form. **The distinctions that matter:** a *direct* channel with two subscribers is an error (only one receives); a publish-subscribe channel *requires* multiple subscribers to earn its name; and each subscriber's failure is isolated (one subscriber throwing doesn't stop the others). For true fan-out to *systems* (Kafka topics, webhooks), the `@Poller`-less pub-sub channel dispatches to each subscriber's endpoint directly.
+**The semantics:** one message in, N copies out — each subscriber processes independently, in its own error context.
+
+This is the event-driven "multiple reactions to one fact" pattern in channel form. **The distinctions that matter:** a *direct* channel with two subscribers is an error (only one receives); a publish-subscribe channel *requires* multiple subscribers to earn its name; and each subscriber's failure is isolated (one subscriber throwing doesn't stop the others).
+
+For true fan-out to *systems* (Kafka topics, webhooks), the `@Poller`-less pub-sub channel dispatches to each subscriber's endpoint directly.
 
 ## The Other Channel Flavors
 
@@ -139,7 +147,21 @@ public IntegrationFlow processEmail() {
 
 ## Recap
 
-Message channels are the pipes that define the integration's semantics: **direct** (synchronous, transactional, in-thread — the default), **queue** (async buffered — bounded, with a poller as the consumer engine), **publish-subscribe** (every subscriber gets everything, independently), plus priority, executor, and rendezvous flavors. The production discipline: use direct for transactional chains, bounded queues/executors where speed must decouple, pub-sub for fan-out — and remember that in-memory channels serve in-process integration, while durable cross-restart messaging belongs to a real broker through an adapter. The channel you choose *is* the behavior you get: blocking vs buffering, one receiver vs many, FIFO vs priority.
+Message channels are the pipes that define the integration's semantics: **direct** (synchronous, transactional, in-thread — the default), **queue** (async buffered — bounded, with a poller as the consumer engine), **publish-subscribe** (every subscriber gets everything, independently), plus priority, executor, and rendezvous flavors.
+
+The production discipline: use direct for transactional chains, bounded queues/executors where speed must decouple, pub-sub for fan-out — and remember that in-memory channels serve in-process integration, while durable cross-restart messaging belongs to a real broker through an adapter.
+
+The channel you choose *is* the behavior you get: blocking vs buffering, one receiver vs many, FIFO vs priority.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Message Channels — Direct, Queue, Publish-Subscribe, and Priority");
+    }
+}
+```
 
 ## References
 

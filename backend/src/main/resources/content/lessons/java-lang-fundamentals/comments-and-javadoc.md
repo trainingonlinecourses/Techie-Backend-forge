@@ -10,6 +10,11 @@ capstone: false
 ---
 # Comments & Javadoc — Writing Notes the Tools Can Read
 
+
+## In plain words
+
+Java has three comment forms — //, /* */ and /** */ — and the third one is machine-readable: javadoc turns it into HTML documentation, and the IDE renders it on every hover. This lesson covers the syntax, when each form is right, and the tags worth knowing.
+
 ## The Concept, From Zero
 
 Comments come in three forms, each with a distinct job:
@@ -103,6 +108,16 @@ You've already read Javadoc without noticing: every hover tooltip that says "Thr
 - [ ] I can write Javadoc with `@param`, `@return`, `@throws`, and `{@code}`.
 - [ ] I can explain why `@throws` documentation is part of a method's contract.
 - [ ] I can tell a "why" comment (keep) from a "what" comment (delete).
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Comments & Javadoc — Writing Notes the Tools Can Read");
+    }
+}
+```
 
 ## References
 

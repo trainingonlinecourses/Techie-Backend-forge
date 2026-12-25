@@ -16,9 +16,13 @@ docs:
 
 ## The Concept: The Verbs of the Pipeline
 
-Channels are the pipes; **routers, transformers, enrichers, splitters, and aggregators** are the *verbs* — the stations that decide where messages go and what they look like when they get there. These are the Enterprise Integration Patterns that give integrations their intelligence: routing on content, transforming between formats, enriching with data from other sources, splitting batches, and recombining results. This lesson is the grammar of the pipeline.
+Channels are the pipes; **routers, transformers, enrichers, splitters, and aggregators** are the *verbs* — the stations that decide where messages go and what they look like when they get there. These are the Enterprise Integration Patterns that give integrations their intelligence: routing on content, transforming between formats, enriching with data from other sources, splitting batches, and recombining results.
 
-**The mental model:** a package-sorting facility. The **router** reads the label and sends each package down the right conveyor (by region, by size, by type). The **transformer** re-labels packages (zip code → city, one format → another). The **enricher** tacks on extra information (look up the customer name). The **splitter** unpacks a pallet into individual boxes; the **aggregator** gathers the boxes back into a shipment. Each station does one job, and the flow composes them.
+This lesson is the grammar of the pipeline.
+
+**The mental model:** a package-sorting facility. The **router** reads the label and sends each package down the right conveyor (by region, by size, by type). The **transformer** re-labels packages (zip code → city, one format → another). The **enricher** tacks on extra information (look up the customer name).
+
+The **splitter** unpacks a pallet into individual boxes; the **aggregator** gathers the boxes back into a shipment. Each station does one job, and the flow composes them.
 
 ## Transformers: Changing the Payload
 
@@ -122,7 +126,9 @@ IntegrationFlow enrichedFlow() {
 - Uses lambda expressions.
 - Uses generics.
 
-**The enricher pattern:** the message carries an id; the enricher *looks up* the related data (a DB call, an API call — modeled as its own request-reply flow on the `requestChannel`) and merges it into the message as new properties or as the new payload. It's the "join" of the messaging world — enriching a message with data that lives elsewhere, without the pipeline knowing how to fetch it.
+**The enricher pattern:** the message carries an id; the enricher *looks up* the related data (a DB call, an API call — modeled as its own request-reply flow on the `requestChannel`) and merges it into the message as new properties or as the new payload.
+
+It's the "join" of the messaging world — enriching a message with data that lives elsewhere, without the pipeline knowing how to fetch it.
 
 ## Splitters and Aggregators: One↔Many
 
@@ -176,7 +182,9 @@ IntegrationFlow aggregateFlow() {
 - Uses lambda expressions.
 - Uses the `List` collection.
 
-**The splitter-aggregator pair is the parallel-processing workhorse:** split a batch into per-item messages (each processed independently, possibly on different threads), then aggregate the results back by **correlation strategy** (how to group — the batch id) and **release strategy** (when to emit — count reached, or time window expired). This is scatter-gather — the EIP pattern behind "process 10,000 items, collect the results" — and it's where an integration either performs or silently drops results, so the release strategy (especially timeouts) deserves real design attention.
+**The splitter-aggregator pair is the parallel-processing workhorse:** split a batch into per-item messages (each processed independently, possibly on different threads), then aggregate the results back by **correlation strategy** (how to group — the batch id) and **release strategy** (when to emit — count reached, or time window expired).
+
+This is scatter-gather — the EIP pattern behind "process 10,000 items, collect the results" — and it's where an integration either performs or silently drops results, so the release strategy (especially timeouts) deserves real design attention.
 
 ## The Ordering and Error Conventions
 
@@ -187,7 +195,11 @@ IntegrationFlow aggregateFlow() {
 
 ## Recap
 
-The pipeline verbs shape the flow: **transformers** convert payloads (built-ins, SpEL, or bean methods — the testable general form); **routers** send each message to one channel by content or header (with a `defaultOutputChannel` safety net) or fan out via recipient lists; **enrichers** look up and attach data from other sources through request-reply subflows; and **splitters + aggregators** implement scatter-gather — one batch into independent per-item messages and back into a combined result via correlation and release strategies. The craft is composing them in the right order (normalize early, route on normalized values) and giving every junction an explicit default and a timeout. Learn these five verbs and the pipeline grammar is complete — any integration becomes a sequence of named, testable stations.
+The pipeline verbs shape the flow: **transformers** convert payloads (built-ins, SpEL, or bean methods — the testable general form); **routers** send each message to one channel by content or header (with a `defaultOutputChannel` safety net) or fan out
+
+via recipient lists; **enrichers** look up and attach data from other sources through request-reply subflows; and **splitters + aggregators** implement scatter-gather — one batch into independent per-item messages and back into a combined result via correlation and release strategies.
+
+The craft is composing them in the right order (normalize early, route on normalized values) and giving every junction an explicit default and a timeout. Learn these five verbs and the pipeline grammar is complete — any integration becomes a sequence of named, testable stations.
 
 ## References
 

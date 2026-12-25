@@ -11,6 +11,11 @@ docs:
 
 # Class Loading & the JVM — Complete Beginner's Guide
 
+
+## In plain words
+
+How the JVM loads classes, the three class loaders, delegation model, and why classloader leaks crash redeployments.
+
 ## What is class loading?
 
 When you run a Java program, the JVM doesn't load all your code at once. It loads classes **on demand** — when they're first referenced. Class loading is the process of finding the `.class` file, reading its bytecode, and putting it into memory.

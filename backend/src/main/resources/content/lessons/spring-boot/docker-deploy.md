@@ -11,6 +11,11 @@ docs:
 
 # Dockerizing Spring Boot — From JAR to Container
 
+
+## In plain words
+
+Multi-stage Dockerfiles, layer caching, Jib vs Dockerfile, .dockerignore, health checks, and how organizations build production-ready containers with minimal image size and fast builds.
+
 ## The concept
 
 ```java
@@ -238,6 +243,16 @@ jobs:
 | Not setting JVM memory flags | OOMKilled by Docker |
 | No health check | Orchestrator cannot detect unhealthy containers |
 | `COPY . .` before `pom.xml` | Breaks layer caching — rebuilds everything |
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Dockerizing Spring Boot — From JAR to Container");
+    }
+}
+```
 
 ## References
 

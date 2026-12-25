@@ -9,6 +9,11 @@ docs:
 ---
 # Lombok with Testing — Mockito, Jackson, and JPA
 
+
+## In plain words
+
+How Lombok annotations interact with testing frameworks, common pitfalls with @MockBean, JSON serialization, and JPA entity mapping.
+
 ## The Concept, From Zero
 
 Lombok works great with testing frameworks, but there are specific gotchas with Jackson (JSON), JPA (entities), and Mockito (mocking). Here's how to avoid them.

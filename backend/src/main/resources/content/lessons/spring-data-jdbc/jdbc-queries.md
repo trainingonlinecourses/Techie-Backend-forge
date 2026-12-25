@@ -12,6 +12,11 @@ docs:
 
 # Querying — Derived, Annotated, and Paged
 
+
+## In plain words
+
+Spring Data JDBC gives you three ways to query, in increasing power:
+
 ## The Concept: Three Levels of Query Power
 
 Spring Data JDBC gives you three ways to query, in increasing power:

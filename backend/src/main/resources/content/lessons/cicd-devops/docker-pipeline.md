@@ -14,6 +14,11 @@ docs:
 
 # The Docker Build Pipeline
 
+
+## In plain words
+
+CI produces a jar; Docker turns it into a deployable unit. The Dockerfile you write decides build time, image size, attack surface, and how fast yo...
+
 ```java
 CI produces a jar; Docker turns it into a **deployable unit**. The Dockerfile you write decides build time, image size, attack surface, and how fast your deploys roll. This lesson covers multi-stage builds, layer caching, and the pipeline that ships the image.
 ```

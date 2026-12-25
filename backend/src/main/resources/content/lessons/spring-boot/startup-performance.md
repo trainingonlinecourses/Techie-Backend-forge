@@ -11,9 +11,16 @@ docs:
 
 # Startup Performance — Lazy Init, Spring AOT and Faster Boots
 
+
+## In plain words
+
+Why startup time matters in serverless and scale-to-zero, @Lazy beans, Spring AOT, and the profiling workflow to find slow startup beans.
+
 ## The concept: why startup seconds are real money
 
-A classic JVM Spring Boot app starts in 5-20 seconds. On an always-on server that cost is paid once. But the industry moved to **scale-to-zero**: serverless functions, Kubernetes with cluster-autoscaler, Render/Railway free tiers that sleep after idle. Now startup time is paid **per cold start**, directly on the critical path of the first user request. Cutting 15s of startup to 3s turns a 20s first-request latency into 5s — a user-visible improvement, not an engineering vanity metric.
+A classic JVM Spring Boot app starts in 5-20 seconds. On an always-on server that cost is paid once. But the industry moved to **scale-to-zero**: serverless functions, Kubernetes with cluster-autoscaler, Render/Railway free tiers that sleep after idle. Now startup time is paid **per cold start**, directly on the critical path of the first user request.
+
+Cutting 15s of startup to 3s turns a 20s first-request latency into 5s — a user-visible improvement, not an engineering vanity metric.
 
 Startup time comes from: class loading (lazy by default), bean instantiation (eager by default), JPA/Hibernate bootstrap, connection pool creation, and any `ApplicationRunner` work. Attack each one deliberately.
 

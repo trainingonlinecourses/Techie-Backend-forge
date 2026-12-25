@@ -14,9 +14,16 @@ docs:
 
 # Mockito Best Practices — Design, Strictness, and Testability
 
+
+## In plain words
+
+Here's the uncomfortable truth about mocking: how much mocking your tests require is a direct measurement of your code's design. Code with clear se...
+
 ## The Concept: Mocks Are a Design Report Card
 
-Here's the uncomfortable truth about mocking: **how much mocking your tests require is a direct measurement of your code's design.** Code with clear seams (constructor injection, small collaborators, explicit boundaries) needs little mocking. Code that's hard to test (hidden dependencies, static calls, god objects) needs mocking gymnastics — and every gymnastics session is a design debt payment. This lesson is the professional discipline: write mocks that document intent, use strictness as a linter, and treat "this is hard to mock" as a design signal, not a test problem.
+Here's the uncomfortable truth about mocking: **how much mocking your tests require is a direct measurement of your code's design.** Code with clear seams (constructor injection, small collaborators, explicit boundaries) needs little mocking. Code that's hard to test (hidden dependencies, static calls, god objects) needs mocking gymnastics — and every gymnastics session is a design debt payment.
+
+This lesson is the professional discipline: write mocks that document intent, use strictness as a linter, and treat "this is hard to mock" as a design signal, not a test problem.
 
 ## Rule 1: Constructor Injection Is the Testability Foundation
 
@@ -55,7 +62,9 @@ class EasyToTestService {
 
 - Defines `HardToTestService` and `EasyToTestService` with methods `sendReport()`.
 
-**The rule:** dependencies enter through the **constructor** (or an explicit setter — never via `new` inside methods or static singletons). This is the single highest-leverage testability practice, and it's exactly what Spring's constructor injection enforces in production code — the framework's design philosophy *is* the testability philosophy. When you see a class that's awkward to mock, the fix is usually in the class, not the test.
+**The rule:** dependencies enter through the **constructor** (or an explicit setter — never via `new` inside methods or static singletons). This is the single highest-leverage testability practice, and it's exactly what Spring's constructor injection enforces in production code — the framework's design philosophy *is* the testability philosophy.
+
+When you see a class that's awkward to mock, the fix is usually in the class, not the test.
 
 ## Rule 2: Strict Stubbing Is Your Linter
 
@@ -82,7 +91,9 @@ class ServiceTest {
 - Defines `ServiceTest`.
 - Uses lambda expressions.
 
-**Why strictness matters:** an unused stub means the test's *setup describes behavior the code no longer performs* — a stale expectation that will eventually mislead (the stub "documents" a call that doesn't happen, and a future refactor may silently break the real contract). Strict stubs fail the test immediately, forcing cleanup. The rule: **stub exactly what the path under test uses** — no more. (The escape hatch for genuinely conditional stubs is `lenient()`: `lenient().when(...)...` — use it sparingly and knowingly.)
+**Why strictness matters:** an unused stub means the test's *setup describes behavior the code no longer performs* — a stale expectation that will eventually mislead (the stub "documents" a call that doesn't happen, and a future refactor may silently break the real contract).
+
+Strict stubs fail the test immediately, forcing cleanup. The rule: **stub exactly what the path under test uses** — no more. (The escape hatch for genuinely conditional stubs is `lenient()`: `lenient().when(...)...` — use it sparingly and knowingly.
 
 ## Rule 3: Verify Behavior, Not Implementation
 
@@ -172,7 +183,11 @@ If a test needs mocks for *everything* and asserts on *nothing real* (all outcom
 
 ## Recap
 
-Mockito best practices are really design practices: **constructor injection** creates the seams that make mocking trivial; **strict stubs** act as a linter against dead expectations; **verify contracts not implementation** keeps tests refactor-proof; and **mock only boundaries** — never value objects, never your own logic, never the database when you're testing queries. Keep tests mostly real and thinly mocked, inject clocks and executors instead of mocking time, and treat elaborate mocking as a design signal. The professional insight: a test suite that mocks gracefully isn't a suite with good Mockito skills — it's a suite whose *code* was designed for testing, and Mockito is simply the tool that makes the seams pay off.
+Mockito best practices are really design practices: **constructor injection** creates the seams that make mocking trivial; **strict stubs** act as a linter against dead expectations; **verify contracts not implementation** keeps tests refactor-proof; and **mock only boundaries** — never value objects, never your own logic, never the database when you're testing queries.
+
+Keep tests mostly real and thinly mocked, inject clocks and executors instead of mocking time, and treat elaborate mocking as a design signal.
+
+The professional insight: a test suite that mocks gracefully isn't a suite with good Mockito skills — it's a suite whose *code* was designed for testing, and Mockito is simply the tool that makes the seams pay off.
 
 ## References
 

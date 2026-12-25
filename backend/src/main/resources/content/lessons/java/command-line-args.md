@@ -9,6 +9,11 @@ docs:
 ---
 # Command-Line Arguments — Configuring Programs Without Recompiling
 
+
+## In plain words
+
+How the String[] args array in main works, parsing and validating arguments safely, flag-style arguments, and how organizations use flags to switch behavior without code changes.
+
 ## The Concept, From Zero
 
 Look at the main method you've typed a hundred times:

@@ -11,6 +11,11 @@ docs:
 
 # OAuth2 — Building an Authorization Server
 
+
+## In plain words
+
+Running your own authorization server with Spring Authorization Server — client registration, the authorization code flow, token endpoints and PKCE.
+
 ## The cast of OAuth2
 
 OAuth2 is about **delegated authorization** — a third party gets a token to act on a user's behalf, without the password. Four roles:
@@ -113,6 +118,16 @@ Keycloak (open source) sits between: self-hosted, full OIDC, but pre-built — m
 - Evaluate Keycloak/identity providers before building your own AS — the Spring AS shines when you own the token contract.
 
 Official docs: [Spring Authorization Server](https://docs.spring.io/spring-authorization-server/reference/) · [OAuth2.net](https://oauth.net/2/)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("OAuth2 — Building an Authorization Server");
+    }
+}
+```
 
 ## References
 

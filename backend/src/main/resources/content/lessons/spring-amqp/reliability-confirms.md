@@ -12,6 +12,11 @@ docs:
 
 # Publisher Confirms & Reliability
 
+
+## In plain words
+
+Sent" is not "delivered". Without confirms, a publish that hits a downed broker, a full queue, or a missing exchange silently disappears. Publishe...
+
 ```java
 "Sent" is not "delivered". Without confirms, a publish that hits a downed broker, a full queue, or a missing exchange **silently disappears**. Publisher confirms give producers certainty; idempotent consumers make retries safe. This lesson is the reliability layer of RabbitMQ.
 ```
@@ -202,6 +207,16 @@ void mandatoryReturnsUndeliverableMessage() {
 | Crash safety net | Persist failed publishes for replay |
 
 Reliability is a chain: confirms tell you the broker accepted, returns tell you routing failed, acks tell you the consumer finished, and idempotency makes every retry harmless. Build all four and "at-least-once" becomes "effectively exactly-once".
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Publisher Confirms & Reliability");
+    }
+}
+```
 
 ## References
 

@@ -12,6 +12,11 @@ docs:
 
 # String Formatting — printf, String.format, and MessageFormat
 
+
+## In plain words
+
+Concatenation with + gets ugly fast when you want control over layout:
+
 ## The Concept: Why Not Just Concatenate?
 
 Concatenation with `+` gets ugly fast when you want control over layout:
@@ -103,7 +108,9 @@ public class FormatDemo {
 
 ### Walking Through Each Part
 
-**Part 1 — `String.format`:** The template is scanned left to right; each specifier consumes the next argument. `%d` → `items` (3), `%s` → `product` ("Widget"), `%,.2f` → `total` — the `,` flag adds thousands separators and `.2` rounds to 2 decimals (`1,234.57`), and `%.0f` → `discount` with zero decimals (`15`). The `%%` prints a literal percent sign — because a single `%` would start a specifier.
+**Part 1 — `String.format`:** The template is scanned left to right; each specifier consumes the next argument. `%d` → `items` (3), `%s` → `product` ("Widget"), `%,.2f` → `total` — the `,` flag adds thousands separators and `.
+
+2` rounds to 2 decimals (`1,234.57`), and `%.0f` → `discount` with zero decimals (`15`). The `%%` prints a literal percent sign — because a single `%` would start a specifier.
 
 **Part 2 — `printf` + width/alignment:** `%-10s` left-justifies `"Widget"` in a 10-character field (trailing spaces). `%6.2f` right-justifies `1234.57` in a 6-character field. `%n` is the portable newline (works on any OS, unlike `\n` which is Unix-only).
 

@@ -12,6 +12,11 @@ docs:
 
 # Multi-Module Builds
 
+
+## In plain words
+
+As projects grow, one flat module becomes a tangle: the domain leaks into web controllers, tests drag in every dependency, and "where does this bel...
+
 As projects grow, one flat module becomes a tangle: the domain leaks into web controllers, tests drag in every dependency, and "where does this belong?" has no answer. Multi-module builds enforce boundaries *at compile time* — the build graph is the architecture.
 
 ## The Shape

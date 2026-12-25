@@ -12,6 +12,11 @@ docs:
 
 # Health Indicators & Readiness
 
+
+## In plain words
+
+/actuator/health is the first thing every orchestrator, load balancer, and uptime monitor checks. Making it accurate — reporting real dependency he...
+
 `/actuator/health` is the first thing every orchestrator, load balancer, and uptime monitor checks. Making it *accurate* — reporting real dependency health, not just "the JVM is up" — is what separates a health endpoint from a lie.
 
 ## Built-In Health Indicators

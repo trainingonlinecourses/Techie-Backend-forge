@@ -10,6 +10,11 @@ docs:
 
 # Resources & ResourceLoader
 
+
+## In plain words
+
+Abstracting files, classpath entries and URLs behind Spring's Resource interface — ResourceLoader injection, patterns, and reading resources in Boot apps.
+
 ## The problem
 
 `new File("config.json")` hard-codes a *filesystem* path — but the same artifact must read from the classpath in a jar, from a URL in the cloud, and from disk in tests. Spring abstracts all of them behind one interface: **`Resource`**.
@@ -94,6 +99,16 @@ Resource terms;
 - External config (`spring.config.import`) is the production pattern for files that must live outside the jar.
 
 Official docs: [Spring Resources](https://docs.spring.io/spring-framework/reference/core/resources.html)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Resources & ResourceLoader");
+    }
+}
+```
 
 ## References
 

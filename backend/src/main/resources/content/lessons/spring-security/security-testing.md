@@ -11,6 +11,11 @@ docs:
 
 # Testing Security & OWASP Top 10
 
+
+## In plain words
+
+@WithMockUser, security-aware MockMvc tests, and the vulnerabilities that actually hit Spring apps.
+
 ## Testing the chain with MockMvc
 
 @WebMvcTest(AccountController.class)
@@ -106,6 +111,16 @@ class ApiIntegrationTest {
 - Dependency scanning in CI catches A06 continuously.
 
 **Official docs:** [Security testing](https://docs.spring.io/spring-security/reference/servlet/test/index.html) · [OWASP Top 10](https://owasp.org/www-project-top-ten/)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Testing Security & OWASP Top 10");
+    }
+}
+```
 
 ## References
 

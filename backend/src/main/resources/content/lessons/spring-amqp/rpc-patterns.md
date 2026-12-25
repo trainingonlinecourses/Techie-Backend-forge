@@ -12,6 +12,11 @@ docs:
 
 # Request-Reply and RPC Patterns
 
+
+## In plain words
+
+Most messaging is fireandforget, but some flows need an answer: "validate this address", "compute this quote", "translate this text". RabbitMQ's re...
+
 Most messaging is fire-and-forget, but some flows need an answer: "validate this address", "compute this quote", "translate this text". RabbitMQ's request-reply pattern uses two queues — request and reply — joined by `correlationId` and `replyTo`.
 
 ## The Request-Reply Flow

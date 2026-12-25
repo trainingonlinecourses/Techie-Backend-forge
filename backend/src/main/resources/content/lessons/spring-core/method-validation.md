@@ -11,6 +11,11 @@ docs:
 
 # Method Validation — @Validated on Services and Param Constraints
 
+
+## In plain words
+
+Jakarta Bean Validation on method parameters and return values, @Validated, groups, and the scenarios where service-layer validation beats field-only checks.
+
 ## The concept: constraints on methods, not just fields
 
 Most developers know Bean Validation on **DTO fields** (`@NotNull`, `@Email` on a record checked by `@Valid` in a controller). **Method validation** applies the same constraints to **method parameters and return values** — so a service can declare its *contract* and the framework enforces it:
@@ -51,6 +56,11 @@ public class OrderService {
     // controller POST /api/orders AND kafka listener AND batch import — all validated
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Defines `OrderService` with methods `placeOrder()`.
 
 **Scenario 2 — validation groups for partial updates.** The same DTO validated differently by operation:
 ```java

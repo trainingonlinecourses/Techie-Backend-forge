@@ -16,9 +16,13 @@ docs:
 
 ## The Concept: Aggregate Every Row, Not Just the Groups
 
-`GROUP BY` collapses rows: it takes many rows and returns *one row per group*. But a huge class of real questions needs the *opposite*: keep every row, yet compute something *across* a group of related rows — "show every employee with their department's average salary beside them", "number each row within its group", "running total over time". That's what **window functions** do: they compute an aggregate *over a window of rows* while preserving each individual row.
+`GROUP BY` collapses rows: it takes many rows and returns *one row per group*. But a huge class of real questions needs the *opposite*: keep every row, yet compute something *across* a group of related rows — "show every employee with their department's average salary beside them", "number each row within its group", "running total over time".
 
-**The mental model:** imagine a class roster. `GROUP BY class` would give you one summary per class. A window function is like adding a *column* to every student's row that says "class average: 87.4" — each row stays, but it carries context computed from its group. The window is the "group of related rows" the function looks at; the function runs per window but the rows aren't collapsed.
+That's what **window functions** do: they compute an aggregate *over a window of rows* while preserving each individual row.
+
+**The mental model:** imagine a class roster. `GROUP BY class` would give you one summary per class. A window function is like adding a *column* to every student's row that says "class average: 87. 4" — each row stays, but it carries context computed from its group.
+
+The window is the "group of related rows" the function looks at; the function runs per window but the rows aren't collapsed.
 
 **The syntax has three parts:**
 
@@ -138,7 +142,11 @@ The rule that trips people: **you cannot use a window function in WHERE** (it's 
 
 ## Recap
 
-Window functions compute aggregates *per row*, over a window defined by `PARTITION BY` (grouping), `ORDER BY` (order), and an optional frame (`ROWS BETWEEN`). `ROW_NUMBER` numbers rows, `RANK`/`DENSE_RANK` rank with different tie handling, `SUM`/`AVG` over an ordered window give running totals and moving averages, and `LAG`/`LEAD` reach to neighboring rows. The canonical patterns — top-N per group, deduplication, day-over-day deltas — are all window functions, wrapped in a CTE when you need to filter on the computed value. They're the difference between "I can get the summary" and "I can put the summary right next to every row" — one of the highest-value SQL skills you can add.
+Window functions compute aggregates *per row*, over a window defined by `PARTITION BY` (grouping), `ORDER BY` (order), and an optional frame (`ROWS BETWEEN`). `ROW_NUMBER` numbers rows, `RANK`/`DENSE_RANK` rank with different tie handling, `SUM`/`AVG` over an ordered window give running totals and moving averages, and `LAG`/`LEAD` reach to neighboring rows.
+
+The canonical patterns — top-N per group, deduplication, day-over-day deltas — are all window functions, wrapped in a CTE when you need to filter on the computed value.
+
+They're the difference between "I can get the summary" and "I can put the summary right next to every row" — one of the highest-value SQL skills you can add.
 
 ## References
 

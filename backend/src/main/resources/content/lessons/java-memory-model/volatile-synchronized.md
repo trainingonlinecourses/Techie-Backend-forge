@@ -1,6 +1,6 @@
 ---
 title: Volatile and Synchronized — Memory Visibility
-summary: What volatile does and doesn't do, synchronized blocks and their memory semantics, when to use each, and the happens-before guarantees they provide.
+summary: What volatile does and doesn't do, synchronized blocks and their memory semantics, when to use each, and the thread-visibility guarantees they provide.
 order: 4
 minutes: 20
 topics: [volatile, synchronized, memory-visibility, happens-before, monitor, mutex]
@@ -8,6 +8,11 @@ docs:
   - https://docs.oracle.com/javase/tutorial/essential/concurrency/memconsist.html
 ---
 # Volatile and Synchronized — Memory Visibility
+
+
+## In plain words
+
+What volatile does and doesn't do, synchronized blocks and their memory semantics, when to use each, and the thread visibility guarantees they provide.
 
 ## The Concept, From Zero
 

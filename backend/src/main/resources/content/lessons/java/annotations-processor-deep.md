@@ -11,16 +11,19 @@ docs:
 
 # Java Annotations Deep — Meta-annotations and Annotation Processing
 
+
+## In plain words
+
+Annotation retention policies, target elements, meta-annotations like @Inherited and @Repeatable, writing custom annotations with annotation processors, and how Spring uses annotations to power its entire framework.
+
 ## The concept
 
 An **annotation** is a form of metadata. It does not directly affect program execution — it provides information that can be read by tools, frameworks, or the compiler at compile time or runtime. Think of annotations as labels that you attach to classes, methods, or fields, which other code can inspect to make decisions.
 
-```java
 @Override  // This is an annotation — tells the compiler "this method overrides a superclass method"
 public String toString() {
     return "User{...}";
 }
-```
 
 Java annotations come in three flavors:
 
@@ -30,7 +33,6 @@ Java annotations come in three flavors:
 
 ## The anatomy of a custom annotation
 
-```java
 @Target(ElementType.METHOD)           // Where can this annotation be placed?
 @Retention(RetentionPolicy.RUNTIME)   // When is it available?
 @Inherited                            // Do subclasses inherit this?
@@ -39,7 +41,6 @@ public @interface Auditable {
     int priority() default 0;
     boolean sensitive() default false;
 }
-```
 
 **@Target** — Controls where the annotation can be placed:
 - `TYPE` — Class, interface, enum
@@ -98,11 +99,9 @@ public class AuditAspect {
             auditRepo.save(new AuditEntry(
                 auditable.action(), method, "SUCCESS",
                 start, Instant.now(), auditable.sensitive() ? "[REDACTED]" : toJson(joinPoint.getArgs())
-```java
             ));
             return result;
         } catch (Exception ex) {
-```
             auditRepo.save(new AuditEntry(
                 auditable.action(), method, "FAILED",
                 start, Instant.now(), ex.getMessage()
@@ -116,7 +115,6 @@ public class AuditAspect {
 
 Create domain-specific validations that Spring automatically enforces:
 
-```java
 @Target(ElementType.FIELD)
 @Retention(RetentionPolicy.RUNTIME)
 @Constraint(validatedBy = PhoneNumberValidator.class)
@@ -142,7 +140,6 @@ public class ContactDto {
     @PhoneNumber
     private String phone;  // validated by our custom annotation
 }
-```
 
 <!-- why -->
 **What this code shows:**
@@ -156,14 +153,22 @@ public class ContactDto {
 
 Generate boilerplate code during compilation using annotation processors:
 
+
+**What this code does — step by step:**
+
+1. Marker annotation — no elements
+2. An annotation processor generates a Builder class at compile time
+3. `return true;` — we've handled these annotations
+4. Generate a Builder.java file alongside the original class. This is how Lombok's @Builder works internally
+
+The same code, clean:
+
 ```java
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.SOURCE)
 public @interface Builder {
-    // Marker annotation — no elements
 }
 
-// An annotation processor generates a Builder class at compile time
 @SupportedAnnotationTypes("com.app.Builder")
 @SupportedSourceVersion(SourceVersion.RELEASE_21)
 public class BuilderProcessor extends AbstractProcessor {
@@ -174,12 +179,10 @@ public class BuilderProcessor extends AbstractProcessor {
             TypeElement typeElement = (TypeElement) element;
             generateBuilderClass(typeElement);
         }
-        return true;  // we've handled these annotations
+        return true;
     }
 
     private void generateBuilderClass(TypeElement typeElement) {
-        // Generate a Builder.java file alongside the original class
-        // This is how Lombok's @Builder works internally
     }
 }
 ```
@@ -198,7 +201,6 @@ public class BuilderProcessor extends AbstractProcessor {
 
 Document thread-safety contracts that static analysis tools can verify:
 
-```java
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
 public @interface ThreadSafe {
@@ -217,7 +219,6 @@ public class ThreadSafeCounter {
         return count;
     }
 }
-```
 
 <!-- why -->
 **What this code shows:**
@@ -232,7 +233,6 @@ Tools like SpotBugs can read `@ThreadSafe` and `@NotThreadSafe` annotations to f
 
 Create your own mini-framework annotations:
 
-```java
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
 public @interface ScheduledJob {
@@ -257,7 +257,6 @@ public class JobScheduler {
         // with Spring's TaskScheduler
     }
 }
-```
 
 <!-- why -->
 **What this code shows:**
@@ -293,3 +292,4 @@ java.lang.annotation.Annotation (root)
 
 - [GeeksforGeeks — Java](https://www.geeksforgeeks.org/java/java/)
 - [Oracle — The Java™ Tutorials](https://docs.oracle.com/javase/tutorial/)
+

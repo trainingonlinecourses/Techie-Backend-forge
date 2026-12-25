@@ -12,6 +12,11 @@ docs:
 
 # RestClient — The Modern Way to Call REST APIs
 
+
+## In plain words
+
+So far your Spring app has been the server (accepting requests). But backend services constantly call other services: the frontend calls your API, ...
+
 ## The Concept: Your App as a Client
 
 So far your Spring app has been the *server* (accepting requests). But backend services constantly call **other** services: the frontend calls your API, your API calls an external provider, microservices call each other. For that direction — **outbound HTTP** — you need an HTTP client.

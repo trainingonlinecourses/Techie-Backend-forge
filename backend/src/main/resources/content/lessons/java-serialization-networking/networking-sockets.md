@@ -9,6 +9,11 @@ docs:
 ---
 # Java Networking — Sockets, URLs, and HTTP Clients
 
+
+## In plain words
+
+From raw Socket and ServerSocket to the modern HttpClient API, covering TCP connections, URL parsing, and the reactive HttpClient introduced in Java 11.
+
 ## The Concept, From Zero
 
 Java networking works at multiple levels. At the lowest level, you have raw TCP sockets — two programs talking to each other over a network. One program listens (ServerSocket), another connects (Socket). Data flows as byte streams.

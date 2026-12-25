@@ -11,6 +11,11 @@ docs:
 
 # Scheduled Tasks — @Scheduled, @Async, and Task Schedulers
 
+
+## In plain words
+
+Cron expressions, fixed-rate vs fixed-delay, task scheduler configuration, distributed scheduling with ShedLock, thread pool sizing, and how organizations run background jobs without duplication.
+
 ## The concept
 
 Spring's `@Scheduled` annotation runs methods on a timer. Behind the scenes, a `TaskScheduler` thread pool executes the tasks. You configure timing with `cron` expressions, `fixedRate`, or `fixedDelay`.

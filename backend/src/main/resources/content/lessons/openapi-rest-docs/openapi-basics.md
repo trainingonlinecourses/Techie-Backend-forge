@@ -12,6 +12,11 @@ docs:
 
 # OpenAPI — Describing Your API for Machines and Humans
 
+
+## In plain words
+
+A REST API without documentation is a guessing game: which endpoints exist? What does each expect and return? What status codes? Handwritten docs g...
+
 ## The Concept: An API Needs Documentation That Code Can Read
 
 A REST API without documentation is a guessing game: which endpoints exist? What does each expect and return? What status codes? Hand-written docs go stale the moment the code changes — nobody updates them.
@@ -125,6 +130,16 @@ This produces a typed client for the frontend — matching models, methods, and 
 - DTO schemas are generated automatically — clean DTOs = clean docs.
 - Swagger UI = browsable, executable docs; the spec feeds code generation.
 - Protect the UI in production; document auth and error codes.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("OpenAPI — Describing Your API for Machines and Humans");
+    }
+}
+```
 
 ## References
 

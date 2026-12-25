@@ -11,6 +11,11 @@ docs:
 
 # Microservices in Production — Data, Security & Testing
 
+
+## In plain words
+
+Data consistency (outbox, saga, idempotency), inter-service auth, testing distributed systems, and anti-patterns.
+
 ## The hard part: data consistency
 
 A monolith updates the database in one transaction. A microservice can't: the customer and the invoice live in different services, often different databases. The three standard answers:
@@ -134,6 +139,16 @@ class InventoryContractTest {
 - Watch the anti-patterns: distributed monolith, chatty calls, sync chains.
 
 **Official docs:** [Transactional outbox](https://microservices.io/patterns/data/transactional-outbox.html) · [Spring Cloud reference](https://docs.spring.io/spring-cloud-reference/reference/)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Microservices in Production — Data, Security & Testing");
+    }
+}
+```
 
 ## References
 

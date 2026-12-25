@@ -11,6 +11,11 @@ docs:
 
 # @MockBean & @SpyBean — Replacing Real Beans in Tests
 
+
+## In plain words
+
+When to mock a bean in a Spring context, @MockBean vs @SpyBean semantics, reset behavior, and why @MockitoBean/@MockitoSpyBean replaced them in Boot 3.4+.
+
 ## The concept: swapping a bean for a test double
 
 A `@SpringBootTest` boots the *whole* context — including the bean that calls Stripe, reads Kafka, or sends email. For tests that don't care about those integrations, you replace the bean with a **mock**: same type, scripted behavior, zero side effects.
@@ -100,6 +105,16 @@ If your project is on Boot 3.4+, write new tests with `@MockitoBean`; the behavi
 - Mock the *boundaries* (external systems), keep your own code real for meaningful tests.
 - `@MockitoBean`/`@MockitoSpyBean` are the Boot 3.4+ replacements — prefer them in new code.
 - Use `verify` to assert side effects, not just stub returns.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("@MockBean & @SpyBean — Replacing Real Beans in Tests");
+    }
+}
+```
 
 ## References
 

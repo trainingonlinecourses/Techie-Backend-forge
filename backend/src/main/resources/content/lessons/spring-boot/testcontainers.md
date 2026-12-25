@@ -11,6 +11,11 @@ docs:
 
 # Integration Testing with Testcontainers
 
+
+## In plain words
+
+Real Postgres, Kafka, Redis and more in tests — spinning up disposable containers, wiring them to Spring contexts, and the JUnit 5 lifecycle.
+
 ## Why Testcontainers
 
 An in-memory database (H2) is *almost* production — until a Postgres-only feature or a subtle dialect difference bites you. Testcontainers starts the **real thing**: a disposable Docker container per test run, torn down automatically. Same container image as production → the test is the deployment's first rehearsal.

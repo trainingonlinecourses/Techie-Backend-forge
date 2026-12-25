@@ -11,6 +11,11 @@ docs:
 
 # CQRS — Command Query Responsibility Segregation
 
+
+## In plain words
+
+Splitting the write model from the read model — when CQRS earns its complexity, projections, and the scale of the pattern from simple to full event-sourced.
+
 ## The idea
 
 CQRS separates the **command model** (writes: domain rules, invariants, `PlaceOrder`) from the **read model** (queries: dashboard shapes, search, projections). Not "a service with read and write methods" — *different models, often different storage*:
@@ -119,6 +124,16 @@ The read model is a **query shape**, not an entity graph — which is exactly th
 - Use it when read shapes genuinely conflict with the write model; it's ceremony otherwise.
 
 Official docs: [CQRS (Fowler)](https://martinfowler.com/bliki/CQRS.html) · [CQRS (microservices.io)](https://microservices.io/patterns/data/cqrs.html)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("CQRS — Command Query Responsibility Segregation");
+    }
+}
+```
 
 ## References
 

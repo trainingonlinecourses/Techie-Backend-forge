@@ -12,6 +12,11 @@ docs:
 
 # Testing Spring Data JDBC — DataJdbcTest and Testcontainers
 
+
+## In plain words
+
+Repository tests are the most valuable and the most errorprone layer: they must verify that your derived queries match the schema, that aggregates ...
+
 ## The Concept: Test the Repository Against a Real Database
 
 Repository tests are the most valuable and the most error-prone layer: they must verify that your derived queries match the schema, that aggregates save and load correctly, and that SQL is valid. The two big questions:
@@ -163,6 +168,16 @@ Skip levels deliberately: if your derived query has never run against Postgres, 
 - Test aggregates round-trip (children come with the root) and derived queries against the real schema.
 - Run Flyway migrations in tests so migrations are validated pre-production.
 - Pyramid: unit (mocked) → slice (`@DataJdbcTest`) → integration (`@SpringBootTest`).
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Testing Spring Data JDBC — DataJdbcTest and Testcontainers");
+    }
+}
+```
 
 ## References
 

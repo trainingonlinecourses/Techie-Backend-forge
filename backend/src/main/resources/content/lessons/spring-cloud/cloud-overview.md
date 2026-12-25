@@ -11,6 +11,11 @@ docs:
 
 # Microservices & Spring Cloud — The Big Picture
 
+
+## In plain words
+
+Why teams split monoliths, the platform pieces Spring Cloud provides, and when microservices are the wrong call.
+
 ## What microservices actually buy you
 
 A monolith is one deployable with everything inside. Microservices split it into small services, each owning one business capability, each independently deployable:
@@ -105,6 +110,16 @@ Mismatched Boot/Cloud versions are the #1 cause of "Spring Cloud doesn't start" 
 - The demo project runs the whole stack locally.
 
 **Official docs:** [Spring Cloud reference](https://docs.spring.io/spring-cloud/reference/) · [12-factor](https://12factor.net)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Microservices & Spring Cloud — The Big Picture");
+    }
+}
+```
 
 ## References
 

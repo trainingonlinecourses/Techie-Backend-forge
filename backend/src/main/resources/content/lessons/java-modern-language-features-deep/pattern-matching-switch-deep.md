@@ -10,6 +10,13 @@ docs:
 ---
 # Pattern Matching in Switch — Branching by Shape, Not Just by Value
 
+
+## In plain words
+
+Switch pattern matching, standardised in Java 21, lets a case label match on the type or shape of the value, and lets you add a guard with a boolean condition. This is far more expressive than the old switch on primitives and strings.
+
+This lesson explains how case labels with patterns work, how guards work, how null is handled, and how to write a switch that is exhaustive and safe.
+
 ## The Concept, From Zero
 
 The old `switch` statement/expression in Java worked on a limited set of types: primitives (`byte`, `short`, `int`, `char`, their wrapper types), `String`, and `enum`. You matched on an exact value or an enum constant. That was useful, but it left out the most common decision in object-oriented code: "what kind of thing is this?"
@@ -425,7 +432,9 @@ In a backend team, pattern matching switch shows up wherever you branch on the t
 - **AST and data structure traversal** — if you have a sealed hierarchy of syntax tree nodes or data structures (records, sealed classes), pattern matching with record patterns lets you match the structure directly and extract the components you need.
 - **Message handling** — if you have a sealed hierarchy of messages or commands, a pattern matching switch is the natural dispatcher.
 
-The sealed hierarchy + exhaustive switch pattern is especially valuable. It gives you the safety of knowing all the possible types at compile time, and the compiler tells you when you add a new type and forget to handle it. This is a big improvement over a chain of `instanceof` checks, where adding a new type silently leaves it unhandled until a test or a runtime path exercises it.
+The sealed hierarchy + exhaustive switch pattern is especially valuable. It gives you the safety of knowing all the possible types at compile time, and the compiler tells you when you add a new type and forget to handle it.
+
+This is a big improvement over a chain of `instanceof` checks, where adding a new type silently leaves it unhandled until a test or a runtime path exercises it.
 
 ## Common Mistakes
 
@@ -441,11 +450,19 @@ The sealed hierarchy + exhaustive switch pattern is especially valuable. It give
 
 ## For the Practice Lab
 
-In the lab, you will see a starter with a chain of `instanceof` checks that classify and handle different types of objects, and a switch that is not exhaustive and throws at runtime when a new type is passed. Replace the `instanceof` chain with a pattern matching switch, add a sealed hierarchy for the types, and make the switch exhaustive so the compiler enforces that all cases are handled. Then add a guarded case to refine one of the type cases, and add a record pattern to extract the components of a record inside another record. Finally, pass `null` to the switch with and without a `case null` to see the difference.
+In the lab, you will see a starter with a chain of `instanceof` checks that classify and handle different types of objects, and a switch that is not exhaustive and throws at runtime when a new type is passed.
+
+Replace the `instanceof` chain with a pattern matching switch, add a sealed hierarchy for the types, and make the switch exhaustive so the compiler enforces that all cases are handled.
+
+Then add a guarded case to refine one of the type cases, and add a record pattern to extract the components of a record inside another record. Finally, pass `null` to the switch with and without a `case null` to see the difference.
 
 ## Summary
 
-Pattern matching in switch, standardised in Java 21, lets a `case` label match on the type or shape of the selector value. A type pattern (`Type name`) matches an instance of that type and binds the value to a variable of that type, with no explicit cast. A guard (`when` condition) refines the match with a boolean condition. A switch expression must be exhaustive — every value must be covered — and the compiler enforces this. For sealed hierarchies, the compiler knows all the permitted subtypes and checks exhaustiveness automatically; if you add a new subtype, the compiler tells you. `null` does not match a type pattern — you must handle it explicitly with `case null`, or the switch throws. Record patterns let you match the components of a record and bind them to variables, and they can be nested for deep structural matching. The result is cleaner, safer code for branching on type and structure, especially when combined with sealed classes and records.
+Pattern matching in switch, standardised in Java 21, lets a `case` label match on the type or shape of the selector value. A type pattern (`Type name`) matches an instance of that type and binds the value to a variable of that type, with no explicit cast. A guard (`when` condition) refines the match with a boolean condition.
+
+A switch expression must be exhaustive — every value must be covered — and the compiler enforces this. For sealed hierarchies, the compiler knows all the permitted subtypes and checks exhaustiveness automatically; if you add a new subtype, the compiler tells you.
+
+`null` does not match a type pattern — you must handle it explicitly with `case null`, or the switch throws. Record patterns let you match the components of a record and bind them to variables, and they can be nested for deep structural matching. The result is cleaner, safer code for branching on type and structure, especially when combined with sealed classes and records.
 
 ## References
 

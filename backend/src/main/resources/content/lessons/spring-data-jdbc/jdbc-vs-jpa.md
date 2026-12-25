@@ -56,6 +56,12 @@ public class Course {
     @Id
     private Long id;
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Defines `Course`.
+
     private List<Lesson> lessons = new ArrayList<>();
     // Loads the whole aggregate eagerly; no lazy, no cache
 }

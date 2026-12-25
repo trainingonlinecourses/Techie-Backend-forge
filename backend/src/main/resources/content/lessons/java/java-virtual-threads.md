@@ -12,6 +12,11 @@ docs:
 
 # Virtual Threads & Modern Concurrency — Complete Beginner's Guide
 
+
+## In plain words
+
+Java 21 virtual threads explained from scratch — what they solve, how they work, Spring Boot integration, and the rules that keep them fast.
+
 ## The problem virtual threads solve
 
 **Traditional platform threads** are expensive. Each thread takes about 1MB of memory (for its stack) and is managed by the operating system. If you want to handle 10,000 concurrent requests, you need 10,000 threads — that's 10GB of memory just for thread stacks!

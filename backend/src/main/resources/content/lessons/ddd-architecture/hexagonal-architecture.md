@@ -12,6 +12,11 @@ docs:
 
 # Hexagonal Architecture (Ports & Adapters)
 
+
+## In plain words
+
+Hexagonal architecture (also called Ports & Adapters) puts the domain at the center, surrounded by ports (interfaces) and adapters (implementations...
+
 Hexagonal architecture (also called Ports & Adapters) puts the **domain at the center**, surrounded by *ports* (interfaces) and *adapters* (implementations). The database, the HTTP layer, the message broker — all become swappable adapters. The domain doesn't know any of them exist.
 
 ## The Shape

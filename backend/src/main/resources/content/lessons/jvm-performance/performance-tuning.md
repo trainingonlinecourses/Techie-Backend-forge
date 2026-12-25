@@ -11,6 +11,11 @@ docs:
 
 # JVM Performance Tuning — The Complete Guide
 
+
+## In plain words
+
+A systematic approach to JVM tuning — measuring first, understanding GC algorithms, choosing the right flags, and avoiding premature optimization.
+
 ## What is JVM Performance Tuning? (From Zero)
 
 JVM performance tuning is the process of adjusting JVM settings to meet your application's **latency** (how fast each request is) or **throughput** (how many requests per second) requirements. The key insight: **measure first, tune second**. Most performance problems aren't JVM issues — they're code issues.
@@ -179,6 +184,16 @@ jcmd <pid> JFR.start name=io settings=profile duration=60s filename=io.jfr
 - **Most performance problems are code issues**, not JVM settings — profile before you tune.
 
 Official docs: [java tool](https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html) · [GC Tuning Guide](https://www.oracle.com/java/technologies/gctuning.html)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("JVM Performance Tuning — The Complete Guide");
+    }
+}
+```
 
 ## References
 

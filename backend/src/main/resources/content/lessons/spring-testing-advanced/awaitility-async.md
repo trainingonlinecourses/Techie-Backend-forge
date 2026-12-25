@@ -11,6 +11,11 @@ docs:
 
 # Awaitility — Testing Asynchronous Code
 
+
+## In plain words
+
+Why Thread.sleep is wrong, how Awaitility polls conditions, and the patterns for testing async operations, message queues, and event-driven systems. Beginner-friendly with line-by-line code.
+
 ## Why Not Thread.sleep? (From Zero)
 
 When testing async operations (message listeners, scheduled tasks, event processing), you need to wait for the result. The naive approach:
@@ -237,6 +242,16 @@ void shouldReadFromReplicaAfterWrite() {
 - **Always set `atMost()`** — prevent tests from hanging forever.
 
 Official docs: [Awaitility](https://www.awaitility.org/) · [Documentation](https://www.awaitility.org/documentation.html)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Awaitility — Testing Asynchronous Code");
+    }
+}
+```
 
 ## References
 

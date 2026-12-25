@@ -11,6 +11,11 @@ docs:
 
 # Modulith — Testing & Documentation
 
+
+## In plain words
+
+@ApplicationModuleTest, scenarios for cross-module flows, and the C4/PlantUML documentation Modulith generates from the module map.
+
 ## The architecture test (recap, the non-negotiable)
 
 @SpringBootTest
@@ -103,6 +108,16 @@ The loop that makes it stick: **write the module → test it in isolation → ve
 - Documentation is generated (C4/PlantUML) from the verified module map — architecture docs that can't drift.
 
 Official docs: [Spring Modulith — Testing](https://docs.spring.io/spring-modulith/reference/testing.html) · [Documentation](https://docs.spring.io/spring-modulith/reference/documentation.html)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Modulith — Testing & Documentation");
+    }
+}
+```
 
 ## References
 

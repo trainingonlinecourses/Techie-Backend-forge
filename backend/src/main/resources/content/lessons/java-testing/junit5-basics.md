@@ -11,6 +11,11 @@ docs:
 
 # JUnit 5 — The Test Framework
 
+
+## In plain words
+
+Lifecycle, @Test and friends, assertions, the test runner, and how Spring Boot's starter wires JUnit into Maven — the vocabulary every test speaks.
+
 ## The three sub-projects
 
 JUnit 5 is a platform plus two programming models:

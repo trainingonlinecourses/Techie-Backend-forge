@@ -12,6 +12,11 @@ docs:
 
 # Phaser, CountDownLatch & CyclicBarrier — Thread Coordination
 
+
+## In plain words
+
+When threads need to synchronize at specific points, barrier-based coordination, phased computation, and production patterns for parallel processing.
+
 ## Why Coordinate Threads?
 
 Sometimes threads need to **wait for each other** at specific points:

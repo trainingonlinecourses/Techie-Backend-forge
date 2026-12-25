@@ -10,6 +10,11 @@ docs:
 ---
 # Spring Shell — Building Interactive CLI Applications
 
+
+## In plain words
+
+How to build command-line tools with Spring Shell: defining commands, handling options and arguments, availability conditions, and building production CLIs for DevOps and data migration.
+
 ## The Concept, From Zero
 
 Spring Shell lets you build **interactive command-line applications** using the same Spring patterns you already know. Instead of writing raw `main(String[] args)` with argument parsing, you define commands as annotated methods — Spring Shell handles the parsing, help text, tab completion, and type conversion.

@@ -11,6 +11,11 @@ docs:
 
 # StringBuilder, StringBuffer & StringJoiner — Efficient String Building
 
+
+## In plain words
+
+Why string concatenation in loops is slow, StringBuilder vs StringBuffer (thread-safety cost), StringJoiner for delimiters, and the org patterns.
+
 ## The concept: strings are immutable; concatenation copies
 
 `String` is immutable — every `+` creates a **new** string by copying both operands. In a loop, that's O(n²):
@@ -122,6 +127,16 @@ if (from != null)   where.append(" AND created_at >= ?");
 - `StringJoiner`/`Collectors.joining` handle delimiters, prefixes, and empty collections correctly.
 - Pre-size builders when you know the target size; convert to String once at the end.
 - Parameterized logging beats string concatenation in log statements.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("StringBuilder, StringBuffer & StringJoiner — Efficient String Building");
+    }
+}
+```
 
 ## References
 

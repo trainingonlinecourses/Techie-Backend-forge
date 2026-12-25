@@ -11,6 +11,11 @@ docs:
 
 # Method Injection & ObjectProvider — Prototype Beans Inside Singletons
 
+
+## In plain words
+
+The prototype-in-singleton trap, @Lookup, ObjectProvider and Supplier injection, and the scenarios that genuinely need per-call beans.
+
 ## The concept: the prototype-in-singleton trap
 
 ```java

@@ -9,6 +9,11 @@ docs:
 ---
 # Single-File Source-Code Programs — Run Java Like a Script
 
+
+## In plain words
+
+What single-file programs are, how they work, when to use them, and how they change the Java development experience.
+
 ## The Concept, From Zero
 
 Before Java 11, to run a Java program you needed to:

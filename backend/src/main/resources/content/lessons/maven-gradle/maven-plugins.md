@@ -12,6 +12,11 @@ docs:
 
 # Maven Plugins in Practice
 
+
+## In plain words
+
+The lifecycle is the skeleton; plugins are the organs. This lesson covers the plugins every Spring project actually uses — compiler, surefire/fails...
+
 The lifecycle is the skeleton; plugins are the organs. This lesson covers the plugins every Spring project actually uses — compiler, surefire/failsafe for tests, and the quality gates (checkstyle, spotbugs, Jacoco, spotless) that make `mvn verify` mean something.
 
 ## The Compiler Plugin

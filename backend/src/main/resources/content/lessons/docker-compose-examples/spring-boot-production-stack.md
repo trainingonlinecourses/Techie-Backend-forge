@@ -10,6 +10,11 @@ docs:
 ---
 # Spring Boot + Docker Compose — Full Production Stack
 
+
+## In plain words
+
+Real-world Docker Compose configurations for Spring Boot applications with PostgreSQL, Redis, monitoring, reverse proxy, and CI/CD integration.
+
 ## The Concept, From Zero
 
 In production, your Spring Boot app doesn't run alone — it needs a database, cache, monitoring, logging, and a reverse proxy. Docker Compose lets you define this entire production stack and deploy it to any Docker host.

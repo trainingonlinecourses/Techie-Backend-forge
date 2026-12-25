@@ -9,6 +9,11 @@ docs:
 ---
 # Shell Commands — Building CLI Interfaces
 
+
+## In plain words
+
+Defining @ShellMethod commands, parameter types, availability conditions, and building interactive CLI tools with Spring Shell.
+
 ## The Concept, From Zero
 
 Spring Shell lets you build interactive command-line tools. You define commands with `@ShellMethod`, and Spring Shell handles parsing, help generation, and tab completion.

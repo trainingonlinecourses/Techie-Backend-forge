@@ -14,6 +14,11 @@ docs:
 
 # Retries, Dead Letter Queues and Poison Messages
 
+
+## In plain words
+
+Transient failures deserve a retry; permanent failures deserve a dead letter. Without a retry policy, a database blip during a message storm causes...
+
 ```java
 Transient failures deserve a retry; permanent failures deserve a dead letter. Without a retry policy, a database blip during a message storm causes infinite requeue loops. Without a DLQ, poison messages block the queue forever. This lesson builds the full recovery ladder.
 ```

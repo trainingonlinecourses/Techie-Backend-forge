@@ -11,6 +11,11 @@ docs:
 
 # Logging with SLF4J & Logback
 
+
+## In plain words
+
+Structured, level-aware logging with the SLF4J API and Logback — configuration, log levels, patterns, structured (JSON) logging and common anti-patterns.
+
 ## The stack
 
 Spring Boot ships **SLF4J** (the API) over **Logback** (the implementation) — `spring-boot-starter-logging` is included in every starter. Rules of thumb:
@@ -114,6 +119,16 @@ Every line in that request then carries the same ID — the field that makes log
 - Never log secrets; log once, at the boundary, with the exception attached.
 
 Official docs: [Spring Boot Logging](https://docs.spring.io/spring-boot/reference/features/logging.html) · [Logback](https://logback.qos.ch/documentation.html)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Logging with SLF4J & Logback");
+    }
+}
+```
 
 ## References
 

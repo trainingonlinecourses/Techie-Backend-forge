@@ -12,6 +12,11 @@ docs:
 
 # Relationships and Keys — The Anatomy of a Schema
 
+
+## In plain words
+
+A database table is a list of records, but a relational database earns its name from how records refer to each other. Two kinds of keys make this w...
+
 ## The Concept: Keys Are the Addresses, Relationships Are the Maps
 
 A database table is a list of records, but a *relational* database earns its name from how records **refer to each other**. Two kinds of keys make this work:

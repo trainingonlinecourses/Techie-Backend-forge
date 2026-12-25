@@ -10,6 +10,11 @@ docs:
 ---
 # Lambda Expressions — Java's Most Transformative Feature
 
+
+## In plain words
+
+What lambdas are, why they exist, the syntax in detail, variable capture, and how every organization uses them to write cleaner, more expressive code.
+
 ## The Concept, From Zero
 
 Before Java 8, if you wanted to pass *behavior* to a method — like a sorting rule, a filter, or a callback — you had to create an anonymous inner class. That meant six lines of boilerplate for one line of logic:

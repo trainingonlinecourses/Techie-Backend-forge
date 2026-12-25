@@ -11,6 +11,11 @@ docs:
 
 # Flyway Database Migrations — Complete Beginner's Guide
 
+
+## In plain words
+
+Why migration tools exist, how Flyway works, naming conventions, repeatable migrations, and the production checklist.
+
 ## Why migration tools exist
 
 **The problem:** Your database schema changes over time. You add a column, create a table, change a constraint. Without a migration tool:

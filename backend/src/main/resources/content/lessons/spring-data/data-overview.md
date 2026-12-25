@@ -267,9 +267,6 @@ public class Order {
 ```
 
 <!-- why -->
-**What this code shows:**
-- Defines `Order`.
-- Uses the java.time date-time API.
 
 
 
@@ -279,6 +276,11 @@ public class Order {
 public class JpaConfig {
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+- Defines `Order`.
+- Uses the java.time date-time API.
 
 <!-- why -->
 **What this code shows:**

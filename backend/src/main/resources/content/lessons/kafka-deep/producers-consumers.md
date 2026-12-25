@@ -16,7 +16,9 @@ docs:
 
 ## The Concept: The Dial That Controls Your Guarantees
 
-Producers and consumers are the endpoints of the Kafka conversation — and the subtlety of Kafka lives in their **configuration**: settings that trade throughput against guarantees. The single most important idea is the **delivery semantics** — what exactly happens to a message when things go wrong — because that determines whether your system can lose data, duplicate data, or neither. Most Kafka production incidents trace back to a wrong dial here.
+Producers and consumers are the endpoints of the Kafka conversation — and the subtlety of Kafka lives in their **configuration**: settings that trade throughput against guarantees. The single most important idea is the **delivery semantics** — what exactly happens to a message when things go wrong — because that determines whether your system can lose data, duplicate data, or neither.
+
+Most Kafka production incidents trace back to a wrong dial here.
 
 ## Producer Configuration: The Durability Dial
 
@@ -138,7 +140,9 @@ try (KafkaConsumer<String, String> consumer = new KafkaConsumer<>(cprops)) {
 
 ## The Consumer Group: Scaling and Rebalancing
 
-A consumer group's members **split the partitions** — each partition is processed by exactly one member. This is how consumption scales: 3 partitions, 3 consumers = parallel processing. The dynamic part is **rebalancing**: when a consumer joins, leaves, or crashes, the group *rebalances* — partitions get reassigned among remaining members. During a rebalance, no processing happens (the group is briefly paused). Newer Kafka versions use *cooperative* rebalancing (incremental) to minimize the pause, but the mental model stands: **the group divides and reassigns partitions, and your consumer code must be partition-agnostic** — it must handle being assigned any partition at any time.
+A consumer group's members **split the partitions** — each partition is processed by exactly one member. This is how consumption scales: 3 partitions, 3 consumers = parallel processing. The dynamic part is **rebalancing**: when a consumer joins, leaves, or crashes, the group *rebalances* — partitions get reassigned among remaining members. During a rebalance, no processing happens (the group is briefly paused).
+
+Newer Kafka versions use *cooperative* rebalancing (incremental) to minimize the pause, but the mental model stands: **the group divides and reassigns partitions, and your consumer code must be partition-agnostic** — it must handle being assigned any partition at any time.
 
 **The anti-pattern to know:** more consumers than partitions = idle consumers (a partition can't be split further). Scaling consumption means scaling *partitions*, and partition count is fixed at topic creation (increasing it later breaks per-key ordering guarantees). Choose partition count for the target parallelism up front.
 
@@ -164,7 +168,19 @@ public void process(ConsumerRecord<String, String> record) {
 
 ## Recap
 
-Producer and consumer configuration is a set of guarantee dials. Producers: `acks=all` + `retries` + `enable.idempotence=true` gives exactly-once *into* the log — the production baseline; never ignore a `send` result for critical events. Consumers: `auto.offset.reset` controls where a fresh group starts; manual commit-after-processing gives at-least-once (no loss, possible duplicates — solved by making consumers idempotent); Kafka transactions give exactly-once end-to-end at real complexity cost. Consumer groups scale by splitting partitions and rebalance when members change — so write partition-agnostic, idempotent consumers and size partitions for the parallelism you need. Internalize the semantics dial and Kafka's guarantees stop being mysterious — they become settings you chose.
+Producer and consumer configuration is a set of guarantee dials. Producers: `acks=all` + `retries` + `enable.idempotence=true` gives exactly-once *into* the log — the production baseline; never ignore a `send` result for critical events. Consumers: `auto.offset.reset` controls where a fresh group starts; manual commit-after-processing gives at-least-once (no loss, possible duplicates — solved by making consumers idempotent); Kafka transactions give exactly-once end-to-end at real complexity cost.
+
+Consumer groups scale by splitting partitions and rebalance when members change — so write partition-agnostic, idempotent consumers and size partitions for the parallelism you need. Internalize the semantics dial and Kafka's guarantees stop being mysterious — they become settings you chose.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Producers and Consumers — Configuration, Delivery Semantics, and Idioms");
+    }
+}
+```
 
 ## References
 

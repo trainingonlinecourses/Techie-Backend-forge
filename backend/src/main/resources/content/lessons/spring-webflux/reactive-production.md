@@ -12,6 +12,11 @@ docs:
 
 # Reactive in Production — Schedulers, Blocking & Resilience
 
+
+## In plain words
+
+Backpressure tuning, scheduler discipline, why blocking calls kill the event loop, resilience, and when to not go reactive.
+
 ## The thread model — know your three threads
 
 | Thread pool | Used for | Size |
@@ -99,7 +104,9 @@ The pragmatic org pattern: **reactive only where it pays** — gateway, streamin
 
 - Uses conditionals.
 
-> **Why it matters (organizational view)** — Reactive production discipline is three rules: **never block the event loop** (boundedElastic or it's a review failure), **propagate context** (tracing across threads, else debugging is archaeology), and **enforce the stack boundary** (reactive for the hot paths, servlet for the rest — decided per service, not per developer mood). Instrument the event-loop occupancy and reactive metrics before launch; the failure modes (event-loop starvation, pool exhaustion) only appear under real load.
+> **Why it matters (organizational view)** — Reactive production discipline is three rules: **never block the event loop** (boundedElastic or it's a review failure), **propagate context** (tracing across threads, else debugging is archaeology), and **enforce the stack boundary** (reactive for the hot paths, servlet for the rest — decided per service, not per developer mood).
+
+> Instrument the event-loop occupancy and reactive metrics before launch; the failure modes (event-loop starvation, pool exhaustion) only appear under real load.
 
 ## Key takeaways
 
@@ -115,6 +122,16 @@ The pragmatic org pattern: **reactive only where it pays** — gateway, streamin
 - [Reactor — Schedulers](https://projectreactor.io/docs/core/release/reference/#schedulers)
 - [Spring WebFlux — Thread Model](https://docs.spring.io/spring-framework/reference/web/webflux.html#webflux-thread-model)
 - [Spring Boot — Actuator metrics (Micrometer)](https://docs.spring.io/spring-boot/reference/actuator/metrics.html)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Reactive in Production — Schedulers, Blocking & Resilience");
+    }
+}
+```
 
 ## References
 

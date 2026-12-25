@@ -16,9 +16,13 @@ docs:
 
 ## The Concept: When Code Needs to Talk About Code
 
-Normally, a program works *with* objects: you call methods, read fields, pass values. **Reflection** is the ability of a running program to inspect *itself* — to ask questions like "what methods does this class have?", "what's the type of this field?", "can I call a method whose name I only know as a string?" — and then act on the answers. It's code that treats classes, methods, and fields as *data*.
+Normally, a program works *with* objects: you call methods, read fields, pass values. **Reflection** is the ability of a running program to inspect *itself* — to ask questions like "what methods does this class have?", "what's the type of this field?
 
-**The mental model:** think of a class as a building and an object as a person inside it. Normally you walk in the front door and use the rooms you know exist (compile-time calls). Reflection gives you the *building plans*: you can read the floor plan, find rooms you never knew about, and even open doors marked private. The plans are the `Class` object; the doors are `Method`, `Field`, and `Constructor` objects.
+", "can I call a method whose name I only know as a string?" — and then act on the answers. It's code that treats classes, methods, and fields as *data*.
+
+**The mental model:** think of a class as a building and an object as a person inside it. Normally you walk in the front door and use the rooms you know exist (compile-time calls). Reflection gives you the *building plans*: you can read the floor plan, find rooms you never knew about, and even open doors marked private.
+
+The plans are the `Class` object; the doors are `Method`, `Field`, and `Constructor` objects.
 
 **Why does this exist?** Because whole categories of tools must work with classes they never compiled against: Spring's dependency injection discovers beans by scanning classes; Jackson serializes any object to JSON without knowing its type; test frameworks find `@Test` methods; debuggers and IDEs inspect running objects. None of these could exist without reflection — they'd need to be recompiled for every new class you write.
 
@@ -149,7 +153,9 @@ public class InvokeDemo {
 
 - Defines `InvokeDemo` with methods `main()`.
 
-**Walking through it:** `getMethod("toUpperCase")` returns the `Method` object describing the method; `invoke(target)` executes it on the given instance. With parameters, you pass the *types* to `getMethod` and the *values* to `invoke`. Notice that everything is dynamic — `methodName` could come from a config file, and the program would still work. That's the superpower (and the danger): the compiler can't verify `methodName` exists, so a typo throws `NoSuchMethodException` at runtime instead of a compile error.
+**Walking through it:** `getMethod("toUpperCase")` returns the `Method` object describing the method; `invoke(target)` executes it on the given instance. With parameters, you pass the *types* to `getMethod` and the *values* to `invoke`. Notice that everything is dynamic — `methodName` could come from a config file, and the program would still work.
+
+That's the superpower (and the danger): the compiler can't verify `methodName` exists, so a typo throws `NoSuchMethodException` at runtime instead of a compile error.
 
 ## Accessing Private Fields — and the Cost
 
@@ -180,7 +186,9 @@ public class PrivateAccessDemo {
 
 - Defines `PrivateAccessDemo` and `Secret` with methods `main()`.
 
-`setAccessible(true)` is the "master key" — it bypasses Java's access control for that member. Frameworks use it constantly (Spring's field injection, ORM hydration, serialization of private state). But it also breaks encapsulation, and in modern Java (17+) it's gated: the `java.lang.reflect` access-control module and `--add-opens` flags exist precisely to stop arbitrary code from reaching into JDK internals. Use it only where you own both sides of the contract.
+`setAccessible(true)` is the "master key" — it bypasses Java's access control for that member. Frameworks use it constantly (Spring's field injection, ORM hydration, serialization of private state). But it also breaks encapsulation, and in modern Java (17+) it's gated: the `java.
+
+lang.reflect` access-control module and `--add-opens` flags exist precisely to stop arbitrary code from reaching into JDK internals. Use it only where you own both sides of the contract.
 
 ## Creating Objects Without `new`
 
@@ -228,7 +236,9 @@ Frameworks do the heavy lifting so you rarely write raw reflection — but when 
 
 ## Recap
 
-Reflection lets a running program inspect and manipulate its own classes: `Class<?>` objects describe types, `getMethods()`/`getDeclaredFields()` reveal their members, `invoke()` calls methods by name, and constructors can be instantiated dynamically. It powers Spring, Jackson, ORMs, and test frameworks — everything that must work with classes it never compiled against. The trade-offs are real: names become runtime strings (no compile check), `setAccessible` breaks encapsulation, and per-call reflection is slower than direct calls. Use it at boundaries and initialization, cache your lookups, and let frameworks mediate — that's how the whole ecosystem gets dynamism without chaos.
+Reflection lets a running program inspect and manipulate its own classes: `Class<?>` objects describe types, `getMethods()`/`getDeclaredFields()` reveal their members, `invoke()` calls methods by name, and constructors can be instantiated dynamically. It powers Spring, Jackson, ORMs, and test frameworks — everything that must work with classes it never compiled against.
+
+The trade-offs are real: names become runtime strings (no compile check), `setAccessible` breaks encapsulation, and per-call reflection is slower than direct calls. Use it at boundaries and initialization, cache your lookups, and let frameworks mediate — that's how the whole ecosystem gets dynamism without chaos.
 
 ## References
 

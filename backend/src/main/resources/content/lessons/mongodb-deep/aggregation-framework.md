@@ -16,9 +16,13 @@ docs:
 
 ## The Concept: SQL's GROUP BY, as a Pipe
 
-MongoDB's `find` handles simple queries, but real reporting needs **aggregation**: grouping, summing, averaging, counting, joining collections, reshaping documents. The aggregation framework does this as a **pipeline** — a series of stages, each transforming the stream of documents and passing the result to the next. It's the document-model equivalent of `SELECT ... GROUP BY ... HAVING ... ORDER BY` — plus operations SQL can't express easily (unwinding arrays, joining across collections).
+MongoDB's `find` handles simple queries, but real reporting needs **aggregation**: grouping, summing, averaging, counting, joining collections, reshaping documents. The aggregation framework does this as a **pipeline** — a series of stages, each transforming the stream of documents and passing the result to the next.
 
-**The mental model:** a factory assembly line. Documents enter the line, each **stage** does one job (filter, reshape, split, group), and the output of one stage is the input of the next. `$match` filters (like WHERE), `$group` aggregates (like GROUP BY), `$sort` orders (like ORDER BY), `$project` shapes the output (like SELECT), `$unwind` flattens arrays, and `$lookup` joins another collection. Because each stage receives the previous stage's output, complex reports are built by *composing simple steps* — readable, testable, and running entirely server-side.
+It's the document-model equivalent of `SELECT ... GROUP BY ... HAVING ... ORDER BY` — plus operations SQL can't express easily (unwinding arrays, joining across collections).
+
+**The mental model:** a factory assembly line. Documents enter the line, each **stage** does one job (filter, reshape, split, group), and the output of one stage is the input of the next. `$match` filters (like WHERE), `$group` aggregates (like GROUP BY), `$sort` orders (like ORDER BY), `$project` shapes the output (like SELECT), `$unwind` flattens arrays, and `$lookup` joins another collection.
+
+Because each stage receives the previous stage's output, complex reports are built by *composing simple steps* — readable, testable, and running entirely server-side.
 
 ## A Reporting Pipeline, Stage by Stage
 
@@ -122,7 +126,9 @@ Every stage has a builder method mirroring the shell operator: `match`, `unwind`
 
 ## Recap
 
-The aggregation framework is MongoDB's answer to reporting and analytics: a pipeline of stages (`$match` → `$unwind` → `$project` → `$group` → `$sort`), each transforming the document stream. `$match` filters early, `$unwind` flattens arrays into rows, `$project` shapes and computes, `$group` aggregates with accumulators, and `$lookup` joins collections. The performance rules are filter-early, index-your-match, and beware memory-heavy stages. Spring Data MongoDB mirrors every stage with builder methods, so the pipeline you prototype in `mongosh` ports directly into `MongoTemplate` code. Master the pipeline and "can MongoDB do this report?" stops being a question — it becomes a sequence of stages.
+The aggregation framework is MongoDB's answer to reporting and analytics: a pipeline of stages (`$match` → `$unwind` → `$project` → `$group` → `$sort`), each transforming the document stream. `$match` filters early, `$unwind` flattens arrays into rows, `$project` shapes and computes, `$group` aggregates with accumulators, and `$lookup` joins collections. The performance rules are filter-early, index-your-match, and beware memory-heavy stages.
+
+Spring Data MongoDB mirrors every stage with builder methods, so the pipeline you prototype in `mongosh` ports directly into `MongoTemplate` code. Master the pipeline and "can MongoDB do this report?" stops being a question — it becomes a sequence of stages.
 
 ## References
 

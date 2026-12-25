@@ -11,6 +11,11 @@ docs:
 
 # Java Generics Wildcards — PECS and Bounded Types
 
+
+## In plain words
+
+Unbounded wildcards, upper and lower bounds, the PECS rule, generic methods, type erasure pitfalls, and when to use wildcards vs type parameters in real code.
+
 ## The concept
 
 Generics let you write classes and methods that work with any type while providing compile-time type safety. Wildcards (`?`) add flexibility by letting you express relationships between types — for example, "a list that accepts any subclass of Animal."

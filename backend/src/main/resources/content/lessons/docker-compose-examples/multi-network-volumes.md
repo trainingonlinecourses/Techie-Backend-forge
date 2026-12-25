@@ -9,6 +9,11 @@ docs:
 ---
 # Docker Compose Networks & Volumes — Isolating Services and Persisting Data
 
+
+## In plain words
+
+Custom bridge networks for service isolation, named volumes for data persistence, bind mounts for development, and network policies for microservices.
+
 ## The Concept, From Zero
 
 Docker Compose creates a default network for your services. But in production, you often need to isolate services — for example, your database should only be accessible by your app, not by every container.

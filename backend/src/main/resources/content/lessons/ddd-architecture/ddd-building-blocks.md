@@ -12,6 +12,11 @@ docs:
 
 # DDD Building Blocks
 
+
+## In plain words
+
+DomainDriven Design is about putting the business rules in the code — not in a service layer full of getters and setters. The building blocks (enti...
+
 Domain-Driven Design is about putting the **business rules in the code** — not in a service layer full of getters and setters. The building blocks (entity, value object, aggregate, repository, domain service) are the vocabulary for expressing those rules. This lesson covers each with Spring code.
 
 ## The Ubiquitous Language

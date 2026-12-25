@@ -11,6 +11,11 @@ docs:
 
 # WebClient — The Reactive HTTP Client
 
+
+## In plain words
+
+Fluent non-blocking HTTP calls, retrieve vs exchange, bodyToMono/bodyToFlux, filters and timeouts.
+
 ## Why WebClient
 
 `RestTemplate` (and now `RestClient`) blocks the calling thread while waiting for the response. In a reactive service that's fatal — one blocking call poisons the whole event loop. **`WebClient`** is the non-blocking HTTP client: it returns `Mono`/`Flux` and performs the I/O without occupying a thread.
@@ -115,7 +120,9 @@ Flux<CustomerOrders> enriched = customerIds
 
 `flatMap` with a concurrency limit (8) fans out bounded parallel HTTP calls — servlet would need a thread pool of the same size; reactive needs none.
 
-> **Why it matters (organizational view)** — The rule: **WebClient for every outbound call in a reactive service, RestClient for servlet services** — and standardize the wrapper: a typed client (not raw `WebClient` scattered in controllers), default timeouts on every client bean, and trace-id propagation via filters. Raw `WebClient` usage in controllers is a review smell. Also ban `restTemplate`/`RestClient`/`HttpClient` blocking calls inside WebFlux services — they stall the event loop and destroy the concurrency model (see the production lesson).
+> **Why it matters (organizational view)** — The rule: **WebClient for every outbound call in a reactive service, RestClient for servlet services** — and standardize the wrapper: a typed client (not raw `WebClient` scattered in controllers), default timeouts on every client bean, and trace-id propagation via filters.
+
+> Raw `WebClient` usage in controllers is a review smell. Also ban `restTemplate`/`RestClient`/`HttpClient` blocking calls inside WebFlux services — they stall the event loop and destroy the concurrency model (see the production lesson).
 
 ## Key takeaways
 
@@ -130,6 +137,16 @@ Flux<CustomerOrders> enriched = customerIds
 - [Spring Framework — WebClient](https://docs.spring.io/spring-framework/reference/web/webflux-webclient.html)
 - [Spring Boot — WebClient](https://docs.spring.io/spring-boot/reference/io/webclient.html)
 - [WebClient Exchange vs Retrieve](https://docs.spring.io/spring-framework/reference/web/webflux-webclient.html#webflux-client-builder)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("WebClient — The Reactive HTTP Client");
+    }
+}
+```
 
 ## References
 

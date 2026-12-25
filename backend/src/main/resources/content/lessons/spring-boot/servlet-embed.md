@@ -10,6 +10,11 @@ docs:
 
 # Spring Boot Embedded Servlet Containers — Tomcat, Jetty and Undertow
 
+
+## In plain words
+
+Embedded server architecture, switching between Tomcat and Jetty, customizing connectors, SSL/TLS configuration, connection pooling, graceful shutdown hooks, and production hardening of the embedded container.
+
 ## The concept
 
 Spring Boot embeds a web server (Tomcat by default) directly inside your application JAR. When you run `java -jar app.jar`, the server starts inside the same JVM process. No external servlet container (like a standalone Tomcat installation) is needed.

@@ -11,6 +11,11 @@ docs:
 
 # Shutdown Hooks — Graceful Cleanup When the JVM Exits
 
+
+## In plain words
+
+Runtime.addShutdownHook, orderly shutdown sequences, signal handling, why shutdown hooks are NOT guarantees, and how Spring Boot hooks into this lifecycle for graceful drain.
+
 ## The concept
 
 A **shutdown hook** is a thread that the JVM runs before it terminates. You register one with `Runtime.getRuntime().addShutdownHook(thread)`. When the JVM receives a termination signal (Ctrl+C, `System.exit()`, SIGTERM, logoff), it runs all registered hooks in an unspecified order.

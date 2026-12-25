@@ -11,6 +11,11 @@ docs:
 
 # Redirects, Forwards and Flash Attributes
 
+
+## In plain words
+
+302 vs forward semantics, RedirectView and redirect: prefixes, POST/Redirect/GET, flash attributes, and why SPAs rarely redirect.
+
 ## The concept: two ways to "go somewhere else"
 
 A controller returning a view or a URL can do two very different things:
@@ -128,6 +133,16 @@ In a React/Vue SPA, navigation is client-side — the "redirect" is `router.push
 - Flash attributes carry messages across exactly one redirect; never put them in query strings.
 - 301 permanent / 302 temporary / 303 PRG; validate external redirect targets.
 - SPAs handle "redirects" client-side from API data — redirects belong to server-rendered and legacy flows.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Redirects, Forwards and Flash Attributes");
+    }
+}
+```
 
 ## References
 

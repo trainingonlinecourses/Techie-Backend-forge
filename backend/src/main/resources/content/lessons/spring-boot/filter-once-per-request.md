@@ -10,6 +10,11 @@ docs:
 
 # Spring Boot Filters — OncePerRequestFilter and Filter Chains
 
+
+## In plain words
+
+Servlet filters vs Spring interceptors, OncePerRequestFilter for guaranteed single execution, filter registration and ordering, CORS filters, and the filter patterns that production APIs rely on.
+
 ## The concept
 
 A **Servlet filter** sits at the very edge of your application — before Spring MVC even sees the request. Filters can inspect, modify, or reject every HTTP request and response. They operate on raw `HttpServletRequest` and `HttpServletResponse` objects.

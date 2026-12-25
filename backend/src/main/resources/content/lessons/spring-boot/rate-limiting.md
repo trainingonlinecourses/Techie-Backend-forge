@@ -10,6 +10,11 @@ docs:
 
 # Spring Boot Rate Limiting — API Protection Patterns
 
+
+## In plain words
+
+Token bucket, sliding window and fixed window algorithms, Bucket4j integration, per-user and per-endpoint limits, Redis-backed distributed rate limiting, and how production APIs prevent abuse without blocking legitimate traffic.
+
 ## The concept
 
 **Rate limiting** restricts how many requests a client can make in a given time window. Without it, a single client can flood your API, consuming all resources and degrading service for everyone else.

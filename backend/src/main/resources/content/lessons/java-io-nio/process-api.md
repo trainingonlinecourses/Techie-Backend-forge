@@ -18,6 +18,11 @@ docs:
 ---
 # The Process API — Running External Programs from Java
 
+
+## In plain words
+
+ProcessBuilder launches any executable, captures stdout/stderr without deadlocking, waits with timeouts, and handles exit codes — plus the security questions to ask before you ever call it.
+
 ## The idea in one sentence
 
 `ProcessBuilder` spawns an operating-system process from Java — a git command, an ffmpeg
@@ -75,11 +80,19 @@ public class ProcessBasics {
 }
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Defines `ProcessBasics` with methods `main()`.
+- Uses loops.
+- Uses conditionals.
+- When run, it prints: “exit code : ”, “output    : ”
+
 **The #1 trap is step 4.** Every OS pipe has a small buffer (often 64 KB). If the child
 fills the pipe and nobody is draining it, the child *blocks* — and if you are blocked in
-`waitFor()` while the child is blocked writing, both freeze forever. Read stdout and
-stderr **before or concurrently with** waiting, never after. If you don't care about the
-output, redirect it instead:
+`waitFor()` while the child is blocked writing, both freeze forever.
+Read stdout and
+stderr **before or concurrently with** waiting, never after.
 
 ```java
 public class RedirectDemo {
@@ -169,18 +182,9 @@ public class ExitContract {
 
 ## How this shows up in backends
 
-- **Online judges / code runners** (the origin of this API's popularity): write submitted
-  code to a temp file, invoke the compiler with a timeout, capture diagnostics, kill
-  runaways with `destroyForcibly()`.
-- **Media and document pipelines**: ffmpeg, LibreOffice headless, ImageMagick invoked per
-  upload — with timeouts so a poisoned file can't wedge a worker.
-- **DevOps tooling from Java**: git, docker, kubectl driven from admin endpoints.
-- **Security rules that go with the territory**: never concatenate user input into a
-  command string (command injection — pass it as its own argument or reject it); prefer
-  absolute binary paths; run children with a minimal OS user; always set a timeout.
-- **Process.destroy() vs destroyForcibly()**: the first is a polite SIGTERM the child can
-  handle and clean up with; the second is SIGKILL. Use polite first, forced after a grace
-  period.
+- **Online judges / code runners** (the origin of this API's popularity): write submitted   code to a temp file, invoke the compiler with a timeout, capture diagnostics, kill   runaways with `destroyForcibly()`. - **Media and document pipelines**: ffmpeg, LibreOffice headless, ImageMagick invoked per   upload — with timeouts so a poisoned file can't wedge a worker. - **DevOps tooling from Java**: git, docker, kubectl driven from admin endpoints. - **Security rules that go with the territory**: never concatenate user input into a   command string (command injection — pass it as its own argument or reject it); prefer   absolute binary paths; run children with a minimal OS user; always set a timeout.
+
+- **Process.destroy() vs destroyForcibly()**: the first is a polite SIGTERM the child can   handle and clean up with; the second is SIGKILL. Use polite first, forced after a grace   period.
 
 ## Pitfalls checklist
 

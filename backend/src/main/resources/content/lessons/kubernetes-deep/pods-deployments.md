@@ -16,7 +16,9 @@ docs:
 
 ## The Concept: The Workload Controllers
 
-Pods are ephemeral — you almost never create them directly. You create **workload controllers** — objects that *manage* pods on your behalf — and the most important is the **Deployment**: it owns a **ReplicaSet** (the "keep N pods alive" enforcer), which owns the pods. The hierarchy matters because each layer has one job: the Deployment defines *what* (image, replicas, update strategy); the ReplicaSet maintains *the count*; the pods are the running instances. This lesson is the full workload story: resources, probes, updates, and the other controllers you'll meet.
+Pods are ephemeral — you almost never create them directly. You create **workload controllers** — objects that *manage* pods on your behalf — and the most important is the **Deployment**: it owns a **ReplicaSet** (the "keep N pods alive" enforcer), which owns the pods.
+
+The hierarchy matters because each layer has one job: the Deployment defines *what* (image, replicas, update strategy); the ReplicaSet maintains *the count*; the pods are the running instances. This lesson is the full workload story: resources, probes, updates, and the other controllers you'll meet.
 
 **The mental model:** the Deployment is a foreman. You tell the foreman "I want 3 workers doing this job, and if the job changes (new image), replace them gradually without stopping the site." The foreman (controller) keeps a checklist (ReplicaSet) and makes the workers (pods) match it — adding when one quits, replacing one by one when the work changes.
 
@@ -116,7 +118,9 @@ kubectl rollout status deployment/payments
 
 ## Recap
 
-Workload controllers manage pods: the **Deployment** (stateless replicas, rolling updates, rollbacks — the default for Spring Boot), **StatefulSet** (stable identity for databases), **DaemonSet**, **Job**, and **CronJob**. The production essentials are **resource requests/limits** (scheduling contract + hard caps), **readiness probes** (dependencies — route traffic only to ready pods), **liveness probes** (JVM health — restart when dead), and the **startup probe** for slow warmups. Rolling updates advance only when new pods pass readiness — so correct probes are what turn a bad deploy into a caught rollout instead of an outage. Pin images, size requests from baseline usage, and the Deployment becomes the boring, reliable home for your services.
+Workload controllers manage pods: the **Deployment** (stateless replicas, rolling updates, rollbacks — the default for Spring Boot), **StatefulSet** (stable identity for databases), **DaemonSet**, **Job**, and **CronJob**. The production essentials are **resource requests/limits** (scheduling contract + hard caps), **readiness probes** (dependencies — route traffic only to ready pods), **liveness probes** (JVM health — restart when dead), and the **startup probe** for slow warmups.
+
+Rolling updates advance only when new pods pass readiness — so correct probes are what turn a bad deploy into a caught rollout instead of an outage. Pin images, size requests from baseline usage, and the Deployment becomes the boring, reliable home for your services.
 
 ## References
 

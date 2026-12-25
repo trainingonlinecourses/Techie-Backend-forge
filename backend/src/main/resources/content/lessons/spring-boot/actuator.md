@@ -11,6 +11,11 @@ docs:
 
 # Actuator, Metrics & Observability
 
+
+## In plain words
+
+Health checks, metrics, info, Micrometer, logging best practices and the golden signals.
+
 ## Actuator: production features for free
 
 Add the starter, expose a few endpoints, and your app reports on itself:

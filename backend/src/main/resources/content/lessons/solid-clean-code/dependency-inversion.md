@@ -12,6 +12,11 @@ docs:
 
 # DIP — Dependency Inversion Principle
 
+
+## In plain words
+
+The Dependency Inversion Principle (the D in SOLID) has two rules:
+
 ## The Concept: Point Dependencies at Abstractions, Not Concrete Details
 
 The **Dependency Inversion Principle** (the *D* in SOLID) has two rules:

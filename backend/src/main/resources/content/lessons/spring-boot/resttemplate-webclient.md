@@ -11,6 +11,11 @@ docs:
 
 # RestTemplate and WebClient — Calling External APIs
 
+
+## In plain words
+
+RestTemplate vs WebClient, synchronous vs reactive HTTP, error handling with RestTemplate exchange, WebClient with filters and retry, and how organizations build resilient API clients.
+
 ## The concept
 
 Your microservice rarely operates alone. It calls payment gateways, email services, inventory APIs, identity providers. You need a robust HTTP client that handles connection pooling, retries, timeouts, and error mapping.

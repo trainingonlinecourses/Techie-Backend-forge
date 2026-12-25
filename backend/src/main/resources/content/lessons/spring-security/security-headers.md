@@ -11,6 +11,11 @@ docs:
 
 # Security Headers — HTTP Headers That Protect Your Users
 
+
+## In plain words
+
+Content-Security-Policy, HSTS, X-Frame-Options, X-Content-Type-Options, and more — the HTTP headers that prevent XSS, clickjacking, and MIME sniffing attacks. Beginner-friendly with line-by-line code.
+
 ## What are Security Headers? (From Zero)
 
 When your server sends a response, it includes **HTTP headers** — metadata about the response. Some headers tell the browser how to handle the content securely. These are your **security headers** — they tell the browser "don't run scripts from random domains" or "only access this site over HTTPS."

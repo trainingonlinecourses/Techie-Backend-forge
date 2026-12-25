@@ -10,6 +10,11 @@ docs:
 
 # Spring Spring Boot Events and Listeners — ApplicationEvent Deep Dive
 
+
+## In plain words
+
+Custom events, @EventListener, @TransactionalEventListener for post-commit hooks, async events, event ordering, and the decoupled communication pattern that replaces tight service coupling.
+
 ## The concept
 
 Spring's **event system** implements the **Observer pattern** — one part of your application publishes an event, and any number of listeners can react to it without the publisher knowing who's listening. This **decouples** your code: the order service doesn't need to know about the notification service, the audit service, or the analytics service.

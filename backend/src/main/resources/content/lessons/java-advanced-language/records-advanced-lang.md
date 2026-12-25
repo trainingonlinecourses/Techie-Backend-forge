@@ -12,6 +12,11 @@ docs:
 
 # Records, Sealed Classes and Pattern Matching
 
+
+## In plain words
+
+Java 16–21 completed the biggest language evolution in decades: records (immutable data carriers), sealed classes (closed type hierarchies), and pa...
+
 Java 16–21 completed the biggest language evolution in decades: **records** (immutable data carriers), **sealed classes** (closed type hierarchies), and **pattern matching** (destructuring with type tests). Together they replace entire boilerplate idioms and enable the switch expressions that make domain logic read like a spec.
 
 ## Records: Data Carriers Without Boilerplate

@@ -11,6 +11,11 @@ docs:
 
 # Internationalization (i18n) with MessageSource
 
+
+## In plain words
+
+Locale-aware messages with MessageSource, message.properties files, parameterized and pluralized text, and locale resolution in Spring MVC.
+
 ## The problem
 
 Hard-coded strings can't be translated without a redeploy. i18n means: **keys in code, text in resource bundles, locale chosen per request**. Spring's `MessageSource` is the mechanism, `messages.properties` the default bundle, and it's already wired in every Spring Boot app.

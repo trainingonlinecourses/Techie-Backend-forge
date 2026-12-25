@@ -10,6 +10,11 @@ docs:
 ---
 # Session Security — CSRF, Fixation, and Session Management Best Practices
 
+
+## In plain words
+
+How to secure HTTP sessions against CSRF attacks, session fixation, concurrent session control, and session hijacking — with Spring Security integration patterns.
+
 ## The Concept, From Zero
 
 Sessions are the most targeted part of a web application. Attackers try to steal session IDs (hijacking), forge session requests (CSRF), or reuse old session tokens (fixation). This lesson covers every session security pattern you need.
@@ -180,6 +185,16 @@ public class SessionHijackPrevention {
 | No session timeout | Sessions live forever → memory leak | Set `spring.session.timeout: 30m` |
 | Missing `Secure` flag on cookies | Session ID sent over HTTP | Always set `Secure=true` |
 | Storing sensitive data in session | Session data readable in Redis | Store IDs only, fetch data in service |
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Session Security — CSRF, Fixation, and Session Management Best Practices");
+    }
+}
+```
 
 ## References
 

@@ -173,10 +173,10 @@ public class OrdersConfig { }
 | Type | What it matches | Example |
 |---|---|---|
 | `ANNOTATION` | Classes with a specific annotation | `@Component.class` |
-| `ASSIGNABLE_TYPE` | Classes of a specific type | `LegacyService.class` |
+| `ASSIGNABLE_TYPE` | Classes of a specific type | `LegacyService.
+class` |
 | `REGEX` | Classes matching a regex pattern | `".*Service"` |
-| `ASPECTJ` | Classes matching an AspectJ type pattern | `"com.acme..*Service+"` |
-| `CUSTOM` | Your own `TypeFilter` implementation | Custom logic |
+| `ASPECTJ` | Classes matching an AspectJ type pattern | `"com.acme..
 
 **In practice:** Most apps never use filters. The default (all stereotypes under the base package) is what you want 99% of the time.
 

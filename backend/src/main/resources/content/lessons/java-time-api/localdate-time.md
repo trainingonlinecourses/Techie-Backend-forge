@@ -12,6 +12,11 @@ docs:
 
 # LocalDate and LocalTime — Calendar Dates and Clock Times
 
+
+## In plain words
+
+The word local in LocalDate/LocalTime is the whole story: these types describe a date or time as written on a calendar or clock, with no time zone ...
+
 ## The Concept: "Local" Means No Zone
 
 The word **local** in `LocalDate`/`LocalTime` is the whole story: these types describe a date or time *as written on a calendar or clock*, with **no time zone attached**. "August 18" is a calendar fact — it doesn't become "August 17" when you cross the International Date Line, because it has no zone to convert. Same for "3:30 PM": it's a clock reading, nothing more.
@@ -98,7 +103,9 @@ public class LocalDateTimeDemo {
 
 ### Walking Through Each Part
 
-**Part 1 — construction and queries.** `LocalDate.now()` reads the system clock *in the JVM's default zone* and extracts the date. `of(...)` builds exact values. `isLeapYear()` handles leap rules; `getDayOfYear()` counts from Jan 1 (Jan 1 = 1). Note again: months are 1-based in the `of` call — `LocalDate.of(2026, 8, 18)` is August, not September (the old `Calendar` used 0-based months and 1900-based years; `java.time` fixed both).
+**Part 1 — construction and queries.** `LocalDate.now()` reads the system clock *in the JVM's default zone* and extracts the date. `of(...)` builds exact values. `isLeapYear()` handles leap rules; `getDayOfYear()` counts from Jan 1 (Jan 1 = 1).
+
+Note again: months are 1-based in the `of` call — `LocalDate.of(2026, 8, 18)` is August, not September (the old `Calendar` used 0-based months and 1900-based years; `java.time` fixed both).
 
 **Part 2 — calendar math.** `plus(Period.ofMonths(1))` adds a *calendar* month (clamping at month ends). `with(TemporalAdjusters.lastDayOfMonth())` returns the last day of the current month — leap-year-aware. `with(TemporalAdjusters.next(FRIDAY))` gives the *next* Friday strictly after today. `TemporalAdjusters` is the toolbox for "next business day", "first Monday of month", etc.
 

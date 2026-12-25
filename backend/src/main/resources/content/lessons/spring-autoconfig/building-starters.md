@@ -10,6 +10,11 @@ docs:
 ---
 # Custom Auto-Configuration — Building Your Own Starters
 
+
+## In plain words
+
+How to create custom auto-configuration classes, register them with Spring Boot, build reusable starters, and how organizations package shared behavior.
+
 ## The Concept, From Zero
 
 When you add `spring-boot-starter-data-jpa` to your project, Spring Boot automatically configures everything you need for JPA. That's auto-configuration.

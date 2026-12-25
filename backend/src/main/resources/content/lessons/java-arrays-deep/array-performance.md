@@ -9,6 +9,11 @@ docs:
 ---
 # Array Performance — Cache Locality, Memory Layout, and SIMD
 
+
+## In plain words
+
+Why arrays are faster than ArrayLists for primitive data, how CPU cache lines affect array traversal performance, and when to use arrays over collections.
+
 ## The Concept, From Zero
 
 ArrayLists store objects in an Object[] array — each element is a pointer to an object somewhere else in memory. Primitive arrays (int[], double[]) store the actual values contiguously in memory.

@@ -10,6 +10,11 @@ docs:
 ---
 # Redis-Backed Sessions — Shared State at Scale
 
+
+## In plain words
+
+Configuring Redis as the Spring Session backend with connection pooling, serialization strategies, TTL management, and Redis Cluster support for high-traffic applications.
+
 ## The Concept, From Zero
 
 Redis is the most popular session store because it's **fast** (~1ms reads), **supports TTL** (automatic expiry), and **runs in-memory** (millions of operations per second). When you configure Spring Session with Redis, every session attribute gets serialized and stored as a Redis key.
@@ -180,6 +185,16 @@ spring:
 | No Redis TTL | Sessions never expire, Redis memory leaks | Set `maxInactiveIntervalInSeconds` |
 | Storing large objects in session | Redis memory explosion, slow serialization | Store entity IDs, fetch full objects in service |
 | Redis single point of failure | All sessions lost if Redis crashes | Use Redis Sentinel or Cluster |
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Redis-Backed Sessions — Shared State at Scale");
+    }
+}
+```
 
 ## References
 

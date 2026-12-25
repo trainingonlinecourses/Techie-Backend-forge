@@ -11,6 +11,11 @@ docs:
 
 # Spring Integration — Enterprise Integration Patterns
 
+
+## In plain words
+
+Message channels, gateways, routers and transformers — wiring systems together with the Enterprise Integration Patterns, and when it beats hand-written glue.
+
 ## What it is
 
 Spring Integration implements the **Enterprise Integration Patterns** (EIP) — the canonical catalog of ways systems exchange data: message channels, routers, transformers, splitters, aggregators, gateways, adapters. Instead of hand-written glue code between a file drop, a database and an API, you declare a **message flow** of small, testable components.

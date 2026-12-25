@@ -10,6 +10,11 @@ docs:
 
 # Seed Data & Environment Strategy
 
+
+## In plain words
+
+Reference data, dev fixtures and demo accounts — what belongs in migrations vs application startup, and how to keep environments honest.
+
 ## Three kinds of "seed data" — three homes
 
 | Kind | Example | Where it belongs |

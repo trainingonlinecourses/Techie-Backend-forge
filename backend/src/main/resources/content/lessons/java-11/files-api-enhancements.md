@@ -9,6 +9,11 @@ docs:
 ---
 # Files API Enhancements — Reading and Writing Made Simple
 
+
+## In plain words
+
+readString(), writeString(), and how they replace verbose pre-Java 11 file I/O patterns.
+
 ## The Concept, From Zero
 
 Before Java 11, reading a file into a String required 4-5 lines of boilerplate. Java 11 added `readString()` and `writeString()` to `Files`:

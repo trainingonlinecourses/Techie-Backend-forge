@@ -12,11 +12,18 @@ docs:
 
 # Bulkhead — Containing a Slow Dependency
 
+
+## In plain words
+
+A bulkhead (in shipbuilding) is a partition inside the hull: if one compartment floods, the others stay dry and the ship floats. The software patte...
+
 ## The Concept: One Leaky Compartment Sinks the Ship
 
 A **bulkhead** (in shipbuilding) is a partition inside the hull: if one compartment floods, the others stay dry and the ship floats. The software pattern is identical: **isolate each dependency's resource usage**, so a slow or broken dependency can only exhaust its *own* compartment — never the whole app's threads.
 
-The failure it prevents: your app has a thread pool of 200. A dependency (say, the AI provider) starts responding in 8 seconds each. Users hit the feature that calls it → 200 requests → 200 threads all waiting 8 seconds → **every thread is stuck waiting on one dependency** → the health endpoint, the login, everything else — *all* stall. One slow dependency has taken down the entire app.
+The failure it prevents: your app has a thread pool of 200. A dependency (say, the AI provider) starts responding in 8 seconds each. Users hit the feature that calls it → 200 requests → 200 threads all waiting 8 seconds → **every thread is stuck waiting on one dependency** → the health endpoint, the login, everything else — *all* stall.
+
+One slow dependency has taken down the entire app.
 
 The bulkhead fixes it: the AI provider gets **at most 20 threads**. When those 20 are busy, the 21st request fails fast (`BulkheadFullException`). The other 180 threads keep serving everything else normally.
 

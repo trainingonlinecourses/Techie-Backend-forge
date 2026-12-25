@@ -10,6 +10,13 @@ docs:
 ---
 # CopyOnWriteArrayList and CopyOnWriteArraySet — The Write-Seldom Maps
 
+
+## In plain words
+
+CopyOnWriteArrayList and CopyOnWriteArraySet are thread-safe collections that make a fresh copy of the underlying data on every write. Reads are fast and need no locking. They are ideal when writes are rare and reads are frequent — for example, a list of event listeners that changes only occasionally but is notified on every event.
+
+This lesson explains how they work, when to use them, and the performance traps that make them wrong for write-heavy workloads.
+
 ## The Concept, From Zero
 
 Java's `java.util.concurrent` package gives you thread-safe alternatives to the collections in `java.util`. Most of the time, when you have shared data that multiple threads read and write, you reach for `ConcurrentHashMap` or a `ConcurrentLinkedQueue` or protect a plain collection with a lock. But there is a different model: the **copy-on-write** collection.
@@ -18,7 +25,9 @@ A copy-on-write collection makes a **fresh copy of its data every time you write
 
 The two main copy-on-write collections are `CopyOnWriteArrayList` and `CopyOnWriteArraySet`. A `CopyOnWriteArraySet` is built on top of a `CopyOnWriteArrayList` and enforces the set property (no duplicates), but the underlying mechanics are the same.
 
-This model sounds expensive — copying the whole list on every write — and it is. That is the whole point. These collections are designed for a very specific workload: **many reads, few writes**. When reads vastly outnumber writes, the cost of copying is paid rarely, and the benefit — lock-free reads — is worth it. When writes are frequent, the cost of copying everything on every write destroys performance.
+This model sounds expensive — copying the whole list on every write — and it is. That is the whole point. These collections are designed for a very specific workload: **many reads, few writes**. When reads vastly outnumber writes, the cost of copying is paid rarely, and the benefit — lock-free reads — is worth it.
+
+When writes are frequent, the cost of copying everything on every write destroys performance.
 
 ### How CopyOnWriteArrayList Works
 
@@ -326,11 +335,19 @@ A common real-world mistake is to use `CopyOnWriteArrayList` for a collection th
 
 ## For the Practice Lab
 
-In the lab, you will see a buggy event bus that uses a plain `ArrayList` and suffers `ConcurrentModificationException` when a listener is added during event firing. Replace the list with a `CopyOnWriteArrayList` and confirm the exception goes away. Then add a benchmark that compares `CopyOnWriteArrayList` with an `ArrayList` protected by a `ReentrantLock` under a read-heavy workload and under a write-heavy workload, and observe where the copy-on-write approach wins and where it loses. Finally, add a `CopyOnWriteArraySet` and demonstrate that its `contains()` check is O(n) by timing it on a large set and comparing with `ConcurrentHashMap.newKeySet()`.
+In the lab, you will see a buggy event bus that uses a plain `ArrayList` and suffers `ConcurrentModificationException` when a listener is added during event firing. Replace the list with a `CopyOnWriteArrayList` and confirm the exception goes away.
+
+Then add a benchmark that compares `CopyOnWriteArrayList` with an `ArrayList` protected by a `ReentrantLock` under a read-heavy workload and under a write-heavy workload, and observe where the copy-on-write approach wins and where it loses.
+
+Finally, add a `CopyOnWriteArraySet` and demonstrate that its `contains()` check is O(n) by timing it on a large set and comparing with `ConcurrentHashMap.newKeySet()`.
 
 ## Summary
 
-`CopyOnWriteArrayList` and `CopyOnWriteArraySet` are thread-safe collections that copy their underlying data on every write, giving lock-free reads and safe iteration over a snapshot. They are ideal for read-heavy, write-rare workloads — the classic example is a list of listeners or callbacks that is registered and unregistered occasionally but notified frequently. The cost is that every write copies the entire underlying array, so they are slow for write-heavy workloads and for large collections. `CopyOnWriteArraySet` is backed by a list, so its containment checks are O(n), making it unsuitable for large sets where fast containment checks are needed. Use `ConcurrentHashMap` and `ConcurrentHashMap.newKeySet()` for write-heavy or larger concurrent collections. Match the collection to the workload: copy-on-write for many reads and few writes, other concurrent collections for the rest.
+`CopyOnWriteArrayList` and `CopyOnWriteArraySet` are thread-safe collections that copy their underlying data on every write, giving lock-free reads and safe iteration over a snapshot. They are ideal for read-heavy, write-rare workloads — the classic example is a list of listeners or callbacks that is registered and unregistered occasionally but notified frequently.
+
+The cost is that every write copies the entire underlying array, so they are slow for write-heavy workloads and for large collections.
+
+`CopyOnWriteArraySet` is backed by a list, so its containment checks are O(n), making it unsuitable for large sets where fast containment checks are needed. Use `ConcurrentHashMap` and `ConcurrentHashMap.newKeySet()` for write-heavy or larger concurrent collections. Match the collection to the workload: copy-on-write for many reads and few writes, other concurrent collections for the rest.
 
 ## References
 

@@ -11,9 +11,15 @@ docs:
 
 # The Saga Pattern
 
+
+## In plain words
+
+Distributed transactions without distributed locks — choreographed and orchestrated sagas, compensation, and the failure scenarios that define the design.
+
 ## The problem: a transaction across services
 
-In one database, `BEGIN/COMMIT` is atomic. In a microservices world, an "order" touches the order service, the payment service and the inventory service — three databases. **Two-phase commit (2PC) across services is a distributed lock with a deadlock problem**: a coordinator holding locks while a participant is down brings the whole transaction to a halt. The saga pattern replaces "all or nothing" with **a sequence of local transactions + compensation**:
+In one database, `BEGIN/COMMIT` is atomic.
+In a microservices world, an "order" touches the order service, the payment service and the inventory service — three databases. **Two-phase commit (2PC) across services is a distributed lock with a deadlock problem**: a coordinator holding locks while a participant is down brings the whole transaction to a halt.
 
 ```
 Saga: place order → reserve inventory → charge payment → ship

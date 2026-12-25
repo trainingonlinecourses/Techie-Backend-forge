@@ -12,6 +12,11 @@ docs:
 
 # CORS & CSRF in Depth — Browser Security Models and API Hardening
 
+
+## In plain words
+
+Same-origin policy, CORS preflight, when CSRF applies (cookies) vs not (Bearer tokens), and the exact configurations production APIs use.
+
 ## The concept: the browser's two security models
 
 **Same-Origin Policy (SOP):** a page from origin A cannot *read* responses from origin B. Without it, any website you visit could read your bank's API responses. **CORS** is the opt-in exception: the *server* (origin B) tells the browser which origins may read its responses, via headers:
@@ -24,7 +29,9 @@ Access-Control-Allow-Headers: Authorization, Content-Type
 
 For **simple requests** (GET/POST with a few safe headers) the browser just adds the response check. For everything else — custom headers like `Authorization`, or PUT/DELETE — the browser first sends a **preflight** `OPTIONS` request and only proceeds if the server's CORS headers approve the actual request.
 
-**CSRF (Cross-Site Request Forgery):** an attack where a *logged-in* user's browser is tricked into sending a state-changing request to a site where the user has an active **cookie session**. The browser *will* attach cookies automatically, so a malicious page can POST "transfer money" — the victim's cookie authenticates it. The defense is a **CSRF token**: a per-session secret the page must send with each state-changing request. An attacker's page cannot read the token (SOP), so forged requests fail.
+**CSRF (Cross-Site Request Forgery):** an attack where a *logged-in* user's browser is tricked into sending a state-changing request to a site where the user has an active **cookie session**. The browser *will* attach cookies automatically, so a malicious page can POST "transfer money" — the victim's cookie authenticates it.
+
+The defense is a **CSRF token**: a per-session secret the page must send with each state-changing request. An attacker's page cannot read the token (SOP), so forged requests fail.
 
 ## The key question: cookies or Bearer tokens?
 

@@ -11,6 +11,11 @@ docs:
 
 # JPA Batch Operations — Bulk Inserts, saveAll and Flush Discipline
 
+
+## In plain words
+
+Why saveAll isn't magically fast, JDBC batching and the hibernate.jdbc.batch_size flag, flush/clear discipline, and bulk update/delete with @Modifying.
+
 ## The concept: the two batch problems
 
 "Batch" in JPA means two different things, and conflating them is the source of most slow-batch surprises:
@@ -119,6 +124,16 @@ public void archiveOldOrders() {
 - Periodic `flush()` + `entityManager.clear()` bounds memory in large imports.
 - `@Modifying` bulk queries do one DB statement — always `clear()` after, and know they skip callbacks.
 - Match the tool to the job: entity loop for per-row logic, bulk query for set-wide changes.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("JPA Batch Operations — Bulk Inserts, saveAll and Flush Discipline");
+    }
+}
+```
 
 ## References
 

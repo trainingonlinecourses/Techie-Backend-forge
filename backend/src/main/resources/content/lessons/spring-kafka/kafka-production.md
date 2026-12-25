@@ -11,6 +11,11 @@ docs:
 
 # Kafka in Production — Hardening Your Event Streaming
 
+
+## In plain words
+
+Production configuration for Kafka — consumer groups, partitioning, idempotent producers, dead letter queues, monitoring, and the operational patterns that prevent data loss. Beginner-friendly with line-by-line code.
+
 ## What Changes in Production? (From Zero)
 
 Getting Kafka working in development is easy. Making it work reliably in production — with exactly-once delivery, consumer group rebalancing, partition ordering, and dead letter queues — is where the real engineering happens.

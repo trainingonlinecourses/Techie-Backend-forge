@@ -12,6 +12,11 @@ docs:
 
 # MockMvc Deep Dive
 
+
+## In plain words
+
+MockMvc is the Swissarmy knife of Spring MVC testing: it drives the full dispatcher — mapping, validation, converters, interceptors, exception hand...
+
 MockMvc is the Swiss-army knife of Spring MVC testing: it drives the full dispatcher — mapping, validation, converters, interceptors, exception handling — without a real server. Master its request/response DSL and you can test the entire HTTP contract in milliseconds.
 
 ## Two Ways to Build MockMvc
@@ -24,6 +29,11 @@ MockMvc mockMvc = MockMvcBuilders
     .setControllerAdvice(new GlobalExceptionHandler())
     .build();
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
 
 Explicit, isolated, instant. You wire exactly the beans the test needs.
 
@@ -58,6 +68,11 @@ mockMvc.perform(
 )
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
+
 Request builders: `get`, `post`, `put`, `patch`, `delete`, `options`, `multipart`.
 
 ## The Response DSL: andExpect
@@ -81,7 +96,7 @@ mockMvc.perform(get("/api/courses"))
 ```
 
 <!-- why -->
-**What this code does — step by step:**
+**What this code shows — step by step:**
 
 1. `.andExpect(status().isOk())` — status
 2. `.andExpect(content().json(expectedJson, true))` — lenient JSON compare
@@ -103,6 +118,11 @@ mockMvc.perform(get("/api/courses"))
 .andExpect(jsonPath("$.content").isEmpty())
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
+
 jsonPath supports the full Jayway JsonPath syntax: filters, wildcards, deep scans:
 
 ```java
@@ -111,6 +131,11 @@ jsonPath supports the full Jayway JsonPath syntax: filters, wildcards, deep scan
 .andExpect(jsonPath("$..title").value(hasSize(3)))   // deep scan
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
+
 ## Chaining and Debugging
 
 ```java
@@ -118,6 +143,11 @@ mockMvc.perform(get("/api/courses/1"))
     .andDo(print())                       // dump request + response to stdout
     .andExpect(status().isOk());
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
 
 `print()` is invaluable when a test fails — it shows the exact request/response including headers and body.
 
@@ -142,6 +172,11 @@ void unknownEndpointReturnsStructured404() throws Exception {
 }
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
+
 ## File Upload
 
 ```java
@@ -156,6 +191,11 @@ void uploadsCsv() throws Exception {
         .andExpect(jsonPath("$.imported").value(2));
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
 
 ## Async / Streaming Responses
 
@@ -173,6 +213,11 @@ void asyncEndpointEventuallyResolves() throws Exception {
         .andExpect(jsonPath("$.status").value("PROCESSING"));
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
 
 ## Testing With Security
 
@@ -197,6 +242,11 @@ mockMvc.perform(get("/api/me")
     .andExpect(status().isOk());
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
+
 ## Testing CSRF
 
 ```java
@@ -208,6 +258,11 @@ mockMvc.perform(post("/api/courses")
 
 // without csrf(): 403 Forbidden
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
 
 ## Session and Cookies
 
@@ -223,6 +278,11 @@ Cookie session = result.getResponse().getCookie("JSESSIONID");
 mockMvc.perform(get("/api/profile").cookie(session))
     .andExpect(status().isOk());
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
 
 ## Best Practices
 

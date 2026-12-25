@@ -11,6 +11,11 @@ docs:
 
 # String Comparison — equals, ==, compareTo and ContentEquals
 
+
+## In plain words
+
+Why == fails on strings, the equals/equalsIgnoreCase/compareTo/contentEquals family, locale-aware comparison, and the identity-comparison pattern.
+
 ## The concept: strings are objects; == compares references
 
 The single most common beginner bug in Java — and it appears in production code far more often than it should:

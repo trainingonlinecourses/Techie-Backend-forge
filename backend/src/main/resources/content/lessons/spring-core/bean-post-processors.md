@@ -93,7 +93,9 @@ That's why self-invocation (`this.someTransactionalMethod()`) bypasses transacti
 
 ## When you need to write your own
 
-Most teams write post-processors only for cross-cutting, container-wide concerns: audit wiring, secret redaction, bean naming conventions, or wrapping every bean of an interface with a decorator (e.g., add metrics collection to every `MetricsExporter`). If only *one* bean needs behavior, an aspect or an `@Bean` factory method is simpler. If *many* beans need uniform treatment, a post-processor is the right tool — and exactly how the framework solves it internally.
+Most teams write post-processors only for cross-cutting, container-wide concerns: audit wiring, secret redaction, bean naming conventions, or wrapping every bean of an interface with a decorator (e.g., add metrics collection to every `MetricsExporter`).
+
+If only *one* bean needs behavior, an aspect or an `@Bean` factory method is simpler. If *many* beans need uniform treatment, a post-processor is the right tool — and exactly how the framework solves it internally.
 
 ## Pitfalls
 

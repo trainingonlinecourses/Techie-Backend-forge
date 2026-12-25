@@ -10,6 +10,11 @@ docs:
 ---
 # XPath Queries — Finding Needles in XML Haystacks
 
+
+## In plain words
+
+The XPath language for navigating XML documents with precision — from simple paths to complex predicates, functions, and namespaces.
+
 ## The Concept, From Zero
 
 Imagine you have a 10,000-line XML file describing a hospital's entire patient database. You need to find all patients over 65 who were admitted in the last week and have a specific diagnosis. Using DOM, you'd write dozens of nested loops. **XPath** lets you express this as a single string:

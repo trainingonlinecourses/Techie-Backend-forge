@@ -11,6 +11,11 @@ docs:
 
 # Retry & Skip Policies — Fault Tolerance
 
+
+## In plain words
+
+Handle transient failures with retry, skip bad records without stopping the batch, and configure exception-based policies for production robustness.
+
 ## Why Retry and Skip?
 
 In batch processing, things **will** fail:

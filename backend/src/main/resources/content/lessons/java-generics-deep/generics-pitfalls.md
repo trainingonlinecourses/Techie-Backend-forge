@@ -14,9 +14,16 @@ docs:
 
 # Generics Pitfalls — Raw Types, Arrays, and Real-World Rules
 
+
+## In plain words
+
+You now understand the mechanics of generics — parameters, wildcards, erasure. This lesson is about the places real code gets hurt: the subtle trap...
+
 ## The Concept: Where Generics Bite
 
-You now understand the mechanics of generics — parameters, wildcards, erasure. This lesson is about the places real code gets hurt: the subtle traps that produce confusing compiler errors or, worse, runtime `ClassCastException`s in code that "looked fine." Every trap in this lesson is a direct consequence of one fact you already know: **generics are erased at runtime.** When you internalize that, each "weird" rule below becomes obviously necessary rather than arbitrary.
+You now understand the mechanics of generics — parameters, wildcards, erasure. This lesson is about the places real code gets hurt: the subtle traps that produce confusing compiler errors or, worse, runtime `ClassCastException`s in code that "looked fine.
+
+" Every trap in this lesson is a direct consequence of one fact you already know: **generics are erased at runtime.** When you internalize that, each "weird" rule below becomes obviously necessary rather than arbitrary.
 
 ## Pitfall 1: Raw Types — The Quiet Safety Killer
 
@@ -111,7 +118,9 @@ The rules: if your varargs method *only reads* the varargs array and never store
 
 ## Pitfall 4: The ClassCastException "Nowhere"
 
-A frequent bug report: "my code has no casts, but I get ClassCastException." The answer is always the same — there *is* a cast; the compiler inserted it during erasure, at a read point, and the wrong-typed value came from a raw type, an unchecked cast, a legacy API, or a serialization/deserialization boundary (JSON → object, database → entity). When you see this exception, look for: raw types, `(List<String>)` unchecked casts, deserialization code, and mixed-type collections. The fix is usually to find the *write* side and type it properly, not to patch the read.
+A frequent bug report: "my code has no casts, but I get ClassCastException." The answer is always the same — there *is* a cast; the compiler inserted it during erasure, at a read point, and the wrong-typed value came from a raw type, an unchecked cast, a legacy API, or a serialization/deserialization boundary (JSON → object, database → entity).
+
+When you see this exception, look for: raw types, `(List<String>)` unchecked casts, deserialization code, and mixed-type collections. The fix is usually to find the *write* side and type it properly, not to patch the read.
 
 ## Pitfall 5: The Type Token Pattern
 
@@ -166,7 +175,9 @@ Both erase to `void handle(List)`. If you genuinely need to dispatch on the elem
 
 ## Recap
 
-Every generics pitfall reduces to erasure: raw types disable checking, arrays conflict with erasure (so generic arrays are banned), varargs arrays carry the same risk (so `@SafeVarargs` is a promise), and "mystery" `ClassCastException`s are erased casts on polluted data. The remedies are equally principled: never use raw types, prefer `List<T>`, isolate unchecked casts, and pass type tokens when runtime type information matters. Follow these rules and the compiler becomes an ally that catches whole categories of bugs before your code ever ships.
+Every generics pitfall reduces to erasure: raw types disable checking, arrays conflict with erasure (so generic arrays are banned), varargs arrays carry the same risk (so `@SafeVarargs` is a promise), and "mystery" `ClassCastException`s are erased casts on polluted data. The remedies are equally principled: never use raw types, prefer `List<T>`, isolate unchecked casts, and pass type tokens when runtime type information matters.
+
+Follow these rules and the compiler becomes an ally that catches whole categories of bugs before your code ever ships.
 
 ## References
 

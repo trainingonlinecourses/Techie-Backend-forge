@@ -11,6 +11,11 @@ docs:
 
 # Running & Scheduling Batch Jobs
 
+
+## In plain words
+
+JobLauncher, JobParameters, restart and rerun semantics, running jobs from controllers, and scheduling with cron or a coordinator.
+
 ## Launch paths
 
 // 1. At startup (default when a Job bean exists)
@@ -92,6 +97,16 @@ JobExecutionListener metrics() {
 - Attach listeners and use Actuator + JobRepository tables for ops visibility.
 
 Official docs: [Running Batch Jobs](https://docs.spring.io/spring-batch/reference/batch-running.html) · [Spring Scheduling](https://docs.spring.io/spring-boot/reference/io/scheduling.html)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Running & Scheduling Batch Jobs");
+    }
+}
+```
 
 ## References
 

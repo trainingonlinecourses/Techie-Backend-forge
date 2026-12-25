@@ -12,6 +12,11 @@ docs:
 
 # GitHub Actions Fundamentals
 
+
+## In plain words
+
+CI/CD is the pipeline that turns a push into a deployed artifact with tests run, secrets handled, and failures reported. GitHub Actions is the most...
+
 CI/CD is the pipeline that turns a push into a deployed artifact with tests run, secrets handled, and failures reported. GitHub Actions is the most common way Spring projects run it, because the trigger, the pipeline, and the result all live next to the code.
 
 ## Anatomy of a Workflow

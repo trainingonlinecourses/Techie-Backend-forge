@@ -16,7 +16,9 @@ docs:
 
 ## The Concept: The Holy Grail of Message Processing
 
-"Every event processed exactly once, no losses, no duplicates." That's the promise behind **exactly-once semantics (EOS)** — and for most of distributed-systems history it was considered impossible. This lesson explains what's actually achievable, how Kafka does it, and — critically — when the simpler alternatives are the right engineering choice. Because "exactly-once" in the marketing sense and "exactly-once" in the system you can actually operate are often different things.
+"Every event processed exactly once, no losses, no duplicates." That's the promise behind **exactly-once semantics (EOS)** — and for most of distributed-systems history it was considered impossible. This lesson explains what's actually achievable, how Kafka does it, and — critically — when the simpler alternatives are the right engineering choice.
+
+Because "exactly-once" in the marketing sense and "exactly-once" in the system you can actually operate are often different things.
 
 **The mental model:** three promises, and their differences matter enormously:
 
@@ -83,7 +85,9 @@ while (true) {
 }
 ```
 
-**Walking through the magic:** `beginTransaction` starts the unit; `process` + `send` prepare the outputs; `sendOffsetsToTransaction` adds the *consumer offsets* to the same transaction. `commitTransaction` commits **both** — the produced results and the offset — atomically. If the crash happens anywhere before the commit, the abort discards the partial results *and* leaves the offset uncommitted, so the consumer re-reads the same events and re-processes them. There's no window where "results are out but the offset isn't advanced" (duplicate) or vice versa (loss). That's the transactional consume-process-produce cycle — the closest thing to true exactly-once across a distributed pipeline.
+**Walking through the magic:** `beginTransaction` starts the unit; `process` + `send` prepare the outputs; `sendOffsetsToTransaction` adds the *consumer offsets* to the same transaction. `commitTransaction` commits **both** — the produced results and the offset — atomically. If the crash happens anywhere before the commit, the abort discards the partial results *and* leaves the offset uncommitted, so the consumer re-reads the same events and re-processes them.
+
+There's no window where "results are out but the offset isn't advanced" (duplicate) or vice versa (loss). That's the transactional consume-process-produce cycle — the closest thing to true exactly-once across a distributed pipeline.
 
 **The requirements and costs to know:**
 
@@ -116,7 +120,19 @@ Here's the engineering judgment the books skip: **most real systems don't need K
 
 ## Recap
 
-Exactly-once semantics break into three promises — at-most-once (loss possible), at-least-once (duplicates possible), exactly-once (neither). Kafka provides the building blocks: idempotent producers (no duplicates into the log), transactions (atomic multi-partition writes with fencing), and the transactional consume-process-produce cycle (results and offsets committed atomically — the closest thing to true EOS). But the engineering wisdom is that **at-least-once + idempotence usually delivers the observable behavior you need at a fraction of the cost and complexity** — reserve Kafka transactions for the narrow cases where outputs genuinely can't tolerate duplicates. Know the semantics dial, know the idempotence shortcut, and choose deliberately.
+Exactly-once semantics break into three promises — at-most-once (loss possible), at-least-once (duplicates possible), exactly-once (neither). Kafka provides the building blocks: idempotent producers (no duplicates into the log), transactions (atomic multi-partition writes with fencing), and the transactional consume-process-produce cycle (results and offsets committed atomically — the closest thing to true EOS).
+
+But the engineering wisdom is that **at-least-once + idempotence usually delivers the observable behavior you need at a fraction of the cost and complexity** — reserve Kafka transactions for the narrow cases where outputs genuinely can't tolerate duplicates. Know the semantics dial, know the idempotence shortcut, and choose deliberately.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Exactly-Once Semantics — Transactions, Idempotence, and Real Trade-offs");
+    }
+}
+```
 
 ## References
 

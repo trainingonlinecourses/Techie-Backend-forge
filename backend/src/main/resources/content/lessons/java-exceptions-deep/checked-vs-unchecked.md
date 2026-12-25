@@ -14,11 +14,18 @@ docs:
 
 # Checked vs Unchecked — When the Compiler Forces Your Hand
 
+
+## In plain words
+
+Every method in Java has an implicit contract: "what can go wrong here, and who deals with it?" Checked and unchecked exceptions are the two ways J...
+
 ## The Concept: The Compiler as Enforcer of Failure Planning
 
 Every method in Java has an implicit contract: "what can go wrong here, and who deals with it?" Checked and unchecked exceptions are the two ways Java encodes that contract, and the difference is enforced by the compiler itself.
 
-**Checked exceptions** — every `Exception` subclass that is *not* a `RuntimeException` — trigger the **catch-or-specify requirement**: code that calls a method declaring a checked exception must either catch it or declare it in its own `throws` clause. The compiler *refuses to compile* code that ignores them. The message to the programmer is: "this operation can fail in a way you should anticipate — you are not allowed to forget."
+**Checked exceptions** — every `Exception` subclass that is *not* a `RuntimeException` — trigger the **catch-or-specify requirement**: code that calls a method declaring a checked exception must either catch it or declare it in its own `throws` clause.
+
+The compiler *refuses to compile* code that ignores them. The message to the programmer is: "this operation can fail in a way you should anticipate — you are not allowed to forget.
 
 **Unchecked exceptions** — `RuntimeException` and its subclasses (plus `Error`s) — carry no such requirement. The compiler lets them fly through any method without declaration. The message: "this is a programming error or an unrecoverable condition; you don't plan for it, you fix the code."
 
@@ -79,7 +86,9 @@ public class CheckedDemo {
 - Uses conditionals.
 - When run, it prints: “Config: ”, “Could not read config: ” …
 
-**Walking through it:** `readConfig` touches the file system, and the file API's methods *declare* `throws IOException`. Because `IOException` is checked, every caller must acknowledge it — here via try/catch. Remove the catch *and* the `throws` and the program won't compile; that's the compiler forcing you to plan for "the file might not exist." `divide` throws `IllegalArgumentException` — unchecked — so callers compile cleanly even though the method can fail. The compiler's stance: a missing file is an environmental reality you must design for; passing zero as a divisor is a bug in your code that you must fix.
+**Walking through it:** `readConfig` touches the file system, and the file API's methods *declare* `throws IOException`. Because `IOException` is checked, every caller must acknowledge it — here via try/catch. Remove the catch *and* the `throws` and the program won't compile; that's the compiler forcing you to plan for "the file might not exist.
+
+" `divide` throws `IllegalArgumentException` — unchecked — so callers compile cleanly even though the method can fail. The compiler's stance: a missing file is an environmental reality you must design for; passing zero as a divisor is a bug in your code that you must fix.
 
 ## The Deep Reason: Who Can Recover?
 
@@ -100,7 +109,9 @@ The result — visible throughout the Spring ecosystem — is a strong drift tow
 - `@Transactional` machinery propagates runtime exceptions to trigger rollback; checked exceptions do **not** roll back by default — a sharp edge many developers hit.
 - Mockito, Jackson, and most modern libraries likewise use unchecked exceptions.
 
-Why is that OK? Because a database hiccup deep in a repository is usually *not* something the caller can handle at the point of failure — the service layer above will translate it, and the controller will map it to a 503. Forcing every intermediate method to declare `throws SQLException` adds noise without adding safety. The modern consensus: **use checked exceptions for failures the immediate caller is expected to handle meaningfully; use unchecked for bugs and for failures that will be handled far up the stack.**
+Why is that OK? Because a database hiccup deep in a repository is usually *not* something the caller can handle at the point of failure — the service layer above will translate it, and the controller will map it to a 503. Forcing every intermediate method to declare `throws SQLException` adds noise without adding safety.
+
+The modern consensus: **use checked exceptions for failures the immediate caller is expected to handle meaningfully; use unchecked for bugs and for failures that will be handled far up the stack.
 
 ## The Two Conventions You'll Actually Meet
 
@@ -154,7 +165,11 @@ public class Config {
 
 ## Recap
 
-Checked exceptions are the compiler enforcing "plan for this failure": they must be caught or declared, and they suit failures the immediate caller can act on. Unchecked exceptions are bugs or far-up-the-stack failures that no local handler should own. Modern frameworks — Spring first among them — have drifted toward unchecked for infrastructure failures, translating at boundaries, which is why `JdbcTemplate` throws `DataAccessException` with no `throws` clause. Decide by asking *who handles this and can they meaningfully respond*; set `rollbackFor` explicitly around `@Transactional`; and never let the compiler's enforcement become an excuse to swallow. The checked/unchecked split isn't bureaucracy — it's the language giving you a tool to encode failure responsibility, and the skill is choosing the right tool per failure.
+Checked exceptions are the compiler enforcing "plan for this failure": they must be caught or declared, and they suit failures the immediate caller can act on. Unchecked exceptions are bugs or far-up-the-stack failures that no local handler should own.
+
+Modern frameworks — Spring first among them — have drifted toward unchecked for infrastructure failures, translating at boundaries, which is why `JdbcTemplate` throws `DataAccessException` with no `throws` clause.
+
+Decide by asking *who handles this and can they meaningfully respond*; set `rollbackFor` explicitly around `@Transactional`; and never let the compiler's enforcement become an excuse to swallow. The checked/unchecked split isn't bureaucracy — it's the language giving you a tool to encode failure responsibility, and the skill is choosing the right tool per failure.
 
 ## References
 

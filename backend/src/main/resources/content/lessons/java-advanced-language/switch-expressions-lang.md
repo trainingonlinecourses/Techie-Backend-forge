@@ -12,6 +12,11 @@ docs:
 
 # Switch Expressions and Pattern Guards
 
+
+## In plain words
+
+The switch you learned in Java 8 — colon statements, fallthrough, mutable accumulators — has been replaced by a modern expression form that returns...
+
 The `switch` you learned in Java 8 — colon statements, fall-through, mutable accumulators — has been replaced by a modern expression form that returns values, never falls through, and pattern-matches. This lesson covers arrow syntax, `yield`, guards, and null handling.
 
 ## The Old vs. The New

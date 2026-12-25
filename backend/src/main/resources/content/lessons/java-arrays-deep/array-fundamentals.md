@@ -9,6 +9,11 @@ docs:
 ---
 # Java Arrays — From Basics to Advanced Patterns
 
+
+## In plain words
+
+Array creation, multi-dimensional arrays, array copying, Arrays utility class, common algorithms, and how organizations use arrays for performance-critical code.
+
 ## The Concept, From Zero
 
 An **array** is a fixed-size container holding elements of the same type:

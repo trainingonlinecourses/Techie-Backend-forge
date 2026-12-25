@@ -12,6 +12,11 @@ docs:
 
 # Advanced Exception Handling in Spring MVC
 
+
+## In plain words
+
+@RestControllerAdvice covers 90% of error handling. The remaining 10% — resolver chains, percontroller handlers, mapped exceptions, and error pages...
+
 `@RestControllerAdvice` covers 90% of error handling. The remaining 10% — resolver chains, per-controller handlers, mapped exceptions, and error pages — is where production-grade APIs earn their consistency. This lesson goes beyond the basics.
 
 ## The Exception Resolution Chain

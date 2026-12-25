@@ -25,6 +25,12 @@ Imagine you're building a payment system. You have a `Payment` class with three 
 public class EvilPayment extends Payment { ... }
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Defines `EvilPayment`.
+- Uses inheritance.
+
 **Sealed classes fix this.** Introduced as a preview in Java 15 and finalized in Java 17 (JEP 409), a sealed class lets you explicitly list which classes can extend it:
 ```java
 

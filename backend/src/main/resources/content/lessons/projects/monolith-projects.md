@@ -10,6 +10,11 @@ docs:
 ---
 # Monolith Projects — 10 Complete Production-Ready Applications
 
+
+## In plain words
+
+Build 10 real-world Spring Boot monolith applications from scratch — Task Manager, E-Commerce, Blog, Library, Hotel Booking, Employee Portal, Inventory, Social Feed, Recipe App, and Event Ticketing — each with full code, architecture, Docker setup, and tests.
+
 ## Why Build Projects?
 
 Every concept you've learned — Spring Boot, JPA, Security, Testing, Docker — comes together in real projects. This module gives you **10 complete, runnable applications** with:

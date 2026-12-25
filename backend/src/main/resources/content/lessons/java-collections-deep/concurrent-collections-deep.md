@@ -10,6 +10,11 @@ docs:
 ---
 # Concurrent Collections — Thread-Safe Data Structures That Actually Scale
 
+
+## In plain words
+
+ConcurrentHashMap internals, CopyOnWriteArrayList trade-offs, BlockingQueue for producer-consumer, and when to use which thread-safe collection.
+
 ## The Concept, From Zero
 
 ### Why Regular Collections Are Not Thread-Safe
@@ -295,6 +300,22 @@ A real-time analytics platform processes 50,000 events/second. They use:
 - `ConcurrentLinkedQueue` for lock-free event logging
 
 The result: thread-safe operations without any `synchronized` blocks, achieving sub-millisecond latency per event.
+
+## Key Takeaways
+
+- Understand and apply **concurrent-hashmap** in real code.
+- Understand and apply **copyonwritearraylist** in real code.
+- Understand and apply **blocking-queue** in real code.
+- Understand and apply **collections-thread-safe** in real code.
+- Understand and apply **java-util-concurrent** in real code.
+
+## Key Takeaways
+
+- Understand and apply **concurrent-hashmap** in real code.
+- Understand and apply **copyonwritearraylist** in real code.
+- Understand and apply **blocking-queue** in real code.
+- Understand and apply **collections-thread-safe** in real code.
+- Understand and apply **java-util-concurrent** in real code.
 
 ## References
 

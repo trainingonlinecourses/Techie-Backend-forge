@@ -210,6 +210,16 @@ This is the fastest way to find a **memory leak** (something that grows continuo
 
 Official docs: [jcmd GC.heap_dump](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html) · [Eclipse MAT](https://eclipse.dev/mat/)
 
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Heap Analysis — Finding Memory Leaks");
+    }
+}
+```
+
 ## References
 
 - [GeeksforGeeks — Java](https://www.geeksforgeeks.org/java/java/)

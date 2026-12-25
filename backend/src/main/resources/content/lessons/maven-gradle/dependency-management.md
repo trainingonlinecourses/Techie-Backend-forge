@@ -12,6 +12,11 @@ docs:
 
 # Dependency Management and Versioning
 
+
+## In plain words
+
+Dependencies are the biggest source of build pain: conflicts, scope mistakes, and silent version drift. This lesson covers the dependency mechanism...
+
 Dependencies are the biggest source of build pain: conflicts, scope mistakes, and silent version drift. This lesson covers the dependency mechanism — scopes, transitivity, conflict resolution, and the BOM/parent patterns that keep a large project's versions coherent.
 
 ## Dependency Scopes

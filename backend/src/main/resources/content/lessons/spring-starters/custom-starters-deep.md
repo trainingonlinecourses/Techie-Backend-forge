@@ -9,6 +9,11 @@ docs:
 ---
 # Spring Boot Starters & Custom Starters
 
+
+## In plain words
+
+What starters are, how they bundle dependencies, creating custom starters, and how organizations standardize infrastructure across teams.
+
 ## The Concept, From Zero
 
 A **starter** is a dependency descriptor that pulls in a set of related libraries:

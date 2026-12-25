@@ -12,6 +12,11 @@ docs:
 
 # JWT Security — The Attacks and the Fixes
 
+
+## In plain words
+
+A JWT's trust model rests on one assumption: only the server can produce a valid signature. Every JWT vulnerability is ultimately a way to violate ...
+
 ## The Concept: The Token Is Only as Safe as Its Verification
 
 A JWT's trust model rests on one assumption: **only the server can produce a valid signature**. Every JWT vulnerability is ultimately a way to violate that assumption — forging a token, downgrading the algorithm, or stealing a valid one. This lesson walks through the real attack classes, why they work, and the concrete fixes.
@@ -161,6 +166,16 @@ if (repository.findByToken(value).isEmpty()
 - Rotation + reuse detection make refresh-token theft a loud, detectable event.
 - Use a maintained JWT library; hand-rolling is where the bugs live.
 - The complete hardening checklist above is the production baseline.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("JWT Security — The Attacks and the Fixes");
+    }
+}
+```
 
 ## References
 

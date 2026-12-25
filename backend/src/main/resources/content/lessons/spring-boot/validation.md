@@ -10,6 +10,11 @@ docs:
 ---
 # Bean Validation — Reject Bad Data Before It Touches Your Code
 
+
+## In plain words
+
+What Bean Validation is, how @Valid works, custom constraints, group validation, and how organizations use it to enforce data quality at the API boundary.
+
 ## The Concept, From Zero
 
 ### What is Bean Validation?
@@ -347,6 +352,22 @@ public record CreateUserRequest(
 ### Real-World Organization Scenario
 
 A healthcare platform validates patient data with 20+ custom constraints: `@ValidPatientId`, `@ValidDosage`, `@ValidDateOfBirth`. They use validation groups to enforce different rules for `Admission` vs `Discharge` vs `Update` operations. The global exception handler returns structured error messages that the frontend displays inline next to each form field.
+
+## Key Takeaways
+
+- Understand and apply **bean-validation** in real code.
+- Understand and apply **hibernate-validator** in real code.
+- Understand and apply **@valid** in real code.
+- Understand and apply **custom-constraints** in real code.
+- Understand and apply **validation-groups** in real code.
+
+## Key Takeaways
+
+- Understand and apply **bean-validation** in real code.
+- Understand and apply **hibernate-validator** in real code.
+- Understand and apply **@valid** in real code.
+- Understand and apply **custom-constraints** in real code.
+- Understand and apply **validation-groups** in real code.
 
 ## References
 

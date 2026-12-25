@@ -12,6 +12,11 @@ docs:
 
 # Actuator — Production Insights Built In
 
+
+## In plain words
+
+A deployed app is a black box: is it up? Is it healthy? How much memory? What's the request rate? Without tooling, answering means SSHing in and gu...
+
 ## The Concept: The Dashboard the App Carries With It
 
 A deployed app is a black box: is it up? Is it healthy? How much memory? What's the request rate? Without tooling, answering means SSHing in and guessing. **Spring Boot Actuator** answers from *inside* the app — a set of built-in **endpoints** that expose the application's runtime state over HTTP.
@@ -95,6 +100,10 @@ info.app.name=BackendForge Academy
 info.app.description=Java & Spring end-to-end course platform
 
 ```
+
+<!-- why -->
+
+
 ```java
 // dynamic info via InfoContributor:
 @Component
@@ -105,6 +114,12 @@ public class VersionInfoContributor implements InfoContributor {
     }
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+- Defines `CurriculumHealthIndicator` with methods `health()`.
+- Uses interface implementation.
+- Uses conditionals.
 
 <!-- why -->
 **What this code shows:**
@@ -158,6 +173,11 @@ http.securityMatcher("/actuator/**")
         .requestMatchers("/actuator/health/**").permitAll()   // platforms poll this
         .anyRequest().authenticated());
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Uses lambda expressions.
 
 ## Common Beginner Pitfalls
 

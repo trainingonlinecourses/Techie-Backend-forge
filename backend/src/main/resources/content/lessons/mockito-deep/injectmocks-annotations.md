@@ -14,9 +14,16 @@ docs:
 
 # Mockito Injection — @InjectMocks, @Spy, and @Captor
 
+
+## In plain words
+
+The basics lesson covered @Mock and stubbing. The professional workflow adds three more tools: @InjectMocks (wire mocks into the class under test a...
+
 ## The Concept: The Rest of the Toolbox
 
-The basics lesson covered `@Mock` and stubbing. The professional workflow adds three more tools: **`@InjectMocks`** (wire mocks into the class under test automatically), **`@Captor`** (grab and inspect the exact arguments passed), and **`@Spy`** (a real object with mockable parts — partial mocking). Together they remove the boilerplate of hand-wiring and unlock the two testing scenarios the basics can't express: *what exactly was passed?* and *real behavior with one mocked piece*.
+The basics lesson covered `@Mock` and stubbing. The professional workflow adds three more tools: **`@InjectMocks`** (wire mocks into the class under test automatically), **`@Captor`** (grab and inspect the exact arguments passed), and **`@Spy`** (a real object with mockable parts — partial mocking).
+
+Together they remove the boilerplate of hand-wiring and unlock the two testing scenarios the basics can't express: *what exactly was passed?* and *real behavior with one mocked piece*.
 
 ## @InjectMocks: Let Mockito Wire the Dependencies
 
@@ -162,7 +169,11 @@ Every tool in one test: mocks for collaborators, a captor to inspect what was sa
 
 ## Recap
 
-The Mockito injection toolbox completes the mocking story: **`@InjectMocks`** auto-wires `@Mock` collaborators into a real class under test (constructor-first, by type — with the caveat that type-ambiguous or constructor-changed wiring fails silently, so keep constructors visible); **`@Captor`** captures the exact arguments passed so you can assert on an object's fields (`verify(mock).method(captor.capture())`); and **`@Spy`** gives a real object with individually mockable parts — using `doReturn`/`doThrow`, never `when()` — for retry loops and legacy seams. The decision rule: mock collaborators, spy the class under test only when necessary, and never mock the behavior you're actually verifying. With these three plus the basics, the full mock-based unit-testing workflow is in your hands.
+The Mockito injection toolbox completes the mocking story: **`@InjectMocks`** auto-wires `@Mock` collaborators into a real class under test (constructor-first, by type — with the caveat that type-ambiguous or constructor-changed wiring fails silently, so keep constructors visible); **`@Captor`** captures the exact arguments passed so you can assert on an object's fields (`verify(mock).
+
+method(captor.capture())`); and **`@Spy`** gives a real object with individually mockable parts — using `doReturn`/`doThrow`, never `when()` — for retry loops and legacy seams.
+
+The decision rule: mock collaborators, spy the class under test only when necessary, and never mock the behavior you're actually verifying. With these three plus the basics, the full mock-based unit-testing workflow is in your hands.
 
 ## References
 

@@ -18,7 +18,9 @@ docs:
 
 The worst way to let an app access your data on another service is to hand over your password — the app then has *total, permanent, unrevocable* access, and the service can't tell the app's actions from yours. **OAuth 2.0** is the industry's answer: a protocol for *delegated authorization* — an app gets a **limited, revocable, scoped** access token instead of your credentials.
 
-**The mental model:** think of a hotel valet. You don't give the valet your house keys (password). Instead, the front desk (authorization server) issues a *valet key* (access token) that opens only the car door, works for one hour, and can be cancelled at any time. The car (resource server) accepts the valet key without ever seeing your house key. That's OAuth: you (resource owner) authorize an app (client) to act within defined limits (scopes) for a limited time (expiry) through a trusted third party (authorization server).
+**The mental model:** think of a hotel valet. You don't give the valet your house keys (password). Instead, the front desk (authorization server) issues a *valet key* (access token) that opens only the car door, works for one hour, and can be cancelled at any time.
+
+The car (resource server) accepts the valet key without ever seeing your house key. That's OAuth: you (resource owner) authorize an app (client) to act within defined limits (scopes) for a limited time (expiry) through a trusted third party (authorization server).
 
 **Why this matters for a Spring developer:** when your app offers "Sign in with Google" or calls the GitHub API on a user's behalf, or when you build an API that other apps call with tokens — all of that is OAuth2. Understanding the roles and flows is what makes Spring Security's OAuth2 support (client, resource server, authorization server) comprehensible instead of magic.
 
@@ -118,7 +120,11 @@ OAuth2 is *authorization* — "what can this app do?" **OpenID Connect (OIDC)** 
 
 ## Recap
 
-OAuth2 is delegated authorization: a resource owner grants a client limited, revocable, scoped access to a resource server's data through a trusted authorization server — without ever sharing a password. The four roles (owner, client, auth server, resource server) and the token (with its scopes, expiry, and audience) are the vocabulary; the grant types (authorization code, client credentials, refresh, PKCE) are the flows suited to each client type; and the protocol's genius is keeping credentials at the auth server while everything downstream works with tokens. Master the roles and the flows, and Spring Security's OAuth2 support — and the "sign in with Google" everywhere — becomes a protocol you can read, not a black box.
+OAuth2 is delegated authorization: a resource owner grants a client limited, revocable, scoped access to a resource server's data through a trusted authorization server — without ever sharing a password.
+
+The four roles (owner, client, auth server, resource server) and the token (with its scopes, expiry, and audience) are the vocabulary; the grant types (authorization code, client credentials, refresh, PKCE) are the flows suited to each client type; and the protocol's genius is keeping credentials at the auth server while everything downstream works with tokens.
+
+Master the roles and the flows, and Spring Security's OAuth2 support — and the "sign in with Google" everywhere — becomes a protocol you can read, not a black box.
 
 ## References
 

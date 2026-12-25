@@ -14,6 +14,11 @@ docs:
 
 # Generic Methods — Type Parameters on Methods
 
+
+## In plain words
+
+A generic class (class Box<T) makes every member of the class generic. But most of the time you need generics for just one method — a helper that w...
+
 ## The Concept: When a Whole Class Is Too Much
 
 A generic class (`class Box<T>`) makes *every* member of the class generic. But most of the time you need generics for just **one method** — a helper that works across types while the rest of the class doesn't care. Cramming a `<T>` onto the class for a single helper pollutes the whole class. The solution: declare the type parameter on the method itself.
@@ -28,7 +33,9 @@ Read it as: "This method declares a type parameter `T`. It takes one argument of
 
 ## Why Does a Method Need Its Own Type Parameter?
 
-Think about `Collections.max`. It takes a collection and returns the largest element — the *same type* as the collection's elements. If you wrote it with wildcards alone, `Collection<? extends T>`, the return type would have to be `T`... but then where does `T` come from? It must be declared. That's exactly what a generic method does: it connects an input type to an output type so the caller gets back the precise type they put in, with no casts.
+Think about `Collections.max`. It takes a collection and returns the largest element — the *same type* as the collection's elements. If you wrote it with wildcards alone, `Collection<? extends T>`, the return type would have to be `T`... but then where does `T` come from?
+
+It must be declared. That's exactly what a generic method does: it connects an input type to an output type so the caller gets back the precise type they put in, with no casts.
 
 Compare these two:
 
@@ -139,7 +146,9 @@ But a static method can declare **its own** type parameter: `static <T> Box<T> o
 
 ## Recap
 
-Generic methods put a type parameter on a single method, connecting input and output types so callers get exact types back without casts. The declaration sits before the return type, bounds (`<T extends Comparable<T>>`) grant the method access to capabilities of `T`, and type inference makes call sites clean. Use a generic method whenever the relationship between parameter types and return type matters; use wildcards when you only need to accept a range of types. Combined, they give you the full expressive power of the generics system.
+Generic methods put a type parameter on a single method, connecting input and output types so callers get exact types back without casts. The declaration sits before the return type, bounds (`<T extends Comparable<T>>`) grant the method access to capabilities of `T`, and type inference makes call sites clean.
+
+Use a generic method whenever the relationship between parameter types and return type matters; use wildcards when you only need to accept a range of types. Combined, they give you the full expressive power of the generics system.
 
 ## References
 

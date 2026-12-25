@@ -11,6 +11,11 @@ docs:
 
 # Bean Definitions & FactoryBean — How Beans Are Actually Built
 
+
+## In plain words
+
+BeanDefinition as the recipe, FactoryBean for complex construction, and the container internals that explain lazy init, aliases and primary beans.
+
 ## The concept: every bean starts as a definition
 
 Before a bean *instance* exists, Spring holds a **`BeanDefinition`** — the *recipe*: the class to instantiate, constructor arguments, property values, scope, lazy flag, init/destroy method names, and whether it's a candidate for autowiring. The container's flow is:
@@ -86,7 +91,9 @@ public LegacyConnector legacyConnector() { return new LegacyConnector(); }
 
 ## What bean order does (and doesn't) guarantee
 
-Spring creates beans **lazily on first use by default** (eager for singletons at startup, but in a dependency-driven order). You cannot rely on `@Bean` method declaration order for side effects. If bean A must exist before bean B does work, express it as a **dependency** (constructor parameter), not by hoping the container builds A first. `@DependsOn("a")` forces ordering for side-effect beans (e.g., a schema initializer before a repository) — use sparingly, since real dependencies should flow through constructors.
+Spring creates beans **lazily on first use by default** (eager for singletons at startup, but in a dependency-driven order). You cannot rely on `@Bean` method declaration order for side effects. If bean A must exist before bean B does work, express it as a **dependency** (constructor parameter), not by hoping the container builds A first.
+
+`@DependsOn("a")` forces ordering for side-effect beans (e.g., a schema initializer before a repository) — use sparingly, since real dependencies should flow through constructors.
 
 ## Pitfalls
 

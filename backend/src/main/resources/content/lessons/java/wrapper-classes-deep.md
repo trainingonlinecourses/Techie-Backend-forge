@@ -11,6 +11,11 @@ docs:
 
 # Java Wrapper Classes — Deep Dive
 
+
+## In plain words
+
+Primitive-to-object conversion, the Integer cache trap, NullPointerException on unboxing, and why equals() beats == for wrapper comparison.
+
 ## What Are Wrapper Classes?
 
 In Java, there are 8 **primitive types**: `int`, `double`, `boolean`, `char`, `byte`, `short`, `long`, `float`. These are simple values stored directly on the stack — fast, but they are NOT objects. That means:

@@ -14,6 +14,11 @@ docs:
 
 # Wildcards — ? extends, ? super, and Unbounded
 
+
+## In plain words
+
+In the previous lesson we learned that List<String is not a subtype of List<Object. That rule protects type safety, but it creates an everyday prob...
+
 ## The Concept: Why Plain Generics Feel Rigid
 
 In the previous lesson we learned that `List<String>` is **not** a subtype of `List<Object>`. That rule protects type safety, but it creates an everyday problem. Suppose you write a method that prints any list:
@@ -80,9 +85,13 @@ public class WildcardsDemo {
 - Uses the `List` collection.
 - Uses loops.
 
-**Walking through it:** the parameter type `List<? extends Number>` promises the compiler: "this list's elements are at least Numbers." From that promise, reading is safe — every element you pull out can be treated as a `Number`, and you can call `doubleValue()`. Since `Integer`, `Double`, and friends all extend `Number`, any of their lists match. This is called **covariance**: the type relationship flows in the same direction as the subtype relationship.
+**Walking through it:** the parameter type `List<? extends Number>` promises the compiler: "this list's elements are at least Numbers." From that promise, reading is safe — every element you pull out can be treated as a `Number`, and you can call `doubleValue()`.
 
-**But what about writing?** Inside `sum`, try `numbers.add(3.14)` — compile error. Here's the subtle reason: the list could actually be a `List<Integer>`. Adding a `Double` into a list of `Integer`s would corrupt it. The compiler doesn't know the *real* element type — it only knows the bound — so it must forbid all additions except `null`. This is the safety trade-off of `? extends`: you can read freely, but you cannot write.
+Since `Integer`, `Double`, and friends all extend `Number`, any of their lists match. This is called **covariance**: the type relationship flows in the same direction as the subtype relationship.
+
+**But what about writing?** Inside `sum`, try `numbers.add(3.14)` — compile error. Here's the subtle reason: the list could actually be a `List<Integer>`. Adding a `Double` into a list of `Integer`s would corrupt it.
+
+The compiler doesn't know the *real* element type — it only knows the bound — so it must forbid all additions except `null`. This is the safety trade-off of `? extends`: you can read freely, but you cannot write.
 
 ## Writing to a List<? super Integer>
 
@@ -147,7 +156,9 @@ So the symmetry is complete:
 
 ## The Unbounded Wildcard: List<?>
 
-`List<?>` means a list of *some* unknown type. Use it when the operation works regardless of element type — for example, `size()`, `isEmpty()`, or `contains(null)`. It's also the type you get back from generic APIs that don't know what they hold. You can read elements only as `Object`, and you can add only `null`. If a method doesn't care about element type at all, `List<?>` is more honest than `List<Object>` — and it accepts every list, whereas `List<Object>` accepts only `List<Object>`.
+`List<?>` means a list of *some* unknown type. Use it when the operation works regardless of element type — for example, `size()`, `isEmpty()`, or `contains(null)`. It's also the type you get back from generic APIs that don't know what they hold.
+
+You can read elements only as `Object`, and you can add only `null`. If a method doesn't care about element type at all, `List<?>` is more honest than `List<Object>` — and it accepts every list, whereas `List<Object>` accepts only `List<Object>`.
 
 ## Where Does PECS Come From in Real APIs?
 
@@ -170,7 +181,9 @@ Reading signatures with PECS in mind turns cryptic API types into plain English:
 
 ## Recap
 
-Wildcards exist to let one method serve many instantiations while preserving safety. The rule to memorize: **PECS — Producer extends, Consumer super.** If your code only reads values from a structure, bound with `extends`; if it only writes values, bound with `super`; if it does neither, use `?`. Whenever the compiler rejects a wildcard use, ask yourself which direction the data flows — the answer will tell you which bound you actually need, and the error message will make sense instead of feeling like a wall.
+Wildcards exist to let one method serve many instantiations while preserving safety. The rule to memorize: **PECS — Producer extends, Consumer super.** If your code only reads values from a structure, bound with `extends`; if it only writes values, bound with `super`; if it does neither, use `?
+
+`. Whenever the compiler rejects a wildcard use, ask yourself which direction the data flows — the answer will tell you which bound you actually need, and the error message will make sense instead of feeling like a wall.
 
 ## References
 

@@ -11,6 +11,11 @@ capstone: false
 ---
 # Java 22 — Unnamed Variables & Patterns (JEP 456)
 
+
+## In plain words
+
+Java 22 finalizes the underscore (_) as an unnamed variable. Use it wherever Java forces you to declare something you never read — exception variables, loop counters, switch patterns — for cleaner, intent-first code.
+
 ## The idea in one sentence
 
 Sometimes Java *forces* you to name a variable you never actually use — the exception in a `catch`, the index in a loop, a pattern variable in `switch`. Since **Java 22 (JEP 456)**, you can write a single underscore `_` instead: "yes, there is a value here, and I deliberately ignore it."

@@ -25,7 +25,9 @@ WITH recent_orders AS (
 SELECT customer_id, COUNT(*) FROM recent_orders GROUP BY customer_id;
 ```
 
-**The mental model:** CTEs are like local variables in a query — you compute a named intermediate result once (`recent_orders`), then reference it as if it were a table. Instead of reading deeply nested `SELECT ... FROM (SELECT ... FROM (SELECT ...))`, you read top-down steps: "first, define this; then, use it." Beyond readability, CTEs give you **recursion** — the ability to walk hierarchical data (org charts, category trees, comment threads) that plain SQL can't express — and **modularity** (reuse the same named result in several places within one query).
+**The mental model:** CTEs are like local variables in a query — you compute a named intermediate result once (`recent_orders`), then reference it as if it were a table. Instead of reading deeply nested `SELECT ... FROM (SELECT ... FROM (SELECT ...))`, you read top-down steps: "first, define this; then, use it.
+
+" Beyond readability, CTEs give you **recursion** — the ability to walk hierarchical data (org charts, category trees, comment threads) that plain SQL can't express — and **modularity** (reuse the same named result in several places within one query).
 
 ## Why CTEs Beat Nested Subqueries
 
@@ -125,15 +127,23 @@ The result: the entire org chart as rows with a `depth` column. The same pattern
 | Recursion | **yes** | no | no |
 | When to use | complex single query | simple inline need | a query you run everywhere |
 
-**The engineering rule:** use a **view** when the logic is genuinely shared across many queries (it's a schema object — indexed, permissions-able, versioned); use a **CTE** when the logic belongs to one query (it's self-contained and doesn't pollute the schema). The common smell — creating a view nobody else uses — argues for CTEs; the opposite smell — copying the same 30-line subquery into five queries — argues for a view.
+**The engineering rule:** use a **view** when the logic is genuinely shared across many queries (it's a schema object — indexed, permissions-able, versioned); use a **CTE** when the logic belongs to one query (it's self-contained and doesn't pollute the schema).
+
+The common smell — creating a view nobody else uses — argues for CTEs; the opposite smell — copying the same 30-line subquery into five queries — argues for a view.
 
 ## Performance: What the Optimizer Does
 
-A CTE is *not* necessarily executed once — modern PostgreSQL (12+) inlines simple, non-recursive CTEs into the main query (so the planner can reorder and optimize), and only materializes them when they're referenced multiple times or contain side-effecting operations. The practical guidance: **write CTEs for readability first**; if a CTE is expensive and referenced several times, PostgreSQL's materialization handles it. For genuinely expensive shared computations, a materialized view or a temp table is the heavier-duty tool. Don't pre-optimize — profile with `EXPLAIN ANALYZE` and respond to evidence.
+A CTE is *not* necessarily executed once — modern PostgreSQL (12+) inlines simple, non-recursive CTEs into the main query (so the planner can reorder and optimize), and only materializes them when they're referenced multiple times or contain side-effecting operations. The practical guidance: **write CTEs for readability first**; if a CTE is expensive and referenced several times, PostgreSQL's materialization handles it.
+
+For genuinely expensive shared computations, a materialized view or a temp table is the heavier-duty tool. Don't pre-optimize — profile with `EXPLAIN ANALYZE` and respond to evidence.
 
 ## Recap
 
-CTEs (`WITH name AS (query)`) are named subqueries that turn nested SQL into readable, top-down steps — and they unlock recursion, the only way to walk hierarchical data in plain SQL. Chain them for multi-stage pipelines (clean → aggregate → rank → filter), use `WITH RECURSIVE` with an anchor plus a `UNION ALL` recursive term for org charts and category trees, and choose views over CTEs only when the logic genuinely spans many queries. The readability win alone justifies the habit — and the recursion capability is one of those skills that suddenly makes a whole category of "impossible in SQL" questions trivial.
+CTEs (`WITH name AS (query)`) are named subqueries that turn nested SQL into readable, top-down steps — and they unlock recursion, the only way to walk hierarchical data in plain SQL.
+
+Chain them for multi-stage pipelines (clean → aggregate → rank → filter), use `WITH RECURSIVE` with an anchor plus a `UNION ALL` recursive term for org charts and category trees, and choose views over CTEs only when the logic genuinely spans many queries.
+
+The readability win alone justifies the habit — and the recursion capability is one of those skills that suddenly makes a whole category of "impossible in SQL" questions trivial.
 
 ## References
 

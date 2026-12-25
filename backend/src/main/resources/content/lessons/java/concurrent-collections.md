@@ -52,15 +52,9 @@ visitCounts.computeIfAbsent("page-contact", k -> loadCount(k));
 - `merge("page-home", 1, Integer::sum)` — atomic get-or-create-then-update: if key exists, apply `Integer::sum(current, 1)`; if absent, put `1`
 - `computeIfAbsent("page-contact", k -> loadCount(k))` — lazy initialization: only calls the expensive `loadCount` if the key isn't present; the function is called at most once per key
 
-**The atomic operations that replace manual locking:**
-| Method | What it does atomically | Use case |
-|---|---|---|
-| `putIfAbsent(k, v)` | Insert only if key missing | Lazy initialization |
-| `compute(k, fn)` | Compute new value from old (or null) | Increment, conditional update |
-| `computeIfAbsent(k, fn)` | Compute only if key missing | Expensive one-time init |
-| `computeIfPresent(k, fn)` | Compute only if key exists | Conditional update |
-| `merge(k, v, fn)` | Combine new value with existing | Accumulation, counters |
-| `forEach(parallelism, fn)` | Parallel iteration | Large map processing |
+**The atomic operations that replace manual locking:** | Method | What it does atomically | Use case | |---|---|---| | `putIfAbsent(k, v)` | Insert only if key missing | Lazy initialization | | `compute(k, fn)` | Compute new value from old (or null) | Increment, conditional update | | `computeIfAbsent(k,
+
+fn)` | Compute only if key missing | Expensive one-time init | | `computeIfPresent(k, fn)` | Compute only if key exists | Conditional update | | `merge(k, v, fn)` | Combine new value with existing | Accumulation, counters | | `forEach(parallelism, fn)` | Parallel iteration | Large map processing |
 
 **Real-world scenario — request counter:**
 
@@ -251,6 +245,16 @@ String head = queue.poll();
 - Null keys/values are prohibited in `ConcurrentHashMap` — use `Optional` or sentinels.
 
 **Official docs:** [ConcurrentHashMap API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html) · [CopyOnWriteArrayList API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CopyOnWriteArrayList.html) · [BlockingQueue API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/BlockingQueue.html)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Concurrent Collections — Thread-Safe Data Structures Beyond Synchronized");
+    }
+}
+```
 
 ## References
 

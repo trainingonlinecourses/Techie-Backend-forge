@@ -12,6 +12,11 @@ docs:
 
 # Distributed Tracing with Micrometer Tracing
 
+
+## In plain words
+
+Logs say what happened on one node. Traces say what happened across the whole request — every service, every database call, every queue hop. Microm...
+
 Logs say *what happened on one node*. Traces say *what happened across the whole request* — every service, every database call, every queue hop. Micrometer Tracing (the successor to Spring Cloud Sleuth) makes distributed tracing a dependency and two properties.
 
 ## Core Concepts

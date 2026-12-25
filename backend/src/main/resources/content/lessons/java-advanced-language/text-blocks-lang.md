@@ -12,6 +12,11 @@ docs:
 
 # Text Blocks and String Processing
 
+
+## In plain words
+
+Multiline strings in Java used to mean \n escapes and string concatenation soup. Text blocks (Java 15+) make JSON, SQL, HTML, and templates readabl...
+
 Multiline strings in Java used to mean `\n` escapes and string concatenation soup. Text blocks (Java 15+) make JSON, SQL, HTML, and templates readable — with automatic indentation handling and a `formatted` method for interpolation.
 
 ## The Problem
@@ -178,6 +183,16 @@ String b = """
 | Interpolation | `formatted` or (preview) `STR` |
 
 Text blocks are the boring productivity win: the same strings you already write, but readable. Combine with the records/sealed/pattern-matching trio and Java stops being a language you fight and starts being one you compose in.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Text Blocks and String Processing");
+    }
+}
+```
 
 ## References
 

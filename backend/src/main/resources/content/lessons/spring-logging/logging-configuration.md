@@ -9,6 +9,11 @@ docs:
 ---
 # Spring Boot Logging — From SLF4J to Production
 
+
+## In plain words
+
+What logging frameworks Spring Boot uses, configuring Logback, log levels, file rotation, structured logging, and how organizations manage logs at scale.
+
 ## The Concept, From Zero
 
 Spring Boot uses **SLF4J** (facade) + **Logback** (implementation) by default:

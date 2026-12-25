@@ -11,6 +11,11 @@ docs:
 
 # Bean Validation and Custom Constraints — Beyond @NotNull
 
+
+## In plain words
+
+@Valid vs @Validated, validation groups, custom constraint annotations with Validator implementation, nested object validation, and how organizations enforce data quality at the API boundary.
+
 ## The concept
 
 Bean Validation (JSR 380) is a standard for declarative data quality. You annotate fields, methods, or classes with constraints (`@NotNull`, `@Size`, `@Email`), and a validator checks them before your code runs.

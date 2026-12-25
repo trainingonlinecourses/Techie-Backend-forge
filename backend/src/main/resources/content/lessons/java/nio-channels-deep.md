@@ -10,6 +10,11 @@ docs:
 
 # Java NIO Networking — Non-blocking I/O with Selectors
 
+
+## In plain words
+
+NIO channels, buffers, selectors, non-blocking I/O, the reactor pattern, socket programming with NIO, and how high-performance servers handle thousands of connections without thousands of threads.
+
 ## The concept
 
 **NIO (New I/O)** is Java's non-blocking I/O API. Unlike traditional I/O (which blocks a thread while waiting for data), NIO uses **channels** and **selectors** to handle many connections with few threads.

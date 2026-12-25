@@ -9,6 +9,11 @@ docs:
 ---
 # Feature Flags with Spring Profiles
 
+
+## In plain words
+
+Using profiles as feature flags, conditional beans, @ConditionalOnProperty, and gradual rollout strategies.
+
 ## The Concept, From Zero
 
 Feature flags let you enable or disable features without deploying new code. Spring profiles are a simple way to implement them — activate a profile to enable a feature.

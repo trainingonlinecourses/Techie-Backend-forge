@@ -9,6 +9,11 @@ docs:
 ---
 # Shell Testing — Unit and Integration Tests for CLI
 
+
+## In plain words
+
+How to test Spring Shell commands, using CommandRunner for integration tests, mocking dependencies, and testing availability conditions.
+
 ## The Concept, From Zero
 
 Spring Shell provides `CommandRunner` to test commands in integration tests. You simulate user input and verify the output.

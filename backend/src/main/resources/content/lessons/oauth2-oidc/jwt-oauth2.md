@@ -18,7 +18,9 @@ docs:
 
 OAuth2 access tokens come in two flavors: **opaque** (random strings the resource server must look up at the auth server) and **JWT** (self-contained JSON that carries its own claims and can be *verified locally*). JWTs are the modern default: a signed, structured token the resource server validates with cryptography alone — no network call to the auth server on every request.
 
-**The mental model:** an opaque token is a claim check — you must go to the bank (auth server) to see what it's worth. A JWT is a *signed document* — like a notarized letter: you (resource server) can verify the notary's signature with a public key you already have, read the contents, and check the expiry — no phone call to the bank needed. The trade: a leaked JWT is readable (it's base64 JSON) and *statelessly valid* until expiry — so signatures, short expiries, and audience checks are the security that makes it safe.
+**The mental model:** an opaque token is a claim check — you must go to the bank (auth server) to see what it's worth. A JWT is a *signed document* — like a notarized letter: you (resource server) can verify the notary's signature with a public key you already have, read the contents, and check the expiry — no phone call to the bank needed.
+
+The trade: a leaked JWT is readable (it's base64 JSON) and *statelessly valid* until expiry — so signatures, short expiries, and audience checks are the security that makes it safe.
 
 ## The Three Parts
 
@@ -30,7 +32,9 @@ eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9        <- header
 .dGVzdC1zaWduYXR1cmU...                       <- signature
 ```
 
-**Part 1 — the header:** `{"alg": "RS256", "typ": "JWT"}` — the signing algorithm and type. **The `alg` value is a security decision**: `HS256` (symmetric — one shared secret signs *and* verifies) vs `RS256`/`ES256` (asymmetric — private key signs, public key verifies). Production auth servers use **asymmetric (RS256)** so the resource server only needs the *public* key — a shared secret that leaked to every resource server would be a signing-key catastrophe.
+**Part 1 — the header:** `{"alg": "RS256", "typ": "JWT"}` — the signing algorithm and type. **The `alg` value is a security decision**: `HS256` (symmetric — one shared secret signs *and* verifies) vs `RS256`/`ES256` (asymmetric — private key signs, public key verifies).
+
+Production auth servers use **asymmetric (RS256)** so the resource server only needs the *public* key — a shared secret that leaked to every resource server would be a signing-key catastrophe.
 
 **Part 2 — the payload (claims):**
 
@@ -117,7 +121,11 @@ public class SecurityConfig {
 
 ## Recap
 
-A JWT is a signed, self-contained token: header (algorithm), payload (claims — `iss`, `sub`, `aud`, `exp`, `scope`), and signature. The resource server validates it *locally*: signature via the issuer's public key (from JWKS, rotation-aware), `exp` (freshness), `iss` (right issuer), and `aud` (right audience) — rejecting forgery, expiry, and token confusion. Asymmetric signing (RS256) keeps the private key at the auth server while resource servers verify with public keys; short expiries plus refresh tokens compensate for the statelessness that makes JWTs hard to revoke. Spring Security wires the whole validation from `issuer-uri` — but the checklist (signature, exp, iss, aud, algorithm whitelist) is what you must understand to trust it and to debug when it fails.
+A JWT is a signed, self-contained token: header (algorithm), payload (claims — `iss`, `sub`, `aud`, `exp`, `scope`), and signature. The resource server validates it *locally*: signature via the issuer's public key (from JWKS, rotation-aware), `exp` (freshness), `iss` (right issuer), and `aud` (right audience) — rejecting forgery, expiry, and token confusion.
+
+Asymmetric signing (RS256) keeps the private key at the auth server while resource servers verify with public keys; short expiries plus refresh tokens compensate for the statelessness that makes JWTs hard to revoke.
+
+Spring Security wires the whole validation from `issuer-uri` — but the checklist (signature, exp, iss, aud, algorithm whitelist) is what you must understand to trust it and to debug when it fails.
 
 ## References
 

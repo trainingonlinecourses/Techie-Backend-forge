@@ -16,7 +16,9 @@ docs:
 
 ## The Concept: HTTP Is Just a Protocol on a Socket
 
-The previous lesson built a raw socket conversation. HTTP — the protocol of the web — is nothing more than a *specific dialect* spoken over that same socket. The client sends a structured text request ("GET /page HTTP/1.1", headers, optional body); the server replies with a structured response ("HTTP/1.1 200 OK", headers, body). Java's `java.net` package wraps this protocol in easy objects: `URL` describes a web address, and `HttpURLConnection` performs the request.
+The previous lesson built a raw socket conversation. HTTP — the protocol of the web — is nothing more than a *specific dialect* spoken over that same socket. The client sends a structured text request ("GET /page HTTP/1.
+
+1", headers, optional body); the server replies with a structured response ("HTTP/1.1 200 OK", headers, body). Java's `java.net` package wraps this protocol in easy objects: `URL` describes a web address, and `HttpURLConnection` performs the request.
 
 **The mental model:** `URL` is the *address* — it parses "https://user:pass@host:port/path?query#fragment" into its parts. `HttpURLConnection` is the *phone call* — it connects to the server, speaks the HTTP dialect, and hands you the response. It's the old-school, low-level way to do HTTP in Java; modern code prefers `HttpClient` (next lesson), but `HttpURLConnection` is still everywhere in legacy code and teaches the mechanics best.
 
@@ -180,7 +182,9 @@ public class PostDemo {
 
 ## Recap
 
-`URL` parses web addresses into components; `HttpURLConnection` performs HTTP requests over the underlying sockets. The flow is always the same: open → configure (method, timeouts, headers) → send → check status → read the success or error stream → disconnect. The two gotchas that trip everyone are the **error-stream split** (error bodies come from `getErrorStream()`) and **missing timeouts** (hanging threads). Modern production code prefers `java.net.http.HttpClient` for its cleaner API, HTTP/2 support, and async modes — which is the next lesson — but the mechanics you just learned are exactly what that client automates.
+`URL` parses web addresses into components; `HttpURLConnection` performs HTTP requests over the underlying sockets. The flow is always the same: open → configure (method, timeouts, headers) → send → check status → read the success or error stream → disconnect. The two gotchas that trip everyone are the **error-stream split** (error bodies come from `getErrorStream()`) and **missing timeouts** (hanging threads).
+
+Modern production code prefers `java.net.http.HttpClient` for its cleaner API, HTTP/2 support, and async modes — which is the next lesson — but the mechanics you just learned are exactly what that client automates.
 
 ## References
 

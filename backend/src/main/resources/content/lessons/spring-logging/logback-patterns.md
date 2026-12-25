@@ -9,6 +9,11 @@ docs:
 ---
 # Logback Patterns — Structuring Your Logs
 
+
+## In plain words
+
+Logback pattern syntax, common conversion words, custom patterns, colorized output, and production-ready log formats.
+
 ## The Concept, From Zero
 
 Logback patterns control what your log lines look like. They use conversion words like `%d` (date), `%level` (log level), `%logger` (class name), and `%msg` (message).

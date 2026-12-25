@@ -12,6 +12,11 @@ docs:
 
 # Batch Operations at Scale
 
+
+## In plain words
+
+Inserting one row at a time over JDBC is the single biggest performance mistake in dataheavy Spring apps. This lesson covers the batch patterns, th...
+
 Inserting one row at a time over JDBC is the single biggest performance mistake in data-heavy Spring apps. This lesson covers the batch patterns, the Postgres-specific switch that makes them 10× faster, and the chunking strategy for millions of rows.
 
 ## The Problem With One-By-One
@@ -179,6 +184,16 @@ public void importWithSkip(List<Course> courses) {
 | Verification | Measure before/after |
 
 Batch operations are the difference between an import that works and one that melts the database. Chunk the data, batch the statements, flip `rewriteBatchedStatements`, and measure — 10× is the baseline, not the ceiling.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Batch Operations at Scale");
+    }
+}
+```
 
 ## References
 

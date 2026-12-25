@@ -11,6 +11,11 @@ docs:
 
 # Dockerfile Best Practices & Multi-Stage Builds
 
+
+## In plain words
+
+Builders and runners, layer caching, .dockerignore, image size and the exact Dockerfile pattern for a Spring Boot app.
+
 ## The multi-stage pattern
 
 The classic mistake: one stage that installs the JDK + Maven, compiles, and runs — shipping a multi-GB image full of build tools and source. **Multi-stage builds** split it: the *builder* stage compiles; the *runner* stage contains only the JRE + the jar.

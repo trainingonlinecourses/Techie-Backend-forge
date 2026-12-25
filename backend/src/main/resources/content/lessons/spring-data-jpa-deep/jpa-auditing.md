@@ -11,6 +11,11 @@ docs:
 
 # JPA Auditing — CreatedAt, UpdatedAt and Who Changed What
 
+
+## In plain words
+
+Automatic timestamp and user auditing with @CreatedDate/@LastModifiedDate, AuditorAware, and the audit-trail scenarios every backend needs.
+
 ## The concept: metadata the framework fills in
 
 Almost every table needs "when was this row created, when last changed, and by whom". Hand-writing `setCreatedAt(new Date())` in every service method is repetitive and — worse — *forgettable*: one missed assignment means null timestamps and a broken audit trail. **Spring Data auditing** fills these fields automatically through the persistence lifecycle:
@@ -100,7 +105,9 @@ The auditor comes from the **current security context** — the logged-in user (
 
 ## The deeper mechanism: entity listeners
 
-`AuditingEntityListener` is a JPA **entity listener** — methods invoked by Hibernate at lifecycle points (`@PrePersist`, `@PreUpdate`). That's why auditing works even when you bypass your service layer: a `saveAll()` in a bulk job, a native `update`, a second persistence unit — the listener still fires because it hooks the *persistence provider*, not your code. Understanding that explains both the reliability and the boundaries (native SQL that bypasses Hibernate's entity lifecycle does *not* trigger the listener).
+`AuditingEntityListener` is a JPA **entity listener** — methods invoked by Hibernate at lifecycle points (`@PrePersist`, `@PreUpdate`). That's why auditing works even when you bypass your service layer: a `saveAll()` in a bulk job, a native `update`, a second persistence unit — the listener still fires because it hooks the *persistence provider*, not your code.
+
+Understanding that explains both the reliability and the boundaries (native SQL that bypasses Hibernate's entity lifecycle does *not* trigger the listener).
 
 ## Pitfalls
 

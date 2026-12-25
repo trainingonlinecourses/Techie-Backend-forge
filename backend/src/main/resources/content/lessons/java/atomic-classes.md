@@ -140,13 +140,9 @@ long snapshot = requestCounter.sumThenReset();
 - `sum()` — reads all cells and adds them; not atomic (a cell might change between reads), but good enough for metrics
 - `sumThenReset()` — atomic sum + reset; better for periodic reporting
 
-**When to use LongAdder vs AtomicLong:**
-| Scenario | Use | Why |
-|---|---|---|
-| High-contention counter (metrics, requests/sec) | `LongAdder` | Distributes contention across cells |
-| Low-contention counter (1-4 threads) | `AtomicInteger`/`AtomicLong` | Lower overhead (one field vs array of cells) |
-| Need exact atomic snapshot | `AtomicLong` | `sum()` on LongAdder is not atomic |
-| Need CAS on the value | `AtomicLong` | LongAdder has no CAS (only increment/add) |
+**When to use LongAdder vs AtomicLong:** | Scenario | Use | Why | |---|---|---| | High-contention counter (metrics, requests/sec) | `LongAdder` | Distributes contention across cells | | Low-contention counter (1-4 threads) | `AtomicInteger`/`AtomicLong` | Lower overhead
+
+(one field vs array of cells) | | Need exact atomic snapshot | `AtomicLong` | `sum()` on LongAdder is not atomic | | Need CAS on the value | `AtomicLong` | LongAdder has no CAS (only increment/add) |
 
 ## AtomicStampedReference — ABA problem solution
 

@@ -12,6 +12,11 @@ docs:
 
 # Spring Boot Test Slices
 
+
+## In plain words
+
+@SpringBootTest boots the whole application — every bean, every autoconfiguration. That's slow (30s+ per context) and brittle. Test slices boot onl...
+
 `@SpringBootTest` boots the **whole** application — every bean, every auto-configuration. That's slow (30s+ per context) and brittle. Test slices boot **only the layer under test**: the MVC layer, the JPA layer, the JSON layer. The result: millisecond tests, isolated failures.
 
 ## The Problem With Full Context

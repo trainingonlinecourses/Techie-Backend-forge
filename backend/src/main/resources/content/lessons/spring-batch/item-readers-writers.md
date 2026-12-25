@@ -10,6 +10,11 @@ docs:
 
 # ItemReaders & ItemWriters
 
+
+## In plain words
+
+The built-in readers and writers for files, databases and messages — flat files, CSV, JSON, multi-line records, and the decorators that compose them.
+
 ## The built-in catalog
 
 Spring Batch ships production-grade readers and writers for the common cases — you compose, not reinvent:
@@ -96,6 +101,16 @@ new FlatFileItemWriterBuilder<Order>()
 - Prefer `JdbcBatchItemWriter` for DB volume; keep side-effect writers transactional-aware.
 
 Official docs: [Readers & Writers](https://docs.spring.io/spring-batch/reference/readers-and-writers.html)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("ItemReaders & ItemWriters");
+    }
+}
+```
 
 ## References
 

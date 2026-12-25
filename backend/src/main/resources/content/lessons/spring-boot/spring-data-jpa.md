@@ -11,6 +11,11 @@ docs:
 
 # Spring Data JPA — Entities, Repositories, Relationships
 
+
+## In plain words
+
+Entities, derived queries, @Query, relationships, auditing, and the N+1 trap.
+
 ## The repository pattern, made trivial
 
 Spring Data generates implementations from interface method names. Define the query *by naming*:

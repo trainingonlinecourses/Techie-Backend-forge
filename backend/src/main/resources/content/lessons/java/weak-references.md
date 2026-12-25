@@ -237,6 +237,16 @@ private static final WeakReferenceThreadLocal<LargeObject> tl = new WeakReferenc
 
 **Official docs:** [WeakReference API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ref/WeakReference.html) · [SoftReference API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ref/SoftReference.html) · [PhantomReference API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ref/PhantomReference.html) · [ReferenceQueue API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ref/ReferenceQueue.html)
 
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Weak, Soft & Phantom References — Memory-Sensitive Caching and Cleanup");
+    }
+}
+```
+
 ## References
 
 - [GeeksforGeeks — Java](https://www.geeksforgeeks.org/java/java/)

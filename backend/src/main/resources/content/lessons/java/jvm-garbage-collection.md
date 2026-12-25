@@ -11,6 +11,11 @@ docs:
 
 # JVM Garbage Collection — How Java Manages Memory
 
+
+## In plain words
+
+Generational hypothesis, minor vs major GC, how objects become eligible for collection, and the real-world impact of GC pauses on application performance.
+
 ## What is Garbage Collection? (From Zero)
 
 In languages like C, you manually allocate memory with `malloc()` and free it with `free()`. Forget to free → memory leak. Free twice → crash. Double free → security vulnerability. It's one of the hardest bugs to find and fix.

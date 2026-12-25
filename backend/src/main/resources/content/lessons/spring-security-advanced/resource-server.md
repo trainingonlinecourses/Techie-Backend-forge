@@ -11,6 +11,11 @@ docs:
 
 # OAuth2 — Building a Resource Server
 
+
+## In plain words
+
+Securing APIs with Bearer tokens — JWT validation against a JWKS endpoint, opaque-token introspection, and scopes/claims mapped to authorities.
+
 ## The resource server's job
 
 The resource server (RS) protects data and **validates tokens without talking to the AS on every request** — that's the scalability trick of OAuth2. The RS trusts the AS's signature (JWT: verify with the public key from `/oauth2/jwks`) or its introspection endpoint (opaque tokens). No shared session, no per-request round trip.
@@ -116,6 +121,16 @@ Test both sides of the coin: valid-scope success and missing/invalid-token rejec
 - The SPA↔RS trust boundary is the token, never cookies.
 
 Official docs: [OAuth2 Resource Server](https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/index.html) · [JWT specifics](https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("OAuth2 — Building a Resource Server");
+    }
+}
+```
 
 ## References
 

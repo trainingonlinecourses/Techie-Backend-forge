@@ -11,6 +11,11 @@ docs:
 
 # Capstone — Security & JWT End to End
 
+
+## In plain words
+
+The full JWT security stack in the payments API — config, filter, issuing, and protecting endpoints.
+
 Open `projects/payments-api/src/main/java/com/example/payments/security/` — the whole stack is there, exactly as described in the Spring Security module.
 
 ## The security config

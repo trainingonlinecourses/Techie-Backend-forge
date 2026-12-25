@@ -9,6 +9,11 @@ docs:
 ---
 # Essential String Methods — The API You Use Every Single Day
 
+
+## In plain words
+
+substring, split, indexOf, replace, strip, format, isBlank, repeat, chars — each method explained with what it actually returns, edge cases, and the production bugs each one has caused.
+
 ## The Concept, From Zero
 
 `String` is the most-used class in Java, and its 100+ methods fall into a handful of families: **searching**, **cutting**, **transforming**, **comparing**, **testing**. This lesson walks through the ones that appear in virtually every codebase, with the edge cases that cause real bugs.
@@ -134,6 +139,16 @@ For user input validation, `isBlank()` is usually what you meant when you wrote 
 | `isEmpty()` for user input | Whitespace-only passes validation | Use `isBlank()` |
 | `replaceAll` thinking it's literal | Dots match everything unexpectedly | `replace` for literals; `replaceAll` is regex |
 | Chained substring math without bounds checks | StringIndexOutOfBoundsException on odd inputs | Guard with length checks before slicing |
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Essential String Methods — The API You Use Every Single Day");
+    }
+}
+```
 
 ## References
 

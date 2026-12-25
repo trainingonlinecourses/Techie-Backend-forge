@@ -11,6 +11,11 @@ docs:
 
 # Spring HATEOAS — Hypermedia APIs
 
+
+## In plain words
+
+Linking resources so clients navigate the API — EntityModel/CollectionModel, link builders, and the affordances that make an API self-describing.
+
 ## The idea: the response tells you where to go
 
 A plain JSON API hard-codes navigation in clients ("to get the customer, call `/customers/{id}`"). **Hypermedia** (HATEOAS) puts the navigation *in the response* — every resource carries links to what you can do next, and the client follows them:

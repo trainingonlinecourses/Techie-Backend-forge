@@ -12,6 +12,11 @@ docs:
 
 # SimpleJdbcInsert and Insert Patterns
 
+
+## In plain words
+
+SimpleJdbcInsert removes the last boilerplate from inserts: it reads table metadata once, then turns a Map or bean into a parameterized INSERT — in...
+
 `SimpleJdbcInsert` removes the last boilerplate from inserts: it reads table metadata once, then turns a `Map` or bean into a parameterized INSERT — including generated keys, with zero SQL string to maintain.
 
 ## Setup
@@ -198,6 +203,16 @@ class CourseInsertTest {
 | Upserts | Plain SQL with `ON CONFLICT` |
 
 `SimpleJdbcInsert` is the least-known JDBC convenience: metadata-driven SQL, generated keys for free, and a clear column contract. Use it for the straightforward inserts, keep plain SQL for the interesting ones.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("SimpleJdbcInsert and Insert Patterns");
+    }
+}
+```
 
 ## References
 

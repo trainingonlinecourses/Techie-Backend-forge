@@ -11,6 +11,11 @@ docs:
 
 # Iterator and Iterable — Making Custom Collections ForEach-able
 
+
+## In plain words
+
+The Iterable contract, writing custom iterators, Iterator vs Spliterator, fail-fast vs fail-safe, and how this pattern powers Java Streams and Spring Data repositories.
+
 ## The concept
 
 Java's `for-each` loop (`for (Item item : items)`) does not require an array — it works on any object that implements `Iterable<T>`. The `Iterable` contract has a single method: `Iterator<T> iterator()`. The `Iterator` contract has two: `hasNext()` and `next()`.
@@ -213,6 +218,16 @@ List<String> filtered = names.stream()
 | Returning same `Iterator` instance | Second call gets empty iterator — iterator is single-use |
 | Not implementing `remove()` in custom iterator | Default throws `UnsupportedOperationException` |
 | Using `for-each` on a very large `Iterable` | Entire sequence loaded — use `Spliterator` or manual paging |
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Iterator and Iterable — Making Custom Collections ForEach-able");
+    }
+}
+```
 
 ## References
 

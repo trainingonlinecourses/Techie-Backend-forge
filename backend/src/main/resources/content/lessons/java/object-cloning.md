@@ -11,6 +11,11 @@ docs:
 
 # Cloning & Copying — clone(), Copy Constructors and Defensive Copies
 
+
+## In plain words
+
+Why Object.clone is broken, copy constructors and factories, shallow vs deep copies, and the defensive-copy patterns that prevent mutation bugs.
+
 ## The concept: reference copies vs value copies
 
 ```java
@@ -121,6 +126,16 @@ if (approver.ok(working)) orderRepo.save(working);
 - Prefer copy constructors/factories and `List.copyOf` over `Object.clone()`.
 - Defensive-copy at boundaries: copy input and output so callers can't corrupt your state.
 - Immutable objects (records, strings, enums) can be shared safely — don't copy them needlessly.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Cloning & Copying — clone(), Copy Constructors and Defensive Copies");
+    }
+}
+```
 
 ## References
 

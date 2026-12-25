@@ -12,6 +12,11 @@ docs:
 
 # Strategy Pattern — Swapping Algorithms at Runtime
 
+
+## In plain words
+
+Your checkout needs discounts. Rules so far:
+
 ## The Concept: The Exploding if/switch
 
 Your checkout needs discounts. Rules so far:

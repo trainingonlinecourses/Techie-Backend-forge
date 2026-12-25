@@ -14,9 +14,16 @@ docs:
 
 # Kafka Operations — Admin, Monitoring, and Production Hardening
 
+
+## In plain words
+
+The client APIs are the easy part — the hard part is that Kafka is a distributed system you operate: brokers to configure, topics to create and siz...
+
 ## The Concept: Kafka Is a System to Run, Not Just to Use
 
-The client APIs are the easy part — the hard part is that Kafka is a *distributed system you operate*: brokers to configure, topics to create and size, metrics to watch, and failure modes (disk full, slow replica, dead broker) that appear only under production load. This lesson is the operations layer: the Admin API for programmatic control, the metrics that matter, and the configuration decisions that keep a cluster alive.
+The client APIs are the easy part — the hard part is that Kafka is a *distributed system you operate*: brokers to configure, topics to create and size, metrics to watch, and failure modes (disk full, slow replica, dead broker) that appear only under production load.
+
+This lesson is the operations layer: the Admin API for programmatic control, the metrics that matter, and the configuration decisions that keep a cluster alive.
 
 ## The Admin API: Programmatic Cluster Control
 
@@ -85,7 +92,9 @@ public class AdminDemo {
     }
 }
 
-**Walking through it:** `createTopics` with `new NewTopic(name, partitions, replicationFactor)` is how topics are born with the *right* shape — partition count sized for parallelism, replication factor for durability. The `ExecutionException` unwrap is the async-API idiom: Kafka's admin calls return futures; the cause hides the real error (`TopicExistsException`). Describe calls (`describeCluster`, `describeTopics`, `listConsumerGroups`) give you the cluster's truth from code — the same data the CLI shows.
+**Walking through it:** `createTopics` with `new NewTopic(name, partitions, replicationFactor)` is how topics are born with the *right* shape — partition count sized for parallelism, replication factor for durability. The `ExecutionException` unwrap is the async-API idiom: Kafka's admin calls return futures; the cause hides the real error (`TopicExistsException`).
+
+Describe calls (`describeCluster`, `describeTopics`, `listConsumerGroups`) give you the cluster's truth from code — the same data the CLI shows.
 
 **The partition-count decision deserves thought:** more partitions = more parallelism (and more overhead). The rule of thumb: start with partitions ≈ expected throughput ÷ per-partition throughput, and remember you can *increase* partitions later (at the cost of breaking per-key ordering) but never decrease. Replication factor 3 is the production default for critical data.
 
@@ -141,7 +150,19 @@ For most of Kafka's life, a ZooKeeper ensemble managed cluster metadata (broker 
 
 ## Recap
 
-Operating Kafka means controlling it programmatically (the `AdminClient` for topic creation and cluster introspection), watching the metrics that predict failure (consumer **lag** first, then under-replicated partitions and disk), and setting the production configs that define your guarantees (replication 3 + `min.insync.replicas=2` + `acks=all` for durability; `unclean.leader.election.enable=false` against data loss; no auto-created topics). KRaft removes ZooKeeper from the stack, and security (TLS + SASL + ACLs) is non-negotiable outside trusted networks. The operational truth is the same as for any distributed system: the clients are easy, the running is the craft — and the lag metric is your honesty check.
+Operating Kafka means controlling it programmatically (the `AdminClient` for topic creation and cluster introspection), watching the metrics that predict failure (consumer **lag** first, then under-replicated partitions and disk), and setting the production configs that define your guarantees (replication 3 + `min.insync.replicas=2` + `acks=all` for durability; `unclean.leader.election.
+
+enable=false` against data loss; no auto-created topics). KRaft removes ZooKeeper from the stack, and security (TLS + SASL + ACLs) is non-negotiable outside trusted networks. The operational truth is the same as for any distributed system: the clients are easy, the running is the craft — and the lag metric is your honesty check.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Kafka Operations — Admin, Monitoring, and Production Hardening");
+    }
+}
+```
 
 ## References
 

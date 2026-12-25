@@ -11,6 +11,11 @@ docs:
 
 # CORS, CSRF & API Hardening
 
+
+## In plain words
+
+Why browsers enforce same-origin, when CSRF protection matters, security headers, and rate limiting.
+
 ## CORS: browsers decide what they may call
 
 A browser enforces the **same-origin policy**: `https://app.example.com` cannot read responses from `https://api.example.com` unless the API explicitly allows it via CORS headers. It's not an attack blocker — it's a browser rule for *who may read*.

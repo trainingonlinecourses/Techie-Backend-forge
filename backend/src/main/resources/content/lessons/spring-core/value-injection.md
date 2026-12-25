@@ -11,6 +11,11 @@ docs:
 
 # @Value Injection — Property Placeholders and SpEL in Fields
 
+
+## In plain words
+
+${...} vs #{...}, defaults, constructor injection of values, and the scenarios where @Value is right and where @ConfigurationProperties is better.
+
 ## The concept: two expression languages in one annotation
 
 `@Value` injects a value from the environment — and it accepts **two different syntaxes**:
@@ -87,6 +92,11 @@ Immutable `final` fields, testable constructor, no hidden wiring. Record-based c
 private String region;
 // locally defaults to us-east-1; in prod the env var CLOUD_REGION wins
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Uses local type inference with `var`.
 
 **Scenario 2 — SpEL for bean-derived values.** A value computed from another bean:
 ```java

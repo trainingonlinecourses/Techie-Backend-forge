@@ -11,6 +11,11 @@ docs:
 
 # Custom Actuator Endpoints & Health Indicators — Ops Visibility
 
+
+## In plain words
+
+Building custom HealthIndicator beans, custom @Endpoint operations, and the metrics patterns that make an app's operational state visible.
+
 ## The concept: Actuator is the ops window
 
 Spring Boot Actuator exposes the app's operational state as HTTP endpoints: `/actuator/health`, `/actuator/metrics`, `/actuator/env`, `/actuator/info`. The framework provides the window — and **the extension points** for your app's *own* signals:

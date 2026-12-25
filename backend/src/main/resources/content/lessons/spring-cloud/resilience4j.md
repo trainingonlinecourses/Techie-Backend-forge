@@ -11,6 +11,11 @@ docs:
 
 # Resilience with Resilience4j — Breakers, Retries & Timeouts
 
+
+## In plain words
+
+Circuit breaker, retry, time limiter, rate limiter and bulkhead — configured in yml, wired into Feign and Gateway.
+
 ## The core insight
 
 In a distributed system, **every call can fail or hang**. Resilience patterns contain the damage:
@@ -153,7 +158,9 @@ management:
 | Log when a fallback runs | It's a reliability event worth an alert |
 | Fallbacks are last resort — alert on them | They mask failures; you still need to know |
 
-> **Why it matters (organizational view)** — Resilience is the org's answer to the *cascade failure*: service A calls B calls C; C slows down; A's threads pile up; A dies; everything dies. Standardizing on "every inter-service call has a timeout, retry, breaker and fallback" turns that into "the slowest service degrades gracefully." The rules: defaults for all four patterns on every client, fallbacks that return safe defaults, and alerts on breaker-open events.
+> **Why it matters (organizational view)** — Resilience is the org's answer to the *cascade failure*: service A calls B calls C; C slows down; A's threads pile up; A dies; everything dies. Standardizing on "every inter-service call has a timeout, retry, breaker and fallback" turns that into "the slowest service degrades gracefully.
+
+> " The rules: defaults for all four patterns on every client, fallbacks that return safe defaults, and alerts on breaker-open events.
 
 ## Key takeaways
 

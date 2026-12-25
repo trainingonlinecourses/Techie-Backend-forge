@@ -16,7 +16,9 @@ docs:
 
 ## The Concept: Why Not Just Throw RuntimeException?
 
-You *can* throw `IllegalStateException("user not found")` everywhere and be done. But consider what happens six months later, when a new developer needs to handle failures: they must parse *string messages* to tell "user not found" from "user already exists" from "database unreachable." String matching is fragile, unreadable, and untypeable. The Java answer: **make failure a type.** A custom exception class turns "something went wrong" into "this specific thing went wrong," and gives the compiler, the IDE, and your `catch` blocks precise information to act on.
+You *can* throw `IllegalStateException("user not found")` everywhere and be done. But consider what happens six months later, when a new developer needs to handle failures: they must parse *string messages* to tell "user not found" from "user already exists" from "database unreachable." String matching is fragile, unreadable, and untypeable.
+
+The Java answer: **make failure a type.** A custom exception class turns "something went wrong" into "this specific thing went wrong," and gives the compiler, the IDE, and your `catch` blocks precise information to act on.
 
 **The mental model:** built-in exceptions are like generic stamps ("INVALID", "NOT FOUND", "FAILED"). Custom exceptions are like pre-printed forms for your specific business: "ACCOUNT_LOCKED", "PAYMENT_DECLINED", "LESSON_NOT_AVAILABLE". Both convey failure; the custom form conveys *which* failure, with fields to carry the relevant data, and can be caught *selectively* — `catch (AccountLockedException e)` catches only that one, leaving every other failure to flow past untouched.
 
@@ -62,7 +64,11 @@ public class AccountLockedException extends Exception {
 <!-- why -->
 ## Building a Custom Exception, Step by Step
 
-**Walking through it:** extending `Exception` makes this *checked* (callers must catch or declare it); extend `RuntimeException` instead if you want it unchecked. The class adds two domain fields, `accountId` and `lockoutMinutes`, captured at throw time. The first constructor builds a useful message from them and delegates to `super(message)`. The second adds the `Throwable cause` parameter and passes it to `super(message, cause)` — this is the *wrapping* pattern: when a lower-level failure (say, a database timeout) causes the account lock, the cause chain preserves the original exception for debugging. The getters let handlers act on the data: show a countdown, log the account id, notify security.
+**Walking through it:** extending `Exception` makes this *checked* (callers must catch or declare it); extend `RuntimeException` instead if you want it unchecked. The class adds two domain fields, `accountId` and `lockoutMinutes`, captured at throw time. The first constructor builds a useful message from them and delegates to `super(message)`.
+
+The second adds the `Throwable cause` parameter and passes it to `super(message, cause)` — this is the *wrapping* pattern: when a lower-level failure (say, a database timeout) causes the account lock, the cause chain preserves the original exception for debugging.
+
+The getters let handlers act on the data: show a countdown, log the account id, notify security.
 
 Why carry fields instead of just a message? Because a *typed* field is stable and queryable — `catch (AccountLockedException e) { e.getAccountId() }` works even if the message text changes; string-parsing the message does not.
 
@@ -90,21 +96,9 @@ And the caller handles it by type:
 
 public class Main {
 
-    public static void main(String[] args) {
-        try {
-            loginService.login("acc-42", password);
-            System.out.println("Welcome!");
-        } catch (AccountLockedException e) {
-            // Type-based handling: we KNOW this is a lockout, not a bad password.
-            System.out.println("Account " + e.getAccountId() +
-                               " is locked. Try again in " + e.getLockoutMinutes() + " min.");
-            // -> route to a "reset password / contact support" screen
-        } catch (BadCredentialsException e) {
-            // A DIFFERENT custom type gets a DIFFERENT response.
-            System.out.println("Wrong password. Try again.");
-        }
-    }
-}
+public static void main(String[] args) {         try {             loginService.login("acc-42", password);             System.out.println("Welcome!");         } catch (AccountLockedException e) {             // Type-based handling: we KNOW this is a lockout, not a bad password.             System.out.println("Account " + e.
+
+getAccountId() +                                " is locked. Try again in " + e.getLockoutMinutes() + " min.");             // -> route to a "reset password / contact support" screen         } catch (BadCredentialsException e) {             // A DIFFERENT custom type gets a DIFFERENT response.             System.out.println("Wrong password. Try again.
 
 **Notice the payoff:** the two failure modes are handled by `catch` type, not by parsing text. The compiler *enforces* that callers at least acknowledge `AccountLockedException` (it's checked) — so the "forgot to handle lockout" bug class is eliminated. And a `catch (Exception e)` far upstream won't accidentally swallow this specific failure's data.
 
@@ -148,7 +142,9 @@ public class UserRepository {
 
 ## Recap
 
-Custom exceptions convert failures into typed, queryable domain concepts. Create one when callers must distinguish the failure by type; carry relevant data as fields, not just messages; support a `cause` constructor for wrapping across layers; and let each architectural layer speak its own failure vocabulary via wrap-and-rethrow. The reward is `catch` blocks that read like business rules, compiler-enforced handling for checked failures, and debugging sessions that start at the root cause instead of at a swallowed exception. Keep the set small, the names precise, and the causes always attached.
+Custom exceptions convert failures into typed, queryable domain concepts. Create one when callers must distinguish the failure by type; carry relevant data as fields, not just messages; support a `cause` constructor for wrapping across layers; and let each architectural layer speak its own failure vocabulary via wrap-and-rethrow.
+
+The reward is `catch` blocks that read like business rules, compiler-enforced handling for checked failures, and debugging sessions that start at the root cause instead of at a swallowed exception. Keep the set small, the names precise, and the causes always attached.
 
 ## References
 

@@ -11,6 +11,11 @@ docs:
 
 # Structured Output & Function Calling
 
+
+## In plain words
+
+Getting typed results from models with BeanOutputConverter, and letting the model call your Java methods as tools.
+
 ## Why typed output
 
 LLMs return text. Production code needs `record`s. Spring AI's converters turn model output into Java types.
@@ -112,7 +117,9 @@ Spring AI handles steps 2–4 for you via `ToolCallbacks`.
 | Validate args in the tool | Model-generated args can be garbage |
 | Default system prompt names the tools | Guides the model to use them |
 
-> **Why it matters (organizational view)** — Structured output + tools are how AI leaves the chat window and enters the business: a support bot that can actually check order status, an assistant that drafts then *creates* a ticket via a tool. Org standards: typed records for every model call, tool methods reviewed like public APIs (they ARE called by an unpredictable actor), and logging of every tool invocation for audit.
+> **Why it matters (organizational view)** — Structured output + tools are how AI leaves the chat window and enters the business: a support bot that can actually check order status, an assistant that drafts then *creates* a ticket via a tool.
+
+> Org standards: typed records for every model call, tool methods reviewed like public APIs (they ARE called by an unpredictable actor), and logging of every tool invocation for audit.
 
 ## Key takeaways
 
@@ -122,6 +129,16 @@ Spring AI handles steps 2–4 for you via `ToolCallbacks`.
 - Tools are public surface — idempotent, validated, logged.
 
 **Official docs:** [Structured output](https://docs.spring.io/spring-ai/reference/api/structured-output-converter.html) · [Function calling](https://docs.spring.io/spring-ai/reference/api/functions.html)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Structured Output & Function Calling");
+    }
+}
+```
 
 ## References
 

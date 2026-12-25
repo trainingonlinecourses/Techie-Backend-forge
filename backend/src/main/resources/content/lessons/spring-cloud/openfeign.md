@@ -10,6 +10,11 @@ docs:
 
 # Spring Cloud OpenFeign
 
+
+## In plain words
+
+Declarative HTTP clients that plug into discovery and load balancing — @FeignClient, fallbacks, and how Feign compares to RestClient interfaces.
+
 ## What Feign is
 
 Feign turns an **interface** into a working HTTP client — no implementation, no `RestClient` boilerplate. In a Spring Cloud world it also wires into **service discovery and client-side load balancing**: the interface names a *service* (`payments`), and Feign resolves it through Eureka/Consul and round-robins across instances.

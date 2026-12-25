@@ -16,9 +16,15 @@ docs:
 
 ## The Concept: The Flow Behind Every "Sign In With ..."
 
-The **authorization code flow** is the workhorse of OAuth2 — the flow behind every "Sign in with Google / GitHub / Apple" button. Its genius is a *two-step token acquisition* that keeps secrets off the browser: the user authenticates at the authorization server, receives a short-lived **code** in the redirect, and only the *client's backend* (which holds the client secret) can exchange that code for tokens. The browser — where attackers lurk — never sees the access token.
+The **authorization code flow** is the workhorse of OAuth2 — the flow behind every "Sign in with Google / GitHub / Apple" button.
 
-**The mental model:** the code is a *claim ticket*. The user (through the browser) does the identity check at the front desk (auth server) and gets a ticket (code). The ticket is worthless alone — anyone holding it can't use it. Only the *client's kitchen* (the backend, which knows the secret handshake) can redeem the ticket for the meal (tokens). Because the kitchen never sends its secret through the public dining room, the secret stays safe.
+Its genius is a *two-step token acquisition* that keeps secrets off the browser: the user authenticates at the authorization server, receives a short-lived **code** in the redirect, and only the *client's backend* (which holds the client secret) can exchange that code for tokens.
+
+The browser — where attackers lurk — never sees the access token.
+
+**The mental model:** the code is a *claim ticket*. The user (through the browser) does the identity check at the front desk (auth server) and gets a ticket (code). The ticket is worthless alone — anyone holding it can't use it.
+
+Only the *client's kitchen* (the backend, which knows the secret handshake) can redeem the ticket for the meal (tokens). Because the kitchen never sends its secret through the public dining room, the secret stays safe.
 
 ## The Full Flow, Step by Step
 
@@ -50,7 +56,9 @@ The **authorization code flow** is the workhorse of OAuth2 — the flow behind e
 
 ## PKCE: Protecting the Public Client
 
-The flow above assumes a **confidential client** — one with a backend that can hold a secret. **SPAs and mobile apps have no backend** — the "secret" would live in the browser, visible to anyone. **PKCE (Proof Key for Code Exchange)** solves this: instead of a secret, the client generates a *random verifier*, sends only a *hash* of it (the challenge), and later proves knowledge of the verifier when exchanging the code.
+The flow above assumes a **confidential client** — one with a backend that can hold a secret.
+
+**SPAs and mobile apps have no backend** — the "secret" would live in the browser, visible to anyone. **PKCE (Proof Key for Code Exchange)** solves this: instead of a secret, the client generates a *random verifier*, sends only a *hash* of it (the challenge), and later proves knowledge of the verifier when exchanging the code.
 
 
 **What this code does — step by step:**
@@ -71,11 +79,15 @@ String challenge = Base64.getUrlEncoder().withoutPadding()
         .encodeToString(sha256(verifier));
 ```
 
-**Why PKCE defeats code interception:** if an attacker steals the code, they still can't exchange it — they don't know the original verifier, and the auth server's hash comparison fails. PKCE is now *recommended for every* authorization-code flow (even confidential clients) — defense in depth for the same one-time-code exchange. Spring Security's OAuth2 client supports it out of the box; if you use the framework, this entire ceremony is `spring.security.oauth2.client.registration.*` configuration.
+**Why PKCE defeats code interception:** if an attacker steals the code, they still can't exchange it — they don't know the original verifier, and the auth server's hash comparison fails. PKCE is now *recommended for every* authorization-code flow (even confidential clients) — defense in depth for the same one-time-code exchange.
+
+Spring Security's OAuth2 client supports it out of the box; if you use the framework, this entire ceremony is `spring.security.oauth2.client.registration.*` configuration.
 
 ## The state Parameter: The CSRF Defense
 
-Without `state`, an attacker could *inject* a fake redirect to your callback, or swap their login for the victim's. The `state` parameter is a random value the client stores in its session before starting the flow and verifies on the callback — the OAuth analog of a CSRF token. **Never ship an OAuth2 integration without it**; it's the difference between "an attacker can log the user into the attacker's account and capture the victim's authorization" and "nothing."
+Without `state`, an attacker could *inject* a fake redirect to your callback, or swap their login for the victim's. The `state` parameter is a random value the client stores in its session before starting the flow and verifies on the callback — the OAuth analog of a CSRF token.
+
+**Never ship an OAuth2 integration without it**; it's the difference between "an attacker can log the user into the attacker's account and capture the victim's authorization" and "nothing.
 
 ## Redirect URIs: The Tightest Possible Allowlist
 
@@ -99,7 +111,11 @@ Spring Security's OAuth2 client implements the entire authorization-code flow (s
 
 ## Recap
 
-The authorization code flow is the standard behind every social login: the user authenticates at the auth server (password never touches your app), receives a single-use **code** via redirect (guarded by `state` against CSRF), and only the client's backend — holding the **client secret** — exchanges it for tokens. **PKCE** extends the flow to public clients (SPAs/mobile) by replacing the secret with a verifier/challenge hash pair, defeating code interception. The three disciplines: verify `state` always, keep redirect URIs an exact-match allowlist, and let the secret live only server-to-server. Spring Security configures the entire ceremony from properties — but understanding the steps is what lets you debug it when it doesn't work.
+The authorization code flow is the standard behind every social login: the user authenticates at the auth server (password never touches your app), receives a single-use **code** via redirect (guarded by `state` against CSRF), and only the client's backend — holding the **client secret** — exchanges it for tokens.
+
+**PKCE** extends the flow to public clients (SPAs/mobile) by replacing the secret with a verifier/challenge hash pair, defeating code interception.
+
+The three disciplines: verify `state` always, keep redirect URIs an exact-match allowlist, and let the secret live only server-to-server. Spring Security configures the entire ceremony from properties — but understanding the steps is what lets you debug it when it doesn't work.
 
 ## References
 

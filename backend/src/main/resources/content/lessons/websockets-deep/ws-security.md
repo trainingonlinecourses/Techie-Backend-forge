@@ -12,6 +12,11 @@ docs:
 
 # WebSocket Security — Auth, Origins, and Authorization
 
+
+## In plain words
+
+A WebSocket is a longlived, bidirectional connection — which makes it a bigger risk than a request/response call:
+
 ## The Concept: The Open Line Needs a Guarded Door
 
 A WebSocket is a *long-lived, bidirectional* connection — which makes it a bigger risk than a request/response call:

@@ -11,6 +11,11 @@ docs:
 ---
 # WeakHashMap and IdentityHashMap — The Unusual Map Implementations
 
+
+## In plain words
+
+Most of the time you use HashMap, but Java gives you two other map implementations that solve very specific problems: WeakHashMap, where the keys are held with weak references and the garbage collector can remove entries, and IdentityHashMap, which compares keys with == instead of equals. This lesson explains when each one is the right tool and why the defaults bite you.
+
 ## The Concept, From Zero
 
 `HashMap` is the map you reach for by default. It computes a hash from the key's `hashCode()`, stores the key and value together, and retrieves the value by computing the same hash and using `equals()` to confirm the right key. It is fast, general-purpose, and it keeps every entry you put into it until you remove it.
@@ -31,13 +36,19 @@ This model works beautifully for most application code, where you want logical e
 
 ### WeakHashMap — A Map Whose Keys Can Be Garbage-Collected
 
-A `WeakHashMap` is almost like a `HashMap`, except it does not keep strong references to its keys. Instead, each key is held with a **weak reference**. A weak reference is a reference that does not prevent the garbage collector from reclaiming the object. If the only references to a key are weak references — meaning your application no longer uses that key anywhere else — then the key is eligible for garbage collection, and when it is collected, the corresponding entry in the `WeakHashMap` silently disappears.
+A `WeakHashMap` is almost like a `HashMap`, except it does not keep strong references to its keys. Instead, each key is held with a **weak reference**. A weak reference is a reference that does not prevent the garbage collector from reclaiming the object.
+
+If the only references to a key are weak references — meaning your application no longer uses that key anywhere else — then the key is eligible for garbage collection, and when it is collected, the corresponding entry in the `WeakHashMap` silently disappears.
 
 This is very different from `HashMap`. In a `HashMap`, putting a key in the map keeps that key alive as long as the map lives. The map itself holds a strong reference to the key. In a `WeakHashMap`, the map holds a weak reference, so the key can die even while the map still exists.
 
 This sounds like it could be a memory-leak prevention tool, and it is, but only in the right situation. The classic use case is a cache or a registry where the key is some object the rest of the application owns, and you want to attach some metadata to it without preventing that object from being garbage-collected when the application is done with it.
 
-A concrete example: imagine a web framework that keeps a `Map<ServletRequest, RequestMetadata>` so it can attach timing information to each request. If this map is a plain `HashMap`, every request object is kept alive by the map until you explicitly remove the entry. If the map grows without bound — because for one reason or another the cleanup never runs — you have a memory leak. If it is a `WeakHashMap`, then once a request object is no longer referenced elsewhere (the request is done and no other part of the application holds it), the entry can be reclaimed automatically.
+A concrete example: imagine a web framework that keeps a `Map<ServletRequest, RequestMetadata>` so it can attach timing information to each request. If this map is a plain `HashMap`, every request object is kept alive by the map until you explicitly remove the entry.
+
+If the map grows without bound — because for one reason or another the cleanup never runs — you have a memory leak.
+
+If it is a `WeakHashMap`, then once a request object is no longer referenced elsewhere (the request is done and no other part of the application holds it), the entry can be reclaimed automatically.
 
 But there is a trap: `WeakHashMap` only weakly references the **keys**, not the values. If the value holds a strong reference back to the key — which is common, accidentally or not — then the key is still reachable and will not be collected, and the entry stays. The map cannot help you if the value keeps the key alive.
 
@@ -219,7 +230,9 @@ A few warnings:
 
 A common bug pattern is to use `WeakHashMap` when you actually needed entries to persist, and then spend hours wondering why data vanishes "on its own." Another is to use `IdentityHashMap` for application data, and then be confused when two equal objects do not act as the same key.
 
-The question to ask is: "Do I care about **logical equality** (two objects with the same data are the same) or **identity** (only this exact object is the same)?" If the answer is logical equality, use `HashMap` (or `ConcurrentHashMap` if you need thread safety). If the answer is identity, and you are writing a framework or tool that tracks object instances, consider `IdentityHashMap`. If the answer is "I want to attach metadata to an object without keeping it alive," consider `WeakHashMap`, but be careful about values referencing keys.
+The question to ask is: "Do I care about **logical equality** (two objects with the same data are the same) or **identity** (only this exact object is the same)?" If the answer is logical equality, use `HashMap` (or `ConcurrentHashMap` if you need thread safety).
+
+If the answer is identity, and you are writing a framework or tool that tracks object instances, consider `IdentityHashMap`. If the answer is "I want to attach metadata to an object without keeping it alive," consider `WeakHashMap`, but be careful about values referencing keys.
 
 
 **What this code does — step by step:**
@@ -257,7 +270,9 @@ public class WrongMapExample {
 }
 ```
 
-In this example, `s1` and `s2` are two different `String` objects, but their text is the same. In a `HashMap`, they are the same key — you can look up with `s2` and find the value stored under `s1`. In an `IdentityHashMap`, they are different keys — `roles.get(s2)` returns `null`, because `s2` is not the same object as `s1`. This is almost certainly a bug if your intention was to look up roles by username text.
+In this example, `s1` and `s2` are two different `String` objects, but their text is the same. In a `HashMap`, they are the same key — you can look up with `s2` and find the value stored under `s1`.
+
+In an `IdentityHashMap`, they are different keys — `roles.get(s2)` returns `null`, because `s2` is not the same object as `s1`. This is almost certainly a bug if your intention was to look up roles by username text.
 
 ## A Code Example — Combining Both Unusual Maps
 
@@ -374,11 +389,17 @@ In a backend team, these maps show up in framework and tool code, not usually in
 
 ## For the Practice Lab
 
-In the lab, you will see a starter with a faulty cache that uses `WeakHashMap` incorrectly — the value holds a strong reference to the key — and a graph-traversal that uses `HashMap` where it should use `IdentityHashMap`, causing it to miss nodes that are equal but distinct. Fix both, then run the traversal on a cyclic graph and observe the identity-based visited set correctly detecting the cycle. Finally, switch the cache to a proper map implementation (or fix the weak reference usage) so entries no longer leak.
+In the lab, you will see a starter with a faulty cache that uses `WeakHashMap` incorrectly — the value holds a strong reference to the key — and a graph-traversal that uses `HashMap` where it should use `IdentityHashMap`, causing it to miss nodes that are equal but distinct.
+
+Fix both, then run the traversal on a cyclic graph and observe the identity-based visited set correctly detecting the cycle. Finally, switch the cache to a proper map implementation (or fix the weak reference usage) so entries no longer leak.
 
 ## Summary
 
-`WeakHashMap` and `IdentityHashMap` are specialised `Map` implementations for specific problems. `WeakHashMap` holds keys with weak references so entries can be garbage-collected when no one else uses the key — useful for metadata caches tied to object lifetime, but not a real-time cache and not one you can rely on for correctness. `IdentityHashMap` uses reference identity (`==`) instead of `equals()` for key comparison — useful for object-graph algorithms and tools that track actual instances, but almost never the right choice for application data. For general-purpose maps, use `HashMap` (single-threaded) or `ConcurrentHashMap` (thread-safe). The three maps differ in how they compare keys and how they hold references to them — and choosing the wrong one is a common source of subtle bugs.
+`WeakHashMap` and `IdentityHashMap` are specialised `Map` implementations for specific problems. `WeakHashMap` holds keys with weak references so entries can be garbage-collected when no one else uses the key — useful for metadata caches tied to object lifetime, but not a real-time cache and not one you can rely on for correctness.
+
+`IdentityHashMap` uses reference identity (`==`) instead of `equals()` for key comparison — useful for object-graph algorithms and tools that track actual instances, but almost never the right choice for application data.
+
+For general-purpose maps, use `HashMap` (single-threaded) or `ConcurrentHashMap` (thread-safe). The three maps differ in how they compare keys and how they hold references to them — and choosing the wrong one is a common source of subtle bugs.
 
 ## References
 

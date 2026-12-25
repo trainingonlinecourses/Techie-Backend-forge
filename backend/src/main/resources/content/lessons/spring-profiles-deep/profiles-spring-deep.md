@@ -10,6 +10,11 @@ docs:
 ---
 # Profile-Specific Configuration — One Codebase, Many Environments
 
+
+## In plain words
+
+How Spring profiles work, activating profiles, profile-specific properties, YAML multi-document format, and how organizations manage dev/test/prod configurations.
+
 ## The Concept, From Zero
 
 ### What are Spring Profiles?
@@ -213,6 +218,22 @@ public class AcademyApplication {
 ### Real-World Organization Scenario
 
 A SaaS company runs the same Spring Boot app in 4 environments: local dev, staging, production-us, production-eu. Each profile configures database URLs, cache TTLs, email providers, and feature flags. Developers use `dev` profile with H2 and mock services. Staging uses real services but with test data. Production profiles use real databases with proper credentials (injected via Kubernetes secrets).
+
+## Key Takeaways
+
+- Understand and apply **profiles** in real code.
+- Understand and apply **profile-specific-config** in real code.
+- Understand and apply **yaml-profiles** in real code.
+- Understand and apply **active-profile** in real code.
+- Understand and apply **conditional-beans** in real code.
+
+## Key Takeaways
+
+- Understand and apply **profiles** in real code.
+- Understand and apply **profile-specific-config** in real code.
+- Understand and apply **yaml-profiles** in real code.
+- Understand and apply **active-profile** in real code.
+- Understand and apply **conditional-beans** in real code.
 
 ## References
 

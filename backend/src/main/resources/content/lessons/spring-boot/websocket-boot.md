@@ -11,6 +11,11 @@ docs:
 
 # WebSocket with Spring Boot — Real-Time Bidirectional Communication
 
+
+## In plain words
+
+STOMP vs raw WebSocket, SockJS fallback, message broker configuration, @MessageMapping, room-based broadcasting, and how organizations build live dashboards and chat systems.
+
 ## The concept
 
 HTTP is request-response: the client asks, the server answers, connection closes. **WebSocket** is a persistent, bidirectional connection. Either side can send a message at any time. This is essential for live dashboards, chat systems, collaborative editing, multiplayer games, and real-time notifications.

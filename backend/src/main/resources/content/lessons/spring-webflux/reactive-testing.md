@@ -11,6 +11,11 @@ docs:
 
 # Testing Reactive Code — StepVerifier and Beyond
 
+
+## In plain words
+
+Testing Mono and Flux with StepVerifier, virtual time, test publishers, WebTestClient, and the patterns that catch reactive bugs before production. Beginner-friendly with line-by-line code.
+
 ## Why Reactive Testing is Different (From Zero)
 
 In imperative code, you call a method and check the result:

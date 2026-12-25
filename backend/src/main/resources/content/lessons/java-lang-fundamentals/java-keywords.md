@@ -9,6 +9,11 @@ docs:
 ---
 # The 50 Java Keywords — What Each One Actually Does
 
+
+## In plain words
+
+Java reserves 50 words that you cannot use as your own identifiers. This lesson explains every one of them, grouped by what they do — declaring things, controlling flow, defining classes and objects, handling errors, and a few special cases — with a short code snippet for each so the keyword makes sense in context.
+
 ## The Concept, From Zero
 
 Java has exactly 50 words that the language reserves for itself. You are not allowed to name a class, method, variable, or package with any of them. If you try, the compiler stops you immediately with an error like `<identifier> expected` or `not a statement`.
@@ -355,7 +360,9 @@ public class Circle extends Shape {
 - Defines `Circle`.
 - Uses inheritance.
 
-**`final`** — Has three related meanings. On a variable, it means the value cannot be reassigned once set (for a primitive) or the reference cannot be changed (for an object — the object is still mutable). On a method, it means subclasses cannot override it. On a class, it means the class cannot be subclassed. It is the closest thing Java has to a "constant" declaration.
+**`final`** — Has three related meanings. On a variable, it means the value cannot be reassigned once set (for a primitive) or the reference cannot be changed (for an object — the object is still mutable).
+
+On a method, it means subclasses cannot override it. On a class, it means the class cannot be subclassed. It is the closest thing Java has to a "constant" declaration.
 
 ```java
 // final on a variable: the reference cannot change
@@ -719,7 +726,9 @@ short port = 8080;
 // short max = 40000;   // compilation error — exceeds 16-bit range
 ```
 
-**`static`** — Means "belongs to the class, not to any particular instance". A `static` field is shared by all instances of the class — there is only one copy. A `static` method can be called without creating an object, and it cannot access instance fields directly because there is no `this` in a static context. `static` is also used in `static` blocks that run once when the class is loaded.
+**`static`** — Means "belongs to the class, not to any particular instance". A `static` field is shared by all instances of the class — there is only one copy. A `static` method can be called without creating an object, and it cannot access instance fields directly because there is no `this` in a static context.
+
+`static` is also used in `static` blocks that run once when the class is loaded.
 
 ```java
 public class Config {
@@ -1139,9 +1148,13 @@ Line by line, here are the keywords at work:
 
 The keywords are not academic trivia — they are the language you use every day. When you review code, you are constantly reading `private` vs `public` to judge encapsulation, `final` to judge whether a value is safe to trust, `static` to judge whether a method is stateless, `synchronized` to judge thread safety, and `transient` to judge what gets saved during serialization.
 
-The `sealed` / `non-sealed` / `permits` keywords (Java 17+) are increasingly used in modern codebases to model closed hierarchies — for example, an `OrderStatus` that is exactly `PENDING`, `SHIPPED`, or `DELIVERED` and cannot be extended by accident. Before sealed classes, you used `enum` for this, but enums cannot have behaviour as rich as a class hierarchy. Sealed classes give you the safety of an enum with the flexibility of a class.
+The `sealed` / `non-sealed` / `permits` keywords (Java 17+) are increasingly used in modern codebases to model closed hierarchies — for example, an `OrderStatus` that is exactly `PENDING`, `SHIPPED`, or `DELIVERED` and cannot be extended by accident.
 
-The `assert` keyword shows up in tests and in internal invariant checks. It is common to write `assert list != null : "list must be initialised";` inside a method that assumes the list has been set up earlier, so a bug that violates that assumption is caught immediately during development. The key rule is: assertions are for conditions that should never be false in correct code; for user input and external data, you use real `if` checks and throw real exceptions.
+Before sealed classes, you used `enum` for this, but enums cannot have behaviour as rich as a class hierarchy. Sealed classes give you the safety of an enum with the flexibility of a class.
+
+The `assert` keyword shows up in tests and in internal invariant checks. It is common to write `assert list != null : "list must be initialised";` inside a method that assumes the list has been set up earlier, so a bug that violates that assumption is caught immediately during development.
+
+The key rule is: assertions are for conditions that should never be false in correct code; for user input and external data, you use real `if` checks and throw real exceptions.
 
 ## Common Mistakes
 
@@ -1157,11 +1170,19 @@ The `assert` keyword shows up in tests and in internal invariant checks. It is c
 
 ## For the Practice Lab
 
-In the lab version of this lesson, you will see a starter file `KeywordDemo.java` with several deliberate mistakes — a keyword used as a variable name, a missing `break` in a switch, an `if` that uses an `int` as a condition, and a missing `final` where a value should be constant. Fix each one, then add your own short examples using `sealed`/`non-sealed`, `record` (a special kind of class, covered in a later lesson), and a `try-with-resources` block that opens and automatically closes a `StringReader`.
+In the lab version of this lesson, you will see a starter file `KeywordDemo.java` with several deliberate mistakes — a keyword used as a variable name, a missing `break` in a switch, an `if` that uses an `int` as a condition, and a missing `final` where a value should be constant.
+
+Fix each one, then add your own short examples using `sealed`/`non-sealed`, `record` (a special kind of class, covered in a later lesson), and a `try-with-resources` block that opens and automatically closes a `StringReader`.
 
 ## Summary
 
-Java's 50 keywords are the language's reserved vocabulary. They fall into five groups: declaration keywords (`class`, `interface`, `enum`, `abstract`, `final`, `static`, `strictfp`, `native`, `volatile`, `transient`, `synchronized`, `const`, `goto`), control-flow keywords (`if`, `else`, `switch`, `case`, `default`, `for`, `while`, `do`, `break`, `continue`, `return`), class and object keywords (`extends`, `implements`, `instanceof`, `new`, `super`, `this`, `sealed`, `non-sealed`, `permits`), error-handling keywords (`try`, `catch`, `finally`, `throw`, `throws`, `assert`), and the type and modifier keywords (`boolean`, `byte`, `char`, `short`, `int`, `long`, `float`, `double`, `void`, `package`, `import`, `private`, `protected`, `public`). Two reserved words — `const` and `goto` — are unused today. Three literals — `null`, `true`, `false` — behave like keywords but are technically not part of the 50. Every Java program you write is built from these words, so knowing what each one does is the foundation of reading and writing Java confidently.
+Java's 50 keywords are the language's reserved vocabulary.
+
+They fall into five groups: declaration keywords (`class`, `interface`, `enum`, `abstract`, `final`, `static`, `strictfp`, `native`, `volatile`, `transient`, `synchronized`, `const`, `goto`), control-flow keywords (`if`, `else`, `switch`, `case`, `default`, `for`, `while`, `do`, `break`, `continue`, `return`), class and object keywords (`extends`,
+
+`implements`, `instanceof`, `new`, `super`, `this`, `sealed`, `non-sealed`, `permits`), error-handling keywords (`try`, `catch`, `finally`, `throw`, `throws`, `assert`), and the type and modifier keywords (`boolean`, `byte`, `char`, `short`, `int`, `long`, `float`, `double`, `void`, `package`, `import`, `private`, `protected`, `public`).
+
+Two reserved words — `const` and `goto` — are unused today. Three literals — `null`, `true`, `false` — behave like keywords but are technically not part of the 50. Every Java program you write is built from these words, so knowing what each one does is the foundation of reading and writing Java confidently.
 
 ## References
 

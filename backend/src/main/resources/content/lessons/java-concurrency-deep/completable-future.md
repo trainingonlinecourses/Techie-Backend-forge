@@ -9,6 +9,11 @@ docs:
 ---
 # CompletableFuture — Asynchronous Composition Without the Pain
 
+
+## In plain words
+
+What CompletableFuture is, how to chain async operations, handle errors gracefully, combine multiple futures, and build responsive applications.
+
 ## The Concept, From Zero
 
 ### What is CompletableFuture?
@@ -217,6 +222,11 @@ CompletableFuture<String> retry = CompletableFuture
     );
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Shows a short Java snippet.
+
 ### Timeout Support (Java 9+)
 
 // Timeout after 5 seconds
@@ -256,6 +266,12 @@ public CompletableFuture<DashboardData> getDashboard(Long userId) {
     return profile.thenCombine(orders, (p, o) -> 
         new DashboardData(p, o, null)
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Uses lambda expressions.
+
     ).thenCombine(notifs, (data, n) -> 
         new DashboardData(data.profile(), data.orders(), n)
     );
@@ -270,6 +286,13 @@ public CompletableFuture<Report> generateReport(Long id) {
     
     return CompletableFuture.allOf(revenue, txns, stats)
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Uses asynchronous composition with `CompletableFuture`.
+- Uses the `Map` collection.
+
         .thenApply(v -> new Report(
             revenue.join(), txns.join(), stats.join()
         ));
@@ -382,6 +405,22 @@ public class FutureComposition {
 ### Real-World Organization Scenario
 
 A microservices dashboard makes 5 parallel API calls (user profile, orders, notifications, recommendations, billing). Using CompletableFuture.allOf(), all 5 calls run simultaneously. The total response time is the slowest call (200ms) instead of the sum (800ms). If any call fails, exceptionally() returns a graceful fallback. The dashboard loads 4x faster than the sequential version.
+
+## Key Takeaways
+
+- Understand and apply **completable-future** in real code.
+- Understand and apply **async** in real code.
+- Understand and apply **chaining** in real code.
+- Understand and apply **exception-handling** in real code.
+- Understand and apply **composition** in real code.
+
+## Key Takeaways
+
+- Understand and apply **completable-future** in real code.
+- Understand and apply **async** in real code.
+- Understand and apply **chaining** in real code.
+- Understand and apply **exception-handling** in real code.
+- Understand and apply **composition** in real code.
 
 ## References
 

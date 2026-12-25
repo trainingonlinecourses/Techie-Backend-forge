@@ -10,6 +10,11 @@ docs:
 ---
 # java.util.Arrays — The Swiss Army Knife for Arrays
 
+
+## In plain words
+
+Complete guide to the Arrays utility class: sorting, searching, filling, comparing, copying, parallel operations, and the performance implications of each method.
+
 ## The Concept, From Zero
 
 Java arrays don't have methods — `int[]` can't call `.sort()` or `.contains()`. The `java.util.Arrays` class provides **static utility methods** that operate on arrays. It's one of the most-used classes in Java.

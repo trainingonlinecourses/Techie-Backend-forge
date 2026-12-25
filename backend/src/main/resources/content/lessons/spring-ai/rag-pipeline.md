@@ -11,6 +11,11 @@ docs:
 
 # RAG — Retrieval-Augmented Generation
 
+
+## In plain words
+
+The full RAG pipeline — ingest, chunk, embed, retrieve, prompt — and how to ground model answers in your own data.
+
 ## Why RAG
 
 Models know what they were trained on — not *your* codebase, docs, or policies. **RAG** retrieves the relevant pieces of your data and includes them in the prompt, so the model answers from **your** sources instead of hallucinating.
@@ -140,6 +145,16 @@ Users (and auditors) can verify: *the assistant says X, citing lesson Y.* This a
 - Always return sources; evaluate against a golden set.
 
 **Official docs:** [RAG](https://docs.spring.io/spring-ai/reference/api/rag.html) · [QuestionAnswerAdvisor](https://docs.spring.io/spring-ai/reference/api/advisors.html)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("RAG — Retrieval-Augmented Generation");
+    }
+}
+```
 
 ## References
 

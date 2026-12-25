@@ -12,6 +12,11 @@ docs:
 
 # Rollback Rules and the Transaction Boundary
 
+
+## In plain words
+
+@Transactional rolls back on RuntimeException — and not on checked exceptions. That one default causes more "committed when it should have rolled b...
+
 `@Transactional` rolls back on `RuntimeException` — and **not** on checked exceptions. That one default causes more "committed when it should have rolled back" bugs than anything else. This lesson covers rollback rules, where the transaction boundary belongs, and the `readOnly` contract.
 
 ## The Default Rollback Rules

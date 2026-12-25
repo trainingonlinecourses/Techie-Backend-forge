@@ -11,6 +11,11 @@ docs:
 
 # Spring Boot Admin — Monitoring and Managing Your Application
 
+
+## In plain words
+
+Spring Boot Admin Server setup, client registration, Actuator endpoints exposure, logging level management, notification channels, and how organizations monitor application health without expensive APM tools.
+
 ## The concept
 
 Spring Boot Admin (SBA) is a web UI for monitoring and managing Spring Boot applications. It connects to your app's Actuator endpoints and provides a dashboard for health, metrics, environment, logs, and more.

@@ -11,6 +11,11 @@ docs:
 
 # Java Serialization Deep — Serializable, Externalizable and Pitfalls
 
+
+## In plain words
+
+The Serializable contract, writeReplace/readResolve for control, Externalizable for performance, serialVersionUID, cross-version pitfalls, and why JSON often beats Java serialization in production.
+
 ## The concept
 
 **Serialization** is the process of converting a Java object into a byte stream so it can be saved to disk, sent over a network, or stored in a database. **Deserialization** reverses this — reconstructing the object from the byte stream.

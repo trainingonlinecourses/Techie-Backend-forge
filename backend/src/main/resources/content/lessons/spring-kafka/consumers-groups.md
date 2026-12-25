@@ -11,6 +11,11 @@ docs:
 
 # Consumers, Groups & Partitioning
 
+
+## In plain words
+
+How consumer groups split partitions, offsets and rebalancing work, and how to get ordering + idempotency right.
+
 ## The group model — one partition, one consumer
 
 A **consumer group** is how Kafka scales consumption *and* preserves order. Rule: **each partition is assigned to exactly one consumer in the group** at any time.
@@ -93,7 +98,9 @@ Raising partitions later is a **breaking change** (ordering for existing keys sh
 - **Key skew** — hot keys (a popular entity) land on one partition and cap its throughput.
 - Practical default: start with `partitions = 3 × (expected max consumers)`, revisit with data.
 
-> **Why it matters (organizational view)** — The group/partition model is the *concurrency contract* of your event platform. The org must decide: consumer group per service (each reads the full stream independently), partition count owned by the topic owner, and **idempotency as a mandatory code-review checklist item** (every listener handles duplicates). Most Kafka incidents are consumer lag and duplicate processing — both are prevented at design time, not by monitoring.
+> **Why it matters (organizational view)** — The group/partition model is the *concurrency contract* of your event platform. The org must decide: consumer group per service (each reads the full stream independently), partition count owned by the topic owner, and **idempotency as a mandatory code-review checklist item** (every listener handles duplicates).
+
+> Most Kafka incidents are consumer lag and duplicate processing — both are prevented at design time, not by monitoring.
 
 ## Key takeaways
 

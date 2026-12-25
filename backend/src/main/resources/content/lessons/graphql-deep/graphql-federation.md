@@ -12,6 +12,11 @@ docs:
 
 # GraphQL Federation — One Graph, Many Services
 
+
+## In plain words
+
+A monolith GraphQL API works until it doesn't: one schema, one team, one deployment — every team's fields ride in the same schema, and adding a fie...
+
 ## The Concept: When One Schema Becomes Too Big
 
 A monolith GraphQL API works until it doesn't: one schema, one team, one deployment — every team's fields ride in the same schema, and adding a field means coordinating with everyone. **Federation** splits the graph across services while presenting **one unified schema** to clients.

@@ -11,6 +11,11 @@ docs:
 
 # Java ScopedValues — Context Variables for Virtual Threads
 
+
+## In plain words
+
+ThreadLocal replacement for structured contexts, automatic cleanup, request tracing, multi-tenant routing, and virtual thread safety.
+
 ## What Are ScopedValues?
 
 **ScopedValues** (preview in Java 21) provide a way to pass data down a call stack **implicitly**, without threading it through every method parameter. They are the modern replacement for `ThreadLocal`.

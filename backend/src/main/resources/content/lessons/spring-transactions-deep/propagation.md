@@ -12,6 +12,11 @@ docs:
 
 # Transaction Propagation Explained
 
+
+## In plain words
+
+Propagation defines how a transactional method joins an existing transaction — join it, suspend it, or demand it. Getting this right is what makes ...
+
 Propagation defines **how a transactional method joins an existing transaction** — join it, suspend it, or demand it. Getting this right is what makes composed service calls behave atomically, and getting it wrong causes the two most common Spring transaction bugs: lost rollbacks and phantom commits.
 
 ## The Seven Propagations

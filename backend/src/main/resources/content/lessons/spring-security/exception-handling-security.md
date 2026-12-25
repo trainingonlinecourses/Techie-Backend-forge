@@ -11,6 +11,11 @@ docs:
 
 # Security Exception Handling — Auth Errors Done Right
 
+
+## In plain words
+
+Handling authentication and authorization exceptions properly — custom entry points, access denied handlers, and the security pitfalls that leak information to attackers.
+
 ## What is Security Exception Handling? (From Zero)
 
 When a user tries to access a protected resource without logging in (401 Unauthorized) or without the right permissions (403 Forbidden), Spring Security throws specific exceptions. How you handle these exceptions determines:

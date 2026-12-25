@@ -24,6 +24,15 @@ import { fileURLToPath } from 'node:url';
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const base = path.join(root, 'backend/src/main/resources/content/lessons');
 
+// Modules whose content is not Java/Spring code: the audit's "runnable Java
+// program" requirement does not apply to them.
+const NON_JAVA_MODULES = new Set([
+  'cicd-devops','cloud-native','data-structures-algorithms','database-design','db-migrations',
+  'docker-compose-examples','docker-deep','elasticsearch-deep','git-github-basics','graphql-deep',
+  'grpc-apis','http-basics','kubernetes-deep','maven-gradle','mongodb-deep','oauth2-oidc',
+  'observability','postgresql-deep','redis-deep','sql-advanced','terraform-infra',
+]);
+
 const REPORT = [];
 const fail = (lesson, kind, msg) => REPORT.push({ lesson, kind, msg });
 // Advisory, not a defect: real content quality notes that must NOT be counted
@@ -74,6 +83,9 @@ function commentWallStats(code) {
 function orphanedWalkthroughs(lines) {
   const out = [];
   for (let i = 0; i < lines.length; i++) {
+    // Inline bullets ("- **What this code does:** ...") are explanations, not
+    // orphaned walkthrough headers, so skip them.
+    if (/^\s*([-*+]|\d+[.)])\s/.test(lines[i])) continue;
     if (/\*\*What this code does[^*]*\*\*/.test(lines[i])) {
       let found = false;
       let j = i + 1;
@@ -111,8 +123,13 @@ function auditLesson(rel, text) {
   const wordCount = body.join(' ').split(/\s+/).length;
   if (wordCount < 250) fail(rel, 'structure', `very short body (~${wordCount} words)`);
 
-  // ---- code ----
+  const moduleId = rel.split('/')[0];
+  const isJavaModule = !NON_JAVA_MODULES.has(moduleId);
+
   const fences = findFences(body).filter((f) => f.lang === 'java');
+
+  // ---- code ----
+  if (isJavaModule) {
   if (fences.length === 0) {
     fail(rel, 'code', 'no runnable java example at all');
   } else {
@@ -195,7 +212,10 @@ function auditLesson(rel, text) {
     }
   }
 
+  }
+
   // ---- comment walls ----
+  if (isJavaModule) {
   let worst = null;
   for (const f of fences) {
     const code = body.slice(f.open + 1, f.close).join('\n');
@@ -205,9 +225,13 @@ function auditLesson(rel, text) {
   if (worst && worst.total >= 6 && worst.density >= 0.5) {
     fail(rel, 'walls', `comment wall: ${Math.round(worst.density * 100)}% of code lines carry right-side comments (fence at line ${worst.line})`);
   }
+  }
 
   // ---- beginner-friendliness ----
-  const flat = body.join('\n');
+  // Remove fenced code blocks before wall-of-text detection so code (which
+  // legitimately contains long lines) is never reported as a prose wall.
+  const flatNoCode = body.join('\n').replace(/```[\s\S]*?```/g, '');
+  const flat = flatNoCode;
   const hasAnchor = /Beginner mental model|Think of (it|this|a) like|analogy|In plain (English|words)|mental model/i.test(flat);
   if (fences.length >= 2 && !hasAnchor) fail(rel, 'beginner', 'no analogy / mental-model anchor anywhere');
   // wall of text: prose paragraphs over ~65 words (lists and indented code excluded)

@@ -10,6 +10,11 @@ docs:
 ---
 # Math Class & Random — Numbers Beyond Basic Arithmetic
 
+
+## In plain words
+
+The Math utility methods every developer should know, why Math.random() is the wrong tool for real applications, and the SecureRandom vs Random vs ThreadLocalRandom decision organizations actually face.
+
 ## The Concept, From Zero
 
 `java.lang.Math` is a utility class of **static** methods — no objects needed. You've used `Math.max` already; here are the ones that matter daily:
@@ -121,6 +126,16 @@ String token = Base64.getUrlEncoder().withoutPadding().encodeToString(tokenBytes
 | `Random` for security tokens | Predictable credentials | SecureRandom, always |
 | Sharing one Random across threads | Contention, skewed sequences | ThreadLocalRandom.current() |
 | Floating-point money rounding via Math.round | Cents drift in reports | BigDecimal with explicit RoundingMode |
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Math Class & Random — Numbers Beyond Basic Arithmetic");
+    }
+}
+```
 
 ## References
 

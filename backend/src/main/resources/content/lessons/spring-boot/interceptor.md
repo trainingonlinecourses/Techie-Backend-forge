@@ -10,6 +10,11 @@ docs:
 
 # Spring Boot Interceptors — HandlerInterceptor Deep Dive
 
+
+## In plain words
+
+Pre and post request processing with HandlerInterceptor, HandlerInterceptorAdapter, registration patterns, order of execution vs filters, and real-world interceptor use cases.
+
 ## The concept
 
 An **interceptor** in Spring MVC sits between the DispatcherServlet and your controller. It lets you execute logic **before** a request reaches the controller, **after** the controller returns but before the response is sent, and **after** the response is fully completed.

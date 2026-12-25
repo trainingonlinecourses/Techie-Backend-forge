@@ -12,6 +12,11 @@ docs:
 
 # Regular Expressions — Pattern & Matcher in Practice
 
+
+## In plain words
+
+The regex engine, Pattern/Matcher lifecycle, groups and backreferences, and the validation, parsing, and scrubbing scenarios teams use them for.
+
 ## The concept: what a regex is and how the engine works
 
 A regular expression is a **mini-language for describing text patterns**. Java's engine (`java.util.regex`) compiles a pattern string into an internal automaton that scans a target string left to right, trying to match at each position, with three core ideas:

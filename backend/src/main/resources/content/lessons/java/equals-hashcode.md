@@ -10,6 +10,11 @@ docs:
 ---
 # equals, hashCode & toString — The Object Contracts
 
+
+## In plain words
+
+The equals/hashCode contract, why HashSet and HashMap break when you violate it, and how records made the boilerplate obsolete.
+
 ## The Concept, From Zero
 
 Every Java object inherits three methods from `java.lang.Object` — but their default behavior is almost always wrong for business objects. Understanding *why* they're wrong and *how* to fix them is one of the most important Java fundamentals.

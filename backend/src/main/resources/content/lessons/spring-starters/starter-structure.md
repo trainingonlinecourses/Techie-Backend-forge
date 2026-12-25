@@ -9,6 +9,11 @@ docs:
 ---
 # Starter Structure — Anatomy of a Spring Boot Starter
 
+
+## In plain words
+
+The directory layout, META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports, dependency management, and how starters compose together.
+
 ## The Concept, From Zero
 
 A Spring Boot starter is just a JAR with dependencies and an auto-configuration class. The "magic" is in the `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` file that tells Spring Boot what to configure.

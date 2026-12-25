@@ -9,6 +9,11 @@ docs:
 ---
 # Profile-Specific Configuration Properties
 
+
+## In plain words
+
+How @ConfigurationProperties interacts with profiles, profile-specific YAML documents, and environment-specific property binding.
+
 ## The Concept, From Zero
 
 You can have different configuration property values per profile using YAML multi-document or separate profile-specific files. Spring Boot binds the active profile's values automatically.

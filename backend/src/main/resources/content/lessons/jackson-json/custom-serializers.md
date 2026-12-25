@@ -16,7 +16,9 @@ docs:
 
 ## The Concept: When Annotations Aren't Enough
 
-Annotations cover 95% of JSON mapping. The rest needs **code**: a value whose wire format is genuinely custom (a money amount as a string, a date in a legacy format, a cryptographic key), a type that needs processing on the way in or out, or polymorphic handling that annotations can't express cleanly. Jackson opens its pipeline for this: **`JsonSerializer<T>`** (custom write logic) and **`JsonDeserializer<T>`** (custom read logic), registered per-type or per-field.
+Annotations cover 95% of JSON mapping. The rest needs **code**: a value whose wire format is genuinely custom (a money amount as a string, a date in a legacy format, a cryptographic key), a type that needs processing on the way in or out, or polymorphic handling that annotations can't express cleanly.
+
+Jackson opens its pipeline for this: **`JsonSerializer<T>`** (custom write logic) and **`JsonDeserializer<T>`** (custom read logic), registered per-type or per-field.
 
 **The mental model:** the annotations are *rules*; custom serializers are *programs*. When the rules can't produce the wire format you need, you write the program: a serializer class whose `serialize()` method writes exactly what you want, and a deserializer whose `deserialize()` method reads it back. Jackson calls your code at the right point in the pipeline — you're plugged into the machinery, not replacing it.
 
@@ -206,7 +208,9 @@ public UserDto get(@PathVariable Long id) { ... }
 
 ## Recap
 
-Custom serializers and deserializers open Jackson's pipeline to code: a `JsonSerializer<T>` writes the exact wire format (`gen.writeString(...)`), a `JsonDeserializer<T>` reads it back, registered per-field (`@JsonSerialize(using=...)`) or globally via `Jackson2ObjectMapperBuilderCustomizer`. `JsonNode` is the tree model for dynamic/partial JSON; `@JsonTypeInfo` + `@JsonSubTypes` (with an *allowlist* — never `Id.CLASS` on untrusted input) handles polymorphism; and `@JsonView` shapes one object per context. The craft is choosing the right layer — annotations for the 95%, custom code for the wire formats annotations can't express, and DTOs or views for context-dependent shapes — so the JSON contract stays explicit, precise, and safe.
+Custom serializers and deserializers open Jackson's pipeline to code: a `JsonSerializer<T>` writes the exact wire format (`gen.writeString(...)`), a `JsonDeserializer<T>` reads it back, registered per-field (`@JsonSerialize(using=...)`) or globally via `Jackson2ObjectMapperBuilderCustomizer`. `JsonNode` is the tree model for dynamic/partial JSON; `@JsonTypeInfo` + `@JsonSubTypes` (with an *allowlist* — never `Id.
+
+CLASS` on untrusted input) handles polymorphism; and `@JsonView` shapes one object per context. The craft is choosing the right layer — annotations for the 95%, custom code for the wire formats annotations can't express, and DTOs or views for context-dependent shapes — so the JSON contract stays explicit, precise, and safe.
 
 ## References
 

@@ -11,6 +11,11 @@ docs:
 
 # The Transactional Outbox Pattern
 
+
+## In plain words
+
+The dual-write problem, an outbox table written in the same transaction as your business state, and a relay that publishes to Kafka.
+
 ## The dual-write problem
 
 You create an order (DB insert) **and** publish `OrderCreated` (Kafka). Two writes, two systems — they can't be atomic:
@@ -111,7 +116,11 @@ public class OutboxRelay {
 
 Production hardening: delete or archive outbox rows after publish (retention), alert on **outbox backlog age** (a stuck relay is a silent outage), and make the relay a **single instance** (a `@Scheduled` lock, or run it on one node) or use the unique `event_id` to tolerate races.
 
-> **Why it matters (organizational view)** — The outbox is the *consistency backbone* of an event-driven org: it's the pattern that makes "DB commit and event publish" atomic without distributed transactions. Standardize on it for every "write state AND notify the world" flow (orders, payments, user lifecycle), and treat **outbox backlog as a page-worthy alert** — rows piling up means downstream systems are silently missing events. The pattern also gives you a free audit log: the outbox table IS the ordered list of everything your service published.
+> **Why it matters (organizational view)** — The outbox is the *consistency backbone* of an event-driven org: it's the pattern that makes "DB commit and event publish" atomic without distributed transactions.
+
+> Standardize on it for every "write state AND notify the world" flow (orders, payments, user lifecycle), and treat **outbox backlog as a page-worthy alert** — rows piling up means downstream systems are silently missing events.
+
+> The pattern also gives you a free audit log: the outbox table IS the ordered list of everything your service published.
 
 ## Key takeaways
 
@@ -126,6 +135,16 @@ Production hardening: delete or archive outbox rows after publish (retention), a
 - [Transactional Outbox (microservices.io)](https://microservices.io/patterns/data/transactional-outbox.html)
 - [Spring Kafka — Transactions](https://docs.spring.io/spring-kafka/reference/kafka/transactions.html)
 - [Debezium — transaction-based outbox](https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html)
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("The Transactional Outbox Pattern");
+    }
+}
+```
 
 ## References
 

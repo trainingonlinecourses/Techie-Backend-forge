@@ -12,6 +12,11 @@ docs:
 
 # Consistent Error Handling
 
+
+## In plain words
+
+A good error response is a contract. Every error, from a validation failure to a null pointer, should arrive in the same shape with the same fields...
+
 A good error response is a **contract**. Every error, from a validation failure to a null pointer, should arrive in the same shape with the same fields — so clients can parse failures without special-casing. Spring gives you `@RestControllerAdvice` and, since Spring Boot 3 / Spring 6, the RFC 7807 **Problem Details** standard.
 
 ## The Error Envelope

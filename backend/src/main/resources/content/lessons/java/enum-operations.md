@@ -103,13 +103,9 @@ combined.removeAll(EnumSet.of(Status.ACTIVE));
 - `EnumSet.complementOf(deleted)` — flips all bits; O(1) complement
 - The bitmask operations make `contains()`, `add()`, and `remove()` essentially bit operations — **no hashing, no comparison, no allocation**
 
-**Why EnumSet beats HashSet:**
-| Operation | EnumSet | HashSet |
-|---|---|---|
-| `contains(x)` | Bit test (O(1)) | Hash + equals (O(1) avg, O(n) worst) |
-| Memory | 1 long for ≤64 constants | Hash table + Node objects |
-| GC pressure | Zero (no object per entry) | One Node per entry |
-| Iteration | Linear scan of bits | Hash table traversal |
+**Why EnumSet beats HashSet:** | Operation | EnumSet | HashSet | |---|---|---| | `contains(x)` | Bit test (O(1)) | Hash + equals (O(1) avg, O(n) worst) | | Memory | 1 long for ≤64
+
+constants | Hash table + Node objects | | GC pressure | Zero (no object per entry) | One Node per entry | | Iteration | Linear scan of bits | Hash table traversal |
 
 ## EnumMap — the fast map for enum keys
 

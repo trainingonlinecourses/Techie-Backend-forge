@@ -9,6 +9,11 @@ docs:
 ---
 # Profile Activation Methods — Ways to Enable Profiles
 
+
+## In plain words
+
+Every method to activate Spring profiles: command line, environment variables, properties files, programmatic activation, and test annotations.
+
 ## The Concept, From Zero
 
 You can activate Spring profiles in many ways. The order matters — later sources override earlier ones.

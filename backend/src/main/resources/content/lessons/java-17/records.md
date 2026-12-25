@@ -41,6 +41,12 @@ public final class Point {
 }
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Defines `Point` with 5 methods.
+- Uses conditionals.
+
 **Records** reduce this to one line:
 ```java
 

@@ -11,6 +11,11 @@ docs:
 
 # Observability & Evaluation for AI Apps
 
+
+## In plain words
+
+Tracing prompts, tracking tokens and cost, evaluating answer quality, and regression-testing AI features.
+
 ## The new things to observe
 
 LLM apps add dimensions traditional apps don't have: **prompts**, **tokens**, **cost**, **latency**, **model**, and **quality**. Spring AI instruments all of it with Micrometer.
@@ -119,7 +124,9 @@ public final class Prompts {
 
 Version prompts, log which version produced which answer, and A/B before shipping a prompt change.
 
-> **Why it matters (organizational view)** — AI features fail *softly* (confident wrong answers), so they need the same discipline as any feature: traces, cost dashboards, and automated evaluation. The org bar: every AI feature ships with (1) traces for every model call, (2) token/cost per feature, (3) a golden set in CI. That's how "AI is a black box" becomes "AI is an observable, testable component."
+> **Why it matters (organizational view)** — AI features fail *softly* (confident wrong answers), so they need the same discipline as any feature: traces, cost dashboards, and automated evaluation. The org bar: every AI feature ships with (1) traces for every model call, (2) token/cost per feature, (3) a golden set in CI.
+
+> That's how "AI is a black box" becomes "AI is an observable, testable component.
 
 ## Key takeaways
 

@@ -11,6 +11,11 @@ docs:
 
 # Spring Profiles — Environment-Specific Configuration
 
+
+## In plain words
+
+Profile-based beans, YAML multi-document profiles, @Profile on @Configuration, activation strategies, profile groups, and how organizations isolate dev/staging/prod without config drift.
+
 ## The concept
 
 A **profile** is a named, selectable configuration group. When you activate a profile, only the beans, properties, and configuration classes marked for that profile are loaded. This lets you run the same codebase in development, staging, and production with different behaviors — without `if/else` in your code.

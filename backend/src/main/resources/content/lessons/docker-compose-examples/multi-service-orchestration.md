@@ -10,6 +10,11 @@ docs:
 ---
 # Docker Compose — Multi-Service Application Orchestration
 
+
+## In plain words
+
+How Docker Compose defines and runs multi-container applications — networking, volumes, environment variables, and real-world stack configurations for Spring Boot + databases + caches.
+
 ## The Concept, From Zero
 
 Docker Compose lets you define an entire application stack — your Spring Boot backend, PostgreSQL database, Redis cache, RabbitMQ message broker, and Nginx reverse proxy — in a **single YAML file**. One command (`docker compose up`) starts everything, properly networked and configured.

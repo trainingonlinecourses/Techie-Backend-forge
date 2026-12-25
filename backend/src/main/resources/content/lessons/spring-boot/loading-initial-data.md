@@ -11,6 +11,11 @@ docs:
 
 # Loading Initial Data with Spring Boot
 
+
+## In plain words
+
+CommandLineRunner data seeding, data.sql and schema.sql, Flyway migrations, ApplicationRunner, and profile-specific seeders.
+
 ## Why Load Initial Data?
 
 When you deploy a Spring Boot application, the database is often empty. You need to:

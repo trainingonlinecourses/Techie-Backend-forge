@@ -17,7 +17,9 @@ Java 1.0 shipped in January 1996 with one world-changing promise — *compile on
 
 ## The story: from Oak to Java
 
-James Gosling's team at Sun Microsystems started the project in 1991 as **Oak**, a language for interactive television set-top boxes. When that market fizzled, they retargeted the language at the brand-new World Wide Web and renamed it **Java** in 1995. The demo that sold it: a browser called **HotJava** executing a rotating 3D molecule embedded in a page — code downloaded over the network, running *on the visitor's machine*.
+James Gosling's team at Sun Microsystems started the project in 1991 as **Oak**, a language for interactive television set-top boxes. When that market fizzled, they retargeted the language at the brand-new World Wide Web and renamed it **Java** in 1995.
+
+The demo that sold it: a browser called **HotJava** executing a rotating 3D molecule embedded in a page — code downloaded over the network, running *on the visitor's machine*.
 
 On 23 January 1996, **JDK 1.0** shipped publicly. What was actually in the box?
 

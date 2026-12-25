@@ -16,9 +16,13 @@ docs:
 
 ## The Concept: The Patterns for Connecting Systems
 
-Systems don't live alone: a Spring Boot service must read files, call REST APIs, listen to queues, watch directories, poll databases, and transform data between formats. Every one of those integrations repeats the same shapes — poll, filter, transform, route, split, aggregate — and those shapes were catalogued in the book *Enterprise Integration Patterns* (Hohpe & Woolf, 2003). **Spring Integration** is that catalog *as a Spring framework*: message-based, declarative, and testable.
+Systems don't live alone: a Spring Boot service must read files, call REST APIs, listen to queues, watch directories, poll databases, and transform data between formats. Every one of those integrations repeats the same shapes — poll, filter, transform, route, split, aggregate — and those shapes were catalogued in the book *Enterprise Integration Patterns* (Hohpe & Woolf, 2003).
 
-**The mental model:** think of integration as a *pipeline of stations*. A **message** (payload + headers) enters a **channel** (the pipe), passes through **endpoints** — filters (keep or drop), transformers (reshape), routers (send left or right), splitters (one message → many), aggregators (many → one) — and exits to a system (a file, a queue, a REST call). Spring Integration gives each of those stations a name, a component, and a Java DSL — so an integration is described as a *flow*, not scattered imperative code.
+**Spring Integration** is that catalog *as a Spring framework*: message-based, declarative, and testable.
+
+**The mental model:** think of integration as a *pipeline of stations*. A **message** (payload + headers) enters a **channel** (the pipe), passes through **endpoints** — filters (keep or drop), transformers (reshape), routers (send left or right), splitters (one message → many), aggregators (many → one) — and exits to a system (a file, a queue, a REST call).
+
+Spring Integration gives each of those stations a name, a component, and a Java DSL — so an integration is described as a *flow*, not scattered imperative code.
 
 **Why a framework for this?** Hand-written integrations are where "it works on my machine" meets reality: polling races, retry storms, half-written files, mismatched formats, unreadable error handling. The EIP vocabulary gives every integration a *shared shape and a testable structure* — and Spring Integration implements the patterns with the framework's guarantees (transactions, error channels, retry, idempotency) built in.
 
@@ -177,7 +181,11 @@ The flows are Spring beans — the *entire* pipeline is testable in isolation: f
 
 ## Recap
 
-Spring Integration implements the Enterprise Integration Patterns as a message-based Spring framework: **messages** flow through **channels** (direct = sync, queue = async, publish-subscribe = broadcast) and **endpoints** (filter, transformer, router, splitter, aggregator, service activator) — composed declaratively with the **IntegrationFlow DSL**. It's the structured vocabulary for connecting your Spring Boot services to files, queues, APIs, and databases — with transactions, retries, error channels, and idempotency built into the components. The mental model: every integration is a pipeline of named stations, and the framework's grammar (`from...transform...route...handle`) makes integrations readable, testable, and composed from battle-tested patterns rather than hand-rolled loops.
+Spring Integration implements the Enterprise Integration Patterns as a message-based Spring framework: **messages** flow through **channels** (direct = sync, queue = async, publish-subscribe = broadcast) and **endpoints** (filter, transformer, router, splitter, aggregator, service activator) — composed declaratively with the **IntegrationFlow DSL**.
+
+It's the structured vocabulary for connecting your Spring Boot services to files, queues, APIs, and databases — with transactions, retries, error channels, and idempotency built into the components.
+
+The mental model: every integration is a pipeline of named stations, and the framework's grammar (`from...transform...route...handle`) makes integrations readable, testable, and composed from battle-tested patterns rather than hand-rolled loops.
 
 ## References
 

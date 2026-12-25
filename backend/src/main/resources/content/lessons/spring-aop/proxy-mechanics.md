@@ -11,6 +11,11 @@ docs:
 
 # Proxy Mechanics — JDK Dynamic Proxies vs CGLIB
 
+
+## In plain words
+
+How Spring creates proxies, JDK interface proxies vs CGLIB subclass proxies, proxyMode choices, and the proxy pitfalls (self-invocation, final classes).
+
 ## The concept: AOP works through proxies
 
 When Spring's AOP (or `@Transactional`, `@Async`, `@Cacheable`, method security) wraps a bean, the injected reference is **not your class** — it's a **proxy** that intercepts method calls, runs the advice (transaction interceptor, cache interceptor, aspect), then delegates to your real method. Two proxy technologies exist:

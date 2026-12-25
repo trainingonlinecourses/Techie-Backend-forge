@@ -11,6 +11,11 @@ docs:
 
 # Record Patterns and Pattern Matching — Destructuring Data in Java
 
+
+## In plain words
+
+How record patterns deconstruct nested data, pattern matching with switch, sealed class exhaustiveness, and the elimination of verbose instanceof chains.
+
 ## The concept: match and destructure in one step
 
 Pattern matching lets you check the type of an object and extract its components in a single expression. Records — with their automatically-generated components — are the perfect partner: you can destructure a record directly in a `case` or `instanceof`, eliminating the boilerplate of type checks, casts, and getter calls.
@@ -187,19 +192,9 @@ record Loading<T>() implements ApiResponse<T> {}
 
 record ServerConfig(String host, int port, boolean ssl) {}
 
-String validate(ServerConfig config) {
-    return switch (config) {
-        case ServerConfig(String h, int p, true) when p < 1024
-            -> "SSL on privileged port " + p + " — requires root";
-        case ServerConfig(String h, int p, _) when p < 0 || p > 65535
-            -> "Invalid port: " + p;
-        case ServerConfig(String h, _, _)
-            when h == null || h.isBlank()
-            -> "Host cannot be empty";
-        case ServerConfig(_, _, _)
-            -> "OK";
-    };
-}
+String validate(ServerConfig config) {     return switch (config) {         case ServerConfig(String h, int p, true) when p < 1024             -> "SSL on privileged port " + p + " — requires root";         case ServerConfig(String h, int p, _) when p < 0 || p > 65535             -> "Invalid port: " + p;         case ServerConfig(String h,
+
+_, _)             when h == null || h.isBlank()             -> "Host cannot be empty";         case ServerConfig(_, _, _)             -> "OK";     }; }
 
 ## Key takeaways
 

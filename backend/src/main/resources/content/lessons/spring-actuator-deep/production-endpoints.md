@@ -9,6 +9,11 @@ docs:
 ---
 # Spring Boot Actuator — Production Monitoring Endpoints
 
+
+## In plain words
+
+What Actuator provides, health checks, metrics, info endpoints, custom health indicators, custom metrics, and how organizations monitor production systems.
+
 ## The Concept, From Zero
 
 Spring Boot Actuator adds production-ready features to your application:

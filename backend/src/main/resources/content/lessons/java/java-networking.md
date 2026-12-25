@@ -11,6 +11,11 @@ docs:
 
 # Java Networking — Sockets, HTTP, and URL Handling
 
+
+## In plain words
+
+TCP/UDP sockets, HttpClient for REST calls, URL/URLConnection for simple fetches, and how organizations build reliable networked systems. Beginner-friendly with line-by-line code.
+
 ## What is Java Networking? (From Zero)
 
 Networking in Java means **communicating between programs over a network** — whether it's two services talking to each other, a client calling an API, or a server accepting connections. Java provides several layers of networking APIs, from low-level sockets to high-level HTTP clients.

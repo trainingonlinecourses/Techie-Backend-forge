@@ -18,7 +18,9 @@ docs:
 
 Two JUnit 5 features separate "tests that pass" from "tests that prove something": **assertion composition** (`assertAll` — report every failure, not just the first) and **parameterized tests** (run the same test logic against many inputs — the difference between 4 tests and 400). Together they turn a test suite from a red/green toggle into a detailed diagnostic instrument.
 
-**The mental model:** a test is a hypothesis about your code. `assertAll` is the scientific report that lists *every* way the hypothesis failed, not just the first — so one fix cycle addresses the whole failure set. Parameterized tests are the experiment run across the full input space — the same hypothesis, many data points, each with its own name in the report. The combination means: fewer test methods, more coverage, better failure reports.
+**The mental model:** a test is a hypothesis about your code. `assertAll` is the scientific report that lists *every* way the hypothesis failed, not just the first — so one fix cycle addresses the whole failure set.
+
+Parameterized tests are the experiment run across the full input space — the same hypothesis, many data points, each with its own name in the report. The combination means: fewer test methods, more coverage, better failure reports.
 
 ## assertAll: See Every Failure
 
@@ -162,7 +164,9 @@ The `{0}`, `{1}` placeholders inject the invocation arguments into the display n
 
 ## Recap
 
-`assertAll` aggregates every assertion failure into one report — the difference between fixing one bug per run and seeing the whole failure picture at once. Parameterized tests (`@ValueSource`, `@CsvSource`, `@MethodSource`, `@EnumSource`) run one test body against many inputs, each invocation reported as its own named case — collapsing copy-pasted tests into data-driven coverage with self-documenting names. The craft: parameterize same-logic-different-data, include boundaries, name with placeholders, and keep sources next to their tests. Combined, these two features are what make a JUnit suite a *diagnostic instrument* rather than a checkbox.
+`assertAll` aggregates every assertion failure into one report — the difference between fixing one bug per run and seeing the whole failure picture at once. Parameterized tests (`@ValueSource`, `@CsvSource`, `@MethodSource`, `@EnumSource`) run one test body against many inputs, each invocation reported as its own named case — collapsing copy-pasted tests into data-driven coverage with self-documenting names.
+
+The craft: parameterize same-logic-different-data, include boundaries, name with placeholders, and keep sources next to their tests. Combined, these two features are what make a JUnit suite a *diagnostic instrument* rather than a checkbox.
 
 ## References
 

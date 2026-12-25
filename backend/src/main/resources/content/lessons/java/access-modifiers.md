@@ -9,6 +9,11 @@ docs:
 ---
 # Access Modifiers — Controlling Who Can See What
 
+
+## In plain words
+
+private, default (package-private), protected, and public explained with the visibility table, why organizations lock almost everything down, and how encapsulation prevents real production incidents.
+
 ## The Concept, From Zero
 
 Imagine an office building. Some rooms are open to everyone (the lobby), some only for employees (offices), some only for the team that owns them (a locked lab), and some are family-only spaces. **Access modifiers** are Java's door locks on classes, fields, methods, and constructors.

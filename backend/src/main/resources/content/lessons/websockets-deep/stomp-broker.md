@@ -81,8 +81,6 @@ public class ChatController {
 ```
 
 <!-- why -->
-**What this code shows:**
-- Defines `ChatController` with methods `broadcast()`, `notifyNewLesson()`.
 
 
 
@@ -108,6 +106,10 @@ public class StompConfig implements WebSocketMessageBrokerConfigurer {
     }
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+- Defines `ChatController` with methods `broadcast()`, `notifyNewLesson()`.
 
 <!-- why -->
 **What this code shows:**

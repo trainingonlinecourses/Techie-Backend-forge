@@ -12,6 +12,11 @@ docs:
 
 # Forms, Validation and Data Binding
 
+
+## In plain words
+
+REST APIs validate @RequestBody. Classic MVC apps bind form data to model objects with @ModelAttribute and render validation errors back to the use...
+
 REST APIs validate `@RequestBody`. Classic MVC apps bind **form data** to model objects with `@ModelAttribute` and render validation errors back to the user. Both paths share the same Bean Validation engine — this lesson covers the full form lifecycle.
 
 ## Binding Form Data

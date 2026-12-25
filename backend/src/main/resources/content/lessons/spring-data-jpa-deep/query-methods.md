@@ -10,6 +10,11 @@ docs:
 ---
 # Query Methods — From Method Names to Native SQL
 
+
+## In plain words
+
+Derived query methods, JPQL @Query, native SQL, @Modifying, projections, and how organizations build efficient data access layers.
+
 ## The Concept, From Zero
 
 ### What are Query Methods?
@@ -278,6 +283,22 @@ An e-commerce platform has 20+ repositories. They use:
 - @Modifying for batch updates (deactivate users, update statuses)
 
 Each query is tested with `@DataJpaTest` and Testcontainers to ensure correctness across environments.
+
+## Key Takeaways
+
+- Understand and apply **query-methods** in real code.
+- Understand and apply **jpql** in real code.
+- Understand and apply **native-query** in real code.
+- Understand and apply **@query** in real code.
+- Understand and apply **projections** in real code.
+
+## Key Takeaways
+
+- Understand and apply **query-methods** in real code.
+- Understand and apply **jpql** in real code.
+- Understand and apply **native-query** in real code.
+- Understand and apply **@query** in real code.
+- Understand and apply **projections** in real code.
 
 ## References
 

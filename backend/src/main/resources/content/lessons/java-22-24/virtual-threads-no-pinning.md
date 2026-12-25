@@ -11,6 +11,11 @@ capstone: false
 ---
 # Java 24 — Synchronized Virtual Threads & AOT Loading (JEP 491, 483)
 
+
+## In plain words
+
+Java 24 removes the last big virtual-thread footgun — synchronized blocks no longer "pin" carrier threads — and Ahead-of-Time class loading cuts startup time. Virtual threads are now truly production-ready.
+
 ## The idea in one sentence
 
 Virtual threads (Java 21) promised a million cheap threads — but `synchronized` blocks **pinned** them to their carrier thread, quietly destroying scalability. **Java 24 (JEP 491)** fixes that, and **JEP 483** makes startup faster by loading classes ahead of time.

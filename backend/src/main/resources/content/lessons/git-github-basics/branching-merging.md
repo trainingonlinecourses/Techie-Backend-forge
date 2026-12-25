@@ -12,6 +12,11 @@ docs:
 
 # Branching and Merging — Parallel Work, Joined History
 
+
+## In plain words
+
+A branch is a movable label on a commit — a separate timeline of work. The default branch is main (the "official" line). When you create a branch, ...
+
 ## The Concept: Multiple Timelines, One Project
 
 A **branch** is a movable label on a commit — a *separate timeline* of work. The default branch is `main` (the "official" line). When you create a branch, you get your own timeline diverging from main; commits you make don't affect main until you **merge** them back.

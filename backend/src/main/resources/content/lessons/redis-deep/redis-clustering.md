@@ -11,6 +11,11 @@ docs:
 
 # Redis Clustering — Complete Beginner's Guide
 
+
+## In plain words
+
+How Redis scales from single instance to cluster, sharding, replication, and the Spring Boot configuration for high availability.
+
 ## Why clustering matters
 
 A single Redis instance handles ~100K operations/second, stores up to your server's RAM, and is a single point of failure. **Clustering** solves all three problems:

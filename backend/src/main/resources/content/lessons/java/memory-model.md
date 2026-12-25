@@ -1,6 +1,6 @@
 ---
-title: The Java Memory Model — Visibility, Happens-Before and Volatile
-summary: Why shared fields go stale across threads, the happens-before rules that make visibility deterministic, and the volatile/atomic patterns orgs rely on.
+title: The Java Memory Model — Visibility, thread visibility and Volatile
+summary: Why shared fields go stale across threads, the thread-visibility rules that make visibility deterministic, and the volatile/atomic patterns orgs rely on.
 order: 67
 minutes: 22
 topics: [memory-model, happens-before, volatile, visibility, atomicity, data-race, memory-barrier]
@@ -9,7 +9,12 @@ docs:
   - https://jenkov.com/tutorials/java-concurrency/java-memory-model.html
 ---
 
-# The Java Memory Model — Visibility, Happens-Before and Volatile
+# The Java Memory Model — Visibility, thread visibility and Volatile
+
+
+## In plain words
+
+Why shared fields go stale across threads, the thread visibility rules that make visibility deterministic, and the volatile/atomic patterns orgs rely on.
 
 ## The concept: threads don't see each other's writes instantly
 

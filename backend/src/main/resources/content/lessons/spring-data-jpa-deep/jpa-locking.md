@@ -11,6 +11,11 @@ docs:
 
 # JPA Locking — Optimistic and Pessimistic Concurrency Control
 
+
+## In plain words
+
+Lost updates, @Version optimistic locking, pessimistic locks and their isolation cost, and the scenario-driven choice of which to use.
+
 ## The concept: the lost-update problem
 
 Two users read the same record, both edit it, both save — the second save **silently overwrites** the first user's change. That's a **lost update**, and it's a classic production data-integrity bug:

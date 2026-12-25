@@ -9,6 +9,11 @@ docs:
 ---
 # Spring Boot + PostgreSQL + Redis — Production-Ready Compose Stack
 
+
+## In plain words
+
+Complete Docker Compose configuration for a Spring Boot app with PostgreSQL database and Redis cache, including health checks, volumes, and environment variables.
+
 ## The Concept, From Zero
 
 When you deploy a Spring Boot application, it rarely runs alone. You need a database (PostgreSQL), a cache (Redis), and your application server. Docker Compose lets you define all three services in one file and start them with a single command.

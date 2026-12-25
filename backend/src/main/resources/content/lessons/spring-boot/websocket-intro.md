@@ -10,6 +10,11 @@ docs:
 ---
 # WebSockets — Real-Time Communication Without Polling
 
+
+## In plain words
+
+What WebSockets are, how they differ from HTTP, STOMP protocol, and how organizations use them for chat, notifications, and live dashboards.
+
 ## The Concept, From Zero
 
 ### What are WebSockets?
@@ -271,6 +276,22 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 ### Real-World Organization Scenario
 
 A stock trading platform uses WebSockets to push real-time price updates to 50,000 traders. Each trader subscribes to their watched stocks via `/topic/prices/AAPL`, `/topic/prices/GOOGL`. The server pushes updates every 100ms. Without WebSockets, they'd need 50,000 HTTP polls per second. With WebSockets, they maintain 50,000 persistent connections and push only when prices change.
+
+## Key Takeaways
+
+- Understand and apply **websocket** in real code.
+- Understand and apply **stomp** in real code.
+- Understand and apply **real-time** in real code.
+- Understand and apply **push-notifications** in real code.
+- Understand and apply **spring-websocket** in real code.
+
+## Key Takeaways
+
+- Understand and apply **websocket** in real code.
+- Understand and apply **stomp** in real code.
+- Understand and apply **real-time** in real code.
+- Understand and apply **push-notifications** in real code.
+- Understand and apply **spring-websocket** in real code.
 
 ## References
 

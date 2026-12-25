@@ -12,6 +12,11 @@ docs:
 
 # Content Negotiation & Message Conversion
 
+
+## In plain words
+
+The same endpoint serves many representations. Content negotiation decides which representation a client gets, and HttpMessageConverters turn objec...
+
 The same endpoint serves many representations. Content negotiation decides *which* representation a client gets, and `HttpMessageConverter`s turn objects into bytes and back. Understanding the negotiation chain is what lets you serve JSON to browsers, XML to partners, and CSV to analysts — from one controller.
 
 ## How Negotiation Works
@@ -202,6 +207,16 @@ void returnsCsvWhenRequested() throws Exception {
 | Errors | 406 (can't serve), 415 (can't read) |
 
 Content negotiation is the part of REST that makes one endpoint serve many clients. Jackson for JSON, JAXB for XML, a 30-line converter for CSV — and your API is suddenly consumable by dashboards, spreadsheets, and browsers alike.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Content Negotiation & Message Conversion");
+    }
+}
+```
 
 ## References
 

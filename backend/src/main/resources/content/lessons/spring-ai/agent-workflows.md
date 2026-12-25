@@ -124,21 +124,20 @@ public class AiAgentService {
         this.restaurantTools = restaurantTools;
     }
 
-    // Single agent with multiple tools:
+// Single agent with multiple tools:
     public String askAgent(String question) {
         return chatClient.prompt()
             .system("""
                 You are a helpful travel assistant. You have access to tools
                 for checking weather, finding restaurants, and calculating distances.
-                Use the tools to answer questions accurately. If you need multiple
+                Use the tools to answer questions accurately.
+If you need multiple
                 pieces of information, call the tools in sequence.
                 """)
             .user(question)
             .tools(weatherTools, restaurantTools)         // Register available tools
             .call()
-            .content();                                    // AI decides which tools to call
-    }
-}
+            .
 
 **Line-by-line explained:**
 - `.tools(weatherTools, restaurantTools)` — Makes these tool classes available to the AI. The AI can see the method names and descriptions.
@@ -238,21 +237,9 @@ public class SupportAgent {
         return escalationService.create(summary, urgency);
     }
 
-    public String handleCustomerRequest(String message) {
-        return chatClient.prompt()
-            .system("""
-                You are a customer support agent for an e-commerce company.
-                You can look up orders, process refunds, and escalate to humans.
-                Always be helpful and empathetic. Only process refunds when the
-                customer is clearly entitled (wrong item, damaged, etc.).
-                Escalate to human if the issue is complex or the customer is upset.
-                """)
-            .user(message)
-            .tools(this)                                   // All @Tool methods in this class
-            .call()
-            .content();
-    }
-}
+public String handleCustomerRequest(String message) {         return chatClient.prompt()             .system("""                 You are a customer support agent for an e-commerce company.                 You can look up orders, process refunds, and escalate to humans.                 Always be helpful and empathetic. Only process refunds when the                 customer is clearly entitled (wrong item, damaged, etc.
+
+).                 Escalate to human if the issue is complex or the customer is upset.                 """)             .user(message)             .tools(this)                                   // All @Tool methods in this class             .call()             .
 
 ### Scenario 2: Data Analysis Agent
 

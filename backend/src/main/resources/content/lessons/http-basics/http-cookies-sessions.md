@@ -12,6 +12,11 @@ docs:
 
 # Cookies and Sessions — State on a Stateless Protocol
 
+
+## In plain words
+
+HTTP is stateless: each request is independent — the server doesn't know it's the same person who logged in a minute ago. Yet every web app remembe...
+
 ## The Concept: Remembering Across Stateless Requests
 
 HTTP is **stateless**: each request is independent — the server doesn't know it's the same person who logged in a minute ago. Yet every web app *remembers* you: your cart, your login, your preferences. How?

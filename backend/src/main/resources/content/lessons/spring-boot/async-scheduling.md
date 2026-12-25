@@ -10,6 +10,11 @@ docs:
 
 # @Async, @Scheduled & Background Work
 
+
+## In plain words
+
+Running work off the request thread, scheduled jobs, and the pitfalls (proxy, executor tuning, missed runs).
+
 ## @Async: offload work from the request thread
 
 ```java

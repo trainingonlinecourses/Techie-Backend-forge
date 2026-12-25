@@ -18,7 +18,9 @@ docs:
 
 The previous lessons covered *getting* tokens. Production is about *managing* them: what happens when the access token expires (refresh tokens), how to keep long-lived sessions safe (rotation), and how the machine-to-machine flow (client credentials) fits. Every piece of this lesson is a *security decision* — the OAuth2 ecosystem's consensus on how to balance convenience against the realities of stolen tokens, leaked secrets, and long-lived sessions.
 
-**The mental model:** the access token is a short-lived key card that expires every 15 minutes; the **refresh token** is the *membership card* that gets you a new key card without re-authenticating. The membership card is far more powerful (it's valid for days and can mint new access tokens), so it must be guarded more strictly — and the modern standard, **refresh token rotation**, makes it *single-use*: every refresh *replaces* the membership card, so a stolen one becomes worthless the moment it's used.
+**The mental model:** the access token is a short-lived key card that expires every 15 minutes; the **refresh token** is the *membership card* that gets you a new key card without re-authenticating.
+
+The membership card is far more powerful (it's valid for days and can mint new access tokens), so it must be guarded more strictly — and the modern standard, **refresh token rotation**, makes it *single-use*: every refresh *replaces* the membership card, so a stolen one becomes worthless the moment it's used.
 
 ## The Token Lifecycle
 
@@ -123,7 +125,11 @@ Spring Security configures both sides from properties: the *client* gets tokens 
 
 ## Recap
 
-Production OAuth2 is token lifecycle management: short-lived access tokens (minutes) refreshed via long-lived **refresh tokens** — which modern practice makes **single-use with rotation**, converting theft from permanent into detectable. The **client-credentials flow** serves server-to-server calls (one client identity per service, secrets in the vault, cached short-lived tokens). The security checklist — short tokens, rotating refresh tokens, secrets in stores, state/nonce, exact redirect allowlists, JWKS rotation, full claim validation — is the consensus that makes delegation safe at scale. Spring Security configures the client and resource-server sides from properties; this module's lessons are the model that makes those properties comprehensible and debuggable when the tokens misbehave.
+Production OAuth2 is token lifecycle management: short-lived access tokens (minutes) refreshed via long-lived **refresh tokens** — which modern practice makes **single-use with rotation**, converting theft from permanent into detectable. The **client-credentials flow** serves server-to-server calls (one client identity per service, secrets in the vault, cached short-lived tokens).
+
+The security checklist — short tokens, rotating refresh tokens, secrets in stores, state/nonce, exact redirect allowlists, JWKS rotation, full claim validation — is the consensus that makes delegation safe at scale.
+
+Spring Security configures the client and resource-server sides from properties; this module's lessons are the model that makes those properties comprehensible and debuggable when the tokens misbehave.
 
 ## References
 

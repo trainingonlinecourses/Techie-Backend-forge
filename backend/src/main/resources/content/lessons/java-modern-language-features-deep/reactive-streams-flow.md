@@ -10,9 +10,16 @@ docs:
 ---
 # Reactive Streams in the JDK — java.util.concurrent.Flow
 
+
+## In plain words
+
+Java 9 introduced java.util.concurrent.Flow, a standard API for reactive streams — asynchronous streams of data with backpressure. The JDK includes the interfaces (Publisher, Subscriber, Subscription, Processor) and a base implementation (SubmissionPublisher). This lesson explains the reactive streams model, the four interfaces, how backpressure works through the Subscription, and how to use SubmissionPublisher to build a simple reactive pipeline.
+
 ## The Concept, From Zero
 
-Reactive programming is a style where you work with streams of data that arrive over time, and you define how to react to each piece of data as it arrives — rather than pulling data from a collection when you are ready. The reactive streams model is a standard for asynchronous streams with **backpressure** — a way for the consumer to tell the producer how much data it can handle, so a fast producer does not overwhelm a slow consumer.
+Reactive programming is a style where you work with streams of data that arrive over time, and you define how to react to each piece of data as it arrives — rather than pulling data from a collection when you are ready.
+
+The reactive streams model is a standard for asynchronous streams with **backpressure** — a way for the consumer to tell the producer how much data it can handle, so a fast producer does not overwhelm a slow consumer.
 
 Java 9 added `java.util.concurrent.Flow` as the standard API for reactive streams. It is not a full reactive programming library like Project Reactor or RxJava — it is the base-level standard that those libraries build on, and it gives the JDK a common language for asynchronous streams.
 
@@ -450,7 +457,9 @@ This is a simple pipeline, but it shows the shape of a reactive stream: a source
 
 In a backend team, the JDK's `Flow` API shows up in two ways.
 
-First, as the standard reactive streams API that Spring WebFlux and Project Reactor implement. If you use Spring WebFlux, the reactive streams interfaces are under the hood — `Flux` and `Mono` from Project Reactor implement `Publisher`, and the whole reactive HTTP and data stack is built on the reactive streams model with backpressure. Understanding the JDK's `Flow` interfaces helps you understand what WebFlux is doing, because the concepts are the same: publisher, subscriber, subscription, backpressure.
+First, as the standard reactive streams API that Spring WebFlux and Project Reactor implement. If you use Spring WebFlux, the reactive streams interfaces are under the hood — `Flux` and `Mono` from Project Reactor implement `Publisher`, and the whole reactive HTTP and data stack is built on the reactive streams model with backpressure.
+
+Understanding the JDK's `Flow` interfaces helps you understand what WebFlux is doing, because the concepts are the same: publisher, subscriber, subscription, backpressure.
 
 Second, as a lightweight way to build reactive pipelines without a heavy dependency. If you need a simple asynchronous pipeline — a producer that publishes items, a filter, and a subscriber — you can build it with `SubmissionPublisher` and custom subscribers without adding Project Reactor or RxJava. This is useful for internal tools, demos, and small pipelines where the full reactive library would be overkill.
 
@@ -470,11 +479,19 @@ The key concept to understand is backpressure. In a reactive stream, the subscri
 
 ## For the Practice Lab
 
-In the lab, you will see a starter with a `SubmissionPublisher` that subscribes a subscriber that requests `Long.MAX_VALUE` in `onSubscribe` and then processes items as they arrive. Modify the subscriber to request items one at a time, with a small delay in `onNext` to simulate slow processing, and observe that the publisher respects the backpressure — the publisher does not flood the subscriber. Then add a second subscriber that requests two items at a time, and observe that each subscriber has its own backpressure window. Finally, implement a simple filter processor that drops items matching a predicate, and wire it between the source and the subscriber to build a small pipeline.
+In the lab, you will see a starter with a `SubmissionPublisher` that subscribes a subscriber that requests `Long.MAX_VALUE` in `onSubscribe` and then processes items as they arrive. Modify the subscriber to request items one at a time, with a small delay in `onNext` to simulate slow processing, and observe that the publisher respects the backpressure — the publisher does not flood the subscriber.
+
+Then add a second subscriber that requests two items at a time, and observe that each subscriber has its own backpressure window. Finally, implement a simple filter processor that drops items matching a predicate, and wire it between the source and the subscriber to build a small pipeline.
 
 ## Summary
 
-Java 9 introduced `java.util.concurrent.Flow`, a standard API for reactive streams — asynchronous streams with backpressure. The four interfaces are `Publisher` (produces items), `Subscriber` (consumes items and requests them via a `Subscription`), `Subscription` (the link between publisher and subscriber, with `request(n)` for backpressure and `cancel()` to stop), and `Processor` (both a subscriber and a publisher, for transformation stages). The JDK provides `SubmissionPublisher` as a concrete publisher. Backpressure is the subscriber's way of controlling the pace — by calling `subscription.request(n)`, the subscriber tells the publisher how many more items it can handle. Requesting `Long.MAX_VALUE` disables backpressure. The JDK's `Flow` is the base standard that libraries like Project Reactor implement, but it does not provide rich operators — for a full reactive programming model, use a library like Project Reactor (the basis of Spring WebFlux) or RxJava. Understanding the JDK's `Flow` interfaces is the foundation for understanding reactive streams in Java.
+Java 9 introduced `java.util.concurrent.Flow`, a standard API for reactive streams — asynchronous streams with backpressure. The four interfaces are `Publisher` (produces items), `Subscriber` (consumes items and requests them via a `Subscription`), `Subscription` (the link between publisher and subscriber, with `request(n)` for backpressure and `cancel()` to stop), and `Processor` (both a subscriber and a publisher, for transformation stages).
+
+The JDK provides `SubmissionPublisher` as a concrete publisher. Backpressure is the subscriber's way of controlling the pace — by calling `subscription.
+
+request(n)`, the subscriber tells the publisher how many more items it can handle. Requesting `Long.MAX_VALUE` disables backpressure. The JDK's `Flow` is the base standard that libraries like Project Reactor implement, but it does not provide rich operators — for a full reactive programming model, use a library like Project Reactor (the basis of Spring WebFlux) or RxJava.
+
+Understanding the JDK's `Flow` interfaces is the foundation for understanding reactive streams in Java.
 
 ## References
 

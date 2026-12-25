@@ -11,6 +11,11 @@ docs:
 
 # CommandLineRunner & ApplicationRunner
 
+
+## In plain words
+
+Run code at startup after Spring context loads, ordered runners, conditional execution, data seeding, cache warming, and health checks.
+
 ## What Are They?
 
 When Spring Boot starts your application, it creates all the beans, wires them together, and then... what? Sometimes you need to **run some code once at startup** — like loading initial data, warming a cache, or validating configuration.

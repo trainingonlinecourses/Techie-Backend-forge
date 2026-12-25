@@ -10,6 +10,11 @@ docs:
 ---
 # Stream API — Processing Collections the Functional Way
 
+## In plain words
+
+A short mental model for the topic above.
+
+
 ## The Concept, From Zero
 
 Before Java 8, processing a collection meant writing loops:
@@ -24,6 +29,12 @@ for (Employee e : employees) {
     }
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Uses loops.
+- Uses conditionals.
 
 **Streams** let you describe *what* you want, not *how* to do it:
 ```java
@@ -379,6 +390,16 @@ public List<EnrichedOrder> enrichOrders(List<RawOrder> rawOrders) {
 | Mutating captured objects | `stream.forEach(list::add)` — concurrent modification | Use `.collect()` instead |
 | Forgetting terminal operation | `stream.filter(...)` does nothing | Always end with a terminal op |
 | Parallel for small data | More overhead than sequential | Use `parallelStream()` only for large datasets |
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Stream API — Processing Collections the Functional Way");
+    }
+}
+```
 
 ## References
 

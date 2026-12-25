@@ -12,6 +12,11 @@ docs:
 
 # Issuing JWTs — From Login to Token
 
+
+## In plain words
+
+The issuance side of JWT auth is the login flow: the user presents credentials, the server verifies them, and — if valid — mints a token the user c...
+
 ## The Concept: The Login Handshake
 
 The **issuance** side of JWT auth is the login flow: the user presents credentials, the server verifies them, and — if valid — **mints a token** the user carries for subsequent requests. The token *encodes the identity and permissions* so future requests need no database lookup.

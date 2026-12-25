@@ -12,6 +12,11 @@ docs:
 
 # StringBuilder — Building Strings Efficiently
 
+
+## In plain words
+
+Recall that String is immutable — every operation that "changes" a string creates a new object. Now think about building a sentence word by word in...
+
 ## The Concept: The Cost of "Adding" Strings
 
 Recall that `String` is immutable — every operation that "changes" a string creates a **new object**. Now think about building a sentence word by word in a loop:

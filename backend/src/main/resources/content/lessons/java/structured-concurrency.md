@@ -11,6 +11,11 @@ docs:
 
 # Structured Concurrency — Predictable Parallelism in Java 21
 
+
+## In plain words
+
+Why structured concurrency replaces thread pools and CompletableFuture for many tasks, how TaskScope manages the lifecycle of concurrent work, and the patterns for gathering results.
+
 ## The concept: concurrency with clear boundaries
 
 Structured concurrency (preview in Java 21) treats concurrent tasks like blocks in a try-with-resources: all tasks must complete before the scope exits. If one task fails, the scope cancels the others. No orphaned threads, no forgotten error handling, no complex CompletableFuture chains. The code's structure *is* the concurrency lifecycle.
@@ -26,6 +31,13 @@ CompletableFuture<Account> acctFuture = CompletableFuture.supplyAsync(() -> fetc
 // What if userFuture fails? acctFuture keeps running...
 // What if the method returns before futures complete? They run in background...
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Uses asynchronous composition with `CompletableFuture`.
+- Uses lambda expressions.
+- Uses generics.
 
 ## TaskScope — structured concurrency
 
@@ -49,6 +61,14 @@ public UserProfile loadProfile(long userId) throws Exception {
 }
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Uses lambda expressions.
+- Uses the `List` collection.
+- Uses local type inference with `var`.
+- Uses generics.
+
 **ShutdownOnFailure:** if any task fails, cancel all others and propagate the exception. **ShutdownOnSuccess:** if any task succeeds, cancel the rest and return the first success.
 
 ## ShutdownOnSuccess — first-wins pattern
@@ -66,6 +86,14 @@ public String fetchFromAnyServer(List<String> servers) throws Exception {
 }
 // If server A responds in 50ms and server B in 5s, B is cancelled
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Uses lambda expressions.
+- Uses the `List` collection.
+- Uses local type inference with `var`.
+- Uses loops.
 
 ## Error handling — failures are always visible
 
@@ -88,6 +116,13 @@ try (var scope = new StructuredTaskScope.ShutdownOnFailure()) {
 }
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- Uses lambda expressions.
+- Uses local type inference with `var`.
+- Uses generics.
+
 ## org patterns
 
 **Parallel API aggregation:** call 3 microservices simultaneously, combine results:
@@ -105,6 +140,12 @@ public OrderDetails getOrderDetails(long orderId) throws Exception {
     }
 }
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- Uses lambda expressions.
+- Uses local type inference with `var`.
 
 **Retry with fallback:** first try with timeout, fallback to cached:
 
@@ -131,6 +172,16 @@ try (var scope = new StructuredTaskScope.ShutdownOnSuccess<Data>()) {
 - `scope.join()` waits for all tasks; `scope.throwIfFailed()` propagates errors. Both are mandatory.
 - Use structured concurrency instead of CompletableFuture when you need parallel execution with guaranteed lifecycle management.
 - Still in preview in Java 21 — use `--enable-preview` and be aware the API may evolve.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Structured Concurrency — Predictable Parallelism in Java 21");
+    }
+}
+```
 
 ## References
 

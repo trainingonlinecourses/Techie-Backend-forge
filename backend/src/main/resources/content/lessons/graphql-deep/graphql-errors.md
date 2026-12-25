@@ -12,6 +12,11 @@ docs:
 
 # GraphQL Errors — Field-Scoped Failure
 
+
+## In plain words
+
+REST errors are wholeresponse: a 500 or 400 kills everything. GraphQL errors are fieldscoped: one field can fail while its siblings succeed, and th...
+
 ## The Concept: Partial Success Is the Design
 
 REST errors are whole-response: a 500 or 400 kills everything. **GraphQL errors are field-scoped**: one field can fail while its siblings succeed, and the response reports both — the successful data *and* a structured error describing exactly what failed and where.

@@ -27,13 +27,8 @@ String oldSql = "SELECT u.id, u.name, u.email\n" +
 ```
 
 <!-- why -->
-**What this code shows:**
 
-- Each line is a separate string joined by `+`.
-- `\n` adds the line break by hand.
-- One missed `\n` or quote breaks the query.
 
-Java 13 introduced text blocks as a preview, and Java 17 finalized them (JEP 378). A text block starts with `"""` followed by a line break, and ends with `"""`. Everything between them is the string, line by line.
 
 ```java
 // NEW WAY — a text block keeps the layout you type
@@ -44,6 +39,13 @@ String modernSql = """
         ORDER BY u.name
         """;
 ```
+
+<!-- why -->
+**What this code shows:**
+- Each line is a separate string joined by `+`.
+- `\n` adds the line break by hand.
+- One missed `\n` or quote breaks the query.
+Java 13 introduced text blocks as a preview, and Java 17 finalized them (JEP 378). A text block starts with `"""` followed by a line break, and ends with `"""`. Everything between them is the string, line by line.
 
 <!-- why -->
 **What this code shows:**

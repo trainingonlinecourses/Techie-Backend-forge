@@ -12,6 +12,11 @@ docs:
 
 # Reactive Data Access — R2DBC
 
+
+## In plain words
+
+R2DBC drivers, ReactiveCrudRepository, reactive MongoDB, and transactions in a reactive world.
+
 ## The problem: JDBC is blocking
 
 JDBC drivers block the thread while a query runs — that's the whole reason WebFlux can't use JPA/Hibernate in a request thread. The ecosystem answer: **R2DBC** (Reactive Relational Database Connectivity), a reactive SQL driver API, plus reactive repositories.
@@ -110,7 +115,9 @@ CREATE TABLE IF NOT EXISTS customers (
 );
 ```
 
-> **Why it matters (organizational view)** — R2DBC is a real operational decision: no ORM conveniences, no lazy loading, explicit transactions. The org should adopt it for **the reactive services only**, and keep the "entity mapping" burden low by standardizing on derived queries + small row types. Also: monitor connection pool usage like you would JDBC — a reactive pool exhaustion shows up as timeouts, not thread dumps. If a service's data layer is complex relational modeling, that's a signal it belongs on servlet+JPA, not forced into reactive.
+> **Why it matters (organizational view)** — R2DBC is a real operational decision: no ORM conveniences, no lazy loading, explicit transactions. The org should adopt it for **the reactive services only**, and keep the "entity mapping" burden low by standardizing on derived queries + small row types.
+
+> Also: monitor connection pool usage like you would JDBC — a reactive pool exhaustion shows up as timeouts, not thread dumps. If a service's data layer is complex relational modeling, that's a signal it belongs on servlet+JPA, not forced into reactive.
 
 ## Key takeaways
 

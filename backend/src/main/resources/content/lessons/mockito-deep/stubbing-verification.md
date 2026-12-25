@@ -18,7 +18,9 @@ docs:
 
 The basics cover `when(x).thenReturn(y)` and `verify(x).times(n)`. Real tests outgrow them fast: stubs that must *compute* an answer from the arguments, matchers for custom argument types, verification of *order*, and verification with *timeouts* (for async code). This lesson is that middle tier — the patterns that make Mockito handle production-shaped tests.
 
-**The mental model:** simple stubbing is "give me a canned answer." `doAnswer` is "compute the answer from what was passed" — the mock becomes a tiny function. Matchers are the *pattern* language for "which calls count". Verify modes are the *accounting* — how many times, in what order, how quickly. Each tool exists because tests that only use the basics end up either over-stubbed (brittle) or under-verified (blind).
+**The mental model:** simple stubbing is "give me a canned answer." `doAnswer` is "compute the answer from what was passed" — the mock becomes a tiny function. Matchers are the *pattern* language for "which calls count".
+
+Verify modes are the *accounting* — how many times, in what order, how quickly. Each tool exists because tests that only use the basics end up either over-stubbed (brittle) or under-verified (blind).
 
 ## Argument Matchers, In Depth
 
@@ -209,7 +211,9 @@ The biggest real-world Mockito problem is **over-stubbing**: stubbing everything
 
 ## Recap
 
-Advanced Mockito is the middle tier between basics and desperation: **argument matchers** (`any`, `eq`, `argThat` — all-or-nothing per call) describe which calls count; **`doAnswer`** computes answers from the arguments (ID generation, callbacks); the **`do*` family** handles voids and spies where `when()` can't; **verify modes** (`times`, `never`, `atLeastOnce`, `verifyNoInteractions`, `inOrder`) provide the full accounting of interactions; and **`timeout()`** tames async verification. The discipline that ties it together: stub only what the path uses, verify what you care about, and when a test demands elaborate mocking, question the design before adding another layer of stubs.
+Advanced Mockito is the middle tier between basics and desperation: **argument matchers** (`any`, `eq`, `argThat` — all-or-nothing per call) describe which calls count; **`doAnswer`** computes answers from the arguments (ID generation, callbacks); the **`do*` family** handles voids and spies where `when()` can't; **verify modes** (`times`, `never`, `atLeastOnce`, `verifyNoInteractions`, `inOrder`) provide the full accounting of interactions; and **`timeout()`** tames async verification.
+
+The discipline that ties it together: stub only what the path uses, verify what you care about, and when a test demands elaborate mocking, question the design before adding another layer of stubs.
 
 ## References
 

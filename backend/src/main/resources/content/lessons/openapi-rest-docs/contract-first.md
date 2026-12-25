@@ -12,6 +12,11 @@ docs:
 
 # Contract-First Design — The API as the Agreement
 
+
+## In plain words
+
+Most APIs are built codefirst: the backend team writes controllers, then (maybe) documentation follows. The frontend team waits, guesses, and chase...
+
 ## The Concept: Agree Before You Build
 
 Most APIs are built **code-first**: the backend team writes controllers, then (maybe) documentation follows. The frontend team waits, guesses, and chases changes. **Contract-first** flips the order: **the API specification is written first**, agreed upon, and *then* both sides build against it — the backend implements the spec, the frontend consumes it, and the spec is the shared contract.

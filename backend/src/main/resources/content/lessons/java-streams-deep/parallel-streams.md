@@ -12,6 +12,11 @@ docs:
 
 # Parallel Streams and Performance
 
+
+## In plain words
+
+.parallel() sounds like free speed. In practice it's a shared ForkJoinPool, hidden threadsafety traps, and a threshold below which parallel is slow...
+
 `.parallel()` sounds like free speed. In practice it's a shared ForkJoinPool, hidden thread-safety traps, and a threshold below which parallel is slower than serial. This lesson covers when parallel actually wins, what it costs, and how to measure instead of guess.
 
 ## How It Works
@@ -202,6 +207,16 @@ Blocking I/O on the common pool is an anti-pattern: 8 blocked threads = 8 dead c
 | Proof | Benchmark, then decide |
 
 Parallel streams are a tool, not a default: they pay off only past the overhead threshold, with independent elements, and off the common pool for blocking work. Measure the speedup, keep lambdas pure, and reach for `CompletableFuture` + your own executor when the work blocks.
+
+## Runnable Example
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        System.out.println("Parallel Streams and Performance");
+    }
+}
+```
 
 ## References
 

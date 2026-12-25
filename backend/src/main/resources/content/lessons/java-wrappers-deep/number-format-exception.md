@@ -9,6 +9,11 @@ docs:
 ---
 # NumberFormatException — Parsing Failures and Safe Conversion
 
+
+## In plain words
+
+What causes NumberFormatException, safe parsing with try-catch, optional-based parsing, input validation patterns, and locale-aware number parsing.
+
 ## The Concept, From Zero
 
 `NumberFormatException` is thrown when you try to parse a string that isn't a valid number. It's one of the most common runtime exceptions in Java.

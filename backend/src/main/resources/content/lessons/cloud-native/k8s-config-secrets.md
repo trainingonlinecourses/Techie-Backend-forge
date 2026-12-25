@@ -11,6 +11,11 @@ docs:
 
 # ConfigMaps & Secrets in Kubernetes
 
+
+## In plain words
+
+Configuration as first-class objects — ConfigMaps for non-secret config, Secrets for credentials, and the env/volume wiring patterns.
+
 ## Config is a cluster object
 
 "Config in env vars" (the 12-factor way) works — but k8s makes config a **first-class, versioned object** instead of a pile of `-e` flags. Two objects, one rule:
