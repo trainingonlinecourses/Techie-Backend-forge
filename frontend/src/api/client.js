@@ -2,8 +2,10 @@ import axios from 'axios';
 
 export const TOKEN_KEY = 'backendforge_token';
 
-// In dev, Vite proxies /api to the backend. In production, point VITE_API_URL at
-// the deployed backend (e.g. https://your-backend-host.com/api) during the build.
+// In dev, Vite proxies /api to the backend. In production, Vercel rewrites /api/*
+// to the Railway backend (see vercel.json), so the default same-origin '/api'
+// works without any env var. A stale VITE_API_URL from the retired Render host is
+// ignored on purpose: that host accepts connections and never answers.
 //
 // The timeout is NOT optional. When the deployed backend is wedged it accepts the
 // TCP connection and then never answers, so the request stays pending forever
@@ -16,8 +18,11 @@ export const TOKEN_KEY = 'backendforge_token';
 // trigger, so the total budget still covers a full wake.
 const REQUEST_TIMEOUT_MS = 20_000;
 
+const configuredApiUrl = import.meta.env.VITE_API_URL || '';
+const baseURL = configuredApiUrl.includes('onrender.com') ? '/api' : configuredApiUrl || '/api';
+
 export const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
+  baseURL,
   timeout: REQUEST_TIMEOUT_MS,
 });
 
