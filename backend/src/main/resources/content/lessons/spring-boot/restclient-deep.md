@@ -26,22 +26,17 @@ Think of it as a **postman for your code** — you build requests step by step a
 RestTemplate restTemplate = new RestTemplate();
 
 // Simple GET
-```
 User user = restTemplate.getForObject("https://api.example.com/users/1", User.class);
 
-```java
 // POST with headers
 HttpHeaders headers = new HttpHeaders();
 headers.setContentType(MediaType.APPLICATION_JSON);
-```
 HttpEntity<String> entity = new HttpEntity<>("{\"name\":\"Alice\"}", headers);
 ResponseEntity<User> response = restTemplate.postForEntity(
     "https://api.example.com/users", entity, User.class
-```java
 );
 
 // ✅ New way — RestClient (clean, fluent, readable)
-```
 RestClient client = RestClient.create("https://api.example.com");
 
 // Simple GET
@@ -51,7 +46,6 @@ User user = client.get()
     .body(User.class);
 
 // POST with headers
-```
 User user = client.post()
     .uri("/users")
     .contentType(MediaType.APPLICATION_JSON)
@@ -66,6 +60,7 @@ User user = client.post()
 
 ### Creating a RestClient
 
+```java
 // Option 1: Simple creation
 RestClient client = RestClient.create("https://api.example.com");
 
@@ -79,6 +74,7 @@ RestClient client = RestClient.builder()
 
 ### GET Requests
 
+```java
 RestClient client = RestClient.create("https://jsonplaceholder.typicode.com");
 
 // Simple GET
@@ -88,14 +84,12 @@ String body = client.get()
     .body(String.class);
 
 // GET with path variables
-```
 Post post = client.get()
     .uri("/posts/{id}", 1)
     .retrieve()
     .body(Post.class);
 
 // GET with query parameters
-```
 List<Post> posts = client.get()
     .uri(uriBuilder -> uriBuilder
         .path("/posts")
@@ -104,9 +98,11 @@ List<Post> posts = client.get()
         .build())
     .retrieve()
     .body(new ParameterizedTypeReference<List<Post>>() {});
+```
 
 ### POST Requests
 
+```java
 // POST with JSON body
 Post newPost = client.post()
     .uri("/posts")
@@ -120,7 +116,6 @@ Post newPost = client.post()
     .body(Post.class);
 
 // POST and get the full response (including status code, headers)
-```
 ResponseEntity<Post> response = client.post()
     .uri("/posts")
     .contentType(MediaType.APPLICATION_JSON)
@@ -133,6 +128,7 @@ Post created = response.getBody();
 
 ### PUT and DELETE
 
+```java
 // PUT — update entire resource
 client.put()
     .uri("/posts/1")
@@ -142,7 +138,6 @@ client.put()
     .toBodilessEntity();  // No response body expected
 
 // PATCH — partial update
-```
 client.patch()
     .uri("/posts/1")
     .contentType(MediaType.APPLICATION_JSON)
@@ -151,7 +146,6 @@ client.patch()
     .toBodilessEntity();
 
 // DELETE
-```
 client.delete()
     .uri("/posts/1")
     .retrieve()
@@ -164,6 +158,7 @@ client.delete()
 
 ### Custom Error Handling
 
+```java
 public class Main {
 
     public static void main(String[] args) {
@@ -186,9 +181,11 @@ public class Main {
         }
     }
 }
+```
 
 ### Handling Errors with ResponseEntity
 
+```java
 public class Main {
 
     public static void main(String[] args) {
@@ -206,6 +203,7 @@ public class Main {
         }
     }
 }
+```
 
 ---
 
@@ -213,6 +211,7 @@ public class Main {
 
 ### Request Interceptors
 
+```java
 public class Main {
 
     public static void main(String[] args) {
@@ -227,9 +226,11 @@ public class Main {
             .build();
     }
 }
+```
 
 ### Request/Response Logging
 
+```java
 RestClient client = RestClient.builder()
     .baseUrl("https://api.example.com")
     .requestInterceptor(new LoggingInterceptor())
@@ -257,6 +258,7 @@ public class LoggingInterceptor implements ClientHttpRequestInterceptor {
 
 ### Custom Headers Per Request
 
+```java
 User user = client.get()
     .uri("/users/1")
     .header("X-Request-Id", UUID.randomUUID().toString())
@@ -271,6 +273,7 @@ User user = client.get()
 
 ### Scenario 1: Calling an External Payment API
 
+```java
 @Service
 public class PaymentService {
 
@@ -300,9 +303,11 @@ public class PaymentService {
             .body(PaymentIntent.class);
     }
 }
+```
 
 ### Scenario 2: Calling a Microservice
 
+```java
 @Service
 public class OrderService {
 
@@ -328,9 +333,11 @@ public class OrderService {
         return new OrderSummary(order.getId(), user.getName(), order.getTotal());
     }
 }
+```
 
 ### Scenario 3: Webhook Configuration
 
+```java
 @Service
 public class WebhookService {
 
@@ -339,12 +346,10 @@ public class WebhookService {
     public WebhookService(RestClient.Builder builder) {
         this.webhookClient = builder
             .baseUrl("https://hooks.slack.com")
-```java
             .build();
     }
 
     public void sendSlackNotification(String webhookUrl, String message) {
-```
         webhookClient.post()
             .uri(webhookUrl.replace("https://hooks.slack.com", ""))
             .contentType(MediaType.APPLICATION_JSON)
@@ -353,6 +358,7 @@ public class WebhookService {
             .toBodilessEntity();
     }
 }
+```
 
 ---
 

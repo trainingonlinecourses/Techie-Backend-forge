@@ -24,16 +24,6 @@ Conventional persistence stores the *current state*: an account row says `balanc
 
 ## The Core Mechanics
 
-
-**What this code does — step by step:**
-
-1. 1. THE EVENT — an immutable fact:
-2. 2. THE AGGREGATE — applies events to produce state:
-3. RECONSTRUCTION — the aggregate is built by replaying its events:
-4. `for (Object e : events) a.apply(e);` — replay, in order
-5. COMMAND -> VALIDATION -> EVENTS:
-6. The method RETURNS events; it does NOT mutate state directly.
-
 The same code, clean:
 
 ```java
@@ -69,18 +59,16 @@ public class Account {
 }
 ```
 
-**Walking through the two-phase model:**
-
+<!-- why -->
+**What this code shows:**
+- Defines `MoneyDeposited` and `Account`.
+- `replay(List<Object>)` rebuilds an `Account` by applying its events in order.
+- `deposit()` and `withdraw()` validate and return events — they do not mutate state directly.
+- Uses the `List` collection.
 - **Commands** (business operations: `deposit`, `withdraw`) *validate* the current state and *return events* — they never write state. `withdraw` checks the balance (derived from replayed events) and produces a `MoneyWithdrawn` — or throws, producing nothing.
 - **Events** are appended to the **event store** (an append-only table/stream). The aggregate's state is always *reconstructed* by `replay(events)` → `apply(event)`.
 
-
-**What this code does — step by step:**
-
-1. 3. THE STORE — append-only: An "events" table: aggregate_id, version, event_type, payload, timestamp. Or Kafka as the event store (events ARE the topic log).
-2. 4. THE USAGE — the repository reads events and replays:
-3. `return Account.replay(eventStore.load(id));` — load ALL events, replay
-4. `eventStore.append(id, nextVersion, newEvents);` — append only
+**The version discipline:** each event carries a sequence number; appends must be *optimistically locked* (the version you loaded must match at append time) — otherwise two concurrent commands interleave events and the replay is corrupted. This is the event-sourced version of the lost-update problem.
 
 The same code, clean:
 
@@ -94,11 +82,6 @@ public class AccountRepository {
     }
 }
 ```
-
-<!-- why -->
-
-
-**The version discipline:** each event carries a sequence number; appends must be *optimistically locked* (the version you loaded must match at append time) — otherwise two concurrent commands interleave events and the replay is corrupted. This is the event-sourced version of the lost-update problem.
 
 <!-- why -->
 **What this code shows:**
@@ -123,12 +106,6 @@ A scheduled job (or an append-time trigger) snapshots aggregates every N events;
 The event log is a poor query model — "give me all accounts with balance > 1000" shouldn't replay every account. **Projections** (a.k.a. read models) are *derived* stores: consumers of the event stream build whatever query-friendly shapes they need:
 
 
-**What this code does — step by step:**
-
-1. A projection: consume events, update a denormalized read model: (with Spring's EventListener / @TransactionalEventListener)
-2. upsert the read model: accounts_summary.updated_at, total deposits...
-3. The read model answers queries directly: "top accounts by deposits" -> SELECT ... FROM accounts_summary ORDER BY ... (no replay needed at query time)
-
 The same code, clean:
 
 ```java
@@ -137,6 +114,13 @@ public void on(MoneyDeposited e) {
     summaryRepo.incrementDeposits(e.accountId(), e.amount());
 }
 ```
+
+<!-- why -->
+**What this code does — step by step:**
+
+1. A projection: consume events, update a denormalized read model: (with Spring's EventListener / @TransactionalEventListener)
+2. upsert the read model: accounts_summary.updated_at, total deposits...
+3. The read model answers queries directly: "top accounts by deposits" -> SELECT ... FROM accounts_summary ORDER BY ... (no replay needed at query time)
 
 **This is where CQRS enters:** **C**ommand **Q**uery **R**esponsibility **S**egregation — the write side (commands → events, the aggregate) and the read side (projections, the query models) are *separate models and often separate stores*. Event sourcing naturally produces CQRS: the event store is the write model; projections are the read models. The query that "doesn't fit the events" becomes a projection built from them.
 

@@ -4,10 +4,8 @@ module: redis-deep
 order: 2
 minutes: 27
 topics: ["Redis", "data structures", "strings", "hashes", "sorted sets", "caching"]
-```java
-summary: import redis.clients.jedis.Jedis;
+summary: Redis is an in-memory data-structure server. Strings, lists, sets, hashes, and sorted sets each handle a specific job — caching, queues, membership, objects, and leaderboards. This lesson shows how to use them from Java with Jedis.
 docs:
-```
   - title: "Redis Data Types (redis.io)"
     url: "https://redis.io/docs/latest/develop/data-types/"
   - title: "An Introduction to Redis Data Types (redis.io)"
@@ -25,27 +23,6 @@ docs:
 **Why in-memory matters:** a disk read is ~10,000× slower than a RAM read. Databases optimize for durability and big data; Redis optimizes for *speed* on the working set. The classic architecture: hot data lives in Redis (fast reads), the authoritative copy lives in Postgres (durable writes) — Redis as a caching layer in front of the database, exactly how Spring Boot apps wire it.
 
 ## The Five Core Structures
-
-
-**What this code does — step by step:**
-
-1. ---- STRINGS: the workhorse. Any binary-safe value. ----
-2. `redis.incr("page:views");` — atomic increment
-3. `redis.setex("session:token", 3600, "abc123");` — set + expire in 1h
-4. ---- LISTS: ordered sequence, push/pop both ends. ----
-5. `redis.rpush("queue:jobs", "job-1", "job-2");` — add to tail
-6. `redis.lpush("queue:jobs", "job-0");` — add to head
-7. `String job = redis.lpop("queue:jobs");` — "job-0" — FIFO queue
-8. `List<String> all = redis.lrange("queue:jobs", 0, -1);` — all items
-9. ---- SETS: unique members, no order. ----
-10. `Set<String> java = redis.smembers("tags:java");` — 2 (spring deduped)
-11. `Set<String> both = redis.sinter("tags:java", "tags:web");` — {spring}
-12. ---- HASHES: field-value pairs under one key. ----
-13. `String price = redis.hget("product:1", "price");` — 999.00
-14. ---- SORTED SETS: members + scores, ordered by score. ----
-15. `redis.zincrby("leaderboard", 3, "Ada");` — Ada: 95
-16. `Set<String> top = redis.zrevrange("leaderboard", 0, 1);` — {Zoe, Ada}
-17. `Long rank = redis.zrevrank("leaderboard", "Ben");` — 2
 
 The same code, clean:
 
@@ -88,7 +65,7 @@ public class RedisStructures {
 }
 ```
 
-**Walking through each structure:**
+**What this code shows:**
 
 - **Strings** — the universal primitive. `set`/`get` are O(1). `incr` is *atomic* — safe for counters under concurrency (no read-modify-write races). `setex` (set with expiry) is the caching bread-and-butter: cache + TTL in one atomic command.
 
@@ -126,13 +103,14 @@ for (int i = 0; i < 1000; i++) p.set("k" + i, "v" + i);
 p.sync();   // all 1000 sent together
 ```
 
-**MULTI/EXEC** gives *transactions*: commands buffer, then execute atomically — no other client's commands interleave. Redis single-threaded execution model means each command is already atomic; MULTI extends that to a *sequence*. (Lua scripts give even richer atomicity — the basis of the Redis rate-limiter patterns.)
-
 <!-- why -->
 **What this code shows:**
 
-- Uses inheritance.
-- Uses loops.
+- `redis.pipelined()` opens a pipeline so many commands travel in one network round trip.
+- The loop queues 1,000 `set` commands; `p.sync()` sends them together.
+- Without pipelining, the same 1,000 sets would be 1,000 separate round trips.
+
+**MULTI/EXEC** gives *transactions*: commands buffer, then execute atomically — no other client's commands interleave. Redis single-threaded execution model means each command is already atomic; MULTI extends that to a *sequence*. (Lua scripts give even richer atomicity — the basis of the Redis rate-limiter patterns.)
 
 ## Recap
 

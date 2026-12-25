@@ -12,9 +12,7 @@ docs:
 
 # API Versioning Strategies
 
-```java
 APIs evolve, but consumers don't update at your pace. Versioning is how you change behavior without breaking the clients you already have. Four strategies exist; each trades discoverability against cleanliness.
-```
 
 ## Strategy 1: URI Path Versioning
 
@@ -35,15 +33,16 @@ public class CourseV1Controller { ... }
 public class CourseV2Controller { ... }
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- One controller per URI version: `/api/v1/courses` (`CourseV1Controller`) and `/api/v2/courses` (`CourseV2Controller`).
+- Each version maps to a distinct base path, so clients choose the version in the URL.
+
 **Pros**: obvious, cacheable (different URLs = different cache keys), works in any client (curl, browsers, SDKs), easy to A/B test.
 **Cons**: URLs leak versioning; every endpoint must be duplicated or aliased during migration.
 
 **Verdict**: the pragmatic default for most teams.
-
-<!-- why -->
-**What this code shows:**
-
-- Defines `CourseV1Controller` and `CourseV2Controller`.
 
 ## Strategy 2: Query Parameter Versioning
 
@@ -62,14 +61,13 @@ public CourseDto list(@RequestParam(defaultValue = "1") int version) {
 }
 ```
 
-**Pros**: trivial to implement, single URL.
-
 <!-- why -->
 **What this code shows:**
 
-- Uses lambda expressions.
-- Uses switch branching.
+- A single `/api/courses` endpoint reads `version` from a query parameter (default `1`).
+- A `switch` expression routes `1` to `v1Service`, `2` to `v2Service`, and rejects unknown versions with `400 Bad Request`.
 
+**Pros**: trivial to implement, single URL.
 **Cons**: pollutes every request; caches treat all versions as one URL (version must join the cache key); easy to forget `version` in a URL and silently get v1.
 
 **Verdict**: fine for internal tools; weak for public APIs.
@@ -100,9 +98,9 @@ public CourseDto listV2() { ... }
 Accept: application/vnd.acme.courses.v2+json
 ```
 
+```java
 @GetMapping(value = "/api/courses",
     produces = "application/vnd.acme.courses.v2+json")
-```java
 public CourseDto listV2() { ... }
 ```
 
@@ -157,6 +155,7 @@ Migration lifecycle:
 3. Return a `Deprecation` header on v1 responses.
 4. Remove v1 after the grace period; log every v1 call to measure adoption.
 
+```java
 @GetMapping("/api/v1/courses/{id}")
 public ResponseEntity<CourseV1Dto> getV1(@PathVariable Long id) {
     return ResponseEntity.ok()
@@ -164,6 +163,7 @@ public ResponseEntity<CourseV1Dto> getV1(@PathVariable Long id) {
         .header("Sunset", "2027-01-01T00:00:00Z")
         .body(CourseV1Dto.from(courseService.findById(id)));
 }
+```
 
 ## Spring's Mapping-Level Versioning
 
@@ -181,6 +181,7 @@ Cleaner: keep separate controllers per version (shown above) — the version liv
 
 ## Testing Versioned Endpoints
 
+```java
 @Test
 void v1ReturnsLegacyShape() throws Exception {
     mockMvc.perform(get("/api/v1/courses/1"))
@@ -201,6 +202,7 @@ void v1DeclaresDeprecation() throws Exception {
     mockMvc.perform(get("/api/v1/courses/1"))
         .andExpect(header().string("Deprecation", "true"));
 }
+```
 
 ## Summary
 

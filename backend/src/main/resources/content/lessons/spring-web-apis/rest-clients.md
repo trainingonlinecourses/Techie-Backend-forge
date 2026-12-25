@@ -22,6 +22,7 @@ docs:
 
 ## RestClient: the modern synchronous client
 
+```java
 @Service
 public class PaymentClient {
     private final RestClient client;
@@ -41,46 +42,48 @@ public class PaymentClient {
             .body(Payment.class);            // Jackson deserialization, typed
     }
 }
+```
 
 - **Timeouts are the first thing to configure** — no timeout means a hung upstream hangs your thread:
 
+```java
 client = builder.requestFactory(new JdkClientHttpRequestFactory(
     clientHttpRequestFactorySettings().withConnectTimeout(Duration.ofSeconds(2))
                                      .withReadTimeout(Duration.ofSeconds(10))))
+```
 
 - **Error handling** — `retrieve()` throws `RestClientResponseException` on 4xx/5xx; decide the strategy:
 
+```java
 .retrieve()
 .onStatus(s -> s.value() >= 500, (req, res) -> { throw new UpstreamDownException(res.getStatusText()); })
 .body(Payment.class);
 
 // Or the "exchange" variant for full control (also lets you read the error body):
+.exchange((req, res) -> res.getStatusCode().is2xxSuccessful()
+    ? res.bodyTo(Payment.class)
+    : handleError(res));
 ```
 
 <!-- why -->
 **What this code shows:**
 
-- Uses lambda expressions.
+- `retrieve()` throws on 4xx/5xx; `onStatus` maps a 5xx to a domain exception (`UpstreamDownException`).
+- `exchange` gives full control of the response so you can read the error body and map it.
+- Uses lambda expressions for the status handler and the exchange handler.
 
-.exchange((req, res) -> res.getStatusCode().is2xxSuccessful()
-    ? res.bodyTo(Payment.class)
-```
-    : handleError(res));
-```
-
-- **Retry** — RestClient itself doesn't retry; wrap with **Spring Retry** (`@Retryable` on the calling service method or a `RetryTemplate`) for idempotent calls (GETs, PUTs with idempotency keys — never blind POSTs).
+**Retry** — RestClient itself doesn't retry; wrap with **Spring Retry** (`@Retryable` on the calling service method or a `RetryTemplate`) for idempotent calls (GETs, PUTs with idempotency keys — never blind POSTs).
 
 ## WebClient: the reactive client
 
+```java
 Mono<Payment> payment = WebClient.create("https://payments.internal/api")
     .post().uri("/payments").bodyValue(req)
     .retrieve()
     .bodyToMono(Payment.class);
 
 // Streaming a feed:
-```
 Flux<Event> events = client.get().uri("/events")
-```java
     .retrieve().bodyToFlux(Event.class);
 ```
 
@@ -90,6 +93,7 @@ Blocking-free end to end (Netty, no thread-per-request), streaming bodies, backp
 
 The cleanest option of all — declare the contract, get the implementation:
 
+```java
 public interface PaymentApi {
     @GetExchange("/payments/{id}")
     Payment getPayment(@PathVariable long id);
@@ -97,13 +101,16 @@ public interface PaymentApi {
     @PostExchange("/payments")
     Payment create(@RequestBody CreatePaymentRequest req);
 }
+```
 
+```java
 @Bean
 PaymentApi paymentApi(RestClient.Builder builder) {     // or WebClient for reactive
     return HttpServiceProxyFactory
         .builderFor(RestClientAdapter.create(builder.build()))
         .build().createClient(PaymentApi.class);
 }
+```
 
 One interface = both the client contract and (with OpenAPI tooling) the source of truth. `@GetExchange`/`@PostExchange`/`@PutExchange`/`@DeleteExchange` mirror the annotation family you already know from controllers — the HTTP interface is the natural fit when you and the upstream share a contract.
 

@@ -14,16 +14,19 @@ docs:
 
 Before text blocks, writing a multiline string in Java was painful. You had to write one long line, or you had to concatenate several lines with `+` and `\n`, and every double-quote inside the string had to be escaped with a backslash.
 
+```java
 // The old way — painful escaping and concatenation
 String json = "{\n" +
               "  \"name\": \"Alice\",\n" +
               "  \"email\": \"alice@example.com\"\n" +
               "}";
+```
 
 This is hard to read, hard to maintain, and hard to change. If you add a field, you have to edit multiple lines and make sure the indentation and escaping are still correct. The code does not look like the data it represents.
 
 A **text block** solves this. It is a string literal delimited by three double-quote characters (`"""`), and it can span multiple lines. Inside a text block, you do not need to escape normal characters, and newlines are part of the string.
 
+```java
 // The text block way — the string looks like the data
 String json = """
     {
@@ -31,6 +34,7 @@ String json = """
         "email": "alice@example.com"
     }
     """;
+```
 
 The text block starts with `"""` and ends with `"""`. Everything between them is the string content. The newlines you type are part of the string. The double-quotes inside do not need escaping because the delimiter is three quotes, so a single `"` inside is just a quote character, not the end of the string.
 
@@ -46,6 +50,7 @@ The content of a text block includes the newlines and the spaces that are part o
 
 The rule is: the compiler finds the line with the least amount of leading whitespace among all the non-empty content lines (including the line with the closing `"""`), and it removes that amount of whitespace from the beginning of every line. What remains is the string content.
 
+```java
 // The text block is indented to match the surrounding code.
 // The compiler strips the common leading whitespace.
 String html = """
@@ -72,6 +77,7 @@ This means a text block is not a "raw string." It still understands escape seque
 
 There is also a new escape sequence that is especially useful in text blocks: `\s`. This is a single space. It is used to prevent the stripping of trailing whitespace on a line. Normally, trailing whitespace on a line in a text block is removed. If you want a line to end with a space, you write `\s` at the end.
 
+```java
 // \s prevents stripping of trailing whitespace on a line
 String spaces = """
     line one   \s
@@ -91,6 +97,7 @@ Text blocks are especially clean for:
 
 They are less useful for short, single-line strings. If the string fits comfortably on one line, a regular string literal is fine. A text block is not a replacement for every string — it is a tool for multiline, structured text.
 
+```java
 // A text block for a SQL query — readable and close to the real SQL
 String query = """
     SELECT u.id, u.name, u.email
@@ -110,6 +117,7 @@ String expected = """
         "roles": ["admin", "user"]
     }
     """;
+```
 
 ### When You Still Need Escaping
 
@@ -120,16 +128,11 @@ You still need to escape in a few cases:
 - **A double-quote inside text that might be ambiguous** — you usually do not need to escape a `"` in a text block, but if you have three quotes in a row inside the content, you need to escape at least one of them to avoid ending the block prematurely.
 - **A trailing space you want to keep** — use `\s`.
 
+```java
 // Escaping still matters in a text block
 String path = """
     C:\\Users\\Alice\\Documents
     """;   // backslash must be escaped: \\ -> \
-```
-
-<!-- why -->
-**What this code shows:**
-
-- Uses lambda expressions.
 
 String withQuote = """
     He said, "hello"
@@ -140,17 +143,16 @@ String tricky = """
     """;   // three consecutive quotes — escape one to avoid ending the block
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- `path` shows that backslashes still need escaping inside a text block.
+- `withQuote` shows that a single double-quote needs no escaping because the delimiter is three quotes.
+- `tricky` shows that three consecutive quotes must have at least one escaped so they do not end the block.
+
 ### The Indentation Gotcha
 
 The most common mistake with text blocks is misunderstanding the indentation stripping. The compiler does not strip all indentation — it strips the **minimum** indentation across all lines (including the closing delimiter line). If you put the closing `"""` at the very left margin (no indentation), the minimum indentation is zero, and no whitespace is stripped — every line keeps its source-code indentation, which is usually not what you want.
-
-
-**What this code does — step by step:**
-
-1. WRONG: closing delimiter at the left margin — no stripping
-2. The minimum indentation here is the 4 spaces before <html>, so 4 spaces are stripped from every line. If you put """ on its own line with ZERO leading spaces, the minimum is 0 and NOTHING is stripped.
-3. CORRECT: closing delimiter aligned with the content you want to be leftmost
-4. Minimum indentation is 4 spaces — stripped from every line. Result: <html> starts at column 0, <body> at column 4, etc.
 
 The same code, clean:
 
@@ -172,29 +174,18 @@ String correct = """
     """;   // the closing """ is indented 4 spaces — same as <html>
 ```
 
+<!-- why -->
+**What this code shows:**
+
+- In both examples the closing `"""` is indented 4 spaces, aligned with the `<html>` line, so the compiler strips exactly 4 spaces from every line.
+- The content keeps its relative indentation (`<body>` keeps 4 extra spaces).
+- If the closing `"""` were at column 0, the minimum indentation would be 0 and no whitespace would be stripped.
+
 The fix is simple: always indent the closing `"""` to match the leftmost line of content you want in the final string, and preview the result if the exact whitespace matters.
 
 ### A Code Example — Text Blocks in Action
 
 This example shows text blocks for JSON, HTML, SQL, and a multiline message, plus the common gotchas.
-
-
-**What this code does — step by step:**
-
-1. === JSON — a text block that looks like the real JSON ===
-2. === HTML — readable markup, no escaping the tags ===
-3. === SQL — a readable query with indentation ===
-4. === A single-line text block — also works, but usually a regular string is fine ===
-5. `System.out.println(single);` — "a short string" — note: includes the trailing newline
-6. === Escaping — backslash still needs escaping ===
-7. `System.out.println(path);` — C:\Users\Alice
-8. === Three consecutive quotes — escape one to avoid ending the block ===
-9. === Trailing whitespace — use \s to keep it ===
-10. `System.out.println("[" + padded.split("\n")[0] + "]");` — shows trailing spaces are kept
-11. === The indentation gotcha — closing delimiter position matters ===. If the closing """ is at column 0, NO whitespace is stripped.
-12. The first line is "<html>" with no leading spaces (4 spaces stripped)
-13. If we put """ at column 0:
-14. The first line is " <html>" — 4 leading spaces remain
 
 The same code, clean:
 
@@ -272,7 +263,8 @@ public class TextBlockDemo {
 }
 ```
 
-Line by line:
+<!-- why -->
+**What this code shows:**
 
 - **`String json = """ ... """;`** — a text block for JSON. The content is indented to match the code, but the compiler strips the common indentation, so the resulting string has `{"user":` starting at column 0.
 - **`String html = """ ... """;`** — a text block for HTML. No escaping of `<` or `>` or `"`. The newlines are part of the string.
@@ -289,6 +281,7 @@ In a backend team, text blocks appear in several places.
 
 First, **SQL queries embedded in Java code.** A long SQL query is much more readable as a text block than as a concatenated string. You can format it like the SQL you would write in a database tool, with indentation that reflects the structure of the query. This is a big readability win.
 
+```java
 String query = """
     SELECT u.id, u.name, o.total, o.created_at
     FROM users u
@@ -301,6 +294,7 @@ String query = """
 
 Second, **JSON and JSON-like test data.** When you write a test that checks a JSON response, the expected JSON is much cleaner as a text block. You can format it with indentation and not worry about escaping every quote.
 
+```java
 String expected = """
     {
         "id": 1,
@@ -308,11 +302,13 @@ String expected = """
         "email": "alice@example.com"
     }
     """;
+```
 
 Third, **embedded documents and templates.** Small HTML templates, email bodies, RFC 7807 problem details, and other structured text are clearer as text blocks.
 
 One caution: text blocks are for **static** text. If you need to build dynamic text with variables, use `String.formatted()` (Java 15+) or a template engine for larger templates. A text block with too many embedded variables becomes hard to read — the point of a text block is that the static structure is visible and clean.
 
+```java
 // Build dynamic text with formatted()
 String greeting = """
     Hello, %s!

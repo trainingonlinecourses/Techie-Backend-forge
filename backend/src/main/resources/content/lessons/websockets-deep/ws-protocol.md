@@ -96,20 +96,16 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
 ```
 
 <!-- why -->
-## The Code Walkthrough — Spring's WebSocket Handler
+**What this code shows:**
 
-### Walking Through Each Part
-
-**`TextWebSocketHandler`** — Spring's base class for text-message WebSockets: you override the lifecycle callbacks (`afterConnectionEstablished`, `handleTextMessage`, `afterConnectionClosed`) and Spring wires the protocol mechanics.
-
-**The session registry** — a `ConcurrentHashMap` of connected clients. Each `WebSocketSession` is an open connection; the handler can `sendMessage` to *any* of them at any time. This is the "push" capability: a server-side event (new chat message, course published) can be sent to connected clients with no request from them.
-
-**`handleTextMessage`** — fires when a client sends text. The handler reads it and broadcasts to every open session. This is the core of a chat room: any message from any client reaches all clients, server-mediated.
-
-**`afterConnectionClosed`** — cleanup; the registry must not hold dead sessions.
+- **`TextWebSocketHandler`** — Spring's base class for text-message WebSockets: you override the lifecycle callbacks (`afterConnectionEstablished`, `handleTextMessage`, `afterConnectionClosed`) and Spring wires the protocol mechanics.
+- **The session registry** — a `ConcurrentHashMap` of connected clients; each `WebSocketSession` is an open connection, and the handler can `sendMessage` to any of them at any time (server push).
+- **`handleTextMessage`** — fires when a client sends text and broadcasts it to every open session — the core of a chat room.
+- **`afterConnectionClosed`** — cleanup; the registry must not hold dead sessions.
 
 ## Spring Wiring — The Config
 
+```java
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.socket.config.annotation.*;
 
@@ -127,6 +123,7 @@ public class WebSocketConfig implements WebSocketConfigurer {
                 .setAllowedOrigins("https://academy.example.com");   // CORS for WS
     }
 }
+```
 
 The handler is registered at the `/ws/chat` path; clients connect with `new WebSocket("wss://.../ws/chat")`. `setAllowedOrigins` is the WebSocket equivalent of CORS — without it (or with `*`), any website can open a socket to your server.
 

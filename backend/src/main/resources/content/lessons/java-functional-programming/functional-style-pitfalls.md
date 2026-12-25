@@ -24,6 +24,7 @@ The three failure families:
 
 ## The Sneaky Side Effect
 
+```java
 // LOOKS functional, but mutates shared state inside the lambda:
 List<String> log = new ArrayList<>();
 items.stream()
@@ -42,26 +43,9 @@ items.stream()
 
 ## The Code Walkthrough
 
-
-**What this code does — step by step:**
-
-1. ---- 1. Correct: derive results, don't mutate ----
-2. `.collect(Collectors.toList());` — <- collect, not forEach-add
-3. `System.out.println(evens);` — [2, 4, 6, 8, 10]
-4. ---- 2. Performance trap: multiple full passes ----. This runs THREE separate pipelines (3 passes over the data):
-5. `long total = nums.stream().filter(n -> n % 2 == 0).count();` — pass 1
-6. `int max = nums.stream().filter(n -> n % 2 == 0).max(Integer::compareTo).orElse(0);` — pass 2. Prefer ONE pass with reduce or a custom collector when you need several stats.
-7. ---- 3. Boxing: ints become Integer objects per stage ----. Use IntStream to avoid boxing:
-8. `System.out.println(evenCount);` — 5
-9. ---- 4. The infinite stream trap ----. Stream.iterate(0, n -> n + 1) alone is infinite — MUST limit:
-10. `System.out.println(sumFirst100);` — 4950
-11. ---- 5. Readability: when a loop is clearer ----. Stream that needs early exit + index + mutation → loop wins
-12. `if (nums.get(i) > 5) break;` — early exit
-13. `System.out.println(out);` — [2, 4, 6, 8, 10]
-
 The same code, clean:
 
-```
+```java
 import java.util.*;
 import java.util.stream.*;
 
@@ -107,20 +91,19 @@ public class FunctionalPitfalls {
 - Uses lambda expressions.
 - Uses method references.
 
-### Walking Through Each Part
+- **Part 1 — collect, don't mutate.** The correct functional way to "build a list from a stream" is `collect(Collectors.toList())` — a *reduction* that produces a result without touching external state. Rule: if a stream produces a value, `collect`/`reduce`/`toList()` it; `forEach` is only for terminal side effects that *must* happen (logging, sending), and even then prefer a loop for clarity.
 
-**Part 1 — collect, don't mutate.** The correct functional way to "build a list from a stream" is `collect(Collectors.toList())` — a *reduction* that produces a result without touching external state. Rule: if a stream produces a value, `collect`/`reduce`/`toList()` it; `forEach` is only for terminal side effects that *must* happen (logging, sending), and even then prefer a loop for clarity.
+- **Part 2 — multiple passes.** Each stream pipeline is a separate pass. Three pipelines over the same data = three traversals (and three allocations of intermediate results). When you need several statistics, either chain operations in **one** pipeline or use a custom collector. For small collections it rarely matters; for large ones it does — measure before optimizing, but don't casually multiply passes.
 
-**Part 2 — multiple passes.** Each stream pipeline is a separate pass. Three pipelines over the same data = three traversals (and three allocations of intermediate results). When you need several statistics, either chain operations in **one** pipeline or use a custom collector. For small collections it rarely matters; for large ones it does — measure before optimizing, but don't casually multiply passes.
+- **Part 3 — boxing.** `Stream<Integer>` boxes every int into an `Integer` object at every stage. `IntStream` (via `mapToInt`) operates on primitive `int` values directly — often 3–5× faster for numeric-heavy pipelines. The rule: for numeric work, go through `IntStream`/`LongStream`/`DoubleStream` (or `mapToInt`/`mapToLong`).
 
-**Part 3 — boxing.** `Stream<Integer>` boxes every int into an `Integer` object at every stage. `IntStream` (via `mapToInt`) operates on primitive `int` values directly — often 3–5× faster for numeric-heavy pipelines. The rule: for numeric work, go through `IntStream`/`LongStream`/`DoubleStream` (or `mapToInt`/`mapToLong`).
+- **Part 4 — infinite streams.** `Stream.iterate(...)` and `Stream.generate(...)` produce *unbounded* sequences. A terminal operation on an infinite stream never completes unless a **short-circuit** operation (`limit`, `findFirst`, `anyMatch`) bounds it. The bug is classic: forget `limit`, and the program hangs consuming CPU.
 
-**Part 4 — infinite streams.** `Stream.iterate(...)` and `Stream.generate(...)` produce *unbounded* sequences. A terminal operation on an infinite stream never completes unless a **short-circuit** operation (`limit`, `findFirst`, `anyMatch`) bounds it. The bug is classic: forget `limit`, and the program hangs consuming CPU.
-
-**Part 5 — when the loop is right.** The example needs an *index* (for `break`), position-aware logic, and early termination. A stream can express early exit (`takeWhile`), but the loop states the intent plainly. Streams shine for filter/map/collect; loops shine for index math, early exit with complex conditions, and mutations.
+- **Part 5 — when the loop is right.** The example needs an *index* (for `break`), position-aware logic, and early termination. A stream can express early exit (`takeWhile`), but the loop states the intent plainly. Streams shine for filter/map/collect; loops shine for index math, early exit with complex conditions, and mutations.
 
 ## The Parallel Trap
 
+```java
 // parallel() does NOT make everything faster:
 int slow = nums.parallelStream()
         .map(n -> heavyCpuWork(n))       // maybe faster with cores...

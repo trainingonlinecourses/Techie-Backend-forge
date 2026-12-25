@@ -88,26 +88,27 @@ public class Application {
 }
 ```
 
-**That's it.** Your sessions are now stored in Redis. Every instance of your app reads/writes to the same Redis, so sessions are shared.
-
 <!-- why -->
 **What this code shows:**
 
-- Defines `Application` with methods `main()`.
+- Defines `Application` with a `main()` method.
+- `@SpringBootApplication` starts Spring Boot; `@EnableSpringWebSession` enables Spring Session.
 
-### Line-by-Line Breakdown
+**That's it.** Your sessions are now stored in Redis. Every instance of your app reads/writes to the same Redis, so sessions are shared.
+
+### Config, line by line
 
 ```yaml
 spring:
   session:
     store-type: redis
 ```
-- Tells Spring Session to use Redis instead of in-memory storage. This is the core switch.
+- **What this code does:** tells Spring Session to use Redis instead of in-memory storage. This is the core switch.
 
 ```yaml
     timeout: 30m
 ```
-- Sessions automatically expire after 30 minutes of inactivity. Redis handles the TTL — no manual cleanup needed.
+- **What this code does:** sessions automatically expire after 30 minutes of inactivity. Redis handles the TTL — no manual cleanup needed.
 
 ```yaml
 spring:
@@ -115,7 +116,7 @@ spring:
     redis:
       host: localhost
 ```
-- Points to your Redis server. In production, this would be your Redis cluster URL.
+- **What this code does:** points to your Redis server. In production, this would be your Redis cluster URL.
 
 ---
 
@@ -158,6 +159,7 @@ CREATE TABLE SPRING_SESSION (
 
 ## Session Attributes in Practice
 
+```java
 @RestController
 @RequestMapping("/api/cart")
 public class ShoppingCartController {
@@ -209,11 +211,13 @@ public class ShoppingCartController {
         return ResponseEntity.noContent().build();
     }
 }
+```
 
 ---
 
 ## Session Events — Reacting to Session Lifecycle
 
+```java
 @Component
 public class SessionEventListener {
 
@@ -245,20 +249,20 @@ public class SessionEventListener {
 
         // Remove from active sessions
         redisTemplate.opsForSet()
-```java
             .remove("active:sessions", sessionId);
 
         // Notify other services
-```
         applicationEventPublisher.publishEvent(
             new UserLogoutEvent(sessionId));
     }
 }
+```
 
 ---
 
 ## Session Repository — Direct Access
 
+```java
 @Service
 public class SessionAdminService {
 
@@ -293,6 +297,7 @@ public class SessionAdminService {
             .toList();
     }
 }
+```
 
 ---
 

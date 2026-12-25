@@ -20,6 +20,7 @@ Batch jobs fail in two flavors: **poison records** (this row is bad, always will
 | **Retry** | transient failures | same item retried with backoff, then fails or skips |
 | **Rollback** | anything not caught | chunk transaction rolls back, restart resumes there |
 
+```java
 .<Transaction, Statement>chunk(1000, tx)
     .faultTolerant()
     .skip(FlatFileParseException.class).skipLimit(100)   // bad CSV lines
@@ -31,15 +32,17 @@ Batch jobs fail in two flavors: **poison records** (this row is bad, always will
 
 ## Skip: poison records must not kill the job
 
+```java
 .faultTolerant()
 .skip(FlatFileParseException.class)  // malformed line
 .skipLimit(100)                      // but give up after 100 skips
+```
 
 - Each skipped item is counted (`skipCount`) and recorded in the `StepExecution`.
 - Exceed `skipLimit` → the step fails with `SkipLimitExceededException`.
 - **Log skipped items** with a `SkipListener` so they can be reprocessed later:
 
-```
+```java
 @Bean
 SkipListener<Transaction, Statement> skipListener() {
     return new SkipListener<>() {
@@ -59,6 +62,7 @@ The classic skip use-case: an ETL where a vendor sends one malformed row per fil
 
 ## Retry: transient failures deserve a second chance
 
+```java
 .retry(DataAccessResourceFailureException.class)  // e.g. connection blips
 .retryLimit(3)
 .retryBackOffPolicy(new ExponentialBackOffPolicy()); // 1s, 2s, 4s…
@@ -72,7 +76,9 @@ The classic skip use-case: an ETL where a vendor sends one malformed row per fil
 
 By default **any** exception rolls back the chunk. Refine with `noRollback`:
 
+```java
 .noRollback(ValidationException.class)  // a validation failure doesn't need the whole chunk rolled back
+```
 
 But remember the chunk contract: a rollback means **the whole chunk's items are re-read and re-processed** on restart — hence processors must be idempotent. If you absolutely need partial progress on poison chunks, split work into smaller chunks so the blast radius of a rollback is smaller.
 
@@ -82,8 +88,10 @@ Production batch jobs pair skip with a **failure sink**: skipped items are writt
 
 ## Testing the resilience
 
+```java
 // With the test harness: an ItemProcessor that throws on the 5th item
 // asserts the job COMPLETED with skipCount == 1 — not FAILED.
+```
 
 Assert on `jobExecution.getExitStatus()` and `stepExecution.getSkipCount()` — the skip/retry configuration is behavior worth locking in a test.
 

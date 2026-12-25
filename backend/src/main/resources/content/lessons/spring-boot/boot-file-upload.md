@@ -30,6 +30,7 @@ spring:
 
 ## Upload: controller and service
 
+```java
 @RestController
 @RequestMapping("/api/files")
 public class FileUploadController {
@@ -42,7 +43,6 @@ public class FileUploadController {
 
     @PostMapping("/upload")
     public ResponseEntity<FileMetadata> upload(
-```java
             @RequestParam("file") MultipartFile file,
             @RequestParam(defaultValue = "general") String category) {
 
@@ -59,7 +59,6 @@ public class FileUploadController {
 public class FileStorageService {
 
     private final Path storageRoot;
-```
 
     public FileStorageService(@Value("${app.storage.root:/data/uploads}") String root) {
         this.storageRoot = Path.of(root);
@@ -81,12 +80,12 @@ public class FileStorageService {
         return new FileMetadata(filename, file.getContentType(), file.getSize(), category);
     }
 }
+```
 
 ## Download: streaming with Content-Disposition
 
 ```java
 @GetMapping("/download/{category}/{filename}")
-```
 public ResponseEntity<Resource> download(
         @PathVariable String category,
         @PathVariable String filename) {
@@ -105,9 +104,11 @@ public ResponseEntity<Resource> download(
             "attachment; filename=\"" + filename + "\"")
         .body(resource);
 }
+```
 
 ## Upload to S3 — streaming without buffering the entire file
 
+```java
 @Service
 public class S3FileStorageService {
 
@@ -128,12 +129,9 @@ public class S3FileStorageService {
                 .key(key)
                 .contentType(file.getContentType())
                 .build();
-```
 
             s3.putObject(request,
-```
                 RequestBody.fromInputStream(file.getInputStream(), file.getSize()));
-```
 
             return "https://" + bucket + ".s3.amazonaws.com/" + key;
 
@@ -142,12 +140,13 @@ public class S3FileStorageService {
         }
     }
 }
+```
 
 `RequestBody.fromInputStream()` streams directly to S3 without buffering the full file. The `file.getSize()` lets S3 set the `Content-Length` header.
 
 ## Client-side upload with progress (AJAX)
 
-```
+```js
 const formData = new FormData();
 formData.append('file', fileInput.files[0]);
 formData.append('category', 'documents');
@@ -163,9 +162,9 @@ fetch('/api/files/upload', {
 
 ### Scenario 1: profile picture upload with validation
 
+```java
 @PostMapping("/profile/picture")
 public ResponseEntity<Void> uploadProfilePicture(
-```
         @RequestParam("file") MultipartFile file) {
 
     // Validate before storing
@@ -186,10 +185,13 @@ public ResponseEntity<Void> uploadProfilePicture(
 <!-- why -->
 **What this code shows:**
 
-- Uses conditionals.
+- Rejects files larger than 5 MB with `BadRequestException`.
+- Allows only `image/jpeg`, `image/png`, and `image/webp` content types.
+- Stores valid uploads through `storageService.store(file, "profile-pictures")`.
 
 ### Scenario 2: bulk CSV import with streaming
 
+```java
 @PostMapping("/import/orders")
 public ResponseEntity<ImportResult> importOrders(@RequestParam("file") MultipartFile file) {
     if (!"text/csv".equals(file.getContentType())) {
@@ -210,9 +212,11 @@ public ResponseEntity<ImportResult> importOrders(@RequestParam("file") Multipart
         return ResponseEntity.ok(result);
     }
 }
+```
 
 ### Scenario 3: presigned URL for direct client-to-S3 upload
 
+```java
 @PostMapping("/presigned-url")
 public ResponseEntity<PresignedUrl> getPresignedUploadUrl(
         @RequestParam String filename,
@@ -229,12 +233,12 @@ public ResponseEntity<PresignedUrl> getPresignedUploadUrl(
     PresignedPutObjectRequest presigned = presigner.presignPutObject(request);
 
     return ResponseEntity.ok(new PresignedUrl(
-```
         presigned.url().toString(),
         key,
         presigned.expiration().toEpochMilli()
     ));
 }
+```
 
 The client uploads directly to S3 using the presigned URL — the file never touches your server.
 

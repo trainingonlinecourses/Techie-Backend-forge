@@ -22,9 +22,7 @@ Why model first? The diagram forces you to answer the hard questions *cheaply* �
 - What are the *cardinalities* — how many of one relate to how many of another?
 - Where does each attribute belong? (A student's email on the student; a course's duration on the course.)
 
-```java
 A 30-minute diagram session catches the modeling errors that a 3-month build would otherwise discover in production. The diagram is the blueprint; the SQL is the construction.
-```
 
 ## The Notation (Chen / Crow's Foot)
 
@@ -58,7 +56,6 @@ A student can be in many enrollments; a course can be in many enrollments — ma
 
 **Requirements:** "A student can enroll in many courses. Each course has many lessons. Each lesson belongs to one course. A student can mark lessons complete. Courses have one instructor; instructors teach many courses."
 
-<!-- why -->
 ## The Code Walkthrough — A Full Example
 
 **Step 1 — entities:** `STUDENT`, `COURSE`, `LESSON`, `INSTRUCTOR`. (Note: "enrollment" and "completion" are *relationships with attributes* — they'll become tables later.)
@@ -127,15 +124,13 @@ CREATE TABLE completions (
 );
 ```
 
-### Walking Through Each Part
+<!-- why -->
+**What this code shows:**
 
-**Entities → tables** — every rectangle becomes a table; attributes become columns.
-
-**One-to-many → FK** — `courses.instructor_id REFERENCES instructors(id)`: the "many" side (a course has one instructor) holds the FK.
-
-**Many-to-many → join tables** — `enrollments` and `completions` carry the *relationship attributes* (`enrolled_at`, `completed_at`) plus the composite PK preventing duplicates. This is why "enrollment date" never ends up on the student row — it describes the *relationship*, not the student.
-
-**The CHECK** — `minutes > 0` is a rule the diagram doesn't capture but the schema must: constraints are where modeling meets enforcement (previous lesson).
+- **Entities → tables** — every rectangle becomes a table; attributes become columns.
+- **One-to-many → FK** — `courses.instructor_id REFERENCES instructors(id)`: the "many" side (a course has one instructor) holds the FK.
+- **Many-to-many → join tables** — `enrollments` and `completions` carry the *relationship attributes* (`enrolled_at`, `completed_at`) plus the composite PK preventing duplicates. This is why "enrollment date" never ends up on the student row — it describes the *relationship*, not the student.
+- **The CHECK** — `minutes > 0` is a rule the diagram doesn't capture but the schema must: constraints are where modeling meets enforcement (previous lesson).
 
 ## The Verification Questions
 

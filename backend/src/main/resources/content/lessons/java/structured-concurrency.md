@@ -19,14 +19,17 @@ Structured concurrency (preview in Java 21) treats concurrent tasks like blocks 
 
 With raw threads and CompletableFuture, concurrency is unstructured — tasks can outlive their scope, errors are easy to swallow, and cancellation requires manual coordination:
 
+```java
 // UNSTRUCTURED: manual lifecycle management
 CompletableFuture<User> userFuture = CompletableFuture.supplyAsync(() -> fetchUser(id));
 CompletableFuture<Account> acctFuture = CompletableFuture.supplyAsync(() -> fetchAccount(id));
 // What if userFuture fails? acctFuture keeps running...
 // What if the method returns before futures complete? They run in background...
+```
 
 ## TaskScope — structured concurrency
 
+```java
 import java.util.concurrent.StructuredTaskScope;
 
 public UserProfile loadProfile(long userId) throws Exception {
@@ -44,11 +47,13 @@ public UserProfile loadProfile(long userId) throws Exception {
         return new UserProfile(user.get(), account.get(), notifications.get());
     }
 }
+```
 
 **ShutdownOnFailure:** if any task fails, cancel all others and propagate the exception. **ShutdownOnSuccess:** if any task succeeds, cancel the rest and return the first success.
 
 ## ShutdownOnSuccess — first-wins pattern
 
+```java
 public String fetchFromAnyServer(List<String> servers) throws Exception {
     try (var scope = new StructuredTaskScope.ShutdownOnSuccess<String>()) {
         for (String server : servers) {
@@ -60,11 +65,13 @@ public String fetchFromAnyServer(List<String> servers) throws Exception {
     }
 }
 // If server A responds in 50ms and server B in 5s, B is cancelled
+```
 
 ## Error handling — failures are always visible
 
 Unlike CompletableFuture where `.exceptionally()` is optional (and easy to forget), structured concurrency forces error handling:
 
+```java
 try (var scope = new StructuredTaskScope.ShutdownOnFailure()) {
     Subtask<Data> task1 = scope.fork(() -> riskyOperation1());
     Subtask<Data> task2 = scope.fork(() -> riskyOperation2());
@@ -79,6 +86,7 @@ try (var scope = new StructuredTaskScope.ShutdownOnFailure()) {
     // Both tasks are guaranteed to be done (success or cancelled)
     // No zombie threads, no resource leaks
 }
+```
 
 ## org patterns
 
@@ -100,18 +108,21 @@ public OrderDetails getOrderDetails(long orderId) throws Exception {
 
 **Retry with fallback:** first try with timeout, fallback to cached:
 
-<!-- why -->
-**What this code shows:**
-
-- Uses lambda expressions.
-- Uses local type inference with `var`.
-
+```java
 try (var scope = new StructuredTaskScope.ShutdownOnSuccess<Data>()) {
     scope.fork(() -> freshDataService.get(key));       // primary
     scope.fork(() -> cacheService.get(key));           // fallback
     scope.join().throwIfFailed();
     return scope.result();
 }
+```
+
+<!-- why -->
+**What this code shows:**
+
+- `ShutdownOnSuccess` races the primary and fallback tasks.
+- `scope.fork(...)` runs each task concurrently; the first success cancels the rest.
+- `scope.join().throwIfFailed()` waits for the result and rethrows any failure.
 
 ## Key takeaways
 

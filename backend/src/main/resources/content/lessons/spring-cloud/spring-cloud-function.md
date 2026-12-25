@@ -14,6 +14,7 @@ docs:
 
 Spring Cloud Function separates **business logic** from its **transport**. You write a plain `Function<T, R>`; the framework exposes it as whatever the deployment needs — a REST endpoint, a Kafka/Rabbit/Stream consumer, a serverless function (AWS Lambda, Azure). Same jar, different bindings, zero business-code changes.
 
+```java
 @Configuration
 public class OrderFunctions {
 
@@ -33,6 +34,7 @@ public class OrderFunctions {
         return () -> reportService.generate();          // produces on demand / on schedule
     }
 }
+```
 
 No controllers, no listeners — just functions with typed input/output.
 
@@ -72,17 +74,17 @@ Function<OrderCreated, OrderCreated> validateOrder() {
 
 **Routing** picks a function at runtime by a header/payload key:
 
-<!-- why -->
-**What this code shows:**
-
-- Uses lambda expressions.
-- Uses conditionals.
-- Uses generics.
-
 ```yaml
 spring.cloud.function.routing.enabled: true
 # the consumer inspects the routingKey header → dispatches to the named function
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- `validateOrder` returns a `Function<OrderCreated, OrderCreated>` that rejects invalid orders.
+- `validateOrder|planShipping` composes both functions into one pipeline, declared in configuration.
+- Uses lambda expressions, conditionals, and generics.
 
 This is the "one app, many entry points" pattern — the function catalog is a registry, the definition is the wiring.
 

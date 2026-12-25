@@ -31,11 +31,6 @@ The worst way to let an app access your data on another service is to hand over 
 
 **The fundamental principle:** the resource server and authorization server never share the user's password. The password (or other credentials) travels only between the user and the authorization server; everything else flows through **tokens**.
 
-<!-- why -->
-**What this code shows:**
-
-- Uses conditionals.
-
 ## The Token: The Valet Key
 
 The **access token** is the currency of OAuth2 — an opaque or self-contained credential carrying *what the holder may do*:
@@ -48,6 +43,13 @@ Access token (a JWT, for example):
   - scopes:   ["read:lessons", "write:progress"]
   - expiry:   2025-02-01T10:30:00Z
 ```
+
+<!-- why -->
+**What this code shows:**
+
+- A decoded access token: the **issuer**, the **audience**, the **subject** (the user), the **scopes** it grants, and the **expiry** time.
+- **Scopes** limit the delegation: the client asks, the authorization server grants, the resource server enforces.
+- **Expiry** keeps the token short-lived, and the token can be revoked without touching the password.
 
 **The properties that matter:**
 - **Scopes** — the *limits* of delegation: "read:lessons" but not "admin". The client asks for scopes; the authorization server grants (or refuses) them; the resource server enforces them.
@@ -103,7 +105,12 @@ The **Authorization Code flow** step by step (the "Sign in with Google" anatomy)
 9. Resource Server -> Client:    200 + data
 ```
 
-**The three security pillars to notice:** the password stays at the auth server (step 3); the code is one-time and exchanged for tokens only with client credentials (step 5 — so a stolen redirect can't be replayed by a stranger); and the resource server never contacts the user — it validates the token itself (step 8, via signature).
+<!-- why -->
+**What this code shows:**
+
+- The password stays at the auth server (step 3).
+- The code is one-time and exchanged for tokens only with client credentials (step 5), so a stolen redirect cannot be replayed by a stranger.
+- The resource server validates the token itself (step 8) through its signature.
 
 ## OAuth2 vs OIDC: The One-Sentence Distinction
 

@@ -29,9 +29,11 @@ public class AppConfig {
 ```
 
 <!-- why -->
-A class annotated `@Configuration` is **itself a bean**, and — by default — Spring **proxies it** (CGLIB) so that calls between its `@Bean` methods honor the container's singleton semantics:
+**What this code shows:**
 
-The proxy intercepts `dataSource()` and returns the container-managed singleton instead of executing the method body again. That's **full mode** — the default and the behavior everyone expects: "call the @Bean method, get the shared bean".
+- A class annotated `@Configuration` is **itself a bean**, and — by default — Spring **proxies it** (CGLIB).
+- Calls between its `@Bean` methods honor the container's singleton semantics: `dataSource()` returns the shared singleton instead of executing the method body again.
+- That is **full mode** — the default and the behavior everyone expects: "call the @Bean method, get the shared bean".
 
 ## Lite mode — proxyBeanMethods = false
 
@@ -89,6 +91,7 @@ This makes the config readable as a dependency graph and works identically in fu
 
 **Scenario 3 — external library wiring.** A library bean that needs a custom setup:
 
+```java
 @Bean
 public ObjectMapper objectMapper() {
     return JsonMapper.builder()
@@ -96,6 +99,7 @@ public ObjectMapper objectMapper() {
         .serializerByType(BigDecimal.class, new ToStringSerializer())
         .build();
 }
+```
 
 ## @Configuration vs @Component — the same, but not really
 

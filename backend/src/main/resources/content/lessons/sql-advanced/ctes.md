@@ -103,7 +103,15 @@ WITH RECURSIVE org_tree AS (
 SELECT * FROM org_tree ORDER BY depth, name;
 ```
 
-**Walking through it:** a recursive CTE has two parts joined by `UNION ALL`. The **anchor** selects the starting set (here: the CEO, whose `manager_id` is NULL). The **recursive term** selects the *next* level by joining `employees` to the tree built so far — each iteration adds one generation. The recursion stops when an iteration adds no new rows (no more reports). The result: the entire org chart as rows with a `depth` column. The same pattern walks category trees, BOMs (bill of materials), comment threads, and any parent-child data.
+<!-- why -->
+**What this code shows:**
+
+- A recursive CTE has two parts joined by `UNION ALL`.
+- The **anchor** selects the starting set (here: the CEO, whose `manager_id` is NULL).
+- The **recursive term** selects the *next* level by joining `employees` to the tree built so far — each iteration adds one generation.
+- The recursion stops when an iteration adds no new rows (no more reports).
+
+The result: the entire org chart as rows with a `depth` column. The same pattern walks category trees, BOMs (bill of materials), comment threads, and any parent-child data.
 
 **The two guards to know:** recursive CTEs need a `UNION ALL` (not `UNION`) between the parts, and a runaway query (a cycle in the data, or a missing termination) can loop forever — PostgreSQL caps it with `SET work_mem` pressure but the real protection is data without cycles (or a `depth < 20` guard).
 
@@ -118,11 +126,6 @@ SELECT * FROM org_tree ORDER BY depth, name;
 | When to use | complex single query | simple inline need | a query you run everywhere |
 
 **The engineering rule:** use a **view** when the logic is genuinely shared across many queries (it's a schema object — indexed, permissions-able, versioned); use a **CTE** when the logic belongs to one query (it's self-contained and doesn't pollute the schema). The common smell — creating a view nobody else uses — argues for CTEs; the opposite smell — copying the same 30-line subquery into five queries — argues for a view.
-
-<!-- why -->
-**What this code shows:**
-
-- Uses conditionals.
 
 ## Performance: What the Optimizer Does
 

@@ -70,6 +70,7 @@ protoc generates `CourseServiceGrpc` — the abstract server base class and the 
 </dependency>
 ```
 
+```java
 @GrpcService
 public class CourseGrpcService extends CourseServiceGrpc.CourseServiceImplBase {
 
@@ -94,6 +95,7 @@ public class CourseGrpcService extends CourseServiceGrpc.CourseServiceImplBase {
             .build();
     }
 }
+```
 
 The `StreamObserver` protocol: `onNext(value)` (0 or more), `onError(Throwable)`, `onCompleted()`. Unary = exactly one `onNext` then `onCompleted`.
 
@@ -113,6 +115,7 @@ gRPC has 17 standardized error codes — the equivalent of HTTP status but typed
 | INTERNAL | Server error | 500 |
 | UNAVAILABLE | Service down | 503 |
 
+```java
 throw Status.INVALID_ARGUMENT
     .withDescription("minutes must be positive")
     .withCause(e)
@@ -126,6 +129,7 @@ throw Status.INTERNAL.asRuntimeException(trailers);
 
 ## Server Streaming
 
+```java
 @Override
 public void listCourses(ListCoursesRequest request,
                         StreamObserver<CourseReply> responseObserver) {
@@ -134,6 +138,7 @@ public void listCourses(ListCoursesRequest request,
     });
     responseObserver.onCompleted();
 }
+```
 
 The client receives courses as they're produced — no full payload buffered.
 
@@ -141,6 +146,7 @@ The client receives courses as they're produced — no full payload buffered.
 
 A server can (and should) check whether the client is still waiting:
 
+```java
 @Override
 public void getCourse(CourseRequest request, StreamObserver<CourseReply> observer) {
     if (Context.current().isCancelled()) {        // client gave up
@@ -149,9 +155,11 @@ public void getCourse(CourseRequest request, StreamObserver<CourseReply> observe
     }
     // ... heavy work, periodically check Context.current().isCancelled()
 }
+```
 
 ## Interceptors: Server-Side
 
+```java
 @Component
 public class GrpcServerInterceptor implements ServerInterceptor {
 
@@ -166,10 +174,11 @@ public class GrpcServerInterceptor implements ServerInterceptor {
         return Contexts.interceptCall(Context.current(), call, headers, next);
     }
 }
+```
 
 Configured via `GrpcServerConfigurer`:
 
-```
+```java
 @Bean
 public GrpcServerConfigurer serverConfigurer() {
     return builder -> builder.intercept(grpcServerInterceptor);
@@ -183,7 +192,7 @@ public GrpcServerConfigurer serverConfigurer() {
 
 ## Configuring the Server
 
-```
+```yaml
 grpc:
   server:
     port: 9090
@@ -195,6 +204,7 @@ The gRPC server runs on its own port (default 9090) alongside Tomcat — HTTP fo
 
 ## Testing the Server
 
+```java
 @SpringBootTest
 class GrpcServerTest {
 
@@ -205,17 +215,12 @@ class GrpcServerTest {
             .directExecutor()
             .addService(new CourseGrpcService(repository))
             .build().start();
-```
 
         ManagedChannel channel = InProcessChannelBuilder.forName("test")
-```java
             .directExecutor().build();
-```
 
         CourseServiceGrpc.CourseServiceBlockingStub stub =
-```java
             CourseServiceGrpc.newBlockingStub(channel);
-```
 
         CourseReply reply = stub.getCourse(
             CourseRequest.newBuilder().setId(1L).build());
@@ -224,6 +229,7 @@ class GrpcServerTest {
         server.shutdownNow();
     }
 }
+```
 
 ## Summary
 

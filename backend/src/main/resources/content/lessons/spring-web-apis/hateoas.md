@@ -31,17 +31,16 @@ The links are **affordances**: what the caller may do *now* (a PENDING order has
 
 ## Building links with Spring HATEOAS
 
+```java
 @RestController
 @RequestMapping("/orders")
 public class OrderController {
 
     @GetMapping("/{id}")
     public EntityModel<OrderDto> get(@PathVariable long id) {
-```java
         OrderDto dto = orderService.find(id);
 
         return EntityModel.of(dto,
-```
             linkTo(methodOn(OrderController.class).get(id)).withSelfRel(),
             linkTo(methodOn(CustomerController.class).get(dto.customerId())).withRel("customer"),
             dto.status() == PENDING
@@ -49,9 +48,13 @@ public class OrderController {
                 : null);
     }
 }
+```
+
+<!-- why -->
+**What this code shows:**
 
 - **`EntityModel<T>`** — one resource + its links; **`CollectionModel<T>`** — a collection + pagination links.
-- **`linkTo(methodOn(...))`** is the safety net: links are built from the controller's mappings, so renaming a path or a method updates every link automatically — no string URLs to rot.
+- **`linkTo(methodOn(...))`** — links are built from the controller's mappings, so renaming a path or a method updates every link automatically — no string URLs to rot.
 - **Conditional links** (`cancel` only when PENDING) are the HATEOAS payoff: the response *is* the state machine.
 
 ## Affordances vs. hard-coded clients
@@ -59,14 +62,11 @@ public class OrderController {
 
 
 
-```java
 Pure HATEOAS (clients that know *nothing* about the API shape) is elegant and rarely achieved in practice; the pragmatic value is **navigation links that can't rot** + **state-conditional actions**.
-```
-
-<!-- why -->
 
 ## Pagination with CollectionModel
 
+```java
 @GetMapping
 public CollectionModel<OrderDto> list(Pageable pageable) {
     Page<OrderDto> page = orderService.page(pageable);
@@ -78,6 +78,14 @@ public CollectionModel<OrderDto> list(Pageable pageable) {
         page.hasNext() ? linkTo(methodOn(OrderController.class)
             .list(pageable.next())).withRel("next") : null);
 }
+```
+
+<!-- why -->
+**What this code shows:**
+
+- `CollectionModel.of(...)` wraps the page content together with its links.
+- `linkTo(methodOn(OrderController.class).list(...))` builds a type-safe link to the list endpoint.
+- `prev` and `next` links appear only when the page has a previous or next page.
 
 The paging links (`prev`/`next`) are the same idea as the OpenAPI pagination conventions — expressed as navigable links the client just follows.
 
