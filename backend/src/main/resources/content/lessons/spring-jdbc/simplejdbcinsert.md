@@ -207,9 +207,17 @@ class CourseInsertTest {
 ## Runnable Example
 
 ```java
-public class Example {
+public class SimplejdbcinsertAndInsertPatterns {
     public static void main(String[] args) {
-        System.out.println("SimpleJdbcInsert and Insert Patterns");
+        public Long insert(String title, String level, int minutes) {
+            Map<String, Object> params = new HashMap<>();
+            params.put("title", title);
+            params.put("level", level);
+            params.put("minutes", minutes);
+            // published defaults to false in the DB schema
+        
+            return courseInsert.executeAndReturnKey(params).longValue();
+        }
     }
 }
 ```

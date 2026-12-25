@@ -112,9 +112,14 @@ Official docs: [Spring Modulith — Testing](https://docs.spring.io/spring-modul
 ## Runnable Example
 
 ```java
-public class Example {
+public class ModulithTestingDocumentation {
     public static void main(String[] args) {
-        System.out.println("Modulith — Testing & Documentation");
+        .toArrive();
+                    // if a listener failed, the wait times out — the test fails loudly
+            }
+        
+            @Test
+            void failedListenerLeavesPublicationPending(Scenario scenario) {
     }
 }
 ```

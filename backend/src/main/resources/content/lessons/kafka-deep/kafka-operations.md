@@ -157,9 +157,11 @@ enable=false` against data loss; no auto-created topics). KRaft removes ZooKeepe
 ## Runnable Example
 
 ```java
-public class Example {
+public class KafkaOperationsAdminMonitoringAndProductionHardening {
     public static void main(String[] args) {
-        System.out.println("Kafka Operations — Admin, Monitoring, and Production Hardening");
+        name + " -> " + desc.partitions().size() + " partitions"));
+        
+                    // List consumer groups and their lag:
     }
 }
 ```

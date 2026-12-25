@@ -139,9 +139,13 @@ Official docs: [AssertJ](https://assertj.github.io/doc/) · [AssertJ features](h
 ## Runnable Example
 
 ```java
-public class Example {
+import static org.assertj.core.api.Assertions.assertThat;
+public class AssertjFluentAssertions {
     public static void main(String[] args) {
-        System.out.println("AssertJ — Fluent Assertions");
+        assertThat(order.total()).isEqualByComparingTo(new BigDecimal("19.98"));  // BigDecimal-safe!
+        assertThat(order.getStatus()).isEqualTo(OrderStatus.PENDING);
+        assertThat(order.getLines()).hasSize(2).allMatch(l -> l.qty() > 0);
+        assertThat(order.getCustomer().email()).endsWith("@example.com");
     }
 }
 ```

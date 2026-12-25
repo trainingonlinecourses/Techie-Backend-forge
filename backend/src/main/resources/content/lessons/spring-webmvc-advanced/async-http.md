@@ -119,9 +119,9 @@ CompletableFuture.allOf(callA, callB, callC)
 ## Runnable Example
 
 ```java
-public class Example {
+public class AsyncRequestsCallableDeferredresultStreamingresponsebodyAndSse {
     public static void main(String[] args) {
-        System.out.println("Async Requests — Callable, DeferredResult, StreamingResponseBody and SSE");
+        @GetMapping("/api/order/{id}/status")
     }
 }
 ```

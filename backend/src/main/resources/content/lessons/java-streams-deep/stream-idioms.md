@@ -233,9 +233,9 @@ Streams aren't just loops with nicer syntax — they're a *declarative vocabular
 ## Runnable Example
 
 ```java
-public class Example {
+public class StreamIdiomsForRealCode {
     public static void main(String[] args) {
-        System.out.println("Stream Idioms for Real Code");
+        courses.stream().filter(longEnough.and(published)).toList();
     }
 }
 ```

@@ -214,9 +214,13 @@ Streams are a *pull-based pipeline*, not a loop with method syntax. Think in sta
 ## Runnable Example
 
 ```java
-public class Example {
+public class StreamPipelinesUnderTheHood {
     public static void main(String[] args) {
-        System.out.println("Stream Pipelines Under the Hood");
+        courses.stream()
+            .filter(c -> c.published())
+            .map(Course::title)
+            .limit(10)
+            .toList();
     }
 }
 ```

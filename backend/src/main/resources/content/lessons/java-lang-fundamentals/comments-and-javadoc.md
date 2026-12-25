@@ -112,9 +112,16 @@ You've already read Javadoc without noticing: every hover tooltip that says "Thr
 ## Runnable Example
 
 ```java
-public class Example {
+public class CommentsJavadocWritingNotesTheToolsCanRead {
     public static void main(String[] args) {
-        System.out.println("Comments & Javadoc — Writing Notes the Tools Can Read");
+        System.out.println(// A single-line comment — for a note that fits on one line.
+        
+        /* A multi-line (block) comment — for longer prose
+           that should not reach the compiler. */
+        
+        /**
+         * A documentation comment — a structured contract read by tools.
+         */);
     }
 }
 ```

@@ -187,9 +187,9 @@ Text blocks are the boring productivity win: the same strings you already write,
 ## Runnable Example
 
 ```java
-public class Example {
+public class TextBlocksAndStringProcessing {
     public static void main(String[] args) {
-        System.out.println("Text Blocks and String Processing");
+        System.out.println("Hello");
     }
 }
 ```

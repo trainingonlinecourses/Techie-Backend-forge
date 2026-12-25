@@ -123,9 +123,9 @@ Note the boundary: JShell is a *development-time* tool. It's not on production s
 ## Runnable Example
 
 ```java
-public class Example {
+public class JshellRunningJavaWithoutAProject {
     public static void main(String[] args) {
-        System.out.println("JShell — Running Java Without a Project");
+        System.out.println("Hello");
     }
 }
 ```

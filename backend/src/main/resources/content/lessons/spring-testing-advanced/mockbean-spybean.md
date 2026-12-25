@@ -109,9 +109,9 @@ If your project is on Boot 3.4+, write new tests with `@MockitoBean`; the behavi
 ## Runnable Example
 
 ```java
-public class Example {
+public class MockbeanSpybeanReplacingRealBeansInTests {
     public static void main(String[] args) {
-        System.out.println("@MockBean & @SpyBean — Replacing Real Beans in Tests");
+        verify(auditService).record(eq("ORDER_CREATED"), any(Order.class));
     }
 }
 ```

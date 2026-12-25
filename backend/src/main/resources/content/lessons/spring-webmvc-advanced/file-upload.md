@@ -132,9 +132,14 @@ For real progress bars you need chunked upload or a signed-URL pattern (client u
 ## Runnable Example
 
 ```java
-public class Example {
+public class FileUploadDownloadMultipartHandlingInSpringMvc {
     public static void main(String[] args) {
-        System.out.println("File Upload & Download — Multipart Handling in Spring MVC");
+        @PostMapping("/api/documents")
+        public DocumentUpload upload(@RequestParam("file") MultipartFile file,
+                                     @RequestParam String description) {
+            // file.getOriginalFilename(), file.getSize(), file.getContentType()
+            // file.getInputStream() — stream the content, don't read it all into memory
+        }
     }
 }
 ```

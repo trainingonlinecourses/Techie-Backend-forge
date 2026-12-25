@@ -134,9 +134,9 @@ This produces a typed client for the frontend — matching models, methods, and 
 ## Runnable Example
 
 ```java
-public class Example {
+public class OpenapiDescribingYourApiForMachinesAndHumans {
     public static void main(String[] args) {
-        System.out.println("OpenAPI — Describing Your API for Machines and Humans");
+        System.out.println("Hello");
     }
 }
 ```

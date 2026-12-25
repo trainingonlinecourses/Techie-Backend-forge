@@ -232,9 +232,19 @@ mapper.registerSerializer(Order.class, jsonSerialize.bindTo(JsonUtils.class));
 ## Runnable Example
 
 ```java
-public class Example {
+import java.lang.invoke.MethodHandle;
+import java.lang.invoke.MethodType;
+import java.lang.invoke.MethodHandles;
+public class MethodHandlesFasterDynamicInvocationThanReflection {
     public static void main(String[] args) {
-        System.out.println("Method Handles — Faster Dynamic Invocation Than Reflection");
+        MethodHandles.Lookup lookup = MethodHandles.lookup();
+        
+        MethodHandle strlen = lookup.findVirtual(String.class, "length",
+                                                 MethodType.methodType(int.class));
+        
+        String str = "hello";
+        int len = (int) strlen.invoke(str);
+        int len2 = (int) strlen.invokeExact(str);
     }
 }
 ```

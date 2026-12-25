@@ -107,9 +107,9 @@ curl localhost:8081/api/accounts -H "Authorization: Bearer $TOKEN"
 ## Runnable Example
 
 ```java
-public class Example {
+public class CapstonePaymentsApiArchitectureLayering {
     public static void main(String[] args) {
-        System.out.println("Capstone — Payments API: Architecture & Layering");
+        System.out.println("Hello");
     }
 }
 ```

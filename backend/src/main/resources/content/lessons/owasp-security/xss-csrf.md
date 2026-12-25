@@ -160,9 +160,9 @@ CORS is the separate rule about cross-origin *reads*, configured as an exact all
 ## Runnable Example
 
 ```java
-public class Example {
+public class XssAndCsrfTheBrowserAttacks {
     public static void main(String[] args) {
-        System.out.println("XSS and CSRF — The Browser Attacks");
+        The victim must click a crafted link; the script runs in the response.
     }
 }
 ```

@@ -130,9 +130,14 @@ String token = Base64.getUrlEncoder().withoutPadding().encodeToString(tokenBytes
 ## Runnable Example
 
 ```java
-public class Example {
+public class MathClassRandomNumbersBeyondBasicArithmetic {
     public static void main(String[] args) {
-        System.out.println("Math Class & Random — Numbers Beyond Basic Arithmetic");
+        int    m = Math.max(3, 7);
+        double r = Math.round(2.567 * 100) / 100.0;
+        long   dist = Math.abs(-42L);
+        double area = Math.PI * Math.pow(radius, 2);
+        double root = Math.sqrt(144);
+        int    floor = Math.floorDiv(-7, 2);
     }
 }
 ```

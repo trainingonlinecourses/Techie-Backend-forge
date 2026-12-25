@@ -109,9 +109,9 @@ Official docs: [Spring Data MongoDB](https://docs.spring.io/spring-data/mongodb/
 ## Runnable Example
 
 ```java
-public class Example {
+public class SpringDataMongodb {
     public static void main(String[] args) {
-        System.out.println("Spring Data MongoDB");
+        Aggregation.limit(10));
     }
 }
 ```

@@ -175,9 +175,21 @@ Consumer groups scale by splitting partitions and rebalance when members change 
 ## Runnable Example
 
 ```java
-public class Example {
+public class ProducersAndConsumersConfigurationDeliverySemanticsAndIdioms {
     public static void main(String[] args) {
-        System.out.println("Producers and Consumers — Configuration, Delivery Semantics, and Idioms");
+        Properties props = new Properties();
+        props.put("bootstrap.servers", "broker1:9092,broker2:9092,broker3:9092");
+        props.put("key.serializer", "org.apache.kafka.common.serialization.StringSerializer");
+        props.put("value.serializer", "org.apache.kafka.common.serialization.StringSerializer");
+        
+        
+        props.put("acks", "all");
+        
+        props.put("retries", Integer.MAX_VALUE);
+        
+        props.put("enable.idempotence", "true");
+        
+        props.put("compression.type", "lz4");
     }
 }
 ```

@@ -117,9 +117,9 @@ spring:
 ## Runnable Example
 
 ```java
-public class Example {
+public class RemoteDebuggingWithDevtools {
     public static void main(String[] args) {
-        System.out.println("Remote Debugging with DevTools");
+        System.out.println("Hello");
     }
 }
 ```

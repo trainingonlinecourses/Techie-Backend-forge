@@ -107,9 +107,11 @@ A remember-me cookie without `Secure` is transmitted over HTTP; without `HttpOnl
 ## Runnable Example
 
 ```java
-public class Example {
+public class RememberMeAuthenticationPersistentLoginsDoneSafely {
     public static void main(String[] args) {
-        System.out.println("Remember-Me Authentication — Persistent Logins Done Safely");
+        .tokenValiditySeconds(2_592_000));
+        
+        // The cookie MUST be: Secure + HttpOnly + SameSite
     }
 }
 ```

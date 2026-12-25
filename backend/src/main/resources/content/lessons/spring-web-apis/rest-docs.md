@@ -107,9 +107,9 @@ Official docs: [Spring REST Docs](https://docs.spring.io/spring-restdocs/referen
 ## Runnable Example
 
 ```java
-public class Example {
+public class ApiDocsWithSpringRestDocs {
     public static void main(String[] args) {
-        System.out.println("API Docs with Spring REST Docs");
+        {"customer":"ada@example.com","amount":49.90}
     }
 }
 ```

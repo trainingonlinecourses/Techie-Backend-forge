@@ -128,9 +128,12 @@ public void archiveOldOrders() {
 ## Runnable Example
 
 ```java
-public class Example {
+public class JpaBatchOperationsBulkInsertsSaveallAndFlushDiscipline {
     public static void main(String[] args) {
-        System.out.println("JPA Batch Operations — Bulk Inserts, saveAll and Flush Discipline");
+        @Id
+        @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "order_seq")
+        @SequenceGenerator(name = "order_seq", sequenceName = "order_seq", allocationSize = 50)
+        private Long id;
     }
 }
 ```

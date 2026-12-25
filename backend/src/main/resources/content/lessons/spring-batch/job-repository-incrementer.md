@@ -232,9 +232,12 @@ public class DataMigrationConfig {
 ## Runnable Example
 
 ```java
-public class Example {
+public class JobRepositoryIncrementerTrackingBatchState {
     public static void main(String[] args) {
-        System.out.println("Job Repository & Incrementer — Tracking Batch State");
+        .toJobParameters();
+        
+        // Launch the job
+        JobExecution execution = jobLauncher.run(processOrdersJob, params);
     }
 }
 ```

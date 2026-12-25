@@ -177,9 +177,9 @@ The persistence context is the engine under JPA's declarative surface: entities 
 ## Runnable Example
 
 ```java
-public class Example {
+public class ThePersistenceContextAndDirtyChecking {
     public static void main(String[] args) {
-        System.out.println("The Persistence Context and Dirty Checking");
+        System.out.println("Hello");
     }
 }
 ```

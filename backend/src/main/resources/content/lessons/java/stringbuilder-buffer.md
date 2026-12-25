@@ -131,9 +131,19 @@ if (from != null)   where.append(" AND created_at >= ?");
 ## Runnable Example
 
 ```java
-public class Example {
+public class StringbuilderStringbufferStringjoinerEfficientStringBuilding {
     public static void main(String[] args) {
-        System.out.println("StringBuilder, StringBuffer & StringJoiner — Efficient String Building");
+        // WRONG — each iteration allocates a new String and copies everything so far
+        String csv = "";
+        for (Order o : orders) {
+            csv += o.id() + ",";        // O(n²) copies — a 100k-order loop is 10^10 char copies
+        }
+        
+        // RIGHT — one mutable buffer, appends in place
+        StringBuilder csv = new StringBuilder(orders.size() * 8);   // pre-size: avoid regrowth
+        for (Order o : orders) {
+            csv.append(o.id()).append(',');
+        }
     }
 }
 ```

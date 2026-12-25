@@ -247,9 +247,9 @@ jobs:
 ## Runnable Example
 
 ```java
-public class Example {
+public class DockerizingSpringBootFromJarToContainer {
     public static void main(String[] args) {
-        System.out.println("Dockerizing Spring Boot — From JAR to Container");
+        Docker packages your Spring Boot app with its runtime into a **container image**. The image is a read-only template; each running instance is a container. Docker ensures your app runs identically in dev, staging, and production.
     }
 }
 ```

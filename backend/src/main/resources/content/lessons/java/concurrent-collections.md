@@ -249,9 +249,16 @@ String head = queue.poll();
 ## Runnable Example
 
 ```java
-public class Example {
+import java.util.concurrent.ConcurrentHashMap;
+public class ConcurrentCollectionsThreadSafeDataStructuresBeyondSynchronized {
     public static void main(String[] args) {
-        System.out.println("Concurrent Collections — Thread-Safe Data Structures Beyond Synchronized");
+        ConcurrentHashMap<String, Integer> visitCounts = new ConcurrentHashMap<>();
+        
+        visitCounts.compute("page-home", (key, val) -> val == null ? 1 : val + 1);
+        
+        visitCounts.putIfAbsent("page-about", 0);
+        visitCounts.merge("page-home", 1, Integer::sum);
+        visitCounts.computeIfAbsent("page-contact", k -> loadCount(k));
     }
 }
 ```

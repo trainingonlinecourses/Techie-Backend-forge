@@ -172,9 +172,9 @@ The honest limitation: **JWT validation is stateless, so it can't see account ch
 ## Runnable Example
 
 ```java
-public class Example {
+public class ValidatingJwtsTheStatelessCheckpoint {
     public static void main(String[] args) {
-        System.out.println("Validating JWTs — The Stateless Checkpoint");
+        System.out.println("Hello");
     }
 }
 ```

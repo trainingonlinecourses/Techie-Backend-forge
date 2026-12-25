@@ -176,9 +176,13 @@ try (var scope = new StructuredTaskScope.ShutdownOnSuccess<Data>()) {
 ## Runnable Example
 
 ```java
-public class Example {
+public class StructuredConcurrencyPredictableParallelismInJava21 {
     public static void main(String[] args) {
-        System.out.println("Structured Concurrency — Predictable Parallelism in Java 21");
+        // UNSTRUCTURED: manual lifecycle management
+        CompletableFuture<User> userFuture = CompletableFuture.supplyAsync(() -> fetchUser(id));
+        CompletableFuture<Account> acctFuture = CompletableFuture.supplyAsync(() -> fetchAccount(id));
+        // What if userFuture fails? acctFuture keeps running...
+        // What if the method returns before futures complete? They run in background...
     }
 }
 ```

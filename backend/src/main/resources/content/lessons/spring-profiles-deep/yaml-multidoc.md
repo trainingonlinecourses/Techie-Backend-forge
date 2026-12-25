@@ -134,9 +134,9 @@ spring:
 ## Runnable Example
 
 ```java
-public class Example {
+public class YamlMultiDocumentAndProfileConfiguration {
     public static void main(String[] args) {
-        System.out.println("YAML Multi-Document and Profile Configuration");
+        System.out.println("Hello");
     }
 }
 ```

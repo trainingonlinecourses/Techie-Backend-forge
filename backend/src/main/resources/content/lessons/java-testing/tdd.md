@@ -119,9 +119,15 @@ Official docs: [Test-Driven Development (Fowler)](https://martinfowler.com/bliki
 ## Runnable Example
 
 ```java
-public class Example {
+public class TddTestingLegacyCode {
     public static void main(String[] args) {
-        System.out.println("TDD & Testing Legacy Code");
+        // 1. RED — the test fails because create() doesn't exist / returns null:
+        @Test void createComputesTotal() {
+            Order o = service.create(List.of(new Line(2, TEN)));
+            assertEquals(new BigDecimal("20.00"), o.total());
+        }
+        
+        // 2. GREEN — minimal implementation:
     }
 }
 ```

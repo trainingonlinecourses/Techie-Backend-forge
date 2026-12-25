@@ -187,9 +187,9 @@ This gives you local restart capability while the app runs on a remote server.
 ## Runnable Example
 
 ```java
-public class Example {
+public class SpringBootDevtoolsDevelopmentProductivity {
     public static void main(String[] args) {
-        System.out.println("Spring Boot DevTools — Development Productivity");
+        System.out.println("Hello");
     }
 }
 ```

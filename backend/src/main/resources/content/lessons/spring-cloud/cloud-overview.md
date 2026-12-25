@@ -114,9 +114,9 @@ Mismatched Boot/Cloud versions are the #1 cause of "Spring Cloud doesn't start" 
 ## Runnable Example
 
 ```java
-public class Example {
+public class MicroservicesSpringCloudTheBigPicture {
     public static void main(String[] args) {
-        System.out.println("Microservices & Spring Cloud — The Big Picture");
+        System.out.println("Hello");
     }
 }
 ```

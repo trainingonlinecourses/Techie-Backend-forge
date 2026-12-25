@@ -103,9 +103,10 @@ Official docs: [Spring Resources](https://docs.spring.io/spring-framework/refere
 ## Runnable Example
 
 ```java
-public class Example {
+public class ResourcesResourceloader {
     public static void main(String[] args) {
-        System.out.println("Resources & ResourceLoader");
+        Resource r = new ClassPathResource("data/seed.json");   // classpath:...
+        Resource r = new FileSystemResource("/etc/app/conf");    // file:...
     }
 }
 ```

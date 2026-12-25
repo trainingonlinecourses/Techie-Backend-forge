@@ -206,9 +206,10 @@ Performance in collections is mostly *avoiding the wrong structure*: don't scan 
 ## Runnable Example
 
 ```java
-public class Example {
+public class CollectionsPerformanceMemory {
     public static void main(String[] args) {
-        System.out.println("Collections Performance & Memory");
+        summary: BigO is theory; real collections have constants, memory layouts, and cache behavior. This lesson covers the practical performance landscape: ArrayL...
+        docs:
     }
 }
 ```

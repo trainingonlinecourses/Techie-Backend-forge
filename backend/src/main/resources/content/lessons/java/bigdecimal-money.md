@@ -110,9 +110,11 @@ BigDecimal ratio = gross.divide(total, 6, RoundingMode.HALF_UP); // keep 6 digit
 ## Runnable Example
 
 ```java
-public class Example {
+public class BigdecimalMoneyNeverUseDoubleForCurrency {
     public static void main(String[] args) {
-        System.out.println("BigDecimal & Money — Never Use double for Currency");
+        BigDecimal price = new BigDecimal("19.99");   // unscaled 1999, scale 2
+        BigDecimal qty   = new BigDecimal("3");        // unscaled 3, scale 0
+        BigDecimal total = price.multiply(qty);        // 59.97, scale 2
     }
 }
 ```

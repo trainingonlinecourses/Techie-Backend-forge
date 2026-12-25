@@ -205,9 +205,9 @@ public class DependencyHealthTask {
 ## Runnable Example
 
 ```java
-public class Example {
+public class ScheduledTasksWithScheduled {
     public static void main(String[] args) {
-        System.out.println("Scheduled Tasks with @Scheduled");
+        System.out.println("Hello");
     }
 }
 ```

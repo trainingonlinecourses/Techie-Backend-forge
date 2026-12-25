@@ -387,9 +387,12 @@ curl http://localhost:8080/actuator/health
 ## Runnable Example
 
 ```java
-public class Example {
+public class ProjectTestingVerificationProvingEveryProjectWorks {
     public static void main(String[] args) {
-        System.out.println("Project Testing & Verification — Proving Every Project Works");
+        "/api/tasks", new HttpEntity<>(createBody, headers), String.class);
+                assertEquals(HttpStatus.CREATED, createResponse.getStatusCode());
+                
+                // Read
     }
 }
 ```

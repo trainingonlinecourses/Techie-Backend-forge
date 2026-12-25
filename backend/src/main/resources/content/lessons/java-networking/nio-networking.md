@@ -147,9 +147,9 @@ The cost is complexity — partial reads, state across callbacks, buffer managem
 ## Runnable Example
 
 ```java
-public class Example {
+public class NioNetworkingSelectorsAndNonBlockingIO {
     public static void main(String[] args) {
-        System.out.println("NIO Networking — Selectors and Non-Blocking I/O");
+        System.out.println("Hello");
     }
 }
 ```

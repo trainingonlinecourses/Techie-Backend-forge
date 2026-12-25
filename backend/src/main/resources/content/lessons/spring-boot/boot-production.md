@@ -112,9 +112,9 @@ Liveness = "restart me"; readiness = "stop routing to me". Boot provides both gr
 ## Runnable Example
 
 ```java
-public class Example {
+public class ProductionReadiness {
     public static void main(String[] args) {
-        System.out.println("Production Readiness");
+        Liveness = "restart me"; readiness = "stop routing to me". Boot provides both groups out of the box.
     }
 }
 ```

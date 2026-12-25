@@ -319,9 +319,16 @@ public class ResponseTransformationFilter implements GlobalFilter, Ordered {
 ## Runnable Example
 
 ```java
-public class Example {
+public class ApiGatewayFiltersRequestTransformation {
     public static void main(String[] args) {
-        System.out.println("API Gateway Filters — Request Transformation");
+        String clientId = extractClientId(exchange);
+                String path = exchange.getRequest().getPath().value();
+        
+                String key = "rate_limit:" + clientId + ":" + path;
+                long now = System.currentTimeMillis();
+                long windowStart = now - config.getWindowMs();
+        
+                // Sliding window rate limiting with Redis
     }
 }
 ```

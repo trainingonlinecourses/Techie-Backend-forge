@@ -157,9 +157,16 @@ A trace id is the *join key*: alert on metrics → read logs with that trace id 
 ## Runnable Example
 
 ```java
-public class Example {
+public class DistributedTracingWithMicrometerTracing {
     public static void main(String[] args) {
-        System.out.println("Distributed Tracing with Micrometer Tracing");
+        Instrumentation is automatic for HTTP; add spans for meaningful boundaries (DB queries, cache, business steps):
+        
+        Span span = tracer.nextSpan().name("cache.lookup").start();
+        try (Tracer.SpanInScope ws = tracer.withSpan(span)) {
+            Order order = cache.get(id);
+        } finally {
+            span.end();
+        }
     }
 }
 ```

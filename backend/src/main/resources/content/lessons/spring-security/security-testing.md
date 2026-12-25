@@ -115,9 +115,9 @@ class ApiIntegrationTest {
 ## Runnable Example
 
 ```java
-public class Example {
+public class TestingSecurityOwaspTop10 {
     public static void main(String[] args) {
-        System.out.println("Testing Security & OWASP Top 10");
+        System.out.println("Hello");
     }
 }
 ```

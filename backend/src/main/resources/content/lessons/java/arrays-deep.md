@@ -132,9 +132,12 @@ This is why **generic types can't be arrays**: `new T[10]` is illegal. Collectio
 ## Runnable Example
 
 ```java
-public class Example {
+public class ArraysInDepthTheContiguousZeroIndexedWorkhorse {
     public static void main(String[] args) {
-        System.out.println("Arrays in Depth — The Contiguous, Zero-Indexed Workhorse");
+        int[] nums = new int[10];        // all zeros
+        String[] names = new String[3];  // all null
+        int[] literal = {1, 2, 3, 4, 5};
+        int[] copy = literal.clone();    // copies the elements (shallow for object arrays)
     }
 }
 ```

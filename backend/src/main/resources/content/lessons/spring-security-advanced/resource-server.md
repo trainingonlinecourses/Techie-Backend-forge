@@ -125,9 +125,9 @@ Official docs: [OAuth2 Resource Server](https://docs.spring.io/spring-security/r
 ## Runnable Example
 
 ```java
-public class Example {
+public class Oauth2BuildingAResourceServer {
     public static void main(String[] args) {
-        System.out.println("OAuth2 — Building a Resource Server");
+        System.out.println("Hello");
     }
 }
 ```

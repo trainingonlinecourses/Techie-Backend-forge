@@ -137,9 +137,17 @@ In a React/Vue SPA, navigation is client-side — the "redirect" is `router.push
 ## Runnable Example
 
 ```java
-public class Example {
+public class RedirectsForwardsAndFlashAttributes {
     public static void main(String[] args) {
-        System.out.println("Redirects, Forwards and Flash Attributes");
+        @GetMapping("/old-path")
+        public String forwardToNew() {
+            return "forward:/new-path";      // internal dispatch — same request
+        }
+        
+        @GetMapping("/old-path")
+        public String redirectToNew() {
+            return "redirect:/new-path";     // HTTP 302 + Location — browser follows
+        }
     }
 }
 ```

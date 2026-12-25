@@ -196,9 +196,10 @@ Every PR runs: compile → unit tests → integration tests → dependency scan.
 ## Runnable Example
 
 ```java
-public class Example {
+public class CapstoneTestsCiDeployment {
     public static void main(String[] args) {
-        System.out.println("Capstone — Tests, CI & Deployment");
+        {"fromIban":"iban-1","toIban":"iban-2",
+                                         "amountCents":500,"idempotencyKey":"k-1"}
     }
 }
 ```

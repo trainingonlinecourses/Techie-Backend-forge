@@ -132,9 +132,9 @@ public ResponseEntity<Profile> profile(WebRequest request) {
 ## Runnable Example
 
 ```java
-public class Example {
+public class ResponseentityHttpStatusCodesSpeakingHttpCorrectly {
     public static void main(String[] args) {
-        System.out.println("ResponseEntity & HTTP Status Codes — Speaking HTTP Correctly");
+        @GetMapping("/api/orders/{id}")
     }
 }
 ```

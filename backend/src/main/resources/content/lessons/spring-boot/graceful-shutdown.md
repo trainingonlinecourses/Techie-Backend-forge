@@ -118,9 +118,9 @@ Set `server.shutdown=graceful`, keep the lifecycle timeout (say 30s) *under* the
 ## Runnable Example
 
 ```java
-public class Example {
+public class GracefulShutdownDrainingTrafficWithoutDroppingWork {
     public static void main(String[] args) {
-        System.out.println("Graceful Shutdown — Draining Traffic Without Dropping Work");
+        System.out.println("Hello");
     }
 }
 ```

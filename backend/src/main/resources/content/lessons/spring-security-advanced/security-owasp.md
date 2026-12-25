@@ -149,9 +149,18 @@ Official docs: [OWASP Top 10](https://owasp.org/Top10/) · [Spring Security](htt
 ## Runnable Example
 
 ```java
-public class Example {
+public class OwaspTop10ForSpringBackends {
     public static void main(String[] args) {
-        System.out.println("OWASP Top 10 for Spring Backends");
+        @GetMapping("/orders/{id}")
+        public OrderDto get(@PathVariable long id) {
+            Order o = orderRepo.findById(id).orElseThrow();
+            if (!o.getCustomerId().equals(currentUser().getId())) throw new ForbiddenException();  // object-level
+            return OrderDto.from(o);
+        }
+        
+        // Never trust a client-supplied "isAdmin" — authority comes from the server's authentication
+        @PreAuthorize("hasRole('ADMIN')")
+        @DeleteMapping("/users/{id}")
     }
 }
 ```

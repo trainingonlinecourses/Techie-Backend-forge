@@ -120,9 +120,9 @@ Buildpacks detect the app (Java), pick a runtime (Temurin JRE), apply layers (de
 ## Runnable Example
 
 ```java
-public class Example {
+public class PackagingFatJarsLayeredJarsAndBuildpacks {
     public static void main(String[] args) {
-        System.out.println("Packaging — Fat Jars, Layered Jars and Buildpacks");
+        System.out.println("Hello");
     }
 }
 ```

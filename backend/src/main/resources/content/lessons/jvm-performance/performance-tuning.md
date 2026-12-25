@@ -188,9 +188,9 @@ Official docs: [java tool](https://docs.oracle.com/en/java/javase/21/docs/specs/
 ## Runnable Example
 
 ```java
-public class Example {
+public class JvmPerformanceTuningTheCompleteGuide {
     public static void main(String[] args) {
-        System.out.println("JVM Performance Tuning — The Complete Guide");
+        System.out.println("Hello");
     }
 }
 ```

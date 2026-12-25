@@ -252,9 +252,14 @@ Official docs: [GC Tuning Guide](https://www.oracle.com/java/technologies/gctuni
 ## Runnable Example
 
 ```java
-public class Example {
+public class GarbageCollectionHowTheJvmCleansUp {
     public static void main(String[] args) {
-        System.out.println("Garbage Collection — How the JVM Cleans Up");
+        public Order createOrder(OrderRequest req) {
+            Order order = new Order();
+            String desc = req.getDescription();
+            order.setTotal(calculateTotal(req));
+            return order;
+        }
     }
 }
 ```

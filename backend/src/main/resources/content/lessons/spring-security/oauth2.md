@@ -135,9 +135,9 @@ public class ServiceClientConfig {
 ## Runnable Example
 
 ```java
-public class Example {
+public class Oauth2OpenidConnect {
     public static void main(String[] args) {
-        System.out.println("OAuth2 & OpenID Connect");
+        http.oauth2ResourceServer(rs -> rs.jwt(Customizer.withDefaults()));
     }
 }
 ```

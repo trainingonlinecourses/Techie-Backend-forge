@@ -157,9 +157,14 @@ In practice you rarely write this — databases and HTTP clients apply backpress
 ## Runnable Example
 
 ```java
-public class Example {
+public class MonoFluxTheReactiveTypes {
     public static void main(String[] args) {
-        System.out.println("Mono & Flux — The Reactive Types");
+        Mono<String> one = Mono.just("hello");
+        Mono<String> none = Mono.empty();
+        Mono<String> err = Mono.error(new RuntimeException("boom"));
+        Flux<Integer> many = Flux.range(1, 5);
+        Flux<Long> ticks = Flux.interval(Duration.ofSeconds(1));
+        Flux<Customer> all = customerRepo.findAll();
     }
 }
 ```

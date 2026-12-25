@@ -135,9 +135,11 @@ Official docs: [JUnit 5 Parameterized Tests](https://junit.org/junit5/docs/curre
 ## Runnable Example
 
 ```java
-public class Example {
+public class ParameterizedRepeatedTests {
     public static void main(String[] args) {
-        System.out.println("Parameterized & Repeated Tests");
+        @Test void rejectsNegative() { assertThrows(..., () -> validate(-1)); }
+        @Test void rejectsZero()     { assertThrows(..., () -> validate(0)); }
+        @Test void acceptsTen()      { assertEquals(OK, validate(10)); }
     }
 }
 ```

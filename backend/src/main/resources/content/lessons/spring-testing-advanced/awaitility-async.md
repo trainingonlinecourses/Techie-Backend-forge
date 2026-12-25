@@ -246,9 +246,13 @@ Official docs: [Awaitility](https://www.awaitility.org/) · [Documentation](http
 ## Runnable Example
 
 ```java
-public class Example {
+public class AwaitilityTestingAsynchronousCode {
     public static void main(String[] args) {
-        System.out.println("Awaitility — Testing Asynchronous Code");
+        // ❌ THE WRONG WAY:
+        orderService.processPayment(orderId);
+        Thread.sleep(5000);                                    // Wait 5 seconds
+        Order order = orderRepository.findById(orderId).orElseThrow();
+        assertThat(order.getStatus()).isEqualTo(OrderStatus.PAID);   // Check result
     }
 }
 ```

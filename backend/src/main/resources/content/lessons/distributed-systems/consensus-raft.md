@@ -179,9 +179,9 @@ Consensus is how distributed systems get a single source of truth: a leader, a r
 ## Runnable Example
 
 ```java
-public class Example {
+public class ConsensusRaftAndQuorum {
     public static void main(String[] args) {
-        System.out.println("Consensus: Raft and Quorum");
+        System.out.println("Hello");
     }
 }
 ```

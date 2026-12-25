@@ -196,9 +196,9 @@ These fundamentals are the contract your API's consumers depend on. The next les
 ## Runnable Example
 
 ```java
-public class Example {
+public class RestApiDesignFundamentals {
     public static void main(String[] args) {
-        System.out.println("REST API Design Fundamentals");
+        @GetMapping("/courses/{id}")
     }
 }
 ```

@@ -149,9 +149,9 @@ Official docs: [Mockito](https://site.mockito.org/) · [Mockito API](https://jav
 ## Runnable Example
 
 ```java
-public class Example {
+public class MockitoStubbingCollaborators {
     public static void main(String[] args) {
-        System.out.println("Mockito — Stubbing Collaborators");
+        System.out.println("Hello");
     }
 }
 ```

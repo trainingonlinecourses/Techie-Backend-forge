@@ -157,9 +157,9 @@ CAP isn't a pick-two menu at design time — it's a per-operation decision at ru
 ## Runnable Example
 
 ```java
-public class Example {
+public class TheCapTheoremAndConsistencyModels {
     public static void main(String[] args) {
-        System.out.println("The CAP Theorem and Consistency Models");
+        The Spring-app reality: your **primary database** is the strong-consistency anchor (single-master Postgres = linearizable writes); your **cache, replicas, and message queue** are eventually consistent. The skill is knowing which operations need which model.
     }
 }
 ```

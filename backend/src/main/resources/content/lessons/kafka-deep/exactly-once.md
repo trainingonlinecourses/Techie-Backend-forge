@@ -127,9 +127,9 @@ But the engineering wisdom is that **at-least-once + idempotence usually deliver
 ## Runnable Example
 
 ```java
-public class Example {
+public class ExactlyOnceSemanticsTransactionsIdempotenceAndRealTradeOffs {
     public static void main(String[] args) {
-        System.out.println("Exactly-Once Semantics — Transactions, Idempotence, and Real Trade-offs");
+        System.out.println("Exactly-once: idempotent producer + transactions; prefer at-least-once + idempotence.");
     }
 }
 ```

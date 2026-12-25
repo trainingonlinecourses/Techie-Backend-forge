@@ -211,9 +211,11 @@ Content negotiation is the part of REST that makes one endpoint serve many clien
 ## Runnable Example
 
 ```java
-public class Example {
+public class ContentNegotiationMessageConversion {
     public static void main(String[] args) {
-        System.out.println("Content Negotiation & Message Conversion");
+        @PostMapping(value = "/{id}",
+            consumes = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE})
+        public CourseDto update(@PathVariable Long id, @RequestBody CourseDto dto) { ... }
     }
 }
 ```

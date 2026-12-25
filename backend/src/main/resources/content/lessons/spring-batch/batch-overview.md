@@ -103,9 +103,9 @@ Official docs: [Spring Batch Reference](https://docs.spring.io/spring-batch/refe
 ## Runnable Example
 
 ```java
-public class Example {
+public class SpringBatchOverviewJobModel {
     public static void main(String[] args) {
-        System.out.println("Spring Batch — Overview & Job Model");
+        new JobParametersBuilder().addLong("runId", System.currentTimeMillis()).toJobParameters());
     }
 }
 ```

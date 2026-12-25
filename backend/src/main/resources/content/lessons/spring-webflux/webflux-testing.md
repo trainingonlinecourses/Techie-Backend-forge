@@ -138,9 +138,9 @@ void sse_stream_emits() {
 ## Runnable Example
 
 ```java
-public class Example {
+public class TestingReactiveCodeStepverifierWebtestclient {
     public static void main(String[] args) {
-        System.out.println("Testing Reactive Code — StepVerifier & WebTestClient");
+        System.out.println("Hello");
     }
 }
 ```

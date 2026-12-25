@@ -144,9 +144,13 @@ Bridge methods keep polymorphism intact across erasure, and the generic-supertyp
 ## Runnable Example
 
 ```java
-public class Example {
+public class TypeErasureWhatTheJvmActuallySees {
     public static void main(String[] args) {
-        System.out.println("Type Erasure — What the JVM Actually Sees");
+        String s = box.get();
+        
+        // What the compiler emits:
+        Box box = new Box();          // no type arguments survive
+        String s = (String) box.get(); // a cast is inserted for you
     }
 }
 ```

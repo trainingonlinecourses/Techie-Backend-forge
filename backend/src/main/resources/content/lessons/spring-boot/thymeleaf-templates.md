@@ -179,9 +179,9 @@ Fragments are how template projects get a shared navbar/footer without a JS fram
 ## Runnable Example
 
 ```java
-public class Example {
+public class ThymeleafServerSideHtmlTemplatesInSpringBoot {
     public static void main(String[] args) {
-        System.out.println("Thymeleaf — Server-Side HTML Templates in Spring Boot");
+        model.addAttribute("today", LocalDate.now());
     }
 }
 ```

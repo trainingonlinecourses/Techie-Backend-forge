@@ -108,9 +108,9 @@ The two canonical uses: **legacy integration** (a monolith's DB becomes an event
 ## Runnable Example
 
 ```java
-public class Example {
+public class ChangeDataCaptureTheDatabaseAsEventProducer {
     public static void main(String[] args) {
-        System.out.println("Change Data Capture — The Database as Event Producer");
+        System.out.println("Hello");
     }
 }
 ```

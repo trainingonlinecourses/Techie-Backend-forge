@@ -170,9 +170,9 @@ For multi-module enterprise builds with a company parent POM, teams import the B
 ## Runnable Example
 
 ```java
-public class Example {
+public class StartersCuratedDependencyBundles {
     public static void main(String[] args) {
-        System.out.println("Starters — Curated Dependency Bundles");
+        System.out.println("Hello");
     }
 }
 ```

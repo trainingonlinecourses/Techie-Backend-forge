@@ -141,9 +141,10 @@ Flux<CustomerOrders> enriched = customerIds
 ## Runnable Example
 
 ```java
-public class Example {
+public class WebclientTheReactiveHttpClient {
     public static void main(String[] args) {
-        System.out.println("WebClient — The Reactive HTTP Client");
+        return api.get()
+                        .uri("/customers/{id}", id)
     }
 }
 ```

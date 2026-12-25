@@ -163,9 +163,9 @@ Both formats are equivalent to Spring — **choose one per project and be consis
 ## Runnable Example
 
 ```java
-public class Example {
+public class YamlConfigurationStructuredAndReadable {
     public static void main(String[] args) {
-        System.out.println("YAML Configuration — Structured and Readable");
+        System.out.println("Hello");
     }
 }
 ```

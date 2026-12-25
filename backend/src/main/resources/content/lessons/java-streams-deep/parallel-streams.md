@@ -211,9 +211,9 @@ Parallel streams are a tool, not a default: they pay off only past the overhead 
 ## Runnable Example
 
 ```java
-public class Example {
+public class ParallelStreamsAndPerformance {
     public static void main(String[] args) {
-        System.out.println("Parallel Streams and Performance");
+        ForkJoinPool customPool = new ForkJoinPool(8);
     }
 }
 ```

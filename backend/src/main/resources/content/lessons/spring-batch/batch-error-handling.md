@@ -117,9 +117,15 @@ Official docs: [Fault Tolerance](https://docs.spring.io/spring-batch/reference/s
 ## Runnable Example
 
 ```java
-public class Example {
+public class ErrorHandlingSkipRetryRollback {
     public static void main(String[] args) {
-        System.out.println("Error Handling — Skip, Retry & Rollback");
+        .<Transaction, Statement>chunk(1000, tx)
+            .faultTolerant()
+            .skip(FlatFileParseException.class).skipLimit(100)   // bad CSV lines
+            .retry(DataAccessResourceFailureException.class).retryLimit(3)
+            .retryBackOffPolicy(new FixedBackOffPolicy())         // configure delay
+            .noRollback(ValidationException.class)                // don't waste a rollback
+            .build();
     }
 }
 ```

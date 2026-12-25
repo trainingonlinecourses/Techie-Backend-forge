@@ -97,9 +97,9 @@ export default defineConfig({
 ## Runnable Example
 
 ```java
-public class Example {
+public class SpringBootReactFullStackApiFirstDevelopment {
     public static void main(String[] args) {
-        System.out.println("Spring Boot + React Full Stack — API-First Development");
+        System.out.println("Hello");
     }
 }
 ```

@@ -113,9 +113,16 @@ module com.my.library {
 ## Runnable Example
 
 ```java
-public class Example {
+public class AutomaticModulesLegacyJarsInTheModuleSystem {
     public static void main(String[] args) {
-        System.out.println("Automatic Modules — Legacy JARs in the Module System");
+        module com.acme.app {
+            requires my.library;
+            requires com.google.gson;
+        
+            requires spring.core;
+        
+            exports com.acme.app.api;
+        }
     }
 }
 ```

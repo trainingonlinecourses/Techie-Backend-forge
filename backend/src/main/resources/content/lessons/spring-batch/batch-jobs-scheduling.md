@@ -101,9 +101,9 @@ Official docs: [Running Batch Jobs](https://docs.spring.io/spring-batch/referenc
 ## Runnable Example
 
 ```java
-public class Example {
+public class RunningSchedulingBatchJobs {
     public static void main(String[] args) {
-        System.out.println("Running & Scheduling Batch Jobs");
+        System.out.println("Hello");
     }
 }
 ```

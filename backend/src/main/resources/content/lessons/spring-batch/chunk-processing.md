@@ -208,9 +208,48 @@ The same code, clean:
 ## Runnable Example
 
 ```java
-public class Example {
+public class ChunkOrientedProcessingCompleteBeginnerSGuide {
     public static void main(String[] args) {
-        System.out.println("Chunk-Oriented Processing — Complete Beginner's Guide");
+        @Bean
+        public FlatFileItemReader<Order> reader() {
+            return new FlatFileItemReaderBuilder<Order>()
+                .name("orderReader")
+                .resource(new ClassPathResource("orders.csv"))
+                .delimited()
+                .names("id", "customer", "total", "status")
+                .fieldSetMapper(fieldSet -> new Order(
+                    fieldSet.readLong("id"),
+                    fieldSet.readString("customer"),
+                    fieldSet.readBigDecimal("total"),
+                    fieldSet.readString("status")
+                ))
+                .build();
+        }
+        
+        @Bean
+        public ItemProcessor<Order, ProcessedOrder> processor() {
+            return order -> {
+                if (order.getTotal().compareTo(BigDecimal.ZERO) <= 0) {
+                    return null;
+                }
+                return new ProcessedOrder(
+                    order.getId(),
+                    order.getCustomer().toUpperCase(),
+                    order.getTotal(),
+                    Instant.now()
+                );
+            };
+        }
+        
+        @Bean
+        public JdbcBatchItemWriter<ProcessedOrder> writer(DataSource dataSource) {
+            return new JdbcBatchItemWriterBuilder<ProcessedOrder>()
+                .dataSource(dataSource)
+                .sql("INSERT INTO processed_orders (id, customer, total, processed_at) " +
+                     "VALUES (:id, :customer, :total, :processedAt)")
+                .beanMapped()
+                .build();
+        }
     }
 }
 ```

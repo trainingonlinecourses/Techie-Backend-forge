@@ -126,9 +126,9 @@ The pragmatic org pattern: **reactive only where it pays** — gateway, streamin
 ## Runnable Example
 
 ```java
-public class Example {
+public class ReactiveInProductionSchedulersBlockingResilience {
     public static void main(String[] args) {
-        System.out.println("Reactive in Production — Schedulers, Blocking & Resilience");
+        System.out.println("Hello");
     }
 }
 ```

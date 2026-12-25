@@ -394,9 +394,14 @@ public List<EnrichedOrder> enrichOrders(List<RawOrder> rawOrders) {
 ## Runnable Example
 
 ```java
-public class Example {
+public class StreamApiProcessingCollectionsTheFunctionalWay {
     public static void main(String[] args) {
-        System.out.println("Stream API — Processing Collections the Functional Way");
+        for (Employee e : employees) {
+            if (e.getSalary() > 80000) {
+                String name = e.getName().toUpperCase();
+                highEarnerNames.add(name);
+            }
+        }
     }
 }
 ```

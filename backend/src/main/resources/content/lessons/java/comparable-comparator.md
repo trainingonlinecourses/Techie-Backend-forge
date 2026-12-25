@@ -147,9 +147,12 @@ TreeSet<Incident> bySeverity = new TreeSet<>(
 ## Runnable Example
 
 ```java
-public class Example {
+public class ComparableComparatorSortingObjectsInJava {
     public static void main(String[] args) {
-        System.out.println("Comparable & Comparator — Sorting Objects in Java");
+        new Employee("Amy", 80000),
+            new Employee("Bob", 60000),
+            new Employee("Charlie", 90000)
+        );
     }
 }
 ```

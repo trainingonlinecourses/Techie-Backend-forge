@@ -110,9 +110,16 @@ public class MyAutoConfigurationTest {
 ## Runnable Example
 
 ```java
-public class Example {
+public class TestingYourStarterAutoConfigurationTests {
     public static void main(String[] args) {
-        System.out.println("Testing Your Starter — Auto-Configuration Tests");
+        .run(context -> {
+                        assertThat(context).doesNotHaveBean(MyService.class);
+                    });
+            }
+        
+            // 3. User can override the bean
+            @Test
+            void testUserOverride() {
     }
 }
 ```

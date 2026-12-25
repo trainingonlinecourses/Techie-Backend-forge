@@ -106,9 +106,19 @@ Using `params`/`headers` to split handlers on the same path is a tool for versio
 ## Runnable Example
 
 ```java
-public class Example {
+public class RequestMappingInDepthPathPatternsParamsHeadersAndContentNegotiation {
     public static void main(String[] args) {
-        System.out.println("Request Mapping in Depth — Path Patterns, Params, Headers and Content Negotiation");
+        @GetMapping("/api/orders/{orderId}")                        // one variable
+        public Order getOrder(@PathVariable Long orderId) { ... }
+        
+        @GetMapping("/api/orders/{orderId}/items/{itemId}")         // multiple
+        public OrderItem getItem(@PathVariable Long orderId, @PathVariable Long itemId) { ... }
+        
+        @GetMapping("/api/orders/{orderId:[0-9]+}")                 // regex-constrained variable
+        public Order getNumericOrder(@PathVariable Long orderId) { ... }
+        
+        @GetMapping("/files/{path:.*}")                             // catch-all (matches slashes)
+        public Resource getFile(@PathVariable String path) { ... }
     }
 }
 ```

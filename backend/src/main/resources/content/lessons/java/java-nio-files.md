@@ -119,9 +119,20 @@ Official docs: [java.nio.file package](https://docs.oracle.com/en/java/javase/21
 ## Runnable Example
 
 ```java
-public class Example {
+public class Nio2FilesPathsNonBlockingIO {
     public static void main(String[] args) {
-        System.out.println("NIO.2: Files, Paths & Non-blocking I/O");
+        Path data = Path.of("data", "academy", "report.csv");
+        Path abs = data.toAbsolutePath().normalize();
+        
+        Files.exists(path);
+        Files.readString(path);
+        Files.writeString(path, "hello", StandardOpenOption.APPEND);
+        Files.readAllLines(path);
+        Files.copy(src, dst, StandardCopyOption.REPLACE_EXISTING);
+        Files.move(src, dst, AtomicMoveNotSupportedException.class);
+        Files.deleteIfExists(path);
+        Files.createDirectories(Path.of("a", "b", "c"));
+        Files.walk(root)
     }
 }
 ```

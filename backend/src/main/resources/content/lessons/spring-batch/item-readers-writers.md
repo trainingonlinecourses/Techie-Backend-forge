@@ -105,9 +105,9 @@ Official docs: [Readers & Writers](https://docs.spring.io/spring-batch/reference
 ## Runnable Example
 
 ```java
-public class Example {
+public class ItemreadersItemwriters {
     public static void main(String[] args) {
-        System.out.println("ItemReaders & ItemWriters");
+        System.out.println("Hello");
     }
 }
 ```

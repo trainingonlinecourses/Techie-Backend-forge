@@ -122,9 +122,9 @@ Official docs: [Spring Authorization Server](https://docs.spring.io/spring-autho
 ## Runnable Example
 
 ```java
-public class Example {
+public class Oauth2BuildingAnAuthorizationServer {
     public static void main(String[] args) {
-        System.out.println("OAuth2 — Building an Authorization Server");
+        System.out.println("Hello");
     }
 }
 ```

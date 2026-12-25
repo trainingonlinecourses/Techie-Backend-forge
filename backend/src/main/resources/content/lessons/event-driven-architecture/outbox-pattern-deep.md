@@ -147,9 +147,15 @@ It's the pragmatic substitute for distributed transactions — a single local tr
 ## Runnable Example
 
 ```java
-public class Example {
+public class TheOutboxPatternAtomicWritesToTheDatabaseAndTheBroker {
     public static void main(String[] args) {
-        System.out.println("The Outbox Pattern — Atomic Writes to the Database and the Broker");
+        @KafkaListener(topics = "orders")
+        public void onOrderPlaced(OrderPlaced event) {
+            // Dedupe on the event id — at-least-once delivery is now harmless:
+            if (processedEvents.exists(event.eventId())) return;   // already handled
+            emailService.sendReceipt(event.customerId());
+            processedEvents.record(event.eventId());               // mark handled
+        }
     }
 }
 ```

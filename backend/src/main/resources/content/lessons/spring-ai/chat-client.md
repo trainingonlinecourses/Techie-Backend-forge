@@ -124,9 +124,13 @@ public ChatAnswer ask(@RequestBody ChatRequest req) {
 ## Runnable Example
 
 ```java
-public class Example {
+public class ChatclientPromptsMessagesStreaming {
     public static void main(String[] args) {
-        System.out.println("ChatClient — Prompts, Messages & Streaming");
+        new SystemMessage("You are a coding tutor. Answer with Java examples."),
+                new UserMessage("Explain @Transactional propagation."),
+                new AssistantMessage("There are several propagation levels: REQUIRED, REQUIRES_NEW, ..."),
+                new UserMessage("When would I use REQUIRES_NEW?")
+        );
     }
 }
 ```

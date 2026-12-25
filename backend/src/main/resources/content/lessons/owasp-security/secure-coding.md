@@ -151,9 +151,10 @@ The mindset uniting them — deny by default, least privilege, fail closed, vali
 ## Runnable Example
 
 ```java
-public class Example {
+public class SecureCodingDeserializationSsrfLoggingAndSecrets {
     public static void main(String[] args) {
-        System.out.println("Secure Coding — Deserialization, SSRF, Logging, and Secrets");
+        summary: Injection, XSS, and access control get the attention; the quieter vulnerabilities get the breaches. This lesson covers four productioncritical area...
+        docs:
     }
 }
 ```

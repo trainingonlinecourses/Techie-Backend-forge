@@ -169,9 +169,16 @@ Distributed locks are a lease, not a guarantee: TTLs make them crash-safe, renew
 ## Runnable Example
 
 ```java
-public class Example {
+public class DistributedLocks {
     public static void main(String[] args) {
-        System.out.println("Distributed Locks");
+        // ❌ set + expire in two steps — crash between them = lock without TTL = forever
+        redis.set("job:lock", nodeId);
+        redis.expire("job:lock", 30);
+        
+        // ❌ get + delete race — deletes someone else's lock
+        if (redis.get("job:lock").equals(nodeId)) {
+            redis.del("job:lock");     // lock may have EXPIRED and been RE-ACQUIRED
+        }
     }
 }
 ```

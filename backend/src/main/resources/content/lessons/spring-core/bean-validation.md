@@ -138,9 +138,9 @@ Official docs: [Spring Validation](https://docs.spring.io/spring-framework/refer
 ## Runnable Example
 
 ```java
-public class Example {
+public class BeanValidationWithJakartaValidation {
     public static void main(String[] args) {
-        System.out.println("Bean Validation with Jakarta Validation");
+        System.out.println("Hello");
     }
 }
 ```

@@ -222,9 +222,12 @@ List<String> filtered = names.stream()
 ## Runnable Example
 
 ```java
-public class Example {
+public class IteratorAndIterableMakingCustomCollectionsForeachAble {
     public static void main(String[] args) {
-        System.out.println("Iterator and Iterable — Making Custom Collections ForEach-able");
+        while (it.hasNext()) {
+            Item item = it.next();
+            // body
+        }
     }
 }
 ```

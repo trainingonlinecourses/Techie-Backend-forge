@@ -132,9 +132,9 @@ Developers get a one-command reproducible stack (`docker compose up` or just run
 ## Runnable Example
 
 ```java
-public class Example {
+public class SpringBoot3Java21TheModernStack {
     public static void main(String[] args) {
-        System.out.println("Spring Boot 3 & Java 21 — The Modern Stack");
+        System.out.println("Boot 3 + Java 21: virtual threads, records, pattern matching, Compose.");
     }
 }
 ```

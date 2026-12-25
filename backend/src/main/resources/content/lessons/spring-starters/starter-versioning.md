@@ -142,9 +142,9 @@ my-starter/
 ## Runnable Example
 
 ```java
-public class Example {
+public class StarterVersioningDependencyManagementAndBoms {
     public static void main(String[] args) {
-        System.out.println("Starter Versioning — Dependency Management and BOMs");
+        System.out.println("Hello");
     }
 }
 ```

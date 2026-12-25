@@ -129,9 +129,11 @@ The three timers (heartbeat, session timeout, max.poll.interval) define "alive" 
 ## Runnable Example
 
 ```java
-public class Example {
+public class ConsumerGroupsPartitionAssignmentAndRebalancing {
     public static void main(String[] args) {
-        System.out.println("Consumer Groups — Partition Assignment and Rebalancing");
+        "org.apache.kafka.clients.consumer.RoundRobinAssignor");
+        
+        For most applications the default (sticky) is right; the strategy matters when you have many topics or observe uneven load.
     }
 }
 ```

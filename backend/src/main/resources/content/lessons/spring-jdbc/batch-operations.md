@@ -188,9 +188,17 @@ Batch operations are the difference between an import that works and one that me
 ## Runnable Example
 
 ```java
-public class Example {
+public class BatchOperationsAtScale {
     public static void main(String[] args) {
-        System.out.println("Batch Operations at Scale");
+        // Before: one-by-one
+        long start = System.nanoTime();
+        courses.forEach(c -> jdbcTemplate.update(INSERT_SQL, c.getTitle(), c.getLevel(), c.getMinutes()));
+        log.info("One-by-one: {} ms", TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start));
+        
+        // After: batched
+        start = System.nanoTime();
+        jdbcTemplate.batchUpdate(INSERT_SQL, courses, 500, setter);
+        log.info("Batched: {} ms", TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start));
     }
 }
 ```

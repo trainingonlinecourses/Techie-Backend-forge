@@ -213,9 +213,9 @@ Official docs: [jcmd GC.heap_dump](https://docs.oracle.com/en/java/javase/21/doc
 ## Runnable Example
 
 ```java
-public class Example {
+public class HeapAnalysisFindingMemoryLeaks {
     public static void main(String[] args) {
-        System.out.println("Heap Analysis — Finding Memory Leaks");
+        System.out.println("Heap analysis: take a dump, find dominators, fix leaks.");
     }
 }
 ```

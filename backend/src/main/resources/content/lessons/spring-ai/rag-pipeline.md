@@ -149,9 +149,11 @@ Users (and auditors) can verify: *the assistant says X, citing lesson Y.* This a
 ## Runnable Example
 
 ```java
-public class Example {
+public class RagRetrievalAugmentedGeneration {
     public static void main(String[] args) {
-        System.out.println("RAG — Retrieval-Augmented Generation");
+        SearchRequest.builder().query(question).topK(4).build());
+        
+                // 2. AUGMENT: stuff them into the prompt with instructions
     }
 }
 ```

@@ -95,9 +95,14 @@ java --module-path libs/ \
 ## Runnable Example
 
 ```java
-public class Example {
+public class TestingModuleSystemsStrategiesAndTools {
     public static void main(String[] args) {
-        System.out.println("Testing Module Systems — Strategies and Tools");
+        module com.example.myapp.test {
+            requires com.example.myapp;
+            requires org.junit.jupiter.api;
+        
+            opens com.example.internal to org.junit.jupiter.api;
+        }
     }
 }
 ```

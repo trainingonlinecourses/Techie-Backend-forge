@@ -119,9 +119,13 @@ Choose one style per codebase: `TestRestTemplate` (no extra dependency, explicit
 ## Runnable Example
 
 ```java
-public class Example {
+public class TestingRestApisTestresttemplateAndEndToEndAssertions {
     public static void main(String[] args) {
-        System.out.println("Testing REST APIs — TestRestTemplate and End-to-End Assertions");
+        "/api/orders", new OrderRequest("card"), OrderDto.class);
+                assertThat(created.getStatusCode()).isEqualTo(HttpStatus.CREATED);
+                assertThat(created.getHeaders().getLocation()).isNotNull();
+        
+                // GET the new resource — full round trip
     }
 }
 ```

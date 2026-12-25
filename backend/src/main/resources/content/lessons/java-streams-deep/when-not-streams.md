@@ -235,9 +235,16 @@ Streams and loops are complementary tools, not rivals. Use streams when the pipe
 ## Runnable Example
 
 ```java
-public class Example {
+public class WhenNotToUseStreams {
     public static void main(String[] args) {
-        System.out.println("When NOT to Use Streams");
+        for (Course c : courses) {
+            if (!c.published()) continue;
+            for (Lesson l : c.lessons()) {
+                if (!l.isLong()) continue;
+                if (result.contains(l.title())) continue;   // inspect at every step
+                result.add(l.title());
+            }
+        }
     }
 }
 ```

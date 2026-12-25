@@ -138,9 +138,9 @@ Deploying native images is a new operational model: **small immutable containers
 ## Runnable Example
 
 ```java
-public class Example {
+public class DeployingNativeImagesContainersCiAndProductionPatterns {
     public static void main(String[] args) {
-        System.out.println("Deploying Native Images — Containers, CI, and Production Patterns");
+        logging.pattern.console={"timestamp":"%d","level":"%p","logger":"%c","message":"%m"}%n
     }
 }
 ```

@@ -212,9 +212,22 @@ byte[] encrypted = cipher.doFinal(data.getBytes());
 ## Runnable Example
 
 ```java
-public class Example {
+import java.security.MessageDigest;
+public class JavaCryptographyArchitectureCompleteBeginnerSGuide {
     public static void main(String[] args) {
-        System.out.println("Java Cryptography Architecture — Complete Beginner's Guide");
+        public byte[] hashPassword(String password) throws Exception {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            byte[] hash = digest.digest(password.getBytes(StandardCharsets.UTF_8));
+            return hash;
+        }
+        
+        public String toHex(byte[] bytes) {
+            StringBuilder sb = new StringBuilder();
+            for (byte b : bytes) {
+                sb.append(String.format("%02x", b));
+            }
+            return sb.toString();
+        }
     }
 }
 ```

@@ -103,9 +103,9 @@ You can register several `SecurityFilterChain` beans, matched by path — e.g. a
 ## Runnable Example
 
 ```java
-public class Example {
+public class TheSecurityFilterChain {
     public static void main(String[] args) {
-        System.out.println("The Security Filter Chain");
+        System.out.println("Hello");
     }
 }
 ```

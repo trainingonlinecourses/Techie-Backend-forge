@@ -156,9 +156,15 @@ while (it.hasNext()) {
 ## Runnable Example
 
 ```java
-public class Example {
+public class Java21998TheCollectionsFrameworkReplacesVectorAndHashtable {
     public static void main(String[] args) {
-        System.out.println("Java 2 (1998) — The Collections Framework Replaces Vector and Hashtable");
+        Vector names = new Vector();
+        names.addElement("Ada");
+        Hashtable ages = new Hashtable();
+        ages.put("Ada", 36);
+        
+        Object first = names.firstElement();
+        String n = (String) first;
     }
 }
 ```

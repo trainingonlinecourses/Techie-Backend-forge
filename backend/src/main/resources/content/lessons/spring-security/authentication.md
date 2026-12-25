@@ -128,9 +128,20 @@ public AuthResponse register(RegisterRequest req) {
 ## Runnable Example
 
 ```java
-public class Example {
+public class AuthenticationUsersPasswordEncodingProviders {
     public static void main(String[] args) {
-        System.out.println("Authentication — Users, Password Encoding & Providers");
+        @Bean
+        DaoAuthenticationProvider authenticationProvider(UserDetailsService uds, PasswordEncoder encoder) {
+            DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
+            provider.setUserDetailsService(uds);
+            provider.setPasswordEncoder(encoder);        // BCrypt by default
+            return provider;
+        }
+        
+        @Bean
+        AuthenticationManager authenticationManager(DaoAuthenticationProvider provider) {
+            return new ProviderManager(provider);
+        }
     }
 }
 ```

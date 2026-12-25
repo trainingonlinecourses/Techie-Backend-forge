@@ -248,9 +248,16 @@ public class AuditLogWriter {
 ## Runnable Example
 
 ```java
-public class Example {
+public class JavaIoStreamsByteStreamsCharacterStreamsAndNioChannels {
     public static void main(String[] args) {
-        System.out.println("Java IO Streams — Byte Streams, Character Streams, and NIO Channels");
+        // Base: a raw byte stream from a file
+        InputStream raw = new FileInputStream("data.bin");
+        
+        // Decorator: buffered (reduces system calls by reading chunks)
+        InputStream buffered = new BufferedInputStream(raw);
+        
+        // Decorator: GZip decompression
+        InputStream decompressed = new GZIPInputStream(buffered);
     }
 }
 ```

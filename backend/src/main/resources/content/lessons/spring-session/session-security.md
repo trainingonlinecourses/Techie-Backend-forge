@@ -189,9 +189,9 @@ public class SessionHijackPrevention {
 ## Runnable Example
 
 ```java
-public class Example {
+public class SessionSecurityCsrfFixationAndSessionManagementBestPractices {
     public static void main(String[] args) {
-        System.out.println("Session Security — CSRF, Fixation, and Session Management Best Practices");
+        );
     }
 }
 ```

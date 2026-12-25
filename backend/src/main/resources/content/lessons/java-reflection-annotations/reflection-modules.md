@@ -116,9 +116,14 @@ Modern frameworks minimize the need via `privateLookupIn`, and records/sealed cl
 ## Runnable Example
 
 ```java
-public class Example {
+public class ReflectionAndTheModuleSystemOpensAndExports {
     public static void main(String[] args) {
-        System.out.println("Reflection and the Module System — Opens and Exports");
+        exports com.academy.payments.api;
+            exports com.academy.payments.dto;
+        
+            // Deep reflection — frameworks may reflect into these packages.
+            opens com.academy.payments.domain;
+            opens com.academy.payments.config;
     }
 }
 ```

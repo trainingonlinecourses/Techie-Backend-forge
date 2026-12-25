@@ -204,9 +204,31 @@ The production discipline is uniform across all of them: claim-then-process for 
 ## Runnable Example
 
 ```java
-public class Example {
+public class AdaptersConnectingToFilesHttpJdbcAndMessagingSystems {
     public static void main(String[] args) {
-        System.out.println("Adapters — Connecting to Files, HTTP, JDBC, and Messaging Systems");
+        @Bean
+        public IntegrationFlow fileInbound() {
+            return IntegrationFlow
+                    .from(Files.inboundAdapter(new File("/data/inbox"))
+                            .patternFilter("*.csv")
+                            .preventDuplicates(true),
+                        e -> e.poller(Pollers.fixedDelay(5000)
+                                .maxMessagesPerPoll(10)))
+                    .transform(Transformers.fileToString())
+                    .handle("csvParser", "parse")
+                    .get();
+        }
+        
+        @Bean
+        public IntegrationFlow fileOutbound() {
+            return IntegrationFlow
+                    .from("processedChannel")
+                    .handle(Files.outboundAdapter(new File("/data/outbox"))
+                            .fileNameGenerator(m ->
+                                "order-" + m.getHeaders().get("orderId") + ".csv")
+                            .autoCreateDirectory(true))
+                    .get();
+        }
     }
 }
 ```

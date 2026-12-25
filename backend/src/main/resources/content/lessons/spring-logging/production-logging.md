@@ -117,9 +117,16 @@ logger.setLevel(Level.DEBUG);
 ## Runnable Example
 
 ```java
-public class Example {
+public class ProductionLoggingFromDevToProduction {
     public static void main(String[] args) {
-        System.out.println("Production Logging — From Dev to Production");
+        // Actuator endpoint to change log levels at runtime
+        // POST /actuator/loggers/com.example.MyService
+        // {"configuredLevel": "DEBUG"}
+        
+        // Or programmatically:
+        LoggerContext ctx = (LoggerContext) LoggerFactory.getILoggerFactory();
+        Logger logger = ctx.getLogger("com.example.MyService");
+        logger.setLevel(Level.DEBUG);
     }
 }
 ```

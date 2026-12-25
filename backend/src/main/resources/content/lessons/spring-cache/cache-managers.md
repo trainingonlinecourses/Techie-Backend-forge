@@ -206,9 +206,12 @@ The abstraction exists so this decision is a configuration choice, not a rewrite
 ## Runnable Example
 
 ```java
-public class Example {
+public class CachemanagersCompared {
     public static void main(String[] args) {
-        System.out.println("CacheManagers Compared");
+        @Bean
+        public CacheManager cacheManager() {
+            return new ConcurrentMapCacheManager("courses", "users");
+        }
     }
 }
 ```

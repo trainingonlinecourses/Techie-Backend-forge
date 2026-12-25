@@ -452,9 +452,9 @@ AOP is a powerful tool for keeping cross-cutting concerns separate from business
 ## Runnable Example
 
 ```java
-public class Example {
+public class AspectOrientedProgrammingTheBigPicture {
     public static void main(String[] args) {
-        System.out.println("Aspect-Oriented Programming: The Big Picture");
+        System.out.println("Hello");
     }
 }
 ```

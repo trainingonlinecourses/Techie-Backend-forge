@@ -130,9 +130,11 @@ if (approver.ok(working)) orderRepo.save(working);
 ## Runnable Example
 
 ```java
-public class Example {
+public class CloningCopyingCloneCopyConstructorsAndDefensiveCopies {
     public static void main(String[] args) {
-        System.out.println("Cloning & Copying — clone(), Copy Constructors and Defensive Copies");
+        Order a = new Order(1, "PAID");
+        Order b = a;              // NOT a copy — a and b are the SAME object
+        b.setStatus("REFUNDED");  // a.status is now REFUNDED too!
     }
 }
 ```

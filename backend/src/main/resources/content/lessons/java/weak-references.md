@@ -240,9 +240,20 @@ private static final WeakReferenceThreadLocal<LargeObject> tl = new WeakReferenc
 ## Runnable Example
 
 ```java
-public class Example {
+import java.lang.ref.WeakReference;
+public class WeakSoftPhantomReferencesMemorySensitiveCachingAndCleanup {
     public static void main(String[] args) {
-        System.out.println("Weak, Soft & Phantom References — Memory-Sensitive Caching and Cleanup");
+        User alice = new User("alice");
+        WeakReference<User> weakAlice = new WeakReference<>(alice);
+        
+        User cached = weakAlice.get();
+        if (cached == null) {
+            cached = loadFromDB("alice");
+            weakAlice = new WeakReference<>(cached);
+        }
+        
+        alice = null;
+        System.gc();
     }
 }
 ```

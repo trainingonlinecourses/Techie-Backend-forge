@@ -143,9 +143,14 @@ class InventoryContractTest {
 ## Runnable Example
 
 ```java
-public class Example {
+public class MicroservicesInProductionDataSecurityTesting {
     public static void main(String[] args) {
-        System.out.println("Microservices in Production — Data, Security & Testing");
+        @Transactional
+        public void createOrder(Order order) {
+            orders.save(order);                                             // 1. business state
+            outbox.save(new OutboxEvent("order.created", order.getId()));   // 2. event, SAME tx
+        }
+        // OutboxRelay (polling or CDC) publishes committed events to Kafka and marks them sent
     }
 }
 ```

@@ -114,9 +114,12 @@ public class User {
 ## Runnable Example
 
 ```java
-public class Example {
+public class JpaRelationshipsCascadeOnetomanyManytomanyAndOwnership {
     public static void main(String[] args) {
-        System.out.println("JPA Relationships & Cascade — OneToMany, ManyToMany and Ownership");
+        public void addItem(OrderItem item) {
+            items.add(item);
+            item.setOrder(this);     // keep both sides in sync — otherwise the FK is never set!
+        }
     }
 }
 ```

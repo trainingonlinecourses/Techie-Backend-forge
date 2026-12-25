@@ -206,9 +206,10 @@ HashMap is O(1) *when you respect its contract*: immutable keys, proper sizing, 
 ## Runnable Example
 
 ```java
-public class Example {
+public class HashmapInternals {
     public static void main(String[] args) {
-        System.out.println("HashMap Internals");
+        int hash = key.hashCode();              // 32-bit
+        int index = (table.length - 1) & hash;  // mask to a bucket (length is a power of 2)
     }
 }
 ```

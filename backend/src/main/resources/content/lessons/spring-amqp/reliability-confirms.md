@@ -211,9 +211,9 @@ Reliability is a chain: confirms tell you the broker accepted, returns tell you 
 ## Runnable Example
 
 ```java
-public class Example {
+public class PublisherConfirmsReliability {
     public static void main(String[] args) {
-        System.out.println("Publisher Confirms & Reliability");
+        "Sent" is not "delivered". Without confirms, a publish that hits a downed broker, a full queue, or a missing exchange **silently disappears**. Publisher confirms give producers certainty; idempotent consumers make retries safe. This lesson is the reliability layer of RabbitMQ.
     }
 }
 ```

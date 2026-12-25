@@ -156,9 +156,12 @@ The channel you choose *is* the behavior you get: blocking vs buffering, one rec
 ## Runnable Example
 
 ```java
-public class Example {
+public class MessageChannelsDirectQueuePublishSubscribeAndPriority {
     public static void main(String[] args) {
-        System.out.println("Message Channels — Direct, Queue, Publish-Subscribe, and Priority");
+        @Bean
+        MessageChannel ordersChannel() {
+            return MessageChannels.direct().get();
+        }
     }
 }
 ```

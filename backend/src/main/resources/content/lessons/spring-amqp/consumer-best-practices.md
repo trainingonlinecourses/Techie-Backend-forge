@@ -194,9 +194,18 @@ Consumer tuning is a balance: threads for parallelism, prefetch for memory and b
 ## Runnable Example
 
 ```java
-public class Example {
+public class ConsumerConcurrencyBestPractices {
     public static void main(String[] args) {
-        System.out.println("Consumer Concurrency & Best Practices");
+        @Bean
+        public SimpleRabbitListenerContainerFactory factory(ConnectionFactory connectionFactory) {
+            SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
+            factory.setConnectionFactory(connectionFactory);
+            factory.setConcurrentConsumers(4);
+            factory.setMaxConcurrentConsumers(16);
+            factory.setPrefetchCount(10);
+            factory.setBatchListener(true);               // batch mode (below)
+            return factory;
+        }
     }
 }
 ```

@@ -140,9 +140,9 @@ readinessProbe:
 ## Runnable Example
 
 ```java
-public class Example {
+public class CustomHealthIndicatorsBeyondActuatorHealth {
     public static void main(String[] args) {
-        System.out.println("Custom Health Indicators — Beyond /actuator/health");
+        System.out.println("Hello");
     }
 }
 ```

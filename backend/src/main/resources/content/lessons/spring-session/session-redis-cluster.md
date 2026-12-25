@@ -88,9 +88,9 @@ public class AuthController {
 ## Runnable Example
 
 ```java
-public class Example {
+public class SpringSessionWithRedisClusterDistributedSessionManagement {
     public static void main(String[] args) {
-        System.out.println("Spring Session with Redis Cluster — Distributed Session Management");
+        System.out.println("Hello");
     }
 }
 ```

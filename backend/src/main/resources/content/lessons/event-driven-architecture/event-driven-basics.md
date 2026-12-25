@@ -125,9 +125,9 @@ The patterns — event sourcing, the outbox, CDC — build on the same foundatio
 ## Runnable Example
 
 ```java
-public class Example {
+public class EventDrivenArchitectureTheShiftFromCallsToFacts {
     public static void main(String[] args) {
-        System.out.println("Event-Driven Architecture — The Shift From Calls to Facts");
+        The sales pitch is decoupling; the fine print is the *new problems*:
     }
 }
 ```

@@ -178,9 +178,9 @@ SockJS (from the STOMP lesson) bundles *some* of this: it provides HTTP fallback
 ## Runnable Example
 
 ```java
-public class Example {
+public class WebsocketClientPatternsReconnectionHeartbeatsBackpressure {
     public static void main(String[] args) {
-        System.out.println("WebSocket Client Patterns — Reconnection, Heartbeats, Backpressure");
+        System.out.println("Hello");
     }
 }
 ```

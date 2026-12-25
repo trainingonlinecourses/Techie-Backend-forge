@@ -172,9 +172,10 @@ Map<Long, Order> byId = orders.stream()
 ## Runnable Example
 
 ```java
-public class Example {
+public class MethodReferencesLambdasThatJustPointAtExistingCode {
     public static void main(String[] args) {
-        System.out.println("Method References — Lambdas That Just Point at Existing Code");
+        // These two lines do EXACTLY the same thing:
+        Function<String, Integer> lenLambda = s -> s.length();   // lambda: take s, return s.length()
     }
 }
 ```

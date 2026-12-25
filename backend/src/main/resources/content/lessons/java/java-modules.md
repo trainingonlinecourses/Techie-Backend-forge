@@ -231,9 +231,25 @@ Official docs: [JPMS Tutorial](https://docs.oracle.com/en/java/javase/21/languag
 ## Runnable Example
 
 ```java
-public class Example {
+public class JavaPlatformModuleSystemJpmsJava9Modules {
     public static void main(String[] args) {
-        System.out.println("Java Platform Module System (JPMS) — Java 9+ Modules");
+        module com.myapp.orders {
+        
+            requires java.sql;
+            requires java.net.http;
+            requires spring.context;
+            requires spring.web;
+            requires static org.slf4j;
+        
+            exports com.myapp.orders.api;
+            exports com.myapp.orders.model;
+        
+            provides com.myapp.common.spi.PaymentProcessor
+                with com.myapp.orders.StripePaymentProcessor;
+        
+            opens com.myapp.orders.model;
+            opens com.myapp.orders.service;
+        }
     }
 }
 ```

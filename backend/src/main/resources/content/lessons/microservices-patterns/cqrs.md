@@ -128,9 +128,13 @@ Official docs: [CQRS (Fowler)](https://martinfowler.com/bliki/CQRS.html) · [CQR
 ## Runnable Example
 
 ```java
-public class Example {
+public class CqrsCommandQueryResponsibilitySegregation {
     public static void main(String[] args) {
-        System.out.println("CQRS — Command Query Responsibility Segregation");
+        List<Order> orders = orderRepo.findByCustomer(customerId);
+        return orders.stream().map(OrderDashboardDto::from).toList();
+        
+        List<OrderRow> rows = orderReadRepo.findByCustomer(customerId);
+        return rows;
     }
 }
 ```

@@ -179,9 +179,25 @@ Annotations compose on one method; Resilience4j wraps them in the declared order
 ## Runnable Example
 
 ```java
-public class Example {
+public class ComposingResilienceTimeoutRetryBreakerBulkheadFallback {
     public static void main(String[] args) {
-        System.out.println("Composing Resilience — Timeout, Retry, Breaker, Bulkhead, Fallback");
+        public PaymentResult pay(PaymentRequest request) {
+        
+            Supplier<PaymentResult> fallback = () -> PaymentResult.declined("temporarily unavailable");
+        
+            Supplier<PaymentResult> call = () ->
+                    paymentBulkhead.executeSupplier(
+                            () -> retry.decorateSupplier(
+                                    () -> gateway.charge(request)));
+        
+            call = TimeLimiter.decorateSupplier(call, Duration.ofSeconds(5));
+        
+            try {
+                return circuitBreaker.executeSupplier(call);
+            } catch (Exception e) {
+                return fallback.get();
+            }
+        }
     }
 }
 ```

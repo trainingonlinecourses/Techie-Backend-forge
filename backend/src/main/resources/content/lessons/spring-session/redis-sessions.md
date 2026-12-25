@@ -189,9 +189,20 @@ spring:
 ## Runnable Example
 
 ```java
-public class Example {
+package com.example.config;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.data.redis.connection.RedisConnectionFactory;
+import org.springframework.data.redis.connection.RedisStandaloneConfiguration;
+import org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory;
+import org.springframework.data.redis.connection.lettuce.LettuceClientConfiguration;
+import org.springframework.data.redis.serializer.GenericJackson2JsonRedisSerializer;
+import org.springframework.session.data.redis.config.annotation.web.http.EnableRedisHttpSession;
+import java.time.Duration;
+public class RedisBackedSessionsSharedStateAtScale {
     public static void main(String[] args) {
-        System.out.println("Redis-Backed Sessions — Shared State at Scale");
+        System.out.println(@Configuration
+        @EnableRedisHttpSession();
     }
 }
 ```

@@ -204,9 +204,17 @@ Queues are simple to name and subtle to choose: `ArrayDeque` for plain FIFO/LIFO
 ## Runnable Example
 
 ```java
-public class Example {
+public class QueuesDequesAndPriorityqueue {
     public static void main(String[] args) {
-        System.out.println("Queues, Deques and PriorityQueue");
+        Queue<String> queue = new ArrayDeque<>();
+        
+        boolean ok = queue.offer("a");
+        String head = queue.poll();
+        
+        queue.add("a");
+        String h = queue.remove();
+        
+        String head = queue.peek();
     }
 }
 ```

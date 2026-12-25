@@ -172,9 +172,14 @@ Skip levels deliberately: if your derived query has never run against Postgres, 
 ## Runnable Example
 
 ```java
-public class Example {
+public class TestingSpringDataJdbcDatajdbctestAndTestcontainers {
     public static void main(String[] args) {
-        System.out.println("Testing Spring Data JDBC — DataJdbcTest and Testcontainers");
+        @DataJdbcTest
+        @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
+        class ... {
+            @Container @ServiceConnection static PostgreSQLContainer<?> postgres = ...;
+            // Flyway auto-runs the migrations; schema is production-identical
+        }
     }
 }
 ```

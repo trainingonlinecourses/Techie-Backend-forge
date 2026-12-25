@@ -236,9 +236,12 @@ Virtual threads make blocking I/O scalable again — millions of cheap threads, 
 ## Runnable Example
 
 ```java
-public class Example {
+public class VirtualThreadsProjectLoom {
     public static void main(String[] args) {
-        System.out.println("Virtual Threads (Project Loom)");
+        // Platform thread (carrier) + many virtual threads multiplexed on it
+        Thread vThread = Thread.startVirtualThread(() -> {
+            httpClient.send(request, BodyHandlers.ofString());   // blocks the VIRTUAL thread only
+        });
     }
 }
 ```

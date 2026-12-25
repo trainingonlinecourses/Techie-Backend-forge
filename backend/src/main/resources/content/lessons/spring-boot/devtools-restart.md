@@ -152,9 +152,9 @@ DevTools automatically detects production and disables itself:
 ## Runnable Example
 
 ```java
-public class Example {
+public class DevtoolsAutomaticRestartCompleteBeginnerSGuide {
     public static void main(String[] args) {
-        System.out.println("DevTools & Automatic Restart — Complete Beginner's Guide");
+        System.out.println("Hello");
     }
 }
 ```

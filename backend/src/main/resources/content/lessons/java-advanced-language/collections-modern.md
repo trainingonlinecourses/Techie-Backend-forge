@@ -219,9 +219,9 @@ Modern collection code defaults to immutable, uses factory methods for literals,
 ## Runnable Example
 
 ```java
-public class Example {
+public class ModernCollectionApis {
     public static void main(String[] args) {
-        System.out.println("Modern Collection APIs");
+        Map<String, Integer> limits = Map.of("cpu", 2, "memory", 1024);
     }
 }
 ```

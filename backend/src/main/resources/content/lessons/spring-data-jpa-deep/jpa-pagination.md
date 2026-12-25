@@ -101,9 +101,15 @@ The cursor is the *last seen* (`createdAt`, `id`) pair — the composite key mus
 ## Runnable Example
 
 ```java
-public class Example {
+public class PaginationSortingPageablePageVsSliceAndKeysetPagination {
     public static void main(String[] args) {
-        System.out.println("Pagination & Sorting — Pageable, Page vs Slice, and Keyset Pagination");
+        @RequestParam(defaultValue = "20") int size,
+                                       @RequestParam(defaultValue = "createdAt,desc") String sort,
+                                       Pageable pageable) {
+            // Spring can also bind Pageable directly:
+            //   GET /api/orders?page=0&size=20&sort=createdAt,desc&sort=status,asc
+            return orderRepo.findSummariesBy(pageable);
+        }
     }
 }
 ```

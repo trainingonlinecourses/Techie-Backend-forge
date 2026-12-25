@@ -139,9 +139,9 @@ Production hardening: delete or archive outbox rows after publish (retention), a
 ## Runnable Example
 
 ```java
-public class Example {
+public class TheTransactionalOutboxPattern {
     public static void main(String[] args) {
-        System.out.println("The Transactional Outbox Pattern");
+        System.out.println("Hello");
     }
 }
 ```

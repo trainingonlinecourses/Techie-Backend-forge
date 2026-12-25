@@ -187,9 +187,10 @@ Redis turns Spring's cache abstraction into a cluster-wide facility with TTLs, d
 ## Runnable Example
 
 ```java
-public class Example {
+public class RedisAsTheCacheStore {
     public static void main(String[] args) {
-        System.out.println("Redis as the Cache Store");
+        @Cacheable(value = "courses", key = "#id", sync = true)
+        public Course getCourse(String id) { ... }
     }
 }
 ```

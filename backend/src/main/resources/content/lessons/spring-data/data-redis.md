@@ -113,9 +113,13 @@ Official docs: [Spring Data Redis](https://docs.spring.io/spring-data/redis/refe
 ## Runnable Example
 
 ```java
-public class Example {
+public class SpringDataRedis {
     public static void main(String[] args) {
-        System.out.println("Spring Data Redis");
+        stringRedisTemplate.opsForValue().set("session:" + userId, token, Duration.ofHours(2));
+        String token = stringRedisTemplate.opsForValue().get("session:" + userId);
+        
+        redisTemplate.opsForZSet().add("leaderboard", playerId, score);        // sorted set
+        Long rank = redisTemplate.opsForZSet().reverseRank("leaderboard", playerId);
     }
 }
 ```

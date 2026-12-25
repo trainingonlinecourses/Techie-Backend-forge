@@ -145,9 +145,9 @@ public class DownloadController {
 ## Runnable Example
 
 ```java
-public class Example {
+public class StreamingDownloadsServingFilesEfficiently {
     public static void main(String[] args) {
-        System.out.println("Streaming Downloads — Serving Files Efficiently");
+        @GetMapping("/download/{id}")
     }
 }
 ```

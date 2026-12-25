@@ -290,9 +290,10 @@ When a service is slow, the timeout kicks in and the circuit breaker opens. The 
 ## Runnable Example
 
 ```java
-public class Example {
+public class RestclientTheModernWayToCallRestApisFromSpring {
     public static void main(String[] args) {
-        System.out.println("RestClient — The Modern Way to Call REST APIs from Spring");
+        // Old way — RestTemplate
+        RestTemplate restTemplate = new RestTemplate();
     }
 }
 ```

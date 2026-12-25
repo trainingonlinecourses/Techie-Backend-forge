@@ -296,9 +296,18 @@ public CompletableFuture<Void> processWebhook(String payload) {
 ## Runnable Example
 
 ```java
-public class Example {
+public class HttpClientApiModernHttpInTheJdk {
     public static void main(String[] args) {
-        System.out.println("HTTP Client API — Modern HTTP in the JDK");
+        HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+        conn.setRequestMethod("GET");
+        conn.setRequestProperty("Accept", "application/json");
+        int status = conn.getResponseCode();
+        BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+        String response = reader.lines().collect(Collectors.joining());
+        reader.close();
+        
+        // NEW: HttpClient — clean, readable, fluent
+        HttpClient client = HttpClient.newHttpClient();
     }
 }
 ```

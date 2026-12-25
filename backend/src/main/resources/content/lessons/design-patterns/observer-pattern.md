@@ -203,9 +203,9 @@ Add `@Async` to the listener method (plus `@EnableAsync`) to handle it on anothe
 ## Runnable Example
 
 ```java
-public class Example {
+public class ObserverPatternNotifyingWhenThingsChange {
     public static void main(String[] args) {
-        System.out.println("Observer Pattern — Notifying When Things Change");
+        System.out.println("Hello");
     }
 }
 ```

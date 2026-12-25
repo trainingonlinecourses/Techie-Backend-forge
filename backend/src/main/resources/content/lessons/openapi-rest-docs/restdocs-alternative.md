@@ -149,9 +149,9 @@ The build order: tests run (producing snippets) → Asciidoctor assembles docs �
 ## Runnable Example
 
 ```java
-public class Example {
+public class SpringRestDocsTestDrivenDocumentation {
     public static void main(String[] args) {
-        System.out.println("Spring REST Docs — Test-Driven Documentation");
+        System.out.println("Hello");
     }
 }
 ```

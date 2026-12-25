@@ -123,9 +123,15 @@ Official docs: [Spring Boot Logging](https://docs.spring.io/spring-boot/referenc
 ## Runnable Example
 
 ```java
-public class Example {
+public class LoggingWithSlf4jLogback {
     public static void main(String[] args) {
-        System.out.println("Logging with SLF4J & Logback");
+        private static final Logger log = LoggerFactory.getLogger(OrderService.class);
+        
+        log.trace("entry params {}", params);
+        log.debug("loading order {}", id);
+        log.info("order {} created", id);
+        log.warn("cache miss for {}", id);
+        log.error("payment failed for {}", id, ex);
     }
 }
 ```

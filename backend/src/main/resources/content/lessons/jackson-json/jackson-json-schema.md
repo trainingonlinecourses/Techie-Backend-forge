@@ -186,9 +186,9 @@ The discipline: validate at the boundary, keep shape-rules in DTOs and business-
 ## Runnable Example
 
 ```java
-public class Example {
+public class JsonSchemaValidationAndIntegrationPatterns {
     public static void main(String[] args) {
-        System.out.println("JSON Schema, Validation, and Integration Patterns");
+        System.out.println("Hello");
     }
 }
 ```

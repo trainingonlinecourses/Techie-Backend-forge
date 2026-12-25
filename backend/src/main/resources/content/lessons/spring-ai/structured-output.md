@@ -133,9 +133,10 @@ Spring AI handles steps 2–4 for you via `ToolCallbacks`.
 ## Runnable Example
 
 ```java
-public class Example {
+public class StructuredOutputFunctionCalling {
     public static void main(String[] args) {
-        System.out.println("Structured Output & Function Calling");
+        Transaction: {txn}
+                                {format}
     }
 }
 ```

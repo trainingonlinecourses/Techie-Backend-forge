@@ -165,9 +165,12 @@ NoSQL and command injection are the same idea in different syntaxes, with the sa
 ## Runnable Example
 
 ```java
-public class Example {
+public class InjectionPreventionSqlNosqlAndCommandInjection {
     public static void main(String[] args) {
-        System.out.println("Injection Prevention — SQL, NoSQL, and Command Injection");
+        String name = request.getParameter("name");
+        
+        String sql = "SELECT * FROM users WHERE name = '" + name + "'";
+        jdbcTemplate.query(sql, ...);
     }
 }
 ```

@@ -170,9 +170,9 @@ if (repository.findByToken(value).isEmpty()
 ## Runnable Example
 
 ```java
-public class Example {
+public class JwtSecurityTheAttacksAndTheFixes {
     public static void main(String[] args) {
-        System.out.println("JWT Security — The Attacks and the Fixes");
+        .parseSignedClaims(token);
     }
 }
 ```

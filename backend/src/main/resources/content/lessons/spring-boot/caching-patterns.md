@@ -208,9 +208,12 @@ Keys must be unique, deterministic, and compact:
 ## Runnable Example
 
 ```java
-public class Example {
+public class SpringBootCachingMultiLevelCachePatterns {
     public static void main(String[] args) {
-        System.out.println("Spring Boot Caching — Multi-Level Cache Patterns");
+        @Cacheable("users")  // Spring intercepts calls to this method
+        public User getUser(String id) {
+            return userRepository.findById(id).orElseThrow();  // only runs on cache miss
+        }
     }
 }
 ```

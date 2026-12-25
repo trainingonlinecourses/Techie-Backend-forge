@@ -119,9 +119,11 @@ Official docs: [Spring for GraphQL](https://docs.spring.io/spring-graphql/refere
 ## Runnable Example
 
 ```java
-public class Example {
+public class GraphqlQueriesMutationsErrors {
     public static void main(String[] args) {
-        System.out.println("GraphQL — Queries, Mutations & Errors");
+        @QueryMapping
+        public OrderConnection orders(@Argument OrderFilter filter,
+                                      @Argument int page, @Argument int size) { ... }
     }
 }
 ```

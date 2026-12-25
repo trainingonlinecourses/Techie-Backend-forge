@@ -125,9 +125,11 @@ public void onLargePayment(PaymentEvent event) { ... }
 ## Runnable Example
 
 ```java
-public class Example {
+public class SpelAdvancedExpressionsInSecurityCachingAndConfiguration {
     public static void main(String[] args) {
-        System.out.println("SpEL Advanced — Expressions in Security, Caching and Configuration");
+        ExpressionParser parser = new SpelExpressionParser();
+        Expression exp = parser.parseExpression("'Hello '.concat(name)");
+        String result = exp.getValue(new StandardEvaluationContext(), String.class); // context holds name
     }
 }
 ```

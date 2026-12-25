@@ -143,9 +143,11 @@ For user input validation, `isBlank()` is usually what you meant when you wrote 
 ## Runnable Example
 
 ```java
-public class Example {
+public class EssentialStringMethodsTheApiYouUseEverySingleDay {
     public static void main(String[] args) {
-        System.out.println("Essential String Methods — The API You Use Every Single Day");
+        String name = "  amy  ";
+        name.strip();                       // ❌ result discarded — name is STILL "  amy  "
+        name = name.strip();                // ✅ reassign to keep the new object
     }
 }
 ```

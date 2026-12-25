@@ -108,9 +108,18 @@ module com.example.util {
 ## Runnable Example
 
 ```java
-public class Example {
+public class MigratingToJpmsStepByStep {
     public static void main(String[] args) {
-        System.out.println("Migrating to JPMS — Step by Step");
+        module com.example.myapp {
+            requires java.sql;
+            requires com.fasterxml.jackson.databind;
+            requires mylib;
+        
+            exports com.example.api;
+        
+            opens com.example.model to
+                com.fasterxml.jackson.databind;
+        }
     }
 }
 ```

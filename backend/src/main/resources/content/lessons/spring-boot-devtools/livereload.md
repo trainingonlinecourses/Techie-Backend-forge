@@ -102,9 +102,9 @@ Click the extension icon → it connects to `localhost:35729` → green indicato
 ## Runnable Example
 
 ```java
-public class Example {
+public class LivereloadInstantBrowserRefresh {
     public static void main(String[] args) {
-        System.out.println("LiveReload — Instant Browser Refresh");
+        System.out.println("Hello");
     }
 }
 ```
